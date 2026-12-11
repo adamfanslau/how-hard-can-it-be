@@ -369,8 +369,12 @@ class Animator:
     leaves each clip on its own NLA track so the glTF exporter writes one
     animation per clip."""
 
-    def __init__(self, armature_obj: bpy.types.Object):
+    def __init__(self, armature_obj: bpy.types.Object,
+                 ground_points: dict[str, list[tuple[float, float, float]]] | None = None):
+        """`ground_points` maps a bone to points that rest on the floor (z = 0) in
+        the rest pose, in armature space: the heel and toe under each foot."""
         self.arm = armature_obj
+        self.ground_points = ground_points or {}
         self.arm.animation_data_create()
         for bone in self.arm.pose.bones:
             bone.rotation_mode = "QUATERNION"
@@ -388,25 +392,45 @@ class Animator:
             data.action_slot = slot
         self.last_frame = 1
 
-    def key(self, frame: int, rotations: dict[str, tuple[float, float, float]] | None = None,
-            offsets: dict[str, tuple[float, float, float]] | None = None) -> None:
-        """Key a pose. `rotations` are XYZ Euler degrees in armature space, applied
-        about the bone's head; `offsets` are armature-space translations in metres.
-        Bones not mentioned are keyed at rest."""
+    def key(self, frame: int, rotations: dict | None = None,
+            offsets: dict[str, tuple[float, float, float]] | None = None,
+            plant: bool = False, lift: float = 0.0) -> None:
+        """Key a pose. `rotations` are, per bone, XYZ Euler degrees or a 3x3
+        rotation matrix, in armature axes carried along by the parent bone and
+        applied about the bone's head. `offsets` are armature-space translations
+        in metres. Bones not mentioned are keyed at rest.
+
+        `plant` moves the root up or down so the lowest ground point sits on the
+        floor, or `lift` metres above it."""
         from mathutils import Euler
 
         rotations = rotations or {}
         offsets = offsets or {}
+        root = None
         for bone in self.arm.pose.bones:
             rest = bone.bone.matrix_local.to_3x3()
-            degrees = rotations.get(bone.name, (0.0, 0.0, 0.0))
-            world = Euler([math.radians(a) for a in degrees], "XYZ").to_matrix()
-            bone.rotation_quaternion = (rest.inverted() @ world @ rest).to_quaternion()
+            turn = rotations.get(bone.name, (0.0, 0.0, 0.0))
+            if not isinstance(turn, Matrix):
+                turn = Euler([math.radians(a) for a in turn], "XYZ").to_matrix()
+            bone.rotation_quaternion = (rest.inverted() @ turn @ rest).to_quaternion()
             bone.keyframe_insert("rotation_quaternion", frame=frame)
             if bone.name in offsets or bone.parent is None:
                 offset = Vector(offsets.get(bone.name, (0.0, 0.0, 0.0)))
                 bone.location = rest.inverted() @ offset
                 bone.keyframe_insert("location", frame=frame)
+            if bone.parent is None:
+                root = bone
+        if plant and root is not None and self.ground_points:
+            bpy.context.view_layer.update()
+            lowest = min(
+                (self.arm.pose.bones[name].matrix
+                 @ self.arm.pose.bones[name].bone.matrix_local.inverted() @ Vector(point)).z
+                for name, points in self.ground_points.items() for point in points)
+            rest = root.bone.matrix_local.to_3x3()
+            offset = Vector(offsets.get(root.name, (0.0, 0.0, 0.0)))
+            offset.z += lift - lowest
+            root.location = rest.inverted() @ offset
+            root.keyframe_insert("location", frame=frame)
         self.last_frame = max(self.last_frame, frame)
 
     def end(self) -> None:

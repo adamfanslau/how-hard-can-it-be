@@ -10,10 +10,10 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | Toolchain and pipeline proof | done 2026-12-11 |
 | 0 Frame | approved 2026-12-11: F-01 The Temp, changed to tech workplaces; head size P-A (42%). See [gdd.md](gdd.md) |
 | 1 Style | approved 2026-12-11: S-B, toon with outlines. See [art-bible.md](art-bible.md) |
-| 2 Characters | step 1 approved 2026-12-11: looks CH-M2 and CH-W2. Step 3 (faces and seven expressions, CH-F1) in review since 2026-12-11. Step 4, animation, not started |
+| 2 Characters | steps 1 to 3 approved 2026-12-11: looks CH-M2 and CH-W2, faces and expressions CH-F1. Step 4 (14 animation clips, CH-A1) in review since 2026-12-11 |
 | 3 Sprites and UI | not started |
 | 4 Environment | not started |
-| M Mechanics | not started |
+| M Mechanics | step 1 in review since 2026-12-11: movement, jump and camera in a test room (M-01). Cutaway walls, push, carry, interact, machine parts, objectives and reset not started |
 | 5 Vertical slice | not started |
 
 The review board is a private page; its address is kept in the local file `.board.json`.

@@ -1,6 +1,6 @@
 extends GutTest
 ## Checks that generated models arrive in Godot with what the game relies on:
-## a skeleton with humanoid bone names and the expected animation clips.
+## a skeleton with humanoid bone names and every animation clip.
 
 const HERO_MODELS: Array[String] = [
 	"res://assets/models/characters/hero_man.glb",
@@ -25,7 +25,22 @@ const REQUIRED_BONES: Array[String] = [
 	"RightLowerLeg",
 	"RightFoot",
 ]
-const REQUIRED_CLIPS: Array[String] = ["Idle", "Wave", "Shrug"]
+const REQUIRED_CLIPS: Array[String] = [
+	"Idle",
+	"Walk",
+	"Run",
+	"Jump",
+	"Fall",
+	"Land",
+	"Push",
+	"Carry",
+	"PullLever",
+	"PressButton",
+	"Shrug",
+	"Wave",
+	"Celebrate",
+	"Fail",
+]
 
 
 func test_hero_models_have_humanoid_skeleton() -> void:
@@ -39,7 +54,7 @@ func test_hero_models_have_humanoid_skeleton() -> void:
 			assert_ne(skeleton.find_bone(bone), -1, "%s has bone %s" % [path, bone])
 
 
-func test_hero_models_have_test_clips() -> void:
+func test_hero_models_have_every_clip() -> void:
 	for path: String in HERO_MODELS:
 		var hero: Node = _instantiate(path)
 		var player: AnimationPlayer = _find(hero, "AnimationPlayer") as AnimationPlayer

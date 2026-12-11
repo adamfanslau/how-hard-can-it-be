@@ -27,7 +27,7 @@ workplaces to tech workplaces).
 - The woman (Gate 2, look CH-W2): blonde high ponytail, square tortoiseshell glasses, mint
   short-sleeved shirt with pens in the pocket, charcoal trousers, yellow socks, teal lanyard.
 - Both are defined in `art/blender/lib/person.py` (`HEROES`).
-- Expressions (in review at Gate 2 step 3): neutral, happy, surprised, puzzled, worried,
+- Expressions (Gate 2, CH-F1): neutral, happy, surprised, puzzled, worried,
   determined and "oops", plus blinking. Speech is shown in bubbles; there is no lip movement.
 - Personality: curious, optimistic, entirely unqualified. Reacts with shrugs rather than panic.
 

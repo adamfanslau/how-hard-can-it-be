@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://actors/hero.gd" id="1_script"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.24
+height = 1.15
+
+[node name="Hero" type="CharacterBody3D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, 0)
+shape = SubResource("shape")

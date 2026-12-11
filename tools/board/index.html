@@ -214,6 +214,8 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
 .uses dd { margin: 0; }
 @media (max-width: 520px) { .uses { grid-template-columns: 1fr; gap: 0; } .uses dd { margin-bottom: 8px; } }
 .reply ul, .notes-card ul:not(.swatches) { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.command { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--stage); border: 1px solid var(--line); overflow-x: auto; }
+.command code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; white-space: pre; }
 </style>
 </head>
 <body>
@@ -225,7 +227,8 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#faces">Waiting for you: the faces</a>
+      <a href="#moves">Waiting for you: animation</a>
+      <a href="#play">Waiting for you: play it</a>
       <a href="#look">The look</a>
       <a href="#decided">Decided so far</a>
     </nav>
@@ -233,25 +236,23 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
 </header>
 
 <main>
-  <section id="faces">
+  <section id="moves">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate 2, step 3 of 4</p>
-        <h2>Faces and expressions</h2>
-        <p id="faces-note"></p>
+        <p class="kicker">Gate 2, step 4 of 4</p>
+        <h2>Animation</h2>
+        <p id="moves-note"></p>
       </div>
 
       <figure>
-        <video class="media-main" controls muted loop playsinline preload="metadata" poster="shots/look_faces.png" src="clips/look_faces.mp4"></video>
-        <figcaption>Recorded from the game engine. He shrugs and looks puzzled, then determined; she waves and looks happy, then surprised. Both blink.</figcaption>
+        <video class="media-main" controls muted loop playsinline preload="metadata" poster="shots/moves_reel.png" src="clips/moves_reel.mp4"></video>
+        <figcaption>Every clip in turn, on both heroes, recorded from the game engine. The name is in the top left corner.</figcaption>
       </figure>
-
-      <div id="face-rows"></div>
 
       <div class="viewer-grid" style="margin-top:24px">
         <div class="stage" id="stage">
           <canvas id="viewer" aria-label="3D view of the selected hero. Drag to turn, scroll or pinch to zoom."></canvas>
-          <div class="stage-fallback"><img id="fallback-img" alt="Render of the selected hero"></div>
+          <div class="stage-fallback"><img id="fallback-img" alt="Picture of the selected hero"></div>
           <p class="stage-note" id="stage-note">Loading model…</p>
         </div>
         <div class="controls">
@@ -263,22 +264,18 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
             </div>
           </div>
           <div class="control-row">
+            <p class="label" id="lbl-clip">Animation</p>
+            <div class="segmented" role="group" aria-labelledby="lbl-clip" id="ctl-clip"></div>
+          </div>
+          <div class="control-row">
             <p class="label" id="lbl-face">Expression</p>
             <div class="segmented" role="group" aria-labelledby="lbl-face" id="ctl-face"></div>
           </div>
           <div class="control-row">
-            <p class="label" id="lbl-clip">Animation</p>
-            <div class="segmented" role="group" aria-labelledby="lbl-clip" id="ctl-clip">
-              <button type="button" data-clip="Idle" aria-pressed="true">Idle</button>
-              <button type="button" data-clip="Shrug" aria-pressed="false">Shrug</button>
-              <button type="button" data-clip="Wave" aria-pressed="false">Wave</button>
-            </div>
-          </div>
-          <div class="control-row">
             <p class="label" id="lbl-view">View</p>
             <div class="segmented" role="group" aria-labelledby="lbl-view" id="ctl-view">
-              <button type="button" data-view="face" aria-pressed="true">Face</button>
-              <button type="button" data-view="body" aria-pressed="false">Whole body</button>
+              <button type="button" data-view="body" aria-pressed="true">Whole body</button>
+              <button type="button" data-view="face" aria-pressed="false">Face</button>
             </div>
           </div>
           <div class="option-note" id="option-note"></div>
@@ -288,16 +285,54 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
       <div class="notes-card">
         <div>
           <p class="label">What each one is for</p>
-          <dl class="uses" id="face-uses"></dl>
+          <dl class="uses" id="move-uses"></dl>
         </div>
-        <p class="why" id="faces-caveats"></p>
+        <div>
+          <p class="label">What is weak or missing</p>
+          <ul id="move-caveats"></ul>
+        </div>
       </div>
 
       <div class="reply" style="margin-top:22px">
         <h3>How to answer</h3>
-        <ul id="face-questions"></ul>
-        <p>Reply in the chat: <code>CH-F1 ok</code>, or say what to change.</p>
-        <p>Next after this: real animation (walk, run, jump, push, carry, pull a lever) and the first playable greybox room.</p>
+        <ul id="move-questions"></ul>
+        <p>Reply in the chat: <code>CH-A1 ok</code>, or name the clips to redo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="play">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Gate M, step 1</p>
+        <h2>Play it: movement and camera</h2>
+        <p id="play-note"></p>
+      </div>
+
+      <div class="viewer-grid">
+        <video class="media-main" controls muted loop playsinline preload="metadata" poster="shots/gym_demo.png" src="clips/gym_demo.mp4"></video>
+        <div class="controls">
+          <div class="option-note" id="play-card"></div>
+        </div>
+      </div>
+
+      <div class="notes-card">
+        <div>
+          <p class="label">Controls</p>
+          <dl class="uses" id="play-controls"></dl>
+        </div>
+        <div>
+          <p class="label">How it is set</p>
+          <p id="play-numbers"></p>
+        </div>
+        <p class="why" id="play-caveats"></p>
+      </div>
+
+      <div class="reply" style="margin-top:22px">
+        <h3>How to answer</h3>
+        <ul id="play-questions"></ul>
+        <p>Reply in the chat: <code>M-01 ok</code>, or say what feels wrong.</p>
+        <p>Next after this: things to push, carry and switch on, walls that hide when they block the view, and the first real puzzle room.</p>
       </div>
     </div>
   </section>
@@ -339,9 +374,9 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
   <section id="decided">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker calm">Gates 0 and 2, closed steps</p>
+        <p class="kicker calm">Gates 0, 1 and 2, closed steps</p>
         <h2>Decided so far</h2>
-        <p>The story frame, the head size and the two heroes.</p>
+        <p>The story frame, the head size, the two heroes and their faces.</p>
       </div>
       <div class="frames" id="decisions"></div>
       <div class="figure-grid">
@@ -350,6 +385,7 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
           <figcaption id="hero-changes"></figcaption>
         </figure>
       </div>
+      <div id="face-rows"></div>
     </div>
   </section>
 </main>
@@ -411,15 +447,52 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     items.forEach(function (text) { target.appendChild(el("li", null, text)); });
   }
 
-  // ---- faces
+  function pairs(id, items, termKey, textKey) {
+    var target = document.getElementById(id);
+    items.forEach(function (item) {
+      target.appendChild(el("dt", null, item[termKey]));
+      target.appendChild(el("dd", null, item[textKey]));
+    });
+  }
+
+  // ---- animation
+  var moves = manifest.moves;
+  document.getElementById("moves-note").textContent = moves.note;
+  list("move-caveats", moves.caveats);
+  list("move-questions", moves.questions);
+  var moveUses = document.getElementById("move-uses");
+  var clipRow = document.getElementById("ctl-clip");
+  moves.clips.forEach(function (clip) {
+    moveUses.appendChild(el("dt", null, clip.key));
+    moveUses.appendChild(el("dd", null, clip.use + (clip.loops ? " Repeats." : " Plays once.")));
+    var button = el("button", null, clip.key);
+    button.type = "button";
+    button.dataset.clip = clip.key;
+    clipRow.appendChild(button);
+  });
+
+  // ---- movement
+  var movement = manifest.movement;
+  document.getElementById("play-note").textContent = movement.note;
+  var playCard = document.getElementById("play-card");
+  playCard.appendChild(cardTop(movement));
+  playCard.appendChild(el("h3", null, movement.title));
+  playCard.appendChild(el("p", null, "To play, run this in a terminal:"));
+  var command = el("pre", "command");
+  command.appendChild(el("code", null, movement.run));
+  playCard.appendChild(command);
+  playCard.appendChild(el("p", "why", "A window opens with the test room. Close it to stop."));
+  pairs("play-controls", movement.controls, "keys", "does");
+  document.getElementById("play-numbers").textContent = movement.numbers;
+  document.getElementById("play-caveats").textContent = movement.caveats;
+  list("play-questions", movement.questions);
+
+  // ---- faces (decided)
   var faces = manifest.faces;
-  document.getElementById("faces-note").textContent = faces.note;
-  document.getElementById("faces-caveats").textContent = faces.caveats;
-  list("face-questions", faces.questions);
   var rows = document.getElementById("face-rows");
   manifest.heroes.forEach(function (hero) {
     var row = el("div", "face-row");
-    row.appendChild(el("p", "label", hero.title));
+    row.appendChild(el("p", "label", hero.title + ": expressions"));
     var grid = el("div", "face-grid");
     faces.expressions.forEach(function (expression) {
       var figure = el("figure");
@@ -434,11 +507,8 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     row.appendChild(grid);
     rows.appendChild(row);
   });
-  var uses = document.getElementById("face-uses");
   var faceRow = document.getElementById("ctl-face");
   faces.expressions.forEach(function (expression) {
-    uses.appendChild(el("dt", null, expression.key));
-    uses.appendChild(el("dd", null, expression.use));
     var button = el("button", null, expression.key);
     button.type = "button";
     button.dataset.face = expression.key;
@@ -489,24 +559,24 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
   propCard.appendChild(el("p", "logline", prop.note));
   decisions.appendChild(propCard);
 
-  manifest.heroes.forEach(function (hero) {
+  manifest.heroes.concat([faces]).forEach(function (item) {
     var card = el("article", "card");
-    card.appendChild(cardTop(hero));
-    card.appendChild(el("h3", null, hero.title));
-    card.appendChild(el("p", "logline", hero.note));
+    card.appendChild(cardTop(item));
+    card.appendChild(el("h3", null, item.title));
+    card.appendChild(el("p", "logline", item.note));
     decisions.appendChild(card);
   });
   document.getElementById("hero-changes").textContent = manifest.hero_changes;
 
   // ---- hero viewer controls (the 3D part is in the module script below)
-  var state = { build: "man", clip: "Idle", face: "Neutral", view: "face" };
+  var state = { build: "man", clip: "Walk", face: "Neutral", view: "body" };
   window.BOARD_STATE = state;
   function renderNote() {
     var note = document.getElementById("option-note");
     note.textContent = "";
-    note.appendChild(cardTop(faces));
-    note.appendChild(el("h3", null, faces.title));
-    note.appendChild(el("p", "why", faces.viewer_note));
+    note.appendChild(cardTop(moves));
+    note.appendChild(el("h3", null, moves.title));
+    note.appendChild(el("p", "why", moves.viewer_note));
   }
   function syncButtons() {
     press("ctl-build", "build", state.build);

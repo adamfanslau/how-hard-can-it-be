@@ -15,7 +15,7 @@
       "id": "2",
       "name": "Characters",
       "status": "review",
-      "note": "Step 3 of 4: faces"
+      "note": "Step 4 of 4: animation"
     },
     {
       "id": "3",
@@ -30,7 +30,8 @@
     {
       "id": "M",
       "name": "Mechanics",
-      "status": "todo"
+      "status": "review",
+      "note": "Step 1: movement"
     },
     {
       "id": "5",
@@ -146,7 +147,7 @@
       "note": "Square tortoiseshell frames, high ponytail, shirt with three pens, belt, charcoal trousers, yellow socks, temp badge."
     }
   ],
-  "hero_changes": "Chosen at Gate 2, step 1. Since then: hands with thumbs, shoes with soles and toe caps, a higher ponytail, and darker eyebrows for the woman so they show against her skin.",
+  "hero_changes": "The two heroes, chosen at Gate 2 step 1, from the front, three-quarter and back.",
   "look": {
     "id": "S-B",
     "title": "Toon with outlines",
@@ -176,8 +177,8 @@
   "faces": {
     "id": "CH-F1",
     "title": "Faces and expressions",
-    "status": "proposed",
-    "note": "Each hero now has a face that can change: dot eyes with a glint, brows that sit above the glasses so they stay readable, and a simple mouth. The game blends from one expression to the next, and the heroes blink by themselves.",
+    "status": "approved",
+    "note": "Dot eyes with a glint, brows above the glasses, a simple mouth. Seven expressions that blend into each other, and blinking.",
     "expressions": [
       {
         "key": "Neutral",
@@ -212,12 +213,139 @@
         "use": "Happens by itself every few seconds."
       }
     ],
-    "questions": [
-      "Is the face style right: dot eyes, plain brows, a simple mouth?",
-      "Is any expression wrong, too weak or too strong?",
-      "Is one missing? Candidates: sleepy, smug, embarrassed."
+    "decided": "2026-12-11"
+  },
+  "moves": {
+    "id": "CH-A1",
+    "title": "Animation",
+    "status": "proposed",
+    "note": "Fourteen clips, the same for both heroes. They are keyed by a script, pose by pose, and the feet are planted on the floor automatically. The reel shows each one with the expression the game pairs it with.",
+    "clips": [
+      {
+        "key": "Idle",
+        "loops": true,
+        "use": "Standing: a slow breath."
+      },
+      {
+        "key": "Walk",
+        "loops": true,
+        "use": "Careful movement, with Shift held."
+      },
+      {
+        "key": "Run",
+        "loops": true,
+        "use": "Normal movement."
+      },
+      {
+        "key": "Jump",
+        "loops": false,
+        "use": "Springing up."
+      },
+      {
+        "key": "Fall",
+        "loops": true,
+        "use": "In the air on the way down."
+      },
+      {
+        "key": "Land",
+        "loops": false,
+        "use": "A crouch after a real drop."
+      },
+      {
+        "key": "Push",
+        "loops": true,
+        "use": "Shoving crates and trolleys."
+      },
+      {
+        "key": "Carry",
+        "loops": true,
+        "use": "Holding a box, a fuse, a battery."
+      },
+      {
+        "key": "PullLever",
+        "loops": false,
+        "use": "Reach up, haul down."
+      },
+      {
+        "key": "PressButton",
+        "loops": false,
+        "use": "Point and poke."
+      },
+      {
+        "key": "Shrug",
+        "loops": false,
+        "use": "\"How hard can it be?\""
+      },
+      {
+        "key": "Wave",
+        "loops": false,
+        "use": "Greeting."
+      },
+      {
+        "key": "Celebrate",
+        "loops": false,
+        "use": "Mission complete: two hops."
+      },
+      {
+        "key": "Fail",
+        "loops": false,
+        "use": "A startled hop, a slump, a shake of the head."
+      }
     ],
-    "caveats": "There is no lip movement: I have assumed speech is shown in bubbles (Gate 3). The body animations are still the three test clips; real animation is the next and last character step.",
-    "viewer_note": "Drag to turn, scroll or pinch to zoom. The viewer shows shapes and movement with simplified shading and no outlines; the stills and the clip show the real in-game look."
+    "caveats": [
+      "These are hand-keyed, not motion from a library, so they are simple and a little stiff. The plan allowed for free library animation instead; I have not tried it, and can if these are not good enough.",
+      "The legs are very short, so crouches (Jump, Land) read weakly.",
+      "Push, Carry, PullLever and PressButton are shown in the air: there is nothing to push or pull yet. They get tested against real objects in the next mechanics step.",
+      "There is no turning-on-the-spot or stop-and-start animation; the hero blends between clips."
+    ],
+    "viewer_note": "Drag to turn, scroll or pinch to zoom. Clips that play once in the game repeat here. Simplified shading, no outlines.",
+    "questions": [
+      "Do the movements fit the character?",
+      "Which clips need redoing, if any?"
+    ]
+  },
+  "movement": {
+    "id": "M-01",
+    "title": "Movement and camera",
+    "status": "proposed",
+    "note": "The hero can now be played in a plain test room with blocks to climb. The clip is a scripted run, so it shows that it works, not how it feels. For that you need to play it.",
+    "run": "cd ~/dev/how-hard-can-it-be && make run",
+    "controls": [
+      {
+        "keys": "W A S D or arrows",
+        "does": "Move (runs by default)"
+      },
+      {
+        "keys": "Shift",
+        "does": "Walk"
+      },
+      {
+        "keys": "Space",
+        "does": "Jump: tap for a hop, hold for a full jump"
+      },
+      {
+        "keys": "Q and E, or drag with the right mouse button",
+        "does": "Swing the camera"
+      },
+      {
+        "keys": "1 to 6",
+        "does": "Shrug, Wave, Celebrate, Fail, PullLever, PressButton"
+      },
+      {
+        "keys": "Tab",
+        "does": "Switch between the man and the woman"
+      },
+      {
+        "keys": "R",
+        "does": "Back to the start"
+      }
+    ],
+    "numbers": "Run 2.6 m/s, walk 1.0 m/s. A full jump is about 0.75 m high: enough for the 0.6 m block, not the 0.9 m one. A jump still works a tenth of a second after stepping off an edge, and if pressed just before landing.",
+    "caveats": "A gamepad is mapped but I could not test it. Walls do not hide yet when they block the camera, and there is nothing to push, carry or switch on: those are the next mechanics steps.",
+    "questions": [
+      "Speed: too slow, too fast?",
+      "Jump: height and weight?",
+      "Camera: distance, angle, turning speed?"
+    ]
   }
 }

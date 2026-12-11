@@ -12,8 +12,9 @@ levers. How hard can it be?
 - No enemies, no violence, no way to get permanently stuck.
 
 **Status:** early pre-production. The story frame and character proportions are decided (see
-[docs/gdd.md](docs/gdd.md)); the two heroes and the visual style (toon shading with outlines) are chosen; their faces are in review. There is
-nothing to play yet: `make run` opens one room with both heroes in it.
+[docs/gdd.md](docs/gdd.md)); the two heroes and the visual style (toon shading with outlines) are chosen, and animation and
+movement are in review. There are no missions yet: `make run` opens a test room where you can run
+and jump about.
 
 ## How it is made
 

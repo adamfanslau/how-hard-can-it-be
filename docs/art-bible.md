@@ -62,10 +62,21 @@ The hero is deliberately small next to the machines.
 - The heroes are the man (CH-M2) and the woman (CH-W2), approved at Gate 2 step 1. Both wear square
   glasses, a short-sleeved shirt with pens in the pocket, and the temp badge on a lanyard.
 - Mitten hands: a palm, a block of fingers and a thumb.
-- **Faces** (in review at Gate 2 step 3): dot eyes with a white glint, brows that sit above the
+- **Faces** (approved at Gate 2 step 3, CH-F1): dot eyes with a white glint, brows that sit above the
   glasses, a simple mouth. Expressions are blend shapes made by `art/blender/lib/face.py`:
   Happy, Surprised, Puzzled, Worried, Determined, Oops, and Blink. The game shows them through
   `game/actors/hero_face.gd` (`HeroFace`).
+
+## Animation
+
+In review at Gate 2 step 4 (CH-A1).
+
+- Clips are keyed by script in `art/blender/lib/moves.py`, pose by pose, on the shared skeleton, so
+  the man and the woman always have the same set.
+- Snappy and readable rather than realistic: few poses, clear silhouettes, no long wind-ups. A jump
+  starts the moment the button is pressed.
+- Failure is slapstick: a startled hop, a slump, a shake of the head. Never pain.
+- Each clip is paired with an expression by the game, not baked into the clip.
 
 ## Lettering
 

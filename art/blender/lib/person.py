@@ -1,6 +1,6 @@
 """Parametric cartoon person: large head, small body, casual and a bit nerdy.
 
-One function builds the mesh, a humanoid skeleton and a few test animations.
+One function builds the mesh and a humanoid skeleton; moves.py animates it.
 The man and the woman share the skeleton; only the meshes differ. Bone names
 follow Godot's SkeletonProfileHumanoid so library animations can be retargeted.
 
@@ -12,7 +12,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from . import core, face
+from . import core, face, moves
 
 # Approved at Gate 0 (option P-A): the head is 42% of total height.
 HEAD_RATIO = 0.42
@@ -372,51 +372,6 @@ def build_person(spec: PersonSpec):
     return mesh, armature
 
 
-def add_test_animations(armature) -> None:
-    """Idle, Wave and Shrug: enough to prove that animation survives the trip
-    into Godot and the review board. Not final motion."""
-    anim = core.Animator(armature)
-    arms_down = {"LeftUpperArm": (0, 76, 0), "RightUpperArm": (0, -76, 0),
-                 "LeftLowerArm": (0, 6, 0), "RightLowerArm": (0, -6, 0)}
-
-    def pose(**extra):
-        merged = dict(arms_down)
-        merged.update(extra)
-        return merged
-
-    # Idle: two-second breathing loop.
-    anim.begin("Idle")
-    anim.key(1, pose())
-    anim.key(31, pose(Spine=(-1.5, 0, 0), Head=(2.0, 0, 1.5),
-                      LeftUpperArm=(0, 72, 0), RightUpperArm=(0, -72, 0)),
-             offsets={"Hips": (0, 0, -0.006)})
-    anim.key(61, pose())
-    anim.end()
-
-    # Wave: right arm up, forearm swings.
-    anim.begin("Wave")
-    anim.key(1, pose())
-    up = dict(RightUpperArm=(0, 38, 0), Head=(0, -6, 0), Spine=(0, -2, 0))
-    for frame, swing in ((12, 55), (22, 20), (32, 55), (42, 20), (52, 55)):
-        anim.key(frame, pose(RightLowerArm=(0, swing, 0), **up))
-    anim.key(66, pose())
-    anim.end()
-
-    # Shrug: shoulders up, forearms out, head tilts. "How hard can it be?"
-    anim.begin("Shrug")
-    anim.key(1, pose())
-    shrug = pose(LeftShoulder=(0, -16, 0), RightShoulder=(0, 16, 0),
-                 LeftUpperArm=(0, 58, 0), RightUpperArm=(0, -58, 0),
-                 LeftLowerArm=(0, -82, 0), RightLowerArm=(0, 82, 0),
-                 Head=(-4, 9, 0), Spine=(-2, 0, 0))
-    anim.key(11, shrug, offsets={"Hips": (0, 0, 0.004)})
-    anim.key(38, shrug, offsets={"Hips": (0, 0, 0.004)})
-    anim.key(52, pose())
-    anim.end()
-
-    anim.finish()
-
-
 # The two heroes, chosen at Gate 2 step 1 (CH-M2 and CH-W2): shirt with pens in
 # the pocket, square glasses, belt, bright socks, and the temp badge on a lanyard.
 HEROES: dict[str, PersonSpec] = {
@@ -439,6 +394,7 @@ def export_hero(build: str) -> None:
     """Build and export one hero: "man" or "woman"."""
     args = core.parse_args()
     core.reset_scene()
-    _mesh, rig = build_person(HEROES[build])
-    add_test_animations(rig)
+    spec = HEROES[build]
+    _mesh, rig = build_person(spec)
+    moves.add_animations(rig, spec.height * (1.0 - spec.head_ratio))
     core.export_glb(args.out, animations=True)

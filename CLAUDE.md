@@ -64,8 +64,9 @@ Run from the repo root.
 | `make shot SCENE=res://levels/test_room.tscn` | Godot screenshot into `build/shots/` |
 | `make clip SCENE=…` | Short MP4 of a scene into `build/clips/` |
 | `make look-shots` | Shot and clips of the reference room `levels/look_room.tscn`, and a photo of every hero expression into `build/shots/faces/` |
+| `make move-clips` | Clips of every animation on both heroes (`dev/reel.tscn`) and a scripted run round the gym |
 | `make board` | Assembles the review board into `build/board/` for publishing |
-| `make run` | Runs the game |
+| `make run` | Runs the game. For now that is `levels/gym.tscn`, a greybox room for trying movement |
 | `make test` | GUT tests, headless |
 | `make lint` | `gdlint` and `gdformat --check` (`make format` rewrites) |
 | `make export-mac` / `make export-win` | Builds into `build/export/` |
@@ -120,6 +121,12 @@ build/       gitignored: renders, shots, clips, exports, assembled board
   shows them. Adding one means adding it in both, and `game/tests/test_hero_face.gd` checks they
   match. A face part that an expression hides is sunk inside the head, never deleted, because
   every expression must have the same vertices.
+- **Animation clips are keyed by script** in `art/blender/lib/moves.py`, in plain terms (leg swing,
+  knee bend) that it turns into bone rotations. Ask the animator to `plant` a pose and it puts the
+  lowest foot on the floor. The list of looping clips is in two places that must match: `LOOPS`
+  there and `LOOPING` in `game/actors/hero.gd`.
+- **To check poses,** `game/dev/move_shots.gd` photographs five moments of every clip, and
+  `game/dev/face_shots.gd` every expression.
 - **Material flags** go after the colour name in a generator: `"steel|metal"`, `|gloss`, `|emit`
   (glows), `|lit` (glows faintly). The flag ends up in the material's name, where Godot can read it.
 - **Sprites and UI** are authored as SVG in `art/concepts/` and imported by Godot directly.
@@ -152,6 +159,9 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   A level wires parts together; a part knows nothing about the level.
 - Mission objectives are data (`Resource` files), not code in the level script.
 - Puzzle logic that can be tested without rendering gets a GUT test.
+- The hero is `game/actors/hero.tscn` (`Hero`). It reads input through `Controls`, which registers
+  the input actions in code, or from its `autopilot` callable, which is how tests and the demo
+  clip steer it. Movement numbers are the constants at the top of `hero.gd`.
 - `make lint` and `make test` pass before every commit.
 - Capturing a screenshot or clip opens a Godot window for a few seconds. That is expected: Godot
   cannot render without one.
