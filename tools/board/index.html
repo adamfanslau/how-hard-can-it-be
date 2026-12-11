@@ -204,6 +204,16 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
 .swatches code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: var(--muted); }
 .notes-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
 .notes-card p { max-width: 80ch; }
+.face-row { margin-top: 20px; }
+.face-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin-top: 8px; }
+.face-grid figure { gap: 4px; }
+.face-grid img { aspect-ratio: 1; height: auto; }
+.face-grid figcaption { text-align: center; font-size: 14px; }
+.uses { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+.uses dt { font-weight: 600; }
+.uses dd { margin: 0; }
+@media (max-width: 520px) { .uses { grid-template-columns: 1fr; gap: 0; } .uses dd { margin-bottom: 8px; } }
+.reply ul, .notes-card ul:not(.swatches) { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 </style>
 </head>
 <body>
@@ -215,63 +225,30 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#style">Waiting for you: pick a style</a>
-      <a href="#heroes">The two heroes</a>
+      <a href="#faces">Waiting for you: the faces</a>
+      <a href="#look">The look</a>
       <a href="#decided">Decided so far</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section id="style">
+  <section id="faces">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate 1</p>
-        <h2>How cartoonish, how realistic?</h2>
-        <p>The server corner of Clever Clogs AI, recorded from the game engine in three looks. Both heroes are in it, at their real size next to the machines. Play each clip, then pick one.</p>
+        <p class="kicker">Gate 2, step 3 of 4</p>
+        <h2>Faces and expressions</h2>
+        <p id="faces-note"></p>
       </div>
 
-      <div class="viewer-grid">
-        <video class="media-main" id="style-video" controls muted loop playsinline preload="metadata"></video>
-        <div class="controls">
-          <div class="control-row">
-            <p class="label" id="lbl-style">Look</p>
-            <div class="segmented" role="group" aria-labelledby="lbl-style" id="ctl-style"></div>
-          </div>
-          <div class="option-note" id="style-note"></div>
-        </div>
-      </div>
+      <figure>
+        <video class="media-main" controls muted loop playsinline preload="metadata" poster="shots/look_faces.png" src="clips/look_faces.mp4"></video>
+        <figcaption>Recorded from the game engine. He shrugs and looks puzzled, then determined; she waves and looks happy, then surprised. Both blink.</figcaption>
+      </figure>
 
-      <div class="triple" id="style-shots"></div>
+      <div id="face-rows"></div>
 
-      <div class="notes-card">
-        <p id="style-mix"></p>
-        <p class="why" id="style-caveat"></p>
-        <div>
-          <p class="label">Palette used in this room</p>
-          <ul class="swatches" id="swatches"></ul>
-        </div>
-        <div>
-          <p class="label">Scale</p>
-          <p id="style-scale"></p>
-        </div>
-        <div>
-          <p class="label">Lettering</p>
-          <p>For menus and mission cards I propose the rounded face used for the headings on this page. It gets its own review with the icons at Gate 3.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="heroes">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker calm">Gate 2, step 2 of 4</p>
-        <h2>The two heroes</h2>
-        <p id="hero-changes"></p>
-      </div>
-
-      <div class="viewer-grid">
+      <div class="viewer-grid" style="margin-top:24px">
         <div class="stage" id="stage">
           <canvas id="viewer" aria-label="3D view of the selected hero. Drag to turn, scroll or pinch to zoom."></canvas>
           <div class="stage-fallback"><img id="fallback-img" alt="Render of the selected hero"></div>
@@ -286,29 +263,75 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
             </div>
           </div>
           <div class="control-row">
+            <p class="label" id="lbl-face">Expression</p>
+            <div class="segmented" role="group" aria-labelledby="lbl-face" id="ctl-face"></div>
+          </div>
+          <div class="control-row">
             <p class="label" id="lbl-clip">Animation</p>
             <div class="segmented" role="group" aria-labelledby="lbl-clip" id="ctl-clip">
               <button type="button" data-clip="Idle" aria-pressed="true">Idle</button>
               <button type="button" data-clip="Shrug" aria-pressed="false">Shrug</button>
               <button type="button" data-clip="Wave" aria-pressed="false">Wave</button>
-              <button type="button" data-clip="" aria-pressed="false">T-pose</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <p class="label" id="lbl-view">View</p>
+            <div class="segmented" role="group" aria-labelledby="lbl-view" id="ctl-view">
+              <button type="button" data-view="face" aria-pressed="true">Face</button>
+              <button type="button" data-view="body" aria-pressed="false">Whole body</button>
             </div>
           </div>
           <div class="option-note" id="option-note"></div>
         </div>
       </div>
 
-      <div class="figure-grid">
-        <figure>
-          <img src="renders/heroes.png" alt="The man from the front, three-quarter and back, then the woman from the front, three-quarter and back." width="2880" height="600">
-          <figcaption>Front, three-quarter and back views of each. Say if anything should change before faces and animation are added: hair, colours, glasses, clothes.</figcaption>
-        </figure>
+      <div class="notes-card">
+        <div>
+          <p class="label">What each one is for</p>
+          <dl class="uses" id="face-uses"></dl>
+        </div>
+        <p class="why" id="faces-caveats"></p>
       </div>
 
       <div class="reply" style="margin-top:22px">
         <h3>How to answer</h3>
-        <p>Reply in the chat with a style id, for example <code>S-C</code>, and any changes to the heroes. Mixes are fine: "S-C but with outlines on things I can use".</p>
-        <p>Next after this: faces and expressions for both heroes in the chosen style, and the first playable greybox room.</p>
+        <ul id="face-questions"></ul>
+        <p>Reply in the chat: <code>CH-F1 ok</code>, or say what to change.</p>
+        <p>Next after this: real animation (walk, run, jump, push, carry, pull a lever) and the first playable greybox room.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="look">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker calm">Gate 1, closed</p>
+        <h2>The look: toon with outlines</h2>
+        <p>You picked S-B. It is now the game's one look, written down as rules and built into the engine in one place, so every room and model gets it the same way.</p>
+      </div>
+
+      <div class="viewer-grid">
+        <video class="media-main" controls muted loop playsinline preload="metadata" poster="shots/look_room.png" src="clips/look_room.mp4"></video>
+        <div class="controls">
+          <div class="option-note" id="look-note"></div>
+        </div>
+      </div>
+
+      <div class="notes-card">
+        <div>
+          <p class="label">The rules</p>
+          <ul id="look-rules"></ul>
+        </div>
+        <p class="why" id="look-weakness"></p>
+        <div>
+          <p class="label">Palette used in this room</p>
+          <ul class="swatches" id="swatches"></ul>
+        </div>
+        <div>
+          <p class="label">Scale</p>
+          <p id="look-scale"></p>
+        </div>
+        <p class="why" id="look-not-chosen"></p>
       </div>
     </div>
   </section>
@@ -316,11 +339,17 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
   <section id="decided">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker calm">Gate 0, closed</p>
+        <p class="kicker calm">Gates 0 and 2, closed steps</p>
         <h2>Decided so far</h2>
-        <p>The story frame, rewritten around tech workplaces, and the head size.</p>
+        <p>The story frame, the head size and the two heroes.</p>
       </div>
       <div class="frames" id="decisions"></div>
+      <div class="figure-grid">
+        <figure>
+          <img src="renders/heroes.png" alt="The man from the front, three-quarter and back, then the woman from the front, three-quarter and back." width="2880" height="600">
+          <figcaption id="hero-changes"></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 </main>
@@ -377,58 +406,56 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     gates.appendChild(li);
   });
 
-  // ---- style comparison
-  var styleKey = (manifest.styles.filter(function (s) { return s.recommended; })[0] || manifest.styles[0]).key;
-  var video = document.getElementById("style-video");
-  var styleRow = document.getElementById("ctl-style");
-  var shots = document.getElementById("style-shots");
-  manifest.styles.forEach(function (style) {
-    var button = el("button", null, style.id + " · " + style.title);
-    button.type = "button";
-    button.dataset.style = style.key;
-    styleRow.appendChild(button);
+  function list(id, items) {
+    var target = document.getElementById(id);
+    items.forEach(function (text) { target.appendChild(el("li", null, text)); });
+  }
 
-    var figure = el("figure");
-    figure.dataset.style = style.key;
-    var pick = el("button");
-    pick.type = "button";
-    pick.dataset.style = style.key;
-    pick.setAttribute("aria-label", "Show " + style.id + " " + style.title);
-    var img = document.createElement("img");
-    img.src = "shots/style_" + style.key + ".png";
-    img.alt = "The server room in the " + style.title.toLowerCase() + " look.";
-    img.width = 1280; img.height = 720;
-    pick.appendChild(img);
-    figure.appendChild(pick);
-    figure.appendChild(el("figcaption", null, style.id + " · " + style.title));
-    shots.appendChild(figure);
-  });
-  function showStyle(key) {
-    styleKey = key;
-    var style = manifest.styles.filter(function (s) { return s.key === key; })[0];
-    video.poster = "shots/style_" + key + ".png";
-    video.src = "clips/style_" + key + ".mp4";
-    press("ctl-style", "style", key);
-    shots.querySelectorAll("figure").forEach(function (figure) {
-      figure.classList.toggle("is-current", figure.dataset.style === key);
+  // ---- faces
+  var faces = manifest.faces;
+  document.getElementById("faces-note").textContent = faces.note;
+  document.getElementById("faces-caveats").textContent = faces.caveats;
+  list("face-questions", faces.questions);
+  var rows = document.getElementById("face-rows");
+  manifest.heroes.forEach(function (hero) {
+    var row = el("div", "face-row");
+    row.appendChild(el("p", "label", hero.title));
+    var grid = el("div", "face-grid");
+    faces.expressions.forEach(function (expression) {
+      var figure = el("figure");
+      var img = document.createElement("img");
+      img.src = "shots/faces/" + hero.build + "_" + expression.key + ".png";
+      img.alt = hero.title + ", " + expression.key.toLowerCase() + ".";
+      img.width = 480; img.height = 480; img.loading = "lazy";
+      figure.appendChild(img);
+      figure.appendChild(el("figcaption", null, expression.key));
+      grid.appendChild(figure);
     });
-    var note = document.getElementById("style-note");
-    note.textContent = "";
-    note.appendChild(cardTop(style));
-    note.appendChild(el("h3", null, style.title));
-    note.appendChild(el("p", null, style.note));
-    note.appendChild(labelled("Watch out for", el("p", null, style.risk)));
-  }
-  function onStyle(event) {
-    var button = event.target.closest("button");
-    if (button && button.dataset.style) showStyle(button.dataset.style);
-  }
-  styleRow.addEventListener("click", onStyle);
-  shots.addEventListener("click", onStyle);
-  showStyle(styleKey);
-  document.getElementById("style-mix").textContent = manifest.style_notes.mix;
-  document.getElementById("style-caveat").textContent = manifest.style_notes.caveat;
-  document.getElementById("style-scale").textContent = manifest.style_notes.scale;
+    row.appendChild(grid);
+    rows.appendChild(row);
+  });
+  var uses = document.getElementById("face-uses");
+  var faceRow = document.getElementById("ctl-face");
+  faces.expressions.forEach(function (expression) {
+    uses.appendChild(el("dt", null, expression.key));
+    uses.appendChild(el("dd", null, expression.use));
+    var button = el("button", null, expression.key);
+    button.type = "button";
+    button.dataset.face = expression.key;
+    faceRow.appendChild(button);
+  });
+
+  // ---- the look
+  var look = manifest.look;
+  var lookNote = document.getElementById("look-note");
+  lookNote.appendChild(cardTop(look));
+  lookNote.appendChild(el("h3", null, look.title));
+  lookNote.appendChild(el("p", null, look.note));
+  list("look-rules", look.rules);
+  document.getElementById("look-weakness").textContent = look.weakness;
+  document.getElementById("look-scale").textContent = look.scale;
+  document.getElementById("look-not-chosen").textContent = "Not chosen: " +
+    look.not_chosen.map(function (item) { return item.id + " " + item.title; }).join(", ") + ".";
   var swatches = document.getElementById("swatches");
   manifest.palette.forEach(function (colour) {
     var li = el("li");
@@ -462,36 +489,41 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
   propCard.appendChild(el("p", "logline", prop.note));
   decisions.appendChild(propCard);
 
-  // ---- heroes (the 3D part is in the module script below)
+  manifest.heroes.forEach(function (hero) {
+    var card = el("article", "card");
+    card.appendChild(cardTop(hero));
+    card.appendChild(el("h3", null, hero.title));
+    card.appendChild(el("p", "logline", hero.note));
+    decisions.appendChild(card);
+  });
   document.getElementById("hero-changes").textContent = manifest.hero_changes;
-  var state = { build: "man", clip: "Idle" };
+
+  // ---- hero viewer controls (the 3D part is in the module script below)
+  var state = { build: "man", clip: "Idle", face: "Neutral", view: "face" };
   window.BOARD_STATE = state;
   function renderNote() {
-    var hero = manifest.heroes.filter(function (h) { return h.build === state.build; })[0];
     var note = document.getElementById("option-note");
     note.textContent = "";
-    note.appendChild(cardTop(hero));
-    note.appendChild(el("h3", null, hero.title));
-    note.appendChild(el("p", null, hero.note));
-    note.appendChild(el("p", "why", "Drag the model to turn it. Scroll or pinch to zoom."));
+    note.appendChild(cardTop(faces));
+    note.appendChild(el("h3", null, faces.title));
+    note.appendChild(el("p", "why", faces.viewer_note));
   }
   function syncButtons() {
     press("ctl-build", "build", state.build);
     press("ctl-clip", "clip", state.clip);
-    document.getElementById("fallback-img").src = "renders/" + state.build + ".png";
+    press("ctl-face", "face", state.face);
+    press("ctl-view", "view", state.view);
+    document.getElementById("fallback-img").src = "shots/faces/" + state.build + "_" + state.face + ".png";
   }
-  function onChoice(key) {
-    return function (event) {
+  ["build", "clip", "face", "view"].forEach(function (key) {
+    document.getElementById("ctl-" + key).addEventListener("click", function (event) {
       var button = event.target.closest("button");
       if (!button) return;
       state[key] = button.dataset[key];
       syncButtons();
-      renderNote();
       window.dispatchEvent(new CustomEvent("board:change", { detail: { key: key } }));
-    };
-  }
-  document.getElementById("ctl-build").addEventListener("click", onChoice("build"));
-  document.getElementById("ctl-clip").addEventListener("click", onChoice("clip"));
+    });
+  });
   syncButtons();
   renderNote();
 
@@ -500,7 +532,7 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     if (!window.BOARD_VIEWER_READY) {
       document.getElementById("stage").classList.add("failed");
       document.getElementById("stage-note").textContent =
-        "3D could not be loaded here, so this is a still render.";
+        "3D could not be loaded here, so this is a still picture.";
     }
   }, 8000);
 })();
@@ -538,16 +570,33 @@ try {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 0.8, 0.1, 50);
-  camera.position.set(1.05, 0.95, 2.75);
 
   const controls = new OrbitControls(camera, canvas);
-  controls.target.set(0, 0.62, 0);
   controls.enablePan = false;
   controls.enableDamping = true;
-  controls.minDistance = 1.3;
+  controls.minDistance = 0.8;
   controls.maxDistance = 6;
   controls.maxPolarAngle = Math.PI * 0.52;
-  controls.update();
+  function setView() {
+    if (state.view === "face") {
+      controls.target.set(0, 0.95, 0);
+      camera.position.set(0.42, 1.02, 1.55);
+    } else {
+      controls.target.set(0, 0.62, 0);
+      camera.position.set(1.05, 0.95, 2.75);
+    }
+    controls.update();
+  }
+  setView();
+
+  // Two-tone shading, close to the game's look. The game also draws outlines.
+  const ramp = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 255, 255, 255, 255]), 2, 1);
+  ramp.minFilter = ramp.magFilter = THREE.NearestFilter;
+  ramp.needsUpdate = true;
+  function toon(material) {
+    return new THREE.MeshToonMaterial({ color: material.color, gradientMap: ramp,
+      emissive: material.emissive, emissiveIntensity: material.emissiveIntensity });
+  }
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c4d6, 1.5));
   const sun = new THREE.DirectionalLight(0xffffff, 2.4);
@@ -626,15 +675,31 @@ try {
       if (current) scene.remove(current.scene);
       current = gltf;
       gltf.scene.traverse((node) => {
-        if (node.isMesh) { node.castShadow = true; node.frustumCulled = false; }
+        if (!node.isMesh) return;
+        node.castShadow = true;
+        node.frustumCulled = false;
+        if (!node.userData.toon) { node.material = toon(node.material); node.userData.toon = true; }
       });
       scene.add(gltf.scene);
       mixer = new THREE.AnimationMixer(gltf.scene);
       playClip();
       note.textContent = "";
     } catch (error) {
-      fail("The 3D model could not be loaded here, so this is a still render.");
+      fail("The 3D model could not be loaded here, so this is a still picture.");
     }
+  }
+
+  // Move every expression shape towards 0 or 1, so the face changes smoothly.
+  function blendFace(amount) {
+    if (!current) return;
+    current.scene.traverse((node) => {
+      if (!node.morphTargetDictionary) return;
+      for (const [name, index] of Object.entries(node.morphTargetDictionary)) {
+        const target = name === state.face ? 1 : 0;
+        const value = node.morphTargetInfluences[index];
+        node.morphTargetInfluences[index] = value + (target - value) * amount;
+      }
+    });
   }
 
   function resize() {
@@ -651,16 +716,20 @@ try {
   renderer.setAnimationLoop(() => {
     const delta = clock.getDelta();
     if (mixer && !reducedMotion) mixer.update(delta);
+    blendFace(reducedMotion ? 1 : Math.min(1, delta * 14));
     controls.update();
     renderer.render(scene, camera);
   });
 
   window.addEventListener("board:change", (event) => {
-    if (event.detail.key === "clip") playClip(); else show();
+    const key = event.detail.key;
+    if (key === "clip") playClip();
+    else if (key === "view") setView();
+    else if (key === "build") show();
   });
   show();
 } catch (error) {
-  fail("3D is not available in this browser, so this is a still render.");
+  fail("3D is not available in this browser, so this is a still picture.");
 }
 </script>
 </body>

@@ -27,6 +27,8 @@ The design document is [docs/gdd.md](docs/gdd.md). In short:
 - **Hero:** a man and a woman, slightly cartoonish, casually dressed and visibly nerdy: glasses, and
   a temp badge on a lanyard. Very large head, 42% of total height. The player picks one at the
   start. Both share one skeleton and one animation set.
+- **Look:** toon shading with a dark outline round every object (Gate 1, option S-B). The rules are
+  in [docs/art-bible.md](docs/art-bible.md).
 - **World:** cartoonish but realistic rooms, buildings and outdoor areas. Real-world proportions and
   furnishings (server rooms, control rooms, labs, open-plan offices), stylised. No toy or fantasy look.
 - **Puzzles:** escape the room, or get the machine running: fuses, valves, levers, gears, wiring,
@@ -61,7 +63,7 @@ Run from the repo root.
 | `make renders` | Turntable contact sheets for every model into `build/renders/` |
 | `make shot SCENE=res://levels/test_room.tscn` | Godot screenshot into `build/shots/` |
 | `make clip SCENE=…` | Short MP4 of a scene into `build/clips/` |
-| `make style-shots` | Screenshot and clip of `levels/style_test.tscn` in each candidate look (flat, toon, soft) |
+| `make look-shots` | Shot and clips of the reference room `levels/look_room.tscn`, and a photo of every hero expression into `build/shots/faces/` |
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make run` | Runs the game |
 | `make test` | GUT tests, headless |
@@ -74,6 +76,7 @@ Run from the repo root.
 docs/        workflow.md (the gates), gdd.md, art-bible.md, puzzles/<mission>.md
 game/        Godot project
   actors/    hero, side characters
+  look/      the toon look: materials, outlines, lighting
   levels/    one scene per mission, plus test rooms
   mechanics/ reusable puzzle parts (button, lever, door, valve, fuse box …), one scene each
   ui/        HUD, menus, mission cards
@@ -99,7 +102,7 @@ build/       gitignored: renders, shots, clips, exports, assembled board
   The exporter turns that into Y up and facing +Z, which is how it arrives in Godot. Hero height
   1.2 m; doors 2.0 m.
 - **Shared look:** colours come from `art/blender/lib/palette.py`. Do not invent colours in a
-  generator. Once the art bible exists, it is the source for the palette.
+  generator.
 - **Humanoid skeleton:** heroes use bone names that map to Godot's `SkeletonProfileHumanoid`, so
   clips from CC0 animation libraries can be retargeted. The man and the woman share one skeleton:
   joint positions are identical and only the meshes differ. `game/tests/test_pipeline.gd` checks it.
@@ -109,6 +112,14 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **Rooms are one `.glb` each**, built in `art/blender/env/` from the furniture and machine builders
   in `art/blender/lib/props.py`. Objects named `shell_…` are floor and walls; objects named
   `prop_…` are everything else. Godot code relies on that prefix (outlines skip the shell).
+- **The look is applied in Godot, in one place:** `game/look/toon_look.gd`. A level calls
+  `ToonLook.environment()`, `ToonLook.light(sun)` and `ToonLook.apply(model, width)`; it does not
+  set up its own materials. Change the look there and in the art bible together.
+- **A hero's face is a second mesh,** `<name>_face`, with one blend shape per expression. The
+  expressions are the `EXPRESSIONS` table in `art/blender/lib/face.py`; `game/actors/hero_face.gd`
+  shows them. Adding one means adding it in both, and `game/tests/test_hero_face.gd` checks they
+  match. A face part that an expression hides is sunk inside the head, never deleted, because
+  every expression must have the same vertices.
 - **Material flags** go after the colour name in a generator: `"steel|metal"`, `|gloss`, `|emit`
   (glows), `|lit` (glows faintly). The flag ends up in the material's name, where Godot can read it.
 - **Sprites and UI** are authored as SVG in `art/concepts/` and imported by Godot directly.

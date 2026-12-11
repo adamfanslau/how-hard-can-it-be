@@ -9,8 +9,8 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 |---|---|
 | Toolchain and pipeline proof | done 2026-12-11 |
 | 0 Frame | approved 2026-12-11: F-01 The Temp, changed to tech workplaces; head size P-A (42%). See [gdd.md](gdd.md) |
-| 1 Style | in review since 2026-12-11: S-A flat and bright, S-B toon with outlines, S-C soft and solid, shown in the AI startup server room |
-| 2 Characters | step 1 approved 2026-12-11: looks CH-M2 and CH-W2. Step 2 (the two as `hero_man` and `hero_woman`, with hands and shoes) is on the board; faces and expressions wait for the Gate 1 look |
+| 1 Style | approved 2026-12-11: S-B, toon with outlines. See [art-bible.md](art-bible.md) |
+| 2 Characters | step 1 approved 2026-12-11: looks CH-M2 and CH-W2. Step 3 (faces and seven expressions, CH-F1) in review since 2026-12-11. Step 4, animation, not started |
 | 3 Sprites and UI | not started |
 | 4 Environment | not started |
 | M Mechanics | not started |
@@ -78,7 +78,8 @@ SVG and as a rough 3D blockout.
 ### Gate 1: Style
 
 **Presented:** the same test room (the AI startup's server room, with both heroes in it) in three
-looks, rendered by `make style-shots` from `game/levels/style_test.tscn`. They vary
+looks. (The comparison scene has since become `game/levels/look_room.tscn`, the reference room for
+the chosen look.) They vary
 how far "cartoonish" is pushed against "realistic": edge treatment, colour saturation, material
 detail and lighting. Also the palette, a scale chart and the UI font.
 

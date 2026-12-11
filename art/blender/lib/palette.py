@@ -13,6 +13,7 @@ PALETTE = {
     "hair_black": "#2B2730",
     "hair_ginger": "#C8632B",
     "hair_blonde": "#E6C06A",
+    "brow_blonde": "#A9782C",
     # clothes
     "tee_teal": "#2FB5A8",
     "tee_coral": "#F2705C",
@@ -52,6 +53,7 @@ PALETTE = {
     "eye_dark": "#2A2530",
     "eye_white": "#FFFFFF",
     "mouth": "#8A3B3B",
+    "tongue": "#EC8A93",
     # rooms
     "wall_white": "#F4F1EA",
     "wall_teal": "#7FD1C4",

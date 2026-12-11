@@ -3,7 +3,7 @@
 
 Takes the page (tools/board/index.html), the decisions and content
 (tools/board/manifest.json) and the current build outputs: models, renders,
-shots and clips. Run `make assets renders style-shots` first.
+shots and clips. Run `make assets renders look-shots` first.
 """
 
 from __future__ import annotations
@@ -46,11 +46,22 @@ def main() -> None:
         sys.exit("index.html has no /*MANIFEST*/ placeholder")
     (OUT / "index.html").write_text(page.replace("/*MANIFEST*/", inline))
 
-    # Style comparison: one shot and one clip per look.
-    for style in manifest["styles"]:
-        name = f"style_{style['key']}"
-        shutil.copy(need(BUILD / "shots" / f"{name}.png", "make style-shots"), OUT / "shots")
-        shutil.copy(need(BUILD / "clips" / f"{name}.mp4", "make style-shots"), OUT / "clips")
+    # The look room: a wide shot and clip, and a close clip of the faces with a
+    # poster frame taken from it.
+    (OUT / "shots" / "faces").mkdir()
+    shutil.copy(need(BUILD / "shots" / "look_room.png", "make look-shots"), OUT / "shots")
+    for name in ("look_room", "look_faces"):
+        shutil.copy(need(BUILD / "clips" / f"{name}.mp4", "make look-shots"), OUT / "clips")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i",
+                    str(OUT / "clips" / "look_faces.mp4"), "-frames:v", "1",
+                    str(OUT / "shots" / "look_faces.png")], check=True)
+
+    # One still per hero per expression.
+    for hero in manifest["heroes"]:
+        for expression in manifest["faces"]["expressions"]:
+            name = f"{hero['build']}_{expression['key']}.png"
+            shutil.copy(need(BUILD / "shots" / "faces" / name, "make look-shots"),
+                        OUT / "shots" / "faces")
 
     # Heroes. The review host does not serve .glb, so each model is wrapped as
     # base64 in a .json file. The bytes are the .glb the game uses.
@@ -62,7 +73,6 @@ def main() -> None:
         encoded = base64.b64encode(glb.read_bytes()).decode("ascii")
         (OUT / "models" / f"{name}.json").write_text(json.dumps({"glb": encoded}))
         views = BUILD / "renders" / "characters" / name
-        shutil.copy(need(views / "view_07.png", "make renders"), OUT / "renders" / f"{build}.png")
         sheet += [need(views / view, "make renders") for view in HERO_VIEWS[build]]
     subprocess.run(["magick", "montage", *map(str, sheet), "-tile", f"{len(sheet)}x1",
                     "-geometry", "+0+0", str(OUT / "renders" / "heroes.png")], check=True)

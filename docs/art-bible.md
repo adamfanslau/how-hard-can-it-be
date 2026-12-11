@@ -1,0 +1,73 @@
+# Art bible
+
+How the game looks, and the rules that keep every model and room looking like part of the same game.
+It records what was approved at the review gates. If something here and a model disagree, the model
+is wrong.
+
+## The look: toon with outlines
+
+Approved at Gate 1 on 2026-12-11 (option S-B, chosen over S-A "flat and bright" and S-C "soft and
+solid").
+
+- **Two tones per colour.** Every surface has a lit tone and a shade tone, with a clean edge between
+  them. No gloss, no metal shine, no soft gradients.
+- **A dark line round every object.** The line is dark navy (`#1B2440`), never black.
+  - Furniture and machines: 12 mm.
+  - Heroes: 9 mm.
+  - No line on floors and walls, and none on the eyes, brows and mouth.
+- **Lights glow in their own colour.** LEDs, screens and windows stay bright in shade.
+- **Lighting is simple:** one sun with a crisp shadow, plus even white fill light. No coloured lamps.
+- **Background** outside a cutaway room is pale sky blue (`#CFEAF5`).
+
+The look is implemented once, in `game/look/toon_look.gd` (`ToonLook`). Levels call it; they do not
+set up their own materials or lights. The reference scene is `game/levels/look_room.tscn`, captured
+by `make look-shots`.
+
+It runs on Godot's light Mobile renderer.
+
+Known weakness: thin parts such as cables and pens get a line as thick as the part. To be tuned when
+the machine kit is made (Gate 4), probably with a finer line for thin parts.
+
+## Colour
+
+- All colours come from `art/blender/lib/palette.py`. A generator never invents a colour.
+- Saturated and friendly. Walls are light (cream, mint, sky); machines are dark (navy racks) or
+  bright (coral, yellow, teal), so they stand out from the room.
+- Things the player can use should be the brightest objects in the room. Red means stopped or
+  wrong, green means running, yellow means "look here".
+
+## Shape
+
+- Cartoonish but believable: real-world furniture and machines at real-world sizes, with chunky,
+  simplified forms and rounded edges.
+- Detail is modelled, not textured: there are no image textures. A screen is a coloured panel, a
+  label is modelled lettering.
+- Machines must read at a glance: what is connected to what, and what state each part is in.
+
+## Scale
+
+| Thing | Size |
+|---|---|
+| Hero | 1.2 m tall |
+| Desk | 0.74 m high |
+| Door, server rack | 2.0 m high |
+| Ceiling | 3.0 m |
+
+The hero is deliberately small next to the machines.
+
+## Characters
+
+- Head is 42% of total height (Gate 0, option P-A). The constant is `HEAD_RATIO` in
+  `art/blender/lib/person.py`.
+- The heroes are the man (CH-M2) and the woman (CH-W2), approved at Gate 2 step 1. Both wear square
+  glasses, a short-sleeved shirt with pens in the pocket, and the temp badge on a lanyard.
+- Mitten hands: a palm, a block of fingers and a thumb.
+- **Faces** (in review at Gate 2 step 3): dot eyes with a white glint, brows that sit above the
+  glasses, a simple mouth. Expressions are blend shapes made by `art/blender/lib/face.py`:
+  Happy, Surprised, Puzzled, Worried, Determined, Oops, and Blink. The game shows them through
+  `game/actors/hero_face.gd` (`HeroFace`).
+
+## Lettering
+
+Proposed, not yet reviewed: a rounded typeface (Fredoka) for menus and mission cards. It is reviewed
+with the icons at Gate 3.

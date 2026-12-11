@@ -75,12 +75,14 @@ def material(colour: str, roughness: float = 0.75) -> bpy.types.Material:
 
 
 def _finish(bm: bmesh.types.BMesh, name: str, colour: str, bone: str | None,
-            transform: Matrix | None, smooth: bool = True) -> bpy.types.Object:
+            transform: Matrix | None, smooth: bool = True,
+            recalc: bool = True) -> bpy.types.Object:
     """Turn a bmesh into a scene object with one material and, optionally, a
     vertex group that binds every vertex rigidly to one bone."""
     if transform is not None:
         bmesh.ops.transform(bm, matrix=transform, verts=bm.verts)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if recalc:
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
@@ -222,6 +224,18 @@ def ring(name: str, colour: str, centre, half_width: float, half_height: float, 
             k = (j + 1) % tube_segments
             bm.faces.new((a[j], b[j], b[k], a[k]))
     return _finish(bm, name, colour, bone, Matrix.Translation(centre))
+
+
+def patch(name: str, colour: str, grid: list[list[tuple[float, float, float]]],
+          bone: str | None = None) -> bpy.types.Object:
+    """One-sided sheet through a grid of points, `grid[column][row]`. With columns
+    running along +X and rows along +Z it faces -Y, the way a character faces."""
+    bm = bmesh.new()
+    verts = [[bm.verts.new(point) for point in column] for column in grid]
+    for i in range(len(verts) - 1):
+        for j in range(len(verts[0]) - 1):
+            bm.faces.new((verts[i][j], verts[i + 1][j], verts[i + 1][j + 1], verts[i][j + 1]))
+    return _finish(bm, name, colour, bone, None, recalc=False)
 
 
 def polyline(name: str, colour: str, points: list, radius: float, bone: str | None = None,

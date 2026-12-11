@@ -9,14 +9,13 @@
     {
       "id": "1",
       "name": "Style",
-      "status": "review",
-      "note": "Pick a look"
+      "status": "approved"
     },
     {
       "id": "2",
       "name": "Characters",
       "status": "review",
-      "note": "Step 2 of 4: quick check"
+      "note": "Step 3 of 4: faces"
     },
     {
       "id": "3",
@@ -80,40 +79,6 @@
     "decided": "2026-12-11",
     "head_ratio": 0.42,
     "note": "The head is 42% of total height, about 2.4 heads tall. The short arms are the thing to watch when the push, carry and lever animations are made."
-  },
-  "styles": [
-    {
-      "id": "S-A",
-      "key": "flat",
-      "title": "Flat and bright",
-      "status": "proposed",
-      "recommended": false,
-      "note": "Colour does the work and shading barely shows. The cleanest and most graphic of the three, and the lightest to run.",
-      "risk": "Can feel plain, and the machines lose some of their bulk."
-    },
-    {
-      "id": "S-B",
-      "key": "toon",
-      "title": "Toon with outlines",
-      "status": "proposed",
-      "recommended": false,
-      "note": "Two tones per colour and a dark line round every object. The most cartoonish, and the easiest to read: every lever and button stands out.",
-      "risk": "Furthest from realistic, and thin parts such as cables and pens get heavy lines."
-    },
-    {
-      "id": "S-C",
-      "key": "soft",
-      "title": "Soft and solid",
-      "status": "proposed",
-      "recommended": true,
-      "note": "Real materials, soft shadows, shading in the corners, screens and lights that glow. Closest to \"cartoonish but realistic\": the racks look heavy and the room feels like a place.",
-      "risk": "Needs the engine's heavier renderer, so it asks more of old laptops. Not measured yet."
-    }
-  ],
-  "style_notes": {
-    "mix": "A mix is possible: S-C for the room, with the S-B outline used only to mark things you can use.",
-    "scale": "Hero 1.2 m, desk 0.74 m, door and server racks 2.0 m, ceiling 3.0 m. The hero is deliberately small next to the machines.",
-    "caveat": "The room and props are first-pass shapes to judge the look. Same models, lights and camera in all three; only the rendering changes."
   },
   "palette": [
     {
@@ -181,5 +146,78 @@
       "note": "Square tortoiseshell frames, high ponytail, shirt with three pens, belt, charcoal trousers, yellow socks, temp badge."
     }
   ],
-  "hero_changes": "Since you picked them: hands have thumbs, shoes have soles and toe caps, and the ponytail is tied higher so it shows from the front. Faces, expressions and real animation come after the style is chosen, because the style decides how much detail they need."
+  "hero_changes": "Chosen at Gate 2, step 1. Since then: hands with thumbs, shoes with soles and toe caps, a higher ponytail, and darker eyebrows for the woman so they show against her skin.",
+  "look": {
+    "id": "S-B",
+    "title": "Toon with outlines",
+    "status": "approved",
+    "decided": "2026-12-11",
+    "note": "Two tones per colour and a dark line round every object. The most cartoonish of the three, and the easiest to read: every lever and button stands out.",
+    "rules": [
+      "Every colour has a lit tone and a shade tone, with a clean edge between them. No gloss or metal shine.",
+      "The line is dark navy, not black: 12 mm on furniture and machines, 9 mm on the heroes.",
+      "No line on floors and walls, or on eyes, brows and mouths.",
+      "LEDs, screens and windows stay bright in shade.",
+      "It runs on the engine's light renderer, so it suits modest laptops."
+    ],
+    "weakness": "Still to fix: thin parts such as cables and pens get a line as thick as the part. I will tune that when the machine kit is made (Gate 4).",
+    "scale": "Hero 1.2 m, desk 0.74 m, door and server racks 2.0 m, ceiling 3.0 m. The hero is deliberately small next to the machines.",
+    "not_chosen": [
+      {
+        "id": "S-A",
+        "title": "Flat and bright"
+      },
+      {
+        "id": "S-C",
+        "title": "Soft and solid"
+      }
+    ]
+  },
+  "faces": {
+    "id": "CH-F1",
+    "title": "Faces and expressions",
+    "status": "proposed",
+    "note": "Each hero now has a face that can change: dot eyes with a glint, brows that sit above the glasses so they stay readable, and a simple mouth. The game blends from one expression to the next, and the heroes blink by themselves.",
+    "expressions": [
+      {
+        "key": "Neutral",
+        "use": "The default: a small, hopeful smile."
+      },
+      {
+        "key": "Happy",
+        "use": "Puzzle solved, machine running."
+      },
+      {
+        "key": "Surprised",
+        "use": "Something moved that should not have."
+      },
+      {
+        "key": "Puzzled",
+        "use": "Reading a note or studying a machine. Goes with the shrug."
+      },
+      {
+        "key": "Worried",
+        "use": "A gauge is in the red, or time is running out."
+      },
+      {
+        "key": "Determined",
+        "use": "Starting a job: \"how hard can it be?\""
+      },
+      {
+        "key": "Oops",
+        "use": "The slapstick fail: steam, sparks, the wrong lever."
+      },
+      {
+        "key": "Blink",
+        "use": "Happens by itself every few seconds."
+      }
+    ],
+    "questions": [
+      "Is the face style right: dot eyes, plain brows, a simple mouth?",
+      "Is any expression wrong, too weak or too strong?",
+      "Is one missing? Candidates: sleepy, smug, embarrassed."
+    ],
+    "caveats": "There is no lip movement: I have assumed speech is shown in bubbles (Gate 3). The body animations are still the three test clips; real animation is the next and last character step.",
+    "viewer_note": "Drag to turn, scroll or pinch to zoom. The viewer shows shapes and movement with simplified shading and no outlines; the stills and the clip show the real in-game look."
+  }
 }

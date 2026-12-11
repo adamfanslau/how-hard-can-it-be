@@ -12,7 +12,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from . import core
+from . import core, face
 
 # Approved at Gate 0 (option P-A): the head is 42% of total height.
 HEAD_RATIO = 0.42
@@ -29,6 +29,7 @@ class PersonSpec:
     hair_style: str = "short"
     hair: str = "hair_brown"
     cowlick: bool = False
+    brow: str = ""  # brow colour, for hair too pale to show against the skin
     # glasses: "none", "round", "square"
     glasses: str = "none"
     frame: str = "frame_black"
@@ -48,7 +49,8 @@ class PersonSpec:
 
 
 def build_person(spec: PersonSpec):
-    """Returns (mesh_object, armature_object)."""
+    """Returns (body_mesh_object, armature_object). The face is a second mesh,
+    `<name>_face`, bound to the same armature."""
     H = spec.height
     hh = H * spec.head_ratio  # head height
     B = H - hh  # body height, floor to chin
@@ -250,32 +252,18 @@ def build_person(spec: PersonSpec):
         return (px, -ry * math.sqrt(inside) - lift * hh, cz + pz)
 
     eye_x, eye_z = 0.17, -0.04
-    for side, sx in (("L", 1), ("R", -1)):
-        ex = sx * eye_x
-        parts.append(core.ellipsoid(f"eye_{side}", "eye_dark", on_face(ex, eye_z, -0.006),
-                                    (0.058 * hh, 0.03 * hh, 0.08 * hh), bone="Head",
-                                    segments=16, rings=10))
-        parts.append(core.ellipsoid(f"glint_{side}", "eye_white",
-                                    on_face(ex + 0.018, eye_z + 0.03, 0.012),
-                                    (0.018 * hh, 0.012 * hh, 0.02 * hh), bone="Head",
-                                    segments=10, rings=6))
-        # Brows sit high and tilt up towards the middle: curious, slightly worried.
-        brow_z = eye_z + (0.175 if spec.glasses != "none" else 0.14)
-        parts.append(core.capsule(f"brow_{side}", spec.hair,
-                                  on_face(ex - sx * 0.06, brow_z + 0.022, 0.004),
-                                  on_face(ex + sx * 0.06, brow_z - 0.004, 0.004),
-                                  0.015 * hh, bone="Head", segments=8))
-        parts.append(core.ellipsoid(f"ear_{side}", spec.skin,
+    for sx in (1, -1):
+        parts.append(core.ellipsoid(f"ear_{sx}", spec.skin,
                                     (sx * rx * 0.985, 0.03 * hh, cz - 0.06 * hh),
                                     (0.035 * hh, 0.065 * hh, 0.085 * hh), bone="Head",
                                     segments=12, rings=8))
     parts.append(core.ellipsoid("nose", spec.skin, on_face(0, -0.13, 0.012),
                                 (0.04 * hh, 0.04 * hh, 0.035 * hh), bone="Head",
                                 segments=12, rings=8))
-    # A small smile: short capsule segments along an arc.
-    smile = [(-0.085, -0.245), (-0.045, -0.268), (0.0, -0.276), (0.045, -0.268), (0.085, -0.245)]
-    parts += core.polyline("smile", "mouth", [on_face(x, z, 0.002) for x, z in smile],
-                           0.011 * hh, bone="Head")
+    # Eyes, brows and mouth are a separate mesh with a shape per expression.
+    # Brows sit high enough to clear the glasses.
+    features = face.Face(f"{spec.name}_face", on_face, hh, spec.brow or spec.hair, eye_x, eye_z,
+                         brow_z=eye_z + (0.175 if spec.glasses != "none" else 0.14))
 
     # ---- glasses: a flat frame in front of the eyes, with arms back to the ears
     if spec.glasses != "none":
@@ -380,6 +368,7 @@ def build_person(spec: PersonSpec):
         ]
     armature = core.build_armature(f"{spec.name}_rig", bones)
     core.bind(mesh, armature)
+    core.bind(features.build_with_expressions(), armature)
     return mesh, armature
 
 
@@ -439,7 +428,7 @@ HEROES: dict[str, PersonSpec] = {
         lanyard="lanyard_coral"),
     "woman": PersonSpec(
         name="hero_woman", build="woman", skin="skin_light", hair_style="ponytail",
-        hair="hair_blonde", glasses="square", frame="frame_tortoise",
+        hair="hair_blonde", brow="brow_blonde", glasses="square", frame="frame_tortoise",
         top_style="shirt", top="shirt_mint", top_dark="shirt_mint_dark", pens=True,
         bottom="trouser_charcoal", belt="belt_brown", socks="sock_yellow", shoes="shoe_brown",
         lanyard="lanyard_teal"),

@@ -8,7 +8,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets renders import shot clip style-shots board run test lint format export-mac export-win clean
+.PHONY: help setup asset assets renders import shot clip look-shots board run test lint format export-mac export-win clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -35,14 +35,12 @@ shot: import ## Screenshot a scene: make shot SCENE=res://levels/test_room.tscn
 clip: import ## Short MP4 of a scene: make clip SCENE=res://levels/test_room.tscn
 	@tools/capture.sh clip $(SCENE)
 
-style-shots: import ## Gate 1: the style test room in its three looks, as shots and clips
-	@for look in flat toon soft; do \
-		flags=""; [ $$look = soft ] && flags="--rendering-method forward_plus"; \
-		NAME=style_$$look SCENE_ARGS="--look=$$look" GODOT_FLAGS="$$flags" SECONDS_ARG=3.2 \
-			tools/capture.sh shot res://levels/style_test.tscn || exit 1; \
-		NAME=style_$$look SCENE_ARGS="--look=$$look" GODOT_FLAGS="$$flags" SECONDS_ARG=8 \
-			tools/capture.sh clip res://levels/style_test.tscn || exit 1; \
-	done
+look-shots: import ## The reference room in the game's look, and every expression of both heroes
+	@NAME=look_room SECONDS_ARG=3.2 tools/capture.sh shot res://levels/look_room.tscn
+	@NAME=look_room SECONDS_ARG=8 tools/capture.sh clip res://levels/look_room.tscn
+	@NAME=look_faces SCENE_ARGS="--close" SECONDS_ARG=10 tools/capture.sh clip res://levels/look_room.tscn
+	@mkdir -p build/shots/faces
+	@$(GODOT) --path game --resolution 480x480 -s res://dev/face_shots.gd -- "$(CURDIR)/build/shots/faces" 2>&1 | grep -E "ERROR|faces\]"
 
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
