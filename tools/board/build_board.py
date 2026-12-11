@@ -2,8 +2,8 @@
 """Assemble the review board into build/board/, ready to publish.
 
 Takes the page (tools/board/index.html), the decisions and content
-(tools/board/manifest.json) and the current build outputs: models, renders,
-the test-room screenshot and clip. Run `make assets renders shot clip` first.
+(tools/board/manifest.json) and the current build outputs: models and renders.
+Run `make assets renders` first.
 """
 
 from __future__ import annotations
@@ -20,8 +20,7 @@ SRC = ROOT / "tools" / "board"
 BUILD = ROOT / "build"
 OUT = BUILD / "board"
 
-BUILDS = ("man", "woman")
-TURNTABLE_OF = "characters/blockout_man_b"
+VIEWS = {"lineup_front": "view_00.png", "lineup_back": "view_03.png"}
 
 
 def need(path: Path, hint: str) -> Path:
@@ -32,11 +31,11 @@ def need(path: Path, hint: str) -> Path:
 
 def main() -> None:
     manifest = json.loads((SRC / "manifest.json").read_text())
-    options = [p["option"] for p in manifest["proportions"]]
+    looks = [(look["build"], look["look"]) for look in manifest["looks"]]
 
     if OUT.exists():
         shutil.rmtree(OUT)
-    for folder in ("models", "renders", "shots", "clips"):
+    for folder in ("models", "renders"):
         (OUT / folder).mkdir(parents=True)
 
     # Page, with the manifest inlined so it renders without a second request.
@@ -48,23 +47,20 @@ def main() -> None:
 
     # Models: the review host does not serve .glb, so each one is wrapped as
     # base64 in a .json file. The bytes are the .glb the game uses.
-    heroes: list[Path] = []
-    for build in BUILDS:
-        for option in options:
-            name = f"blockout_{build}_{option}"
-            glb = need(BUILD / "models" / "characters" / f"{name}.glb", "make assets")
-            encoded = base64.b64encode(glb.read_bytes()).decode("ascii")
-            (OUT / "models" / f"{name}.json").write_text(json.dumps({"glb": encoded}))
-            hero = need(BUILD / "renders" / "characters" / f"{name}_hero.png", "make renders")
-            shutil.copy(hero, OUT / "renders" / f"{build}_{option}.png")
-            heroes.append(hero)
+    for build, number in looks:
+        name = f"look_{build}_{number}"
+        glb = need(BUILD / "models" / "characters" / f"{name}.glb", "make assets")
+        encoded = base64.b64encode(glb.read_bytes()).decode("ascii")
+        (OUT / "models" / f"{name}.json").write_text(json.dumps({"glb": encoded}))
+        hero = need(BUILD / "renders" / "characters" / f"{name}_hero.png", "make renders")
+        shutil.copy(hero, OUT / "renders" / f"{build}_{number}.png")
 
-    subprocess.run(["magick", "montage", *map(str, heroes), "-tile", f"{len(heroes)}x1",
-                    "-geometry", "+0+0", str(OUT / "renders" / "lineup.png")], check=True)
-    shutil.copy(need(BUILD / "renders" / f"{TURNTABLE_OF}.png", "make renders"),
-                OUT / "renders" / "turntable.png")
-    shutil.copy(need(BUILD / "shots" / "test_room.png", "make shot"), OUT / "shots" / "test_room.png")
-    shutil.copy(need(BUILD / "clips" / "test_room.mp4", "make clip"), OUT / "clips" / "test_room.mp4")
+    # Line-ups: every look from the front and from behind, in manifest order.
+    for sheet, view in VIEWS.items():
+        frames = [need(BUILD / "renders" / "characters" / f"look_{build}_{number}" / view,
+                       "make renders") for build, number in looks]
+        subprocess.run(["magick", "montage", *map(str, frames), "-tile", f"{len(frames)}x1",
+                        "-geometry", "+0+0", str(OUT / "renders" / f"{sheet}.png")], check=True)
 
     total = 0
     for path in sorted(p for p in OUT.rglob("*") if p.is_file()):

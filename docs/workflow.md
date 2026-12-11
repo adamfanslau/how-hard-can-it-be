@@ -8,9 +8,9 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | Gate | State |
 |---|---|
 | Toolchain and pipeline proof | done 2026-12-11 |
-| 0 Frame | in review since 2026-12-11: story frame (F-01 to F-03) and head size (P-A to P-C) |
+| 0 Frame | approved 2026-12-11: F-01 The Temp, changed to tech workplaces; head size P-A (42%). See [gdd.md](gdd.md) |
 | 1 Style | not started |
-| 2 Characters | not started |
+| 2 Characters | step 1 of 4 in review since 2026-12-11: nerdy looks CH-M1 to CH-M3 and CH-W1 to CH-W3 |
 | 3 Sprites and UI | not started |
 | 4 Environment | not started |
 | M Mechanics | not started |
@@ -87,7 +87,8 @@ detail and lighting. Also the palette, a scale chart and the UI font.
 
 **Presented, in narrowing steps:**
 
-1. Silhouettes and casual outfit options for the man and the woman.
+1. Looks: hair, glasses and casual outfit options for the man and the woman, as simple 3D models.
+   (Planned as 2D silhouettes; done in 3D because the generator made that just as quick.)
 2. 3D blockouts of the chosen ones.
 3. Refined, rigged models with faces and expressions.
 4. Animations: idle, walk, run, jump, fall, land, push, carry, pull lever, press button, shrug,

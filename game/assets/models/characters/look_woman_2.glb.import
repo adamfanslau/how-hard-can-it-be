@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cue2o27mwk2fj"
-path="res://.godot/imported/blockout_man_b.glb-05ce3caf854d0643825d6bf3267b3428.scn"
+uid="uid://ckatyh0187qgv"
+path="res://.godot/imported/look_woman_2.glb-fa41e0dee755968b7218e97d6dd466c5.scn"
 
 [deps]
 
-source_file="res://assets/models/characters/blockout_man_b.glb"
-dest_files=["res://.godot/imported/blockout_man_b.glb-05ce3caf854d0643825d6bf3267b3428.scn"]
+source_file="res://assets/models/characters/look_woman_2.glb"
+dest_files=["res://.godot/imported/look_woman_2.glb-fa41e0dee755968b7218e97d6dd466c5.scn"]
 
 [params]
 

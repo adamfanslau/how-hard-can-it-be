@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/test_room.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://assets/models/characters/blockout_man_b.glb" id="2_hero"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/look_man_2.glb" id="2_hero"]
 
 [sub_resource type="StandardMaterial3D" id="mat_floor"]
 albedo_color = Color(0.886, 0.725, 0.529, 1)

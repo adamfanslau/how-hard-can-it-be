@@ -175,6 +175,46 @@ def shell(name: str, colour: str, centre, radii, keep, bone: str | None = None,
     return _finish(bm, name, colour, bone, place(centre, radii))
 
 
+def ring(name: str, colour: str, centre, half_width: float, half_height: float, tube: float,
+         bone: str | None = None, squareness: float = 2.0, plane: str = "XZ",
+         segments: int = 32, tube_segments: int = 8) -> bpy.types.Object:
+    """Closed tube along a superellipse. `squareness` 2 is an ellipse, 4 and up a
+    rounded rectangle. `plane` "XZ" stands upright facing -Y (glasses); "XY" lies
+    flat (a band round the neck)."""
+    bm = bmesh.new()
+    power = 2.0 / squareness
+    loops = []
+    for i in range(segments):
+        t = 2 * math.pi * i / segments
+        c, s_ = math.cos(t), math.sin(t)
+        u = half_width * math.copysign(abs(c) ** power, c)
+        v = half_height * math.copysign(abs(s_) ** power, s_)
+        out = Vector((u / half_width, v / half_height))
+        out = out.normalized() if out.length > 1e-6 else Vector((1.0, 0.0))
+        loop = []
+        for j in range(tube_segments):
+            a = 2 * math.pi * j / tube_segments
+            along = math.cos(a) * tube  # in the plane, away from the centre
+            across = math.sin(a) * tube  # out of the plane
+            pu, pv = u + out.x * along, v + out.y * along
+            point = (pu, across, pv) if plane == "XZ" else (pu, pv, across)
+            loop.append(bm.verts.new(point))
+        loops.append(loop)
+    for i in range(segments):
+        a, b = loops[i], loops[(i + 1) % segments]
+        for j in range(tube_segments):
+            k = (j + 1) % tube_segments
+            bm.faces.new((a[j], b[j], b[k], a[k]))
+    return _finish(bm, name, colour, bone, Matrix.Translation(centre))
+
+
+def polyline(name: str, colour: str, points: list, radius: float, bone: str | None = None,
+             segments: int = 8) -> list[bpy.types.Object]:
+    """Thin rounded tube through the given points: one capsule per segment."""
+    return [capsule(f"{name}_{i}", colour, a, b, radius, bone=bone, segments=segments)
+            for i, (a, b) in enumerate(zip(points, points[1:]))]
+
+
 def weight_by_height(obj: bpy.types.Object, stops: list[tuple[float, str]]) -> None:
     """Blend an object's vertices between bones by height. `stops` are (z, bone)
     pairs from low to high: a vertex at a stop belongs fully to that bone, and

@@ -3,8 +3,12 @@ extends GutTest
 ## a skeleton with humanoid bone names and the expected animation clips.
 
 const HERO_MODELS: Array[String] = [
-	"res://assets/models/characters/blockout_man_b.glb",
-	"res://assets/models/characters/blockout_woman_b.glb",
+	"res://assets/models/characters/look_man_1.glb",
+	"res://assets/models/characters/look_man_2.glb",
+	"res://assets/models/characters/look_man_3.glb",
+	"res://assets/models/characters/look_woman_1.glb",
+	"res://assets/models/characters/look_woman_2.glb",
+	"res://assets/models/characters/look_woman_3.glb",
 ]
 const REQUIRED_BONES: Array[String] = [
 	"Hips",
@@ -50,18 +54,23 @@ func test_hero_models_have_test_clips() -> void:
 			assert_true(player.has_animation(clip), "%s has clip %s" % [path, clip])
 
 
-func test_man_and_woman_share_a_skeleton() -> void:
-	var man: Skeleton3D = _find(_instantiate(HERO_MODELS[0]), "Skeleton3D") as Skeleton3D
-	var woman: Skeleton3D = _find(_instantiate(HERO_MODELS[1]), "Skeleton3D") as Skeleton3D
-	assert_eq(man.get_bone_count(), woman.get_bone_count(), "same number of bones")
-	for index: int in man.get_bone_count():
-		assert_eq(man.get_bone_name(index), woman.get_bone_name(index), "bone %d name" % index)
-		assert_almost_eq(
-			man.get_bone_rest(index).origin,
-			woman.get_bone_rest(index).origin,
-			Vector3.ONE * 0.0001,
-			"bone %s rest position" % man.get_bone_name(index)
-		)
+func test_every_hero_shares_one_skeleton() -> void:
+	var reference: Skeleton3D = _find(_instantiate(HERO_MODELS[0]), "Skeleton3D") as Skeleton3D
+	for path: String in HERO_MODELS.slice(1):
+		var other: Skeleton3D = _find(_instantiate(path), "Skeleton3D") as Skeleton3D
+		assert_eq(other.get_bone_count(), reference.get_bone_count(), "%s bone count" % path)
+		for index: int in reference.get_bone_count():
+			assert_eq(
+				other.get_bone_name(index),
+				reference.get_bone_name(index),
+				"%s bone %d" % [path, index]
+			)
+			assert_almost_eq(
+				other.get_bone_rest(index).origin,
+				reference.get_bone_rest(index).origin,
+				Vector3.ONE * 0.0001,
+				"%s rest position of %s" % [path, reference.get_bone_name(index)]
+			)
 
 
 func _instantiate(path: String) -> Node:

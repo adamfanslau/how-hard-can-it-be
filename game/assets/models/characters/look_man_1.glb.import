@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b5f46imxgwqdr"
-path="res://.godot/imported/blockout_man_a.glb-b67f1872540b72838f6312bc2fc477cd.scn"
+uid="uid://c2hf7th3allao"
+path="res://.godot/imported/look_man_1.glb-60781b61fccbe9cb7f71cba0a718d0ea.scn"
 
 [deps]
 
-source_file="res://assets/models/characters/blockout_man_a.glb"
-dest_files=["res://.godot/imported/blockout_man_a.glb-b67f1872540b72838f6312bc2fc477cd.scn"]
+source_file="res://assets/models/characters/look_man_1.glb"
+dest_files=["res://.godot/imported/look_man_1.glb-60781b61fccbe9cb7f71cba0a718d0ea.scn"]
 
 [params]
 

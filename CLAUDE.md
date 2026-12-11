@@ -19,10 +19,16 @@ Every design and art choice is checked against these.
 
 ## Direction (decided 2026-12-11)
 
-- **Hero:** a man and a woman, slightly cartoonish, large head and small body, casual clothes. The
-  player picks one at the start. Both share one skeleton and one animation set.
+The design document is [docs/gdd.md](docs/gdd.md). In short:
+
+- **Premise:** the hero is a temp, sent by an agency to a different high-tech workplace every shift
+  (AI startup, space agency, pharma lab, data centre). Company names are invented; no real
+  organisation's name or logo is used.
+- **Hero:** a man and a woman, slightly cartoonish, casually dressed and visibly nerdy: glasses, and
+  a temp badge on a lanyard. Very large head, 42% of total height. The player picks one at the
+  start. Both share one skeleton and one animation set.
 - **World:** cartoonish but realistic rooms, buildings and outdoor areas. Real-world proportions and
-  furnishings (offices, workshops, boiler rooms, labs), stylised. No toy or fantasy look.
+  furnishings (server rooms, control rooms, labs, open-plan offices), stylised. No toy or fantasy look.
 - **Puzzles:** escape the room, or get the machine running: fuses, valves, levers, gears, wiring,
   gauges, things to carry and plug in.
 - **Level format:** one mission per compact 3D location. Rooms are cutaways (near walls hidden or
@@ -50,7 +56,7 @@ Run from the repo root.
 | Command | Does |
 |---|---|
 | `make setup` | Checks every tool is installed and prints versions |
-| `make asset NAME=characters/blockout_man_b` | Runs one Blender generator, validates the `.glb`, copies it into `game/assets/models/` |
+| `make asset NAME=characters/look_man_2` | Runs one Blender generator, validates the `.glb`, copies it into `game/assets/models/` |
 | `make assets` | Rebuilds every generated model |
 | `make renders` | Turntable contact sheets for every model into `build/renders/` |
 | `make shot SCENE=res://levels/test_room.tscn` | Godot screenshot into `build/shots/` |
@@ -96,8 +102,9 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **Humanoid skeleton:** heroes use bone names that map to Godot's `SkeletonProfileHumanoid`, so
   clips from CC0 animation libraries can be retargeted. The man and the woman share one skeleton:
   joint positions are identical and only the meshes differ. `game/tests/test_pipeline.gd` checks it.
-- **Characters are built by `art/blender/lib/person.py`** from a `PersonSpec`. A generator file in
-  `art/blender/characters/` is a few lines that pick a spec and export it.
+- **Characters are built by `art/blender/lib/person.py`** from a `PersonSpec` (hair, glasses, top,
+  accessories, colours). A generator file in `art/blender/characters/` is a few lines that pick a
+  spec and export it. The approved head ratio is the `HEAD_RATIO` constant there.
 - **Sprites and UI** are authored as SVG in `art/concepts/` and imported by Godot directly.
 - **Third-party assets:** CC0 only. Keep the kit's licence file beside it in `art/third_party/` and
   add a line to `CREDITS.md` in the same commit. Nothing with unclear terms goes in a public repo.

@@ -2,17 +2,18 @@
 
 A light, funny, non-violent 3D puzzle-platformer for macOS and Windows.
 
-You are an ordinary person in casual clothes. In front of you is a locked room, or a machine with
-far too many levers. How hard can it be?
+You are a temp. The agency has sent you to an AI startup, or a space agency, or a pharma lab. Nobody
+is there to show you around. In front of you is a locked room, or a machine with far too many
+levers. How hard can it be?
 
 - Escape rooms and start machines by working out fuses, valves, levers, gears and wiring.
-- Play as a man or a woman, both with a large head, a small body and a healthy lack of expertise.
+- Play as a man or a woman, both with glasses, a very large head and a healthy lack of expertise.
 - Short missions in compact, colourful, cartoonish-but-believable locations.
 - No enemies, no violence, no way to get permanently stuck.
 
-**Status:** early pre-production. The toolchain and art pipeline work end to end, and the first
-decisions (story frame and character proportions) are in review. There is nothing to play yet:
-`make run` opens a test room with a blockout character.
+**Status:** early pre-production. The story frame and character proportions are decided (see
+[docs/gdd.md](docs/gdd.md)); the character looks are in review. There is nothing to play yet:
+`make run` opens a test room with a draft character.
 
 ## How it is made
 

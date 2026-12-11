@@ -1,4 +1,4 @@
-"""Gate 0 blockout: woman, proportion B (head is 36% of height)."""
+"""Gate 2 look 3 for the man: print tee, backpack and headphones."""
 
 import sys
 from pathlib import Path
@@ -7,4 +7,4 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from lib import person  # noqa: E402
 
-person.export_blockout("woman", "b")
+person.export_look("man", 3)
