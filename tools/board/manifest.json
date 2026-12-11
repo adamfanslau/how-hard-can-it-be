@@ -9,13 +9,14 @@
     {
       "id": "1",
       "name": "Style",
-      "status": "todo"
+      "status": "review",
+      "note": "Pick a look"
     },
     {
       "id": "2",
       "name": "Characters",
       "status": "review",
-      "note": "Step 1 of 4: pick a look"
+      "note": "Step 2 of 4: quick check"
     },
     {
       "id": "3",
@@ -80,60 +81,105 @@
     "head_ratio": 0.42,
     "note": "The head is 42% of total height, about 2.4 heads tall. The short arms are the thing to watch when the push, carry and lever animations are made."
   },
-  "looks": [
+  "styles": [
     {
-      "id": "CH-M1",
-      "build": "man",
-      "look": 1,
-      "title": "Hoodie and curls",
+      "id": "S-A",
+      "key": "flat",
+      "title": "Flat and bright",
       "status": "proposed",
       "recommended": false,
-      "note": "Round black glasses, a mop of curls, hoodie and jeans. Reads as startup developer."
+      "note": "Colour does the work and shading barely shows. The cleanest and most graphic of the three, and the lightest to run.",
+      "risk": "Can feel plain, and the machines lose some of their bulk."
     },
+    {
+      "id": "S-B",
+      "key": "toon",
+      "title": "Toon with outlines",
+      "status": "proposed",
+      "recommended": false,
+      "note": "Two tones per colour and a dark line round every object. The most cartoonish, and the easiest to read: every lever and button stands out.",
+      "risk": "Furthest from realistic, and thin parts such as cables and pens get heavy lines."
+    },
+    {
+      "id": "S-C",
+      "key": "soft",
+      "title": "Soft and solid",
+      "status": "proposed",
+      "recommended": true,
+      "note": "Real materials, soft shadows, shading in the corners, screens and lights that glow. Closest to \"cartoonish but realistic\": the racks look heavy and the room feels like a place.",
+      "risk": "Needs the engine's heavier renderer, so it asks more of old laptops. Not measured yet."
+    }
+  ],
+  "style_notes": {
+    "mix": "A mix is possible: S-C for the room, with the S-B outline used only to mark things you can use.",
+    "scale": "Hero 1.2 m, desk 0.74 m, door and server racks 2.0 m, ceiling 3.0 m. The hero is deliberately small next to the machines.",
+    "caveat": "The room and props are first-pass shapes to judge the look. Same models, lights and camera in all three; only the rendering changes."
+  },
+  "palette": [
+    {
+      "name": "Teal",
+      "hex": "#1F9A8E"
+    },
+    {
+      "name": "Mint wall",
+      "hex": "#7FD1C4"
+    },
+    {
+      "name": "Coral",
+      "hex": "#F2705C"
+    },
+    {
+      "name": "Lilac",
+      "hex": "#B7ACEB"
+    },
+    {
+      "name": "Yellow",
+      "hex": "#F7C948"
+    },
+    {
+      "name": "Sky",
+      "hex": "#A9D4F5"
+    },
+    {
+      "name": "Pipe blue",
+      "hex": "#3F8FD6"
+    },
+    {
+      "name": "Pipe red",
+      "hex": "#E4572E"
+    },
+    {
+      "name": "Wood",
+      "hex": "#E2B987"
+    },
+    {
+      "name": "Floor",
+      "hex": "#BCC6D6"
+    },
+    {
+      "name": "Rack",
+      "hex": "#2E3445"
+    },
+    {
+      "name": "Wall",
+      "hex": "#F4F1EA"
+    }
+  ],
+  "heroes": [
     {
       "id": "CH-M2",
       "build": "man",
-      "look": 2,
-      "title": "Pens in the pocket",
-      "status": "proposed",
-      "recommended": true,
-      "note": "Square frames, side parting with a cowlick, short-sleeved shirt with three pens, belt, chinos and red socks. The most unmistakable nerd, and the funniest next to a huge machine."
-    },
-    {
-      "id": "CH-M3",
-      "build": "man",
-      "look": 3,
-      "title": "Tee, backpack, headphones",
-      "status": "proposed",
-      "recommended": false,
-      "note": "Tortoiseshell round glasses, print tee, backpack, headphones round the neck. Reads as student or intern."
-    },
-    {
-      "id": "CH-W1",
-      "build": "woman",
-      "look": 1,
-      "title": "Hoodie and bun",
-      "status": "proposed",
-      "recommended": true,
-      "note": "Red round glasses, a bun, hoodie and jeans. The bun and red frames give the clearest outline from any angle."
+      "title": "The man",
+      "status": "approved",
+      "note": "Square frames, side parting with a cowlick, shirt with three pens, belt, chinos, red socks, temp badge."
     },
     {
       "id": "CH-W2",
       "build": "woman",
-      "look": 2,
-      "title": "Pens in the pocket",
-      "status": "proposed",
-      "recommended": false,
-      "note": "Square tortoiseshell frames, ponytail, short-sleeved shirt with three pens, belt, charcoal trousers and yellow socks."
-    },
-    {
-      "id": "CH-W3",
-      "build": "woman",
-      "look": 3,
-      "title": "Tee, backpack, headphones",
-      "status": "proposed",
-      "recommended": false,
-      "note": "Big round glasses, a bob, print tee, backpack, headphones round the neck."
+      "title": "The woman",
+      "status": "approved",
+      "note": "Square tortoiseshell frames, high ponytail, shirt with three pens, belt, charcoal trousers, yellow socks, temp badge."
     }
-  ]
+  ],
+  "hero_changes": "Since you picked them: hands have thumbs, shoes have soles and toe caps, and the ponytail is tied higher so it shows from the front. Faces, expressions and real animation come after the style is chosen, because the style decides how much detail they need."
 }

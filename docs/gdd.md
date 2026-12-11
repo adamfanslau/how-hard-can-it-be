@@ -22,7 +22,11 @@ workplaces to tech workplaces).
   option P-A). Total height 1.2 m.
 - Casually dressed and visibly nerdy: glasses always, and a temp badge on a lanyard at every
   workplace. The badge is the hero's one constant.
-- The look is in review at Gate 2: three options each (CH-M1 to CH-M3, CH-W1 to CH-W3).
+- The man (Gate 2, look CH-M2): ginger side parting with a cowlick, square black glasses, sky-blue
+  short-sleeved shirt with pens in the pocket, sand chinos, red socks, coral lanyard.
+- The woman (Gate 2, look CH-W2): blonde high ponytail, square tortoiseshell glasses, mint
+  short-sleeved shirt with pens in the pocket, charcoal trousers, yellow socks, teal lanyard.
+- Both are defined in `art/blender/lib/person.py` (`HEROES`). Faces and expressions are not made yet.
 - Personality: curious, optimistic, entirely unqualified. Reacts with shrugs rather than panic.
 
 ## Structure

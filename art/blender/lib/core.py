@@ -33,8 +33,15 @@ def reset_scene(fps: int = 30) -> None:
 
 
 def material(colour: str, roughness: float = 0.75) -> bpy.types.Material:
-    """One flat-colour material per palette colour, created on first use."""
-    name = f"mat_{colour.lstrip('#')}"
+    """One flat-colour material per palette colour, created on first use.
+
+    A colour may carry flags after a bar: "rack_dark|metal", "led_green|emit",
+    "screen_blue|lit". The flags end up in the material name (mat_led_green_emit),
+    which is how the game recognises screens, lights and metal.
+    """
+    colour, _, flag_text = colour.partition("|")
+    flags = set(flag_text.split("+")) if flag_text else set()
+    name = "_".join([f"mat_{colour.lstrip('#')}", *sorted(flags)])
     mat = bpy.data.materials.get(name)
     if mat:
         return mat
@@ -50,8 +57,17 @@ def material(colour: str, roughness: float = 0.75) -> bpy.types.Material:
             output = nodes.new("ShaderNodeOutputMaterial")
         mat.node_tree.links.new(bsdf.outputs["BSDF"], output.inputs["Surface"])
     bsdf.inputs["Base Color"].default_value = rgba(colour)
-    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Roughness"].default_value = 0.25 if "gloss" in flags else roughness
     bsdf.inputs["Metallic"].default_value = 0.0
+    if "metal" in flags:
+        bsdf.inputs["Metallic"].default_value = 0.85
+        bsdf.inputs["Roughness"].default_value = 0.4
+    if "emit" in flags:
+        bsdf.inputs["Emission Color"].default_value = rgba(colour)
+        bsdf.inputs["Emission Strength"].default_value = 2.0
+    if "lit" in flags:  # screens and windows: bright, but keep their colour
+        bsdf.inputs["Emission Color"].default_value = rgba(colour)
+        bsdf.inputs["Emission Strength"].default_value = 0.55
     return mat
 
 
@@ -240,16 +256,70 @@ def weight_by_height(obj: bpy.types.Object, stops: list[tuple[float, str]]) -> N
                 break
 
 
-def join(objects: list[bpy.types.Object], name: str) -> bpy.types.Object:
-    """Join objects into one mesh, keeping materials and vertex groups."""
+def join(objects: list[bpy.types.Object], name: str, crisp: bool = False) -> bpy.types.Object:
+    """Join objects into one mesh, keeping materials and vertex groups.
+
+    `crisp` is for furniture and machines: big faces stay flat and only the
+    bevels look rounded (a weighted-normal modifier, applied on export)."""
     target = objects[0]
-    with bpy.context.temp_override(active_object=target, object=target,
-                                   selected_objects=objects,
-                                   selected_editable_objects=objects):
-        bpy.ops.object.join()
+    if len(objects) > 1:
+        with bpy.context.temp_override(active_object=target, object=target,
+                                       selected_objects=objects,
+                                       selected_editable_objects=objects):
+            bpy.ops.object.join()
     target.name = name
     target.data.name = name
+    if crisp:
+        modifier = target.modifiers.new("WeightedNormal", "WEIGHTED_NORMAL")
+        modifier.keep_sharp = False
+        modifier.weight = 100
     return target
+
+
+def box(name: str, colour: str, centre, size, bevel: float | None = None) -> bpy.types.Object:
+    """Rounded box for props. The bevel defaults to a small soft edge."""
+    if bevel is None:
+        bevel = min(0.02, min(size) * 0.3)
+    return rounded_box(name, colour, centre, size, bevel, segments=2)
+
+
+def cylinder(name: str, colour: str, base, radius: float, height: float, axis: str = "Z",
+             segments: int = 24, bevel: float = 0.0) -> bpy.types.Object:
+    """Capped cylinder standing on `base`, along the given axis."""
+    b = min(bevel, radius * 0.5, height * 0.5)
+    profile = [(0.0, 0.0), (0.0, radius - b), (b, radius), (height - b, radius),
+               (height, radius - b), (height, 0.0)]
+    rotation = Matrix.Identity(4)
+    if axis == "Y":
+        rotation = Matrix.Rotation(-math.pi / 2, 4, "X")
+    elif axis == "-Y":
+        rotation = Matrix.Rotation(math.pi / 2, 4, "X")
+    elif axis == "X":
+        rotation = Matrix.Rotation(math.pi / 2, 4, "Y")
+    return _finish(lathe_bmesh(profile, segments), name, colour, None,
+                   Matrix.Translation(base) @ rotation)
+
+
+def text(name: str, colour: str, body: str, centre, height: float,
+         depth: float = 0.03) -> bpy.types.Object:
+    """Extruded lettering standing upright, facing -Y, centred on `centre`."""
+    curve = bpy.data.curves.new(name, "FONT")
+    curve.body = body
+    curve.align_x = "CENTER"
+    curve.align_y = "CENTER"
+    curve.size = height
+    curve.extrude = depth / 2
+    temp = bpy.data.objects.new(f"{name}_curve", curve)
+    bpy.context.scene.collection.objects.link(temp)
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    mesh = bpy.data.meshes.new_from_object(temp.evaluated_get(depsgraph))
+    bpy.data.objects.remove(temp)
+    mesh.transform(Matrix.Translation(centre) @ Matrix.Rotation(math.pi / 2, 4, "X"))
+    mesh.materials.clear()
+    mesh.materials.append(material(colour))
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
 
 
 # ----------------------------------------------------------------- armature
@@ -352,7 +422,7 @@ class Animator:
 # ------------------------------------------------------------------- export
 
 
-def export_glb(path: str, animations: bool = False) -> None:
+def export_glb(path: str, animations: bool = False, apply_modifiers: bool = False) -> None:
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
     options = dict(
@@ -360,7 +430,7 @@ def export_glb(path: str, animations: bool = False) -> None:
         export_format="GLB",
         use_selection=False,
         export_yup=True,
-        export_apply=False,
+        export_apply=apply_modifiers,
         export_animations=animations,
         export_skins=True,
         export_cameras=False,

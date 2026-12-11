@@ -10,7 +10,7 @@ Facing -Y, so the character's left is +X.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from . import core
 
@@ -99,10 +99,16 @@ def build_person(spec: PersonSpec):
             parts.append(core.capsule(f"sock_{side}", spec.socks,
                                       (x, 0, cuff_z + 0.02 * B), (x, 0, ankle_z), leg_r * 0.7,
                                       bone=f"{side}LowerLeg"))
-        parts.append(core.rounded_box(f"foot_{side}", spec.shoes,
-                                      (x, -0.055 * B, 0.0525 * B),
-                                      (0.16 * B, 0.28 * B, 0.105 * B), 0.045 * B,
+        # Shoe: a pale sole, an upper, and a rounder toe cap.
+        parts.append(core.rounded_box(f"sole_{side}", "shoe_sole", (x, -0.06 * B, 0.02 * B),
+                                      (0.158 * B, 0.285 * B, 0.04 * B), 0.016 * B,
                                       bone=f"{side}Foot"))
+        parts.append(core.rounded_box(f"shoe_{side}", spec.shoes, (x, -0.045 * B, 0.07 * B),
+                                      (0.155 * B, 0.26 * B, 0.085 * B), 0.038 * B,
+                                      bone=f"{side}Foot"))
+        parts.append(core.ellipsoid(f"toe_{side}", spec.shoes, (x, -0.135 * B, 0.062 * B),
+                                    (0.078 * B, 0.075 * B, 0.05 * B), bone=f"{side}Foot",
+                                    segments=14, rings=8))
 
     # ---- pelvis and torso
     parts.append(core.rounded_box("pelvis", spec.bottom, (0, 0, hip_z + 0.03 * B),
@@ -213,10 +219,19 @@ def build_person(spec: PersonSpec):
                                   arm_r * (1.2 if long_sleeves else 1.0),
                                   bone=f"{side}LowerArm",
                                   end_radius=arm_r * (1.1 if long_sleeves else 0.9)))
-        parts.append(core.ellipsoid(f"hand_{side}", spec.skin,
-                                    (wrist_x + sx * hand_r * 0.7, 0, shoulder_z),
-                                    (hand_r, hand_r * 0.85, hand_r * 0.75),
+        # Mitten hand: palm, a block of fingers and a thumb that points forward.
+        palm_x = wrist_x + sx * hand_r * 0.6
+        parts.append(core.ellipsoid(f"hand_{side}", spec.skin, (palm_x, 0, shoulder_z),
+                                    (hand_r * 0.95, hand_r * 0.85, hand_r * 0.6),
                                     bone=f"{side}Hand", segments=14, rings=8))
+        parts.append(core.ellipsoid(f"fingers_{side}", spec.skin,
+                                    (palm_x + sx * hand_r * 0.75, hand_r * 0.08, shoulder_z),
+                                    (hand_r * 0.7, hand_r * 0.72, hand_r * 0.48),
+                                    bone=f"{side}Hand", segments=14, rings=8))
+        parts.append(core.capsule(f"thumb_{side}", spec.skin,
+                                  (palm_x - sx * hand_r * 0.1, -hand_r * 0.55, shoulder_z),
+                                  (palm_x + sx * hand_r * 0.55, -hand_r * 1.15, shoulder_z),
+                                  hand_r * 0.3, bone=f"{side}Hand", segments=8))
 
     # ---- neck and head
     parts.append(core.capsule("neck", spec.skin, (0, 0, neck_z - 0.02 * B),
@@ -327,9 +342,10 @@ def build_person(spec: PersonSpec):
             blob("hair_cap", (0, 0.10, 0.08), (0.52, 0.475, 0.50), 48, 24)
         blob("hair_fringe", (-0.05, -0.17, 0.36), (0.42, 0.33, 0.16))
         if style == "ponytail":
-            blob("hair_tie", (0, 0.56, 0.22), (0.11, 0.11, 0.11), 14, 8)
-            parts.append(core.capsule("hair_tail", spec.hair, (0, 0.66 * hh, cz + 0.16 * hh),
-                                      (0, 0.74 * hh, cz - 0.30 * hh), 0.12 * hh, bone="Head",
+            # Tied high, so the tail shows above the head from the front too.
+            blob("hair_tie", (0, 0.36, 0.50), (0.14, 0.14, 0.13), 14, 8)
+            parts.append(core.capsule("hair_tail", spec.hair, (0, 0.47 * hh, cz + 0.52 * hh),
+                                      (0, 0.78 * hh, cz + 0.02 * hh), 0.14 * hh, bone="Head",
                                       end_radius=0.05 * hh))
         elif style == "bun":
             blob("hair_bun", (0, 0.30, 0.56), (0.19, 0.19, 0.17), 16, 10)
@@ -412,51 +428,28 @@ def add_test_animations(armature) -> None:
     anim.finish()
 
 
-# Gate 2, step 1: three nerdy looks each for the man and the woman. Every look
-# wears the temp badge on a lanyard, which is the hero's one constant.
-LOOKS: dict[tuple[str, int], PersonSpec] = {
-    ("man", 1): PersonSpec(  # hoodie developer
-        name="", build="man", skin="skin_light", hair_style="curly", hair="hair_brown",
-        glasses="round", frame="frame_black",
-        top_style="hoodie", top="hoodie_lilac", top_dark="hoodie_lilac_dark",
-        bottom="jeans_blue", shoes="shoe_white", lanyard="lanyard_teal"),
-    ("man", 2): PersonSpec(  # pens in the pocket
-        name="", build="man", skin="skin_light", hair_style="side_part", hair="hair_ginger",
-        cowlick=True, glasses="square", frame="frame_black",
+# The two heroes, chosen at Gate 2 step 1 (CH-M2 and CH-W2): shirt with pens in
+# the pocket, square glasses, belt, bright socks, and the temp badge on a lanyard.
+HEROES: dict[str, PersonSpec] = {
+    "man": PersonSpec(
+        name="hero_man", build="man", skin="skin_light", hair_style="side_part",
+        hair="hair_ginger", cowlick=True, glasses="square", frame="frame_black",
         top_style="shirt", top="shirt_sky", top_dark="shirt_sky_dark", pens=True,
         bottom="chino_sand", belt="belt_brown", socks="sock_red", shoes="shoe_brown",
         lanyard="lanyard_coral"),
-    ("man", 3): PersonSpec(  # print tee, backpack, headphones
-        name="", build="man", skin="skin_brown", hair_style="short", hair="hair_black",
-        glasses="round", frame="frame_tortoise",
-        top_style="tee", top="tee_teal", emblem="tee_yellow",
-        bottom="jeans_dark", shoes="shoe_white", lanyard="lanyard_coral",
-        backpack="bag_coral", headphones="headphone_dark"),
-    ("woman", 1): PersonSpec(  # hoodie developer
-        name="", build="woman", skin="skin_tan", hair_style="bun", hair="hair_black",
-        glasses="round", frame="frame_red",
-        top_style="hoodie", top="hoodie_teal", top_dark="hoodie_teal_dark",
-        bottom="jeans_dark", shoes="shoe_white", lanyard="lanyard_coral"),
-    ("woman", 2): PersonSpec(  # pens in the pocket
-        name="", build="woman", skin="skin_light", hair_style="ponytail", hair="hair_blonde",
-        glasses="square", frame="frame_tortoise",
+    "woman": PersonSpec(
+        name="hero_woman", build="woman", skin="skin_light", hair_style="ponytail",
+        hair="hair_blonde", glasses="square", frame="frame_tortoise",
         top_style="shirt", top="shirt_mint", top_dark="shirt_mint_dark", pens=True,
         bottom="trouser_charcoal", belt="belt_brown", socks="sock_yellow", shoes="shoe_brown",
         lanyard="lanyard_teal"),
-    ("woman", 3): PersonSpec(  # print tee, backpack, headphones
-        name="", build="woman", skin="skin_brown", hair_style="bob", hair="hair_brown",
-        glasses="round", frame="frame_black",
-        top_style="tee", top="tee_coral", emblem="tee_yellow",
-        bottom="jeans_blue", shoes="shoe_white", lanyard="lanyard_teal",
-        backpack="bag_lilac", headphones="headphone_dark"),
 }
 
 
-def export_look(build: str, number: int) -> None:
-    """Build and export one Gate 2 look, e.g. ("woman", 2)."""
+def export_hero(build: str) -> None:
+    """Build and export one hero: "man" or "woman"."""
     args = core.parse_args()
     core.reset_scene()
-    spec = replace(LOOKS[(build, number)], name=f"look_{build}_{number}")
-    _mesh, rig = build_person(spec)
+    _mesh, rig = build_person(HEROES[build])
     add_test_animations(rig)
     core.export_glb(args.out, animations=True)

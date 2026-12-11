@@ -3,12 +3,8 @@ extends GutTest
 ## a skeleton with humanoid bone names and the expected animation clips.
 
 const HERO_MODELS: Array[String] = [
-	"res://assets/models/characters/look_man_1.glb",
-	"res://assets/models/characters/look_man_2.glb",
-	"res://assets/models/characters/look_man_3.glb",
-	"res://assets/models/characters/look_woman_1.glb",
-	"res://assets/models/characters/look_woman_2.glb",
-	"res://assets/models/characters/look_woman_3.glb",
+	"res://assets/models/characters/hero_man.glb",
+	"res://assets/models/characters/hero_woman.glb",
 ]
 const REQUIRED_BONES: Array[String] = [
 	"Hips",

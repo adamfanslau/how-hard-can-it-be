@@ -56,11 +56,12 @@ Run from the repo root.
 | Command | Does |
 |---|---|
 | `make setup` | Checks every tool is installed and prints versions |
-| `make asset NAME=characters/look_man_2` | Runs one Blender generator, validates the `.glb`, copies it into `game/assets/models/` |
+| `make asset NAME=characters/hero_man` | Runs one Blender generator, validates the `.glb`, copies it into `game/assets/models/` |
 | `make assets` | Rebuilds every generated model |
 | `make renders` | Turntable contact sheets for every model into `build/renders/` |
 | `make shot SCENE=res://levels/test_room.tscn` | Godot screenshot into `build/shots/` |
 | `make clip SCENE=…` | Short MP4 of a scene into `build/clips/` |
+| `make style-shots` | Screenshot and clip of `levels/style_test.tscn` in each candidate look (flat, toon, soft) |
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make run` | Runs the game |
 | `make test` | GUT tests, headless |
@@ -103,8 +104,13 @@ build/       gitignored: renders, shots, clips, exports, assembled board
   clips from CC0 animation libraries can be retargeted. The man and the woman share one skeleton:
   joint positions are identical and only the meshes differ. `game/tests/test_pipeline.gd` checks it.
 - **Characters are built by `art/blender/lib/person.py`** from a `PersonSpec` (hair, glasses, top,
-  accessories, colours). A generator file in `art/blender/characters/` is a few lines that pick a
-  spec and export it. The approved head ratio is the `HEAD_RATIO` constant there.
+  accessories, colours). The two heroes are the `HEROES` entries there; `characters/hero_man.py`
+  and `hero_woman.py` only export them. The approved head ratio is the `HEAD_RATIO` constant.
+- **Rooms are one `.glb` each**, built in `art/blender/env/` from the furniture and machine builders
+  in `art/blender/lib/props.py`. Objects named `shell_…` are floor and walls; objects named
+  `prop_…` are everything else. Godot code relies on that prefix (outlines skip the shell).
+- **Material flags** go after the colour name in a generator: `"steel|metal"`, `|gloss`, `|emit`
+  (glows), `|lit` (glows faintly). The flag ends up in the material's name, where Godot can read it.
 - **Sprites and UI** are authored as SVG in `art/concepts/` and imported by Godot directly.
 - **Third-party assets:** CC0 only. Keep the kit's licence file beside it in `art/third_party/` and
   add a line to `CREDITS.md` in the same commit. Nothing with unclear terms goes in a public repo.
@@ -119,7 +125,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   republished at each gate. Its address is in `.board.json`, which is local and not committed; the
   status of each gate is in `docs/workflow.md`.
 - **The board host serves no `.glb` files.** `make board` wraps each model as base64 in a `.json`
-  file, and the viewer decodes it. Publish every file in `build/board/`.
+  file, and the viewer decodes it. Publish every file in `build/board/`, in replace mode so files
+  from earlier gates do not pile up.
 - **Every review item has an id** (`F-01`, `P-B`, `CH-01-b`) and a status: proposed, approved or
   rework. The board's text and statuses live in `tools/board/manifest.json`. Record Adam's decision
   there and, when a gate closes, in `docs/workflow.md`.

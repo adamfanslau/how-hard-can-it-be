@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dttilc4x7cihy"
-path="res://.godot/imported/look_man_2.glb-5b0d0c85a1a91483b99eb9978a19e458.scn"
+uid="uid://bpkr43g08708m"
+path="res://.godot/imported/startup_server_room.glb-cf343901aeccd9413db70ac555d4231e.scn"
 
 [deps]
 
-source_file="res://assets/models/characters/look_man_2.glb"
-dest_files=["res://.godot/imported/look_man_2.glb-5b0d0c85a1a91483b99eb9978a19e458.scn"]
+source_file="res://assets/models/env/startup_server_room.glb"
+dest_files=["res://.godot/imported/startup_server_room.glb-cf343901aeccd9413db70ac555d4231e.scn"]
 
 [params]
 

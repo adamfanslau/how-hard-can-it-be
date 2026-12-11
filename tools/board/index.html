@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Hard Can It Be? review board</title>
-<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Shows six nerdy character looks awaiting a decision in an interactive 3D viewer with test animations, front and back line-up renders, and the story frame and head size already decided. A game art and design review page, light and dark themes, colourful and friendly.">
+<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Compares three art styles for the same AI startup server room, as screenshots and clips recorded from the game engine, and shows the two chosen hero characters in an interactive 3D viewer. Also lists the palette and the decisions made so far. A game art and design review page, light and dark themes, colourful and friendly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
@@ -190,6 +190,20 @@ figcaption { font-size: 14px; color: var(--muted); max-width: 75ch; }
 .reply h3 { font-size: 20px; }
 .reply code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; background: var(--surface); padding: 2px 6px; border-radius: 6px; }
 footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+/* ---- style comparison */
+.media-main { border-radius: var(--radius); border: 1px solid var(--line); width: 100%; background: var(--stage); }
+.triple { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 20px; }
+.triple figure img { cursor: pointer; }
+.triple figure.is-current img { outline: 3px solid var(--accent); outline-offset: 2px; }
+.triple button { all: unset; display: block; cursor: pointer; border-radius: var(--radius); }
+.triple button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.swatches { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.swatches li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.swatches span.chip { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); flex: none; }
+.swatches code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: var(--muted); }
+.notes-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+.notes-card p { max-width: 80ch; }
 </style>
 </head>
 <body>
@@ -201,25 +215,66 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#looks">Waiting for you: pick a look</a>
+      <a href="#style">Waiting for you: pick a style</a>
+      <a href="#heroes">The two heroes</a>
       <a href="#decided">Decided so far</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section id="looks">
+  <section id="style">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate 2, step 1 of 4</p>
-        <h2>Which nerd?</h2>
-        <p>Three looks each for the man and the woman, all at the head size you chose. Every one wears glasses and the temp badge on a lanyard. Pick one per character, or mix parts: hair, glasses, outfit, skin and colours all swap freely. These are still simple shapes; faces, hands and clothing detail come in the next steps.</p>
+        <p class="kicker">Gate 1</p>
+        <h2>How cartoonish, how realistic?</h2>
+        <p>The server corner of Clever Clogs AI, recorded from the game engine in three looks. Both heroes are in it, at their real size next to the machines. Play each clip, then pick one.</p>
+      </div>
+
+      <div class="viewer-grid">
+        <video class="media-main" id="style-video" controls muted loop playsinline preload="metadata"></video>
+        <div class="controls">
+          <div class="control-row">
+            <p class="label" id="lbl-style">Look</p>
+            <div class="segmented" role="group" aria-labelledby="lbl-style" id="ctl-style"></div>
+          </div>
+          <div class="option-note" id="style-note"></div>
+        </div>
+      </div>
+
+      <div class="triple" id="style-shots"></div>
+
+      <div class="notes-card">
+        <p id="style-mix"></p>
+        <p class="why" id="style-caveat"></p>
+        <div>
+          <p class="label">Palette used in this room</p>
+          <ul class="swatches" id="swatches"></ul>
+        </div>
+        <div>
+          <p class="label">Scale</p>
+          <p id="style-scale"></p>
+        </div>
+        <div>
+          <p class="label">Lettering</p>
+          <p>For menus and mission cards I propose the rounded face used for the headings on this page. It gets its own review with the icons at Gate 3.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="heroes">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker calm">Gate 2, step 2 of 4</p>
+        <h2>The two heroes</h2>
+        <p id="hero-changes"></p>
       </div>
 
       <div class="viewer-grid">
         <div class="stage" id="stage">
-          <canvas id="viewer" aria-label="3D view of the selected look. Drag to turn, scroll or pinch to zoom."></canvas>
-          <div class="stage-fallback"><img id="fallback-img" alt="Render of the selected look"></div>
+          <canvas id="viewer" aria-label="3D view of the selected hero. Drag to turn, scroll or pinch to zoom."></canvas>
+          <div class="stage-fallback"><img id="fallback-img" alt="Render of the selected hero"></div>
           <p class="stage-note" id="stage-note">Loading model…</p>
         </div>
         <div class="controls">
@@ -229,10 +284,6 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
               <button type="button" data-build="man" aria-pressed="true">Man</button>
               <button type="button" data-build="woman" aria-pressed="false">Woman</button>
             </div>
-          </div>
-          <div class="control-row">
-            <p class="label" id="lbl-look">Look</p>
-            <div class="segmented" role="group" aria-labelledby="lbl-look" id="ctl-look"></div>
           </div>
           <div class="control-row">
             <p class="label" id="lbl-clip">Animation</p>
@@ -249,19 +300,15 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
 
       <div class="figure-grid">
         <figure>
-          <img src="renders/lineup_front.png" alt="The six looks from the front: three men, then three women." width="2880" height="600">
-          <figcaption>From the front. Left to right: CH-M1, CH-M2, CH-M3, then CH-W1, CH-W2, CH-W3.</figcaption>
-        </figure>
-        <figure>
-          <img src="renders/lineup_back.png" alt="The six looks from behind and to the side, in the same order." width="2880" height="600">
-          <figcaption>From behind, which is how you will see the hero most of the time in play. Hair shape and backpack do the work here.</figcaption>
+          <img src="renders/heroes.png" alt="The man from the front, three-quarter and back, then the woman from the front, three-quarter and back." width="2880" height="600">
+          <figcaption>Front, three-quarter and back views of each. Say if anything should change before faces and animation are added: hair, colours, glasses, clothes.</figcaption>
         </figure>
       </div>
 
       <div class="reply" style="margin-top:22px">
         <h3>How to answer</h3>
-        <p>Reply in the chat with one id per character, for example <code>CH-M2, CH-W1</code>, plus any swaps: "CH-M2 with the curls from CH-M1".</p>
-        <p>Next after this: 3D refinement of the two chosen looks, then the style comparison on a tech workplace room.</p>
+        <p>Reply in the chat with a style id, for example <code>S-C</code>, and any changes to the heroes. Mixes are fine: "S-C but with outlines on things I can use".</p>
+        <p>Next after this: faces and expressions for both heroes in the chosen style, and the first playable greybox room.</p>
       </div>
     </div>
   </section>
@@ -271,7 +318,7 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
       <div class="section-head">
         <p class="kicker calm">Gate 0, closed</p>
         <h2>Decided so far</h2>
-        <p>The story frame is rewritten around tech workplaces as you asked. Read it once and say if a workplace should go or another should come in.</p>
+        <p>The story frame, rewritten around tech workplaces, and the head size.</p>
       </div>
       <div class="frames" id="decisions"></div>
     </div>
@@ -279,7 +326,7 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
 </main>
 
 <footer>
-  <div class="wrap">Models and renders are generated by scripts in the project repository and rebuilt for each review.</div>
+  <div class="wrap">Models, renders and clips are generated by scripts in the project repository and rebuilt for each review.</div>
 </footer>
 
 <script type="application/json" id="manifest">/*MANIFEST*/</script>
@@ -309,6 +356,11 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     box.appendChild(child);
     return box;
   }
+  function press(groupId, key, value) {
+    document.querySelectorAll("#" + groupId + " button").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset[key] === value));
+    });
+  }
 
   // ---- masthead
   var date = new Date(manifest.updated + "T12:00:00");
@@ -325,6 +377,69 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     gates.appendChild(li);
   });
 
+  // ---- style comparison
+  var styleKey = (manifest.styles.filter(function (s) { return s.recommended; })[0] || manifest.styles[0]).key;
+  var video = document.getElementById("style-video");
+  var styleRow = document.getElementById("ctl-style");
+  var shots = document.getElementById("style-shots");
+  manifest.styles.forEach(function (style) {
+    var button = el("button", null, style.id + " · " + style.title);
+    button.type = "button";
+    button.dataset.style = style.key;
+    styleRow.appendChild(button);
+
+    var figure = el("figure");
+    figure.dataset.style = style.key;
+    var pick = el("button");
+    pick.type = "button";
+    pick.dataset.style = style.key;
+    pick.setAttribute("aria-label", "Show " + style.id + " " + style.title);
+    var img = document.createElement("img");
+    img.src = "shots/style_" + style.key + ".png";
+    img.alt = "The server room in the " + style.title.toLowerCase() + " look.";
+    img.width = 1280; img.height = 720;
+    pick.appendChild(img);
+    figure.appendChild(pick);
+    figure.appendChild(el("figcaption", null, style.id + " · " + style.title));
+    shots.appendChild(figure);
+  });
+  function showStyle(key) {
+    styleKey = key;
+    var style = manifest.styles.filter(function (s) { return s.key === key; })[0];
+    video.poster = "shots/style_" + key + ".png";
+    video.src = "clips/style_" + key + ".mp4";
+    press("ctl-style", "style", key);
+    shots.querySelectorAll("figure").forEach(function (figure) {
+      figure.classList.toggle("is-current", figure.dataset.style === key);
+    });
+    var note = document.getElementById("style-note");
+    note.textContent = "";
+    note.appendChild(cardTop(style));
+    note.appendChild(el("h3", null, style.title));
+    note.appendChild(el("p", null, style.note));
+    note.appendChild(labelled("Watch out for", el("p", null, style.risk)));
+  }
+  function onStyle(event) {
+    var button = event.target.closest("button");
+    if (button && button.dataset.style) showStyle(button.dataset.style);
+  }
+  styleRow.addEventListener("click", onStyle);
+  shots.addEventListener("click", onStyle);
+  showStyle(styleKey);
+  document.getElementById("style-mix").textContent = manifest.style_notes.mix;
+  document.getElementById("style-caveat").textContent = manifest.style_notes.caveat;
+  document.getElementById("style-scale").textContent = manifest.style_notes.scale;
+  var swatches = document.getElementById("swatches");
+  manifest.palette.forEach(function (colour) {
+    var li = el("li");
+    var chip = el("span", "chip");
+    chip.style.background = colour.hex;
+    li.appendChild(chip);
+    li.appendChild(el("span", null, colour.name));
+    li.appendChild(el("code", null, colour.hex));
+    swatches.appendChild(li);
+  });
+
   // ---- decided so far
   var decisions = document.getElementById("decisions");
   var frame = manifest.frame;
@@ -336,9 +451,6 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
   var chips = el("ul", "chips");
   frame.locations.forEach(function (name) { chips.appendChild(el("li", null, name)); });
   frameCard.appendChild(labelled("Workplaces", chips));
-  var list = el("ul", "puzzles");
-  frame.puzzles.forEach(function (text) { list.appendChild(el("li", null, text)); });
-  frameCard.appendChild(labelled("Sample puzzles", list));
   frameCard.appendChild(labelled("Sample mission briefing", el("blockquote", "briefing", frame.briefing)));
   frameCard.appendChild(el("p", "why", frame.note));
   decisions.appendChild(frameCard);
@@ -348,68 +460,38 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
   propCard.appendChild(cardTop(prop));
   propCard.appendChild(el("h3", null, "Head size: " + prop.title.toLowerCase()));
   propCard.appendChild(el("p", "logline", prop.note));
-  propCard.appendChild(el("p", "why", "Not chosen: " + manifest.not_chosen.map(function (item) {
-    return item.id + " " + item.title;
-  }).join(", ") + ", and head sizes P-B and P-C."));
   decisions.appendChild(propCard);
 
-  // ---- viewer controls (the 3D part is in the module script below)
-  var state = { build: "man", look: "1", clip: "Idle" };
+  // ---- heroes (the 3D part is in the module script below)
+  document.getElementById("hero-changes").textContent = manifest.hero_changes;
+  var state = { build: "man", clip: "Idle" };
   window.BOARD_STATE = state;
-
-  function looksFor(build) {
-    return manifest.looks.filter(function (look) { return look.build === build; });
-  }
-  function currentLook() {
-    return manifest.looks.filter(function (look) {
-      return look.build === state.build && String(look.look) === state.look;
-    })[0];
-  }
-  var picked = looksFor(state.build).filter(function (look) { return look.recommended; })[0];
-  if (picked) state.look = String(picked.look);
-
-  function renderLookButtons() {
-    var row = document.getElementById("ctl-look");
-    row.textContent = "";
-    looksFor(state.build).forEach(function (look) {
-      var button = el("button", null, look.id + " · " + look.title);
-      button.type = "button";
-      button.dataset.look = String(look.look);
-      row.appendChild(button);
-    });
-  }
   function renderNote() {
-    var look = currentLook();
+    var hero = manifest.heroes.filter(function (h) { return h.build === state.build; })[0];
     var note = document.getElementById("option-note");
     note.textContent = "";
-    note.appendChild(cardTop(look));
-    note.appendChild(el("h3", null, look.title));
-    note.appendChild(el("p", null, look.note));
+    note.appendChild(cardTop(hero));
+    note.appendChild(el("h3", null, hero.title));
+    note.appendChild(el("p", null, hero.note));
     note.appendChild(el("p", "why", "Drag the model to turn it. Scroll or pinch to zoom."));
   }
   function syncButtons() {
-    [["ctl-build", "build"], ["ctl-look", "look"], ["ctl-clip", "clip"]].forEach(function (pair) {
-      document.querySelectorAll("#" + pair[0] + " button").forEach(function (button) {
-        button.setAttribute("aria-pressed", String(button.dataset[pair[1]] === state[pair[1]]));
-      });
-    });
-    document.getElementById("fallback-img").src = "renders/" + state.build + "_" + state.look + ".png";
+    press("ctl-build", "build", state.build);
+    press("ctl-clip", "clip", state.clip);
+    document.getElementById("fallback-img").src = "renders/" + state.build + ".png";
   }
   function onChoice(key) {
     return function (event) {
       var button = event.target.closest("button");
       if (!button) return;
       state[key] = button.dataset[key];
-      if (key === "build") renderLookButtons();
       syncButtons();
       renderNote();
       window.dispatchEvent(new CustomEvent("board:change", { detail: { key: key } }));
     };
   }
   document.getElementById("ctl-build").addEventListener("click", onChoice("build"));
-  document.getElementById("ctl-look").addEventListener("click", onChoice("look"));
   document.getElementById("ctl-clip").addEventListener("click", onChoice("clip"));
-  renderLookButtons();
   syncButtons();
   renderNote();
 
@@ -536,7 +618,7 @@ try {
 
   async function show() {
     const token = ++loadToken;
-    const name = "look_" + state.build + "_" + state.look;
+    const name = "hero_" + state.build;
     note.textContent = "Loading model…";
     try {
       const gltf = await loadModel(name);
