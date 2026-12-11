@@ -10,8 +10,9 @@ far too many levers. How hard can it be?
 - Short missions in compact, colourful, cartoonish-but-believable locations.
 - No enemies, no violence, no way to get permanently stuck.
 
-**Status:** early pre-production. The toolchain and art pipeline are being set up; there is nothing
-to play yet.
+**Status:** early pre-production. The toolchain and art pipeline work end to end, and the first
+decisions (story frame and character proportions) are in review. There is nothing to play yet:
+`make run` opens a test room with a blockout character.
 
 ## How it is made
 
@@ -26,6 +27,7 @@ and directed by a human at fixed review gates. The process is described in
 You need Godot 4.7. To rebuild the models you also need Blender 5.2 LTS and Node 22.
 
 ```sh
+npm install --prefix tools   # once: glTF validator
 make setup    # check which tools are installed
 make run      # run the game
 make assets   # regenerate the 3D models from their scripts

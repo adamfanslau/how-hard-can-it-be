@@ -1,0 +1,332 @@
+"""Scene, material, primitive and export helpers shared by every generator.
+
+Conventions: metres, Z up, characters face -Y (Blender's front view). The glTF
+exporter turns that into Y up, facing +Z.
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+import sys
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+from .palette import rgba
+
+
+def parse_args() -> argparse.Namespace:
+    """Arguments after the `--` on the Blender command line."""
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", required=True, help="path of the .glb to write")
+    return parser.parse_args(argv)
+
+
+def reset_scene(fps: int = 30) -> None:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.render.fps = fps
+    bpy.context.scene.unit_settings.system = "METRIC"
+
+
+def material(colour: str, roughness: float = 0.75) -> bpy.types.Material:
+    """One flat-colour material per palette colour, created on first use."""
+    name = f"mat_{colour.lstrip('#')}"
+    mat = bpy.data.materials.get(name)
+    if mat:
+        return mat
+    mat = bpy.data.materials.new(name)
+    if not mat.node_tree:
+        mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    bsdf = next((n for n in nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf is None:
+        bsdf = nodes.new("ShaderNodeBsdfPrincipled")
+        output = next((n for n in nodes if n.type == "OUTPUT_MATERIAL"), None)
+        if output is None:
+            output = nodes.new("ShaderNodeOutputMaterial")
+        mat.node_tree.links.new(bsdf.outputs["BSDF"], output.inputs["Surface"])
+    bsdf.inputs["Base Color"].default_value = rgba(colour)
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = 0.0
+    return mat
+
+
+# ---------------------------------------------------------------- primitives
+
+
+def _finish(bm: bmesh.types.BMesh, name: str, colour: str, bone: str | None,
+            transform: Matrix | None, smooth: bool = True) -> bpy.types.Object:
+    """Turn a bmesh into a scene object with one material and, optionally, a
+    vertex group that binds every vertex rigidly to one bone."""
+    if transform is not None:
+        bmesh.ops.transform(bm, matrix=transform, verts=bm.verts)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    for poly in mesh.polygons:
+        poly.use_smooth = smooth
+    mesh.materials.append(material(colour))
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    if bone:
+        group = obj.vertex_groups.new(name=bone)
+        group.add(range(len(mesh.vertices)), 1.0, "REPLACE")
+    return obj
+
+
+def place(location=(0, 0, 0), scale=(1, 1, 1), rotation=(0, 0, 0)) -> Matrix:
+    """Transform matrix from location, per-axis scale and XYZ Euler (radians)."""
+    from mathutils import Euler
+
+    rot = Euler(rotation, "XYZ").to_matrix().to_4x4()
+    scl = Matrix.Diagonal((*scale, 1.0))
+    return Matrix.Translation(location) @ rot @ scl
+
+
+def ellipsoid(name: str, colour: str, centre, radii, bone: str | None = None,
+              segments: int = 24, rings: int = 14) -> bpy.types.Object:
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=segments, v_segments=rings, radius=1.0)
+    return _finish(bm, name, colour, bone, place(centre, radii))
+
+
+def capsule(name: str, colour: str, start, end, radius: float, bone: str | None = None,
+            segments: int = 16, end_radius: float | None = None) -> bpy.types.Object:
+    """Capsule from `start` to `end` (the centres of its two round caps)."""
+    start, end = Vector(start), Vector(end)
+    axis = end - start
+    length = axis.length
+    r_end = radius if end_radius is None else end_radius
+    steps = 4
+    profile = []
+    for i in range(steps + 1):  # bottom cap, pole to equator
+        angle = math.radians(-90 + 90 * i / steps)
+        profile.append((radius * math.sin(angle), radius * math.cos(angle)))
+    for i in range(steps + 1):  # top cap, equator to pole
+        angle = math.radians(90 * i / steps)
+        profile.append((length + r_end * math.sin(angle), r_end * math.cos(angle)))
+    bm = lathe_bmesh(profile, segments)
+    rotation = Vector((0, 0, 1)).rotation_difference(axis.normalized()).to_matrix().to_4x4()
+    return _finish(bm, name, colour, bone, Matrix.Translation(start) @ rotation)
+
+
+def lathe_bmesh(profile: list[tuple[float, float]], segments: int = 16) -> bmesh.types.BMesh:
+    """Surface of revolution around Z from (z, radius) points, bottom to top.
+    A point with radius 0 becomes a single pole vertex."""
+    bm = bmesh.new()
+    rings: list[list[bmesh.types.BMVert]] = []
+    for z, radius in profile:
+        if radius < 1e-7:
+            rings.append([bm.verts.new((0.0, 0.0, z))])
+        else:
+            rings.append([
+                bm.verts.new((radius * math.cos(2 * math.pi * s / segments),
+                              radius * math.sin(2 * math.pi * s / segments), z))
+                for s in range(segments)
+            ])
+    for lower, upper in zip(rings, rings[1:]):
+        for s in range(segments):
+            n = (s + 1) % segments
+            if len(lower) == 1 and len(upper) == 1:
+                continue
+            if len(lower) == 1:
+                bm.faces.new((lower[0], upper[n], upper[s]))
+            elif len(upper) == 1:
+                bm.faces.new((lower[s], lower[n], upper[0]))
+            else:
+                bm.faces.new((lower[s], lower[n], upper[n], upper[s]))
+    return bm
+
+
+def lathe(name: str, colour: str, profile: list[tuple[float, float]], bone: str | None = None,
+          segments: int = 16, transform: Matrix | None = None) -> bpy.types.Object:
+    return _finish(lathe_bmesh(profile, segments), name, colour, bone, transform)
+
+
+def rounded_box(name: str, colour: str, centre, size, bevel: float, bone: str | None = None,
+                taper_top: float = 1.0, taper_bottom: float = 1.0,
+                segments: int = 3) -> bpy.types.Object:
+    """Box with rounded edges. `taper_*` scale the X width at the top and bottom."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=size, verts=bm.verts)
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=segments,
+                    profile=0.5, affect="EDGES")
+    half_height = size[2] / 2
+    for vert in bm.verts:
+        t = (vert.co.z + half_height) / size[2]
+        vert.co.x *= taper_bottom + (taper_top - taper_bottom) * t
+    return _finish(bm, name, colour, bone, Matrix.Translation(centre))
+
+
+def shell(name: str, colour: str, centre, radii, keep, bone: str | None = None,
+          segments: int = 24, rings: int = 16) -> bpy.types.Object:
+    """Part of an ellipsoid surface: keeps the vertices for which `keep(x, y, z)`
+    is true, with x, y, z on the unit sphere. Used for hair."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=segments, v_segments=rings, radius=1.0)
+    doomed = [v for v in bm.verts if not keep(v.co.x, v.co.y, v.co.z)]
+    bmesh.ops.delete(bm, geom=doomed, context="VERTS")
+    return _finish(bm, name, colour, bone, place(centre, radii))
+
+
+def weight_by_height(obj: bpy.types.Object, stops: list[tuple[float, str]]) -> None:
+    """Blend an object's vertices between bones by height. `stops` are (z, bone)
+    pairs from low to high: a vertex at a stop belongs fully to that bone, and
+    one between two stops is shared linearly."""
+    for group in list(obj.vertex_groups):
+        obj.vertex_groups.remove(group)
+    groups = {bone: obj.vertex_groups.new(name=bone) for _z, bone in stops}
+    for vert in obj.data.vertices:
+        z = vert.co.z
+        if z <= stops[0][0]:
+            groups[stops[0][1]].add([vert.index], 1.0, "REPLACE")
+            continue
+        if z >= stops[-1][0]:
+            groups[stops[-1][1]].add([vert.index], 1.0, "REPLACE")
+            continue
+        for (z0, bone0), (z1, bone1) in zip(stops, stops[1:]):
+            if z0 <= z <= z1:
+                t = (z - z0) / (z1 - z0)
+                if t < 1.0:
+                    groups[bone0].add([vert.index], 1.0 - t, "REPLACE")
+                if t > 0.0:
+                    groups[bone1].add([vert.index], t, "REPLACE")
+                break
+
+
+def join(objects: list[bpy.types.Object], name: str) -> bpy.types.Object:
+    """Join objects into one mesh, keeping materials and vertex groups."""
+    target = objects[0]
+    with bpy.context.temp_override(active_object=target, object=target,
+                                   selected_objects=objects,
+                                   selected_editable_objects=objects):
+        bpy.ops.object.join()
+    target.name = name
+    target.data.name = name
+    return target
+
+
+# ----------------------------------------------------------------- armature
+
+
+def build_armature(name: str, bones: list[tuple[str, str | None, tuple, tuple]]
+                   ) -> bpy.types.Object:
+    """Armature from (bone, parent, head, tail) tuples, in armature space."""
+    data = bpy.data.armatures.new(name)
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.mode_set(mode="EDIT")
+    for bone_name, parent, head, tail in bones:
+        bone = data.edit_bones.new(bone_name)
+        bone.head = head
+        bone.tail = tail
+        bone.roll = 0.0
+        if parent:
+            bone.parent = data.edit_bones[parent]
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return obj
+
+
+def bind(mesh_obj: bpy.types.Object, armature_obj: bpy.types.Object) -> None:
+    # Modifier only, no parenting: glTF wants a skinned mesh at the scene root.
+    modifier = mesh_obj.modifiers.new("Armature", "ARMATURE")
+    modifier.object = armature_obj
+
+
+class Animator:
+    """Keyframes bone poses given in armature space, one action per clip, and
+    leaves each clip on its own NLA track so the glTF exporter writes one
+    animation per clip."""
+
+    def __init__(self, armature_obj: bpy.types.Object):
+        self.arm = armature_obj
+        self.arm.animation_data_create()
+        for bone in self.arm.pose.bones:
+            bone.rotation_mode = "QUATERNION"
+        self.action = None
+        self.clips: list[tuple[str, bpy.types.Action, int]] = []
+        self.last_frame = 1
+
+    def begin(self, clip_name: str) -> None:
+        self._reset_pose()
+        self.action = bpy.data.actions.new(clip_name)
+        data = self.arm.animation_data
+        data.action = self.action
+        if hasattr(self.action, "slots") and not self.action.slots:
+            slot = self.action.slots.new(id_type="OBJECT", name=self.arm.name)
+            data.action_slot = slot
+        self.last_frame = 1
+
+    def key(self, frame: int, rotations: dict[str, tuple[float, float, float]] | None = None,
+            offsets: dict[str, tuple[float, float, float]] | None = None) -> None:
+        """Key a pose. `rotations` are XYZ Euler degrees in armature space, applied
+        about the bone's head; `offsets` are armature-space translations in metres.
+        Bones not mentioned are keyed at rest."""
+        from mathutils import Euler
+
+        rotations = rotations or {}
+        offsets = offsets or {}
+        for bone in self.arm.pose.bones:
+            rest = bone.bone.matrix_local.to_3x3()
+            degrees = rotations.get(bone.name, (0.0, 0.0, 0.0))
+            world = Euler([math.radians(a) for a in degrees], "XYZ").to_matrix()
+            bone.rotation_quaternion = (rest.inverted() @ world @ rest).to_quaternion()
+            bone.keyframe_insert("rotation_quaternion", frame=frame)
+            if bone.name in offsets or bone.parent is None:
+                offset = Vector(offsets.get(bone.name, (0.0, 0.0, 0.0)))
+                bone.location = rest.inverted() @ offset
+                bone.keyframe_insert("location", frame=frame)
+        self.last_frame = max(self.last_frame, frame)
+
+    def end(self) -> None:
+        self.clips.append((self.action.name, self.action, self.last_frame))
+        self.arm.animation_data.action = None
+        self._reset_pose()
+
+    def finish(self) -> None:
+        """Move every clip onto its own NLA track."""
+        data = self.arm.animation_data
+        for clip_name, action, _last in self.clips:
+            track = data.nla_tracks.new()
+            track.name = clip_name
+            strip = track.strips.new(clip_name, 1, action)
+            if hasattr(strip, "action_slot") and getattr(action, "slots", None):
+                strip.action_slot = action.slots[0]
+        bpy.context.scene.frame_start = 1
+        bpy.context.scene.frame_end = max((c[2] for c in self.clips), default=1)
+
+    def _reset_pose(self) -> None:
+        for bone in self.arm.pose.bones:
+            bone.rotation_quaternion = (1, 0, 0, 0)
+            bone.location = (0, 0, 0)
+            bone.scale = (1, 1, 1)
+
+
+# ------------------------------------------------------------------- export
+
+
+def export_glb(path: str, animations: bool = False) -> None:
+    out = Path(path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    options = dict(
+        filepath=str(out),
+        export_format="GLB",
+        use_selection=False,
+        export_yup=True,
+        export_apply=False,
+        export_animations=animations,
+        export_skins=True,
+        export_cameras=False,
+        export_lights=False,
+    )
+    if animations:
+        options["export_animation_mode"] = "NLA_TRACKS"
+    bpy.ops.export_scene.gltf(**options)
+    print(f"[export] {out} ({out.stat().st_size / 1024:.0f} KB)")

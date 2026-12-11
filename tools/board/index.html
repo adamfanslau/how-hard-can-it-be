@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Hard Can It Be? review board</title>
+<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Shows the story frames and character head-size options awaiting a decision, with an interactive 3D viewer for the blockout models, a proportion chart, renders and an in-engine clip. A game art and design review page, light and dark themes, colourful and friendly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single reading column of decisions; each decision is a row of
+   option cards with the recommended one marked, and the 3D viewer sits beside its controls. */
+:root {
+  --paper: #EFF3F8;
+  --surface: #FFFFFF;
+  --stage: #DCE5F0;
+  --ink: #1B2440;
+  --muted: #56617E;
+  --line: #D3DBE8;
+  --accent: #0F7C72;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #DDF3F0;
+  --review: #9A5B00;
+  --review-soft: #FFF0CF;
+  --rework: #B53A2B;
+  --rework-soft: #FCE2DD;
+  --font-display: "Fredoka", "Trebuchet MS", "Avenir Next", sans-serif;
+  --font-body: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --radius: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #131929;
+    --surface: #1C243C;
+    --stage: #263050;
+    --ink: #EDF1FA;
+    --muted: #A4AFCC;
+    --line: #313C5E;
+    --accent: #53D2C6;
+    --accent-ink: #0B2B28;
+    --accent-soft: #173D40;
+    --review: #F5C664;
+    --review-soft: #413416;
+    --rework: #FF9A8A;
+    --rework-soft: #4A221D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #131929;
+  --surface: #1C243C;
+  --stage: #263050;
+  --ink: #EDF1FA;
+  --muted: #A4AFCC;
+  --line: #313C5E;
+  --accent: #53D2C6;
+  --accent-ink: #0B2B28;
+  --accent-soft: #173D40;
+  --review: #F5C664;
+  --review-soft: #413416;
+  --rework: #FF9A8A;
+  --rework-soft: #4A221D;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+img, video { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---- masthead */
+.mast { padding: 36px 0 28px; }
+.mast .wrap { display: flex; flex-direction: column; gap: 18px; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: clamp(34px, 6vw, 54px); }
+.lede { max-width: 62ch; color: var(--muted); font-size: 17px; }
+
+.gates { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.gate {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px 6px 6px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line);
+  font-size: 14px; font-weight: 600; color: var(--muted);
+}
+.gate .num {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--paper); font-size: 12px; font-weight: 700;
+}
+.gate.review { color: var(--review); background: var(--review-soft); border-color: transparent; }
+.gate.review .num { background: var(--review); color: var(--review-soft); }
+.gate.approved { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.gate.approved .num { background: var(--accent); color: var(--accent-ink); }
+.gate small { font-weight: 500; font-size: 13px; }
+
+.subnav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; font-weight: 600; }
+
+/* ---- sections */
+section { padding: 34px 0; border-top: 1px solid var(--line); }
+.section-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+.section-head h2 { font-size: clamp(24px, 3.6vw, 32px); }
+.section-head p { max-width: 68ch; color: var(--muted); }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--review); }
+.kicker.calm { color: var(--muted); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+}
+.pill.proposed { background: var(--review-soft); color: var(--review); }
+.pill.approved { background: var(--accent-soft); color: var(--accent); }
+.pill.rework { background: var(--rework-soft); color: var(--rework); }
+.pick { background: var(--accent); color: var(--accent-ink); }
+.item-id { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+/* ---- story frames */
+.frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; align-items: start; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
+}
+.card.is-pick { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.card h3 { font-size: 24px; }
+.card .logline { font-size: 16px; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.chips li { padding: 3px 10px; border-radius: 8px; background: var(--paper); font-size: 14px; }
+.puzzles { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.briefing {
+  margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--paper);
+  border-left: 4px solid var(--accent); font-size: 15px; font-style: italic;
+}
+.why { font-size: 14px; color: var(--muted); }
+
+/* ---- proportions */
+.viewer-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .viewer-grid { grid-template-columns: minmax(0, 1fr); } }
+.stage {
+  position: relative; background: var(--stage); border-radius: var(--radius); overflow: hidden;
+  aspect-ratio: 4 / 5; max-height: 640px; width: 100%;
+}
+.stage canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.stage-note {
+  position: absolute; left: 12px; bottom: 10px; right: 12px; font-size: 13px; color: var(--muted);
+  pointer-events: none;
+}
+.stage-fallback { position: absolute; inset: 0; display: none; place-items: center; padding: 16px; }
+.stage-fallback img { max-height: 100%; border-radius: 10px; }
+.stage.failed canvas { display: none; }
+.stage.failed .stage-fallback { display: grid; }
+
+.controls { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.control-row { display: flex; flex-direction: column; gap: 6px; }
+.segmented { display: flex; flex-wrap: wrap; gap: 6px; }
+.segmented button {
+  font: inherit; font-weight: 600; font-size: 15px; color: var(--ink);
+  padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer;
+}
+.segmented button:hover { border-color: var(--accent); }
+.segmented button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.option-note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.option-note h3 { font-size: 20px; }
+.option-note .card-top { margin-bottom: 2px; }
+
+.chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-top: 20px; }
+.chart-scroll { overflow-x: auto; }
+.chart-card svg { display: block; min-width: 560px; width: 100%; height: auto; }
+.figure-grid { display: grid; gap: 16px; margin-top: 20px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+figure img, figure video { border-radius: var(--radius); border: 1px solid var(--line); width: 100%; background: var(--stage); }
+figcaption { font-size: 14px; color: var(--muted); max-width: 75ch; }
+
+/* ---- pipeline */
+.proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
+.facts { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.facts strong { display: block; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+.reply { background: var(--accent-soft); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.reply h3 { font-size: 20px; }
+.reply code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; background: var(--surface); padding: 2px 6px; border-radius: 6px; }
+footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="eyebrow">Review board <span id="updated"></span></p>
+    <h1>How Hard Can It Be?</h1>
+    <p class="lede">An ordinary person, a locked room, a machine with far too many levers. This page shows what is ready for review and what each decision unlocks.</p>
+    <ol class="gates" id="gates" aria-label="Review gates"></ol>
+    <nav class="subnav" aria-label="On this page">
+      <a href="#pitch">Decision 1: story frame</a>
+      <a href="#proportions">Decision 2: head size</a>
+      <a href="#pipeline">Pipeline proof</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="pitch">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Gate 0, decision 1 of 2</p>
+        <h2>Who is the hero, and why are they always stuck?</h2>
+        <p>The game is the same in all three: escape rooms, start machines. The frame decides the locations, how missions are handed out and where the jokes come from. Pick one, or mix parts.</p>
+      </div>
+      <div class="frames" id="frames"></div>
+    </div>
+  </section>
+
+  <section id="proportions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Gate 0, decision 2 of 2</p>
+        <h2>How big is the head?</h2>
+        <p>The same man and woman at three head sizes. These are rough blockouts to judge proportion only: faces, hair, clothes and colours are placeholders, and the movement is test animation. Both share one skeleton.</p>
+      </div>
+
+      <div class="viewer-grid">
+        <div class="stage" id="stage">
+          <canvas id="viewer" aria-label="3D view of the selected blockout. Drag to turn, scroll or pinch to zoom."></canvas>
+          <div class="stage-fallback"><img id="fallback-img" alt="Render of the selected blockout"></div>
+          <p class="stage-note" id="stage-note">Loading model…</p>
+        </div>
+        <div class="controls">
+          <div class="control-row">
+            <p class="label" id="lbl-build">Character</p>
+            <div class="segmented" role="group" aria-labelledby="lbl-build" id="ctl-build">
+              <button type="button" data-build="man" aria-pressed="true">Man</button>
+              <button type="button" data-build="woman" aria-pressed="false">Woman</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <p class="label" id="lbl-option">Head size</p>
+            <div class="segmented" role="group" aria-labelledby="lbl-option" id="ctl-option"></div>
+          </div>
+          <div class="control-row">
+            <p class="label" id="lbl-clip">Animation</p>
+            <div class="segmented" role="group" aria-labelledby="lbl-clip" id="ctl-clip">
+              <button type="button" data-clip="Idle" aria-pressed="true">Idle</button>
+              <button type="button" data-clip="Shrug" aria-pressed="false">Shrug</button>
+              <button type="button" data-clip="Wave" aria-pressed="false">Wave</button>
+              <button type="button" data-clip="" aria-pressed="false">T-pose</button>
+            </div>
+          </div>
+          <div class="option-note" id="option-note"></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <p class="label">Proportion chart: how many heads tall</p>
+        <div class="chart-scroll" id="chart"></div>
+      </div>
+
+      <div class="figure-grid">
+        <figure>
+          <img src="renders/lineup.png" alt="Six rendered blockouts side by side: the man at head sizes A, B and C, then the woman at A, B and C." width="2880" height="600">
+          <figcaption>Rendered line-up at the same scale. Left to right: man A, B, C, then woman A, B, C. Everyone is 1.2 m tall; only the split between head and body changes.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker calm">For information</p>
+        <h2>The pipeline works end to end</h2>
+        <p>Before any real art is made, one blockout went through every step: generated by a script, checked, rendered, placed in a room in the game engine, recorded, and exported as Mac and Windows builds. The room below is a test scene, not a design proposal.</p>
+      </div>
+      <div class="proof">
+        <figure>
+          <video controls muted loop playsinline preload="metadata" poster="shots/test_room.png" src="clips/test_room.mp4"></video>
+          <figcaption>Eight seconds recorded from the game engine: the blockout plays its clips in a test room while the camera swings.</figcaption>
+        </figure>
+        <figure>
+          <img src="renders/turntable.png" alt="Contact sheet of one blockout rendered from eight angles." width="1920" height="1200">
+          <figcaption>The eight-angle contact sheet made for every model, so it is checked from all sides before it is shown.</figcaption>
+        </figure>
+      </div>
+      <ul class="facts" style="margin-top:20px">
+        <li><strong>Models</strong>6 blockouts, each about 350 KB, 0 validator errors</li>
+        <li><strong>Engine</strong>Godot 4.7.2, Mobile renderer</li>
+        <li><strong>Tests</strong>3 passing: skeleton, clips, shared rig</li>
+        <li><strong>Builds</strong>Mac .dmg launches; Windows .exe builds, untested on Windows</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reply-section">
+    <div class="wrap">
+      <div class="reply">
+        <h3>How to answer</h3>
+        <p>Reply in the chat with the ids, for example <code>F-01, P-B</code>, plus anything you want changed. Mixing is fine: "F-01 but keep the audio guide from F-03".</p>
+        <p>Next after this gate: the style comparison (one test room in two or three looks) and the playable greybox.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Blockout models and renders are generated by scripts in the project repository and rebuilt for each review.</div>
+</footer>
+
+<script type="application/json" id="manifest">/*MANIFEST*/</script>
+
+<script>
+(function () {
+  "use strict";
+  var manifest = JSON.parse(document.getElementById("manifest").textContent);
+  window.BOARD = manifest;
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  var STATUS_WORD = { proposed: "Proposed", approved: "Approved", rework: "Rework" };
+
+  // ---- masthead
+  var date = new Date(manifest.updated + "T12:00:00");
+  document.getElementById("updated").textContent =
+    "· updated " + date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  var gates = document.getElementById("gates");
+  manifest.gates.forEach(function (gate) {
+    var li = el("li", "gate " + gate.status);
+    li.appendChild(el("span", "num", gate.id));
+    li.appendChild(el("span", null, gate.name));
+    var word = gate.status === "review" ? (gate.note || "In review")
+      : gate.status === "approved" ? "Approved" : "Not started";
+    li.appendChild(el("small", null, "· " + word));
+    gates.appendChild(li);
+  });
+
+  // ---- story frames
+  var frames = document.getElementById("frames");
+  manifest.frames.forEach(function (frame) {
+    var card = el("article", "card" + (frame.recommended ? " is-pick" : ""));
+    var top = el("div", "card-top");
+    top.appendChild(el("span", "item-id", frame.id));
+    top.appendChild(el("span", "pill " + frame.status, STATUS_WORD[frame.status] || frame.status));
+    if (frame.recommended) top.appendChild(el("span", "pill pick", "Claude's pick"));
+    card.appendChild(top);
+    card.appendChild(el("h3", null, frame.title));
+    card.appendChild(el("p", "logline", frame.logline));
+    card.appendChild(el("p", "why", frame.structure));
+
+    var loc = el("div");
+    loc.appendChild(el("p", "label", "Locations"));
+    var chips = el("ul", "chips");
+    frame.locations.forEach(function (name) { chips.appendChild(el("li", null, name)); });
+    loc.appendChild(chips);
+    card.appendChild(loc);
+
+    var puz = el("div");
+    puz.appendChild(el("p", "label", "Sample puzzles"));
+    var list = el("ul", "puzzles");
+    frame.puzzles.forEach(function (text) { list.appendChild(el("li", null, text)); });
+    puz.appendChild(list);
+    card.appendChild(puz);
+
+    var brief = el("div");
+    brief.appendChild(el("p", "label", "Sample mission briefing"));
+    brief.appendChild(el("blockquote", "briefing", frame.briefing));
+    card.appendChild(brief);
+
+    card.appendChild(el("p", "why", frame.why));
+    frames.appendChild(card);
+  });
+
+  // ---- proportion chart: front-view figures with head-height guide lines
+  var NS = "http://www.w3.org/2000/svg";
+  function svg(tag, attrs) {
+    var node = document.createElementNS(NS, tag);
+    for (var key in attrs) node.setAttribute(key, attrs[key]);
+    return node;
+  }
+  function drawFigure(group, cx, floor, height, ratio, woman) {
+    var head = height * ratio, body = height - head;
+    var top = floor - height, chin = top + head;
+    var shoulders = body * 0.36, legX = body * 0.09, legW = body * 0.156;
+    var hip = floor - body * 0.46;
+    var skin = woman ? "#D9A074" : "#F2C9A5", hair = woman ? "#2B2730" : "#5B3A29";
+    var shirt = woman ? "#F2705C" : "#2FB5A8", jeans = woman ? "#34476B" : "#3F6FB0";
+    // legs and feet
+    [-1, 1].forEach(function (side) {
+      group.appendChild(svg("rect", { x: cx + side * legX - legW / 2, y: hip, width: legW, height: floor - hip - body * 0.05, rx: legW / 2, fill: jeans }));
+      group.appendChild(svg("rect", { x: cx + side * legX - body * 0.085, y: floor - body * 0.1, width: body * 0.17, height: body * 0.1, rx: body * 0.04, fill: "#F4F1EA", stroke: "#B9C0CC", "stroke-width": 1 }));
+    });
+    // arms hanging
+    var armTop = floor - body * 0.9, armLen = body * 0.44, armW = body * 0.11;
+    [-1, 1].forEach(function (side) {
+      var x = cx + side * (shoulders / 2 + armW * 0.55);
+      group.appendChild(svg("rect", { x: x - armW / 2, y: armTop, width: armW, height: armLen, rx: armW / 2, fill: skin }));
+      group.appendChild(svg("rect", { x: x - armW * 0.62, y: armTop - 1, width: armW * 1.24, height: armLen * 0.42, rx: armW * 0.6, fill: shirt }));
+    });
+    // pelvis and torso
+    group.appendChild(svg("rect", { x: cx - body * 0.18, y: hip - body * 0.06, width: body * 0.36, height: body * 0.17, rx: body * 0.06, fill: jeans }));
+    var torsoW = shoulders + body * (woman ? 0.035 : 0.075);
+    group.appendChild(svg("rect", { x: cx - torsoW / 2, y: floor - body * 0.975, width: torsoW, height: body * 0.455, rx: body * 0.075, fill: shirt }));
+    // head, hair, face
+    var rx = head * 0.49, ry = head * 0.5, cy = chin - ry;
+    if (woman) group.appendChild(svg("ellipse", { cx: cx, cy: cy - head * 0.03, rx: head * 0.565, ry: head * 0.555, fill: hair }));
+    group.appendChild(svg("ellipse", { cx: cx, cy: cy, rx: rx, ry: ry, fill: skin }));
+    group.appendChild(svg("path", {
+      d: "M" + (cx - rx) + "," + (cy - head * 0.05) + " A" + rx + "," + ry + " 0 0 1 " + (cx + rx) + "," + (cy - head * 0.05) +
+         " Q" + (cx + rx * 0.5) + "," + (cy - ry * 0.95) + " " + cx + "," + (cy - ry * 0.62) +
+         " Q" + (cx - rx * 0.6) + "," + (cy - ry * 0.4) + " " + (cx - rx) + "," + (cy - head * 0.05) + " Z",
+      fill: hair
+    }));
+    [-1, 1].forEach(function (side) {
+      group.appendChild(svg("ellipse", { cx: cx + side * head * 0.17, cy: cy + head * 0.04, rx: head * 0.05, ry: head * 0.075, fill: "#2A2530" }));
+    });
+    group.appendChild(svg("path", {
+      d: "M" + (cx - head * 0.085) + "," + (cy + head * 0.245) + " Q" + cx + "," + (cy + head * 0.31) + " " + (cx + head * 0.085) + "," + (cy + head * 0.245),
+      fill: "none", stroke: "#8A3B3B", "stroke-width": Math.max(1.5, head * 0.02), "stroke-linecap": "round"
+    }));
+  }
+  (function drawChart() {
+    var W = 900, H = 330, floor = 286, figH = 240, colW = W / 3;
+    var root = svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Front views of the man and woman at head sizes A, B and C, with lines marking each head height." });
+    manifest.proportions.forEach(function (prop, index) {
+      var x0 = index * colW, head = figH * prop.head_ratio, heads = 1 / prop.head_ratio;
+      var group = svg("g", {});
+      // guide lines, one per head height, from the top down
+      for (var k = 0; k * head <= figH + 0.5; k++) {
+        var y = floor - figH + k * head;
+        group.appendChild(svg("line", { x1: x0 + 26, x2: x0 + colW - 26, y1: y, y2: y, stroke: "var(--line)", "stroke-width": 1.5, "stroke-dasharray": k === 0 ? "" : "5 5" }));
+      }
+      group.appendChild(svg("line", { x1: x0 + 16, x2: x0 + colW - 16, y1: floor, y2: floor, stroke: "var(--muted)", "stroke-width": 2 }));
+      drawFigure(group, x0 + colW * 0.33, floor, figH, prop.head_ratio, false);
+      drawFigure(group, x0 + colW * 0.69, floor, figH, prop.head_ratio, true);
+      var label = svg("text", { x: x0 + colW / 2, y: 22, "text-anchor": "middle", fill: "var(--ink)", "font-family": "Fredoka, sans-serif", "font-size": 19, "font-weight": 600 });
+      label.textContent = prop.title;
+      group.appendChild(label);
+      var sub = svg("text", { x: x0 + colW / 2, y: floor + 28, "text-anchor": "middle", fill: "var(--muted)", "font-family": "Figtree, sans-serif", "font-size": 15 });
+      sub.textContent = heads.toFixed(1) + " heads tall · head is " + Math.round(prop.head_ratio * 100) + "% of height";
+      group.appendChild(sub);
+      root.appendChild(group);
+    });
+    document.getElementById("chart").appendChild(root);
+  })();
+
+  // ---- viewer controls (the 3D part is in the module script below)
+  var state = { build: "man", option: "b", clip: "Idle" };
+  var recommended = manifest.proportions.filter(function (p) { return p.recommended; })[0];
+  if (recommended) state.option = recommended.option;
+  window.BOARD_STATE = state;
+
+  var optionRow = document.getElementById("ctl-option");
+  manifest.proportions.forEach(function (prop) {
+    var button = el("button", null, prop.option.toUpperCase() + " · " + Math.round(prop.head_ratio * 100) + "%");
+    button.type = "button";
+    button.dataset.option = prop.option;
+    optionRow.appendChild(button);
+  });
+
+  function renderNote() {
+    var prop = manifest.proportions.filter(function (p) { return p.option === state.option; })[0];
+    var note = document.getElementById("option-note");
+    note.textContent = "";
+    var top = el("div", "card-top");
+    top.appendChild(el("span", "item-id", prop.id));
+    top.appendChild(el("span", "pill " + prop.status, STATUS_WORD[prop.status] || prop.status));
+    if (prop.recommended) top.appendChild(el("span", "pill pick", "Claude's pick"));
+    note.appendChild(top);
+    note.appendChild(el("h3", null, prop.title));
+    note.appendChild(el("p", null, prop.note));
+    note.appendChild(el("p", "why", "Drag the model to turn it. Scroll or pinch to zoom."));
+  }
+  function syncButtons() {
+    [["ctl-build", "build"], ["ctl-option", "option"], ["ctl-clip", "clip"]].forEach(function (pair) {
+      document.querySelectorAll("#" + pair[0] + " button").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset[pair[1]] === state[pair[1]]));
+      });
+    });
+    document.getElementById("fallback-img").src = "renders/" + state.build + "_" + state.option + ".png";
+  }
+  function onChoice(key) {
+    return function (event) {
+      var button = event.target.closest("button");
+      if (!button) return;
+      state[key] = button.dataset[key];
+      syncButtons();
+      renderNote();
+      window.dispatchEvent(new CustomEvent("board:change", { detail: { key: key } }));
+    };
+  }
+  document.getElementById("ctl-build").addEventListener("click", onChoice("build"));
+  document.getElementById("ctl-option").addEventListener("click", onChoice("option"));
+  document.getElementById("ctl-clip").addEventListener("click", onChoice("clip"));
+  syncButtons();
+  renderNote();
+
+  // If the 3D script never starts (blocked or offline), show the still render instead.
+  setTimeout(function () {
+    if (!window.BOARD_VIEWER_READY) {
+      document.getElementById("stage").classList.add("failed");
+      document.getElementById("stage-note").textContent =
+        "3D could not be loaded here, so this is a still render.";
+    }
+  }, 8000);
+})();
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+window.BOARD_VIEWER_READY = true;
+const state = window.BOARD_STATE;
+const stage = document.getElementById("stage");
+const canvas = document.getElementById("viewer");
+const note = document.getElementById("stage-note");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function fail(message) {
+  stage.classList.add("failed");
+  note.textContent = message;
+}
+
+try {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 0.8, 0.1, 50);
+  camera.position.set(1.05, 0.95, 2.75);
+
+  const controls = new OrbitControls(camera, canvas);
+  controls.target.set(0, 0.62, 0);
+  controls.enablePan = false;
+  controls.enableDamping = true;
+  controls.minDistance = 1.3;
+  controls.maxDistance = 6;
+  controls.maxPolarAngle = Math.PI * 0.52;
+  controls.update();
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c4d6, 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+  sun.position.set(2.2, 4, 3);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.left = -1.5; sun.shadow.camera.right = 1.5;
+  sun.shadow.camera.top = 2; sun.shadow.camera.bottom = -0.5;
+  sun.shadow.radius = 4;
+  scene.add(sun);
+
+  const ground = new THREE.Mesh(
+    new THREE.CircleGeometry(1.5, 64),
+    new THREE.ShadowMaterial({ opacity: 0.22 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.98, 1.0, 96),
+    new THREE.MeshBasicMaterial({ color: 0x8894ad, transparent: true, opacity: 0.45 })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.001;
+  scene.add(ring);
+
+  const loader = new GLTFLoader();
+  const cache = new Map();
+  let current = null;
+  let mixer = null;
+  let action = null;
+  let loadToken = 0;
+
+  async function modelBytes(name) {
+    // The review host does not serve .glb files, so each model travels as
+    // base64 inside a .json file. The bytes are the same .glb the game uses.
+    const response = await fetch("models/" + name + ".json");
+    if (!response.ok) throw new Error("model not found: " + name);
+    const binary = atob((await response.json()).glb);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes.buffer;
+  }
+
+  function loadModel(name) {
+    if (!cache.has(name)) {
+      cache.set(name, modelBytes(name).then((buffer) => new Promise((resolve, reject) => {
+        loader.parse(buffer, "", resolve, reject);
+      })));
+    }
+    return cache.get(name);
+  }
+
+  function playClip() {
+    if (!current) return;
+    if (action) action.stop();
+    mixer.stopAllAction();
+    action = null;
+    const clip = current.animations.find((item) => item.name === state.clip);
+    if (!clip) {
+      current.scene.traverse((node) => { if (node.isSkinnedMesh) node.skeleton.pose(); });
+      return;
+    }
+    action = mixer.clipAction(clip);
+    action.reset().play();
+    if (reducedMotion) { mixer.update(0); }
+  }
+
+  async function show() {
+    const token = ++loadToken;
+    const name = "blockout_" + state.build + "_" + state.option;
+    note.textContent = "Loading model…";
+    try {
+      const gltf = await loadModel(name);
+      if (token !== loadToken) return;
+      if (current) scene.remove(current.scene);
+      current = gltf;
+      gltf.scene.traverse((node) => {
+        if (node.isMesh) { node.castShadow = true; node.frustumCulled = false; }
+      });
+      scene.add(gltf.scene);
+      mixer = new THREE.AnimationMixer(gltf.scene);
+      playClip();
+      note.textContent = "";
+    } catch (error) {
+      fail("The 3D model could not be loaded here, so this is a still render.");
+    }
+  }
+
+  function resize() {
+    const width = stage.clientWidth, height = stage.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const delta = clock.getDelta();
+    if (mixer && !reducedMotion) mixer.update(delta);
+    controls.update();
+    renderer.render(scene, camera);
+  });
+
+  window.addEventListener("board:change", (event) => {
+    if (event.detail.key === "clip") playClip(); else show();
+  });
+  show();
+} catch (error) {
+  fail("3D is not available in this browser, so this is a still render.");
+}
+</script>
+</body>
+</html>

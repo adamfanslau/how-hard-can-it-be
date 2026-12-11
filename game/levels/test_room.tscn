@@ -1,0 +1,264 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/test_room.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/blockout_man_b.glb" id="2_hero"]
+
+[sub_resource type="StandardMaterial3D" id="mat_floor"]
+albedo_color = Color(0.886, 0.725, 0.529, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_wall"]
+albedo_color = Color(0.969, 0.918, 0.816, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_accent"]
+albedo_color = Color(0.557, 0.839, 0.796, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_skirting"]
+albedo_color = Color(1.000, 1.000, 1.000, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_door"]
+albedo_color = Color(0.949, 0.439, 0.361, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_frame"]
+albedo_color = Color(1.000, 1.000, 1.000, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_knob"]
+albedo_color = Color(0.969, 0.788, 0.282, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_machine"]
+albedo_color = Color(0.604, 0.549, 0.878, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_panel"]
+albedo_color = Color(0.204, 0.278, 0.420, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_button"]
+albedo_color = Color(0.851, 0.275, 0.243, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_lever"]
+albedo_color = Color(0.969, 0.788, 0.282, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_crate"]
+albedo_color = Color(0.969, 0.788, 0.282, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_crate_trim"]
+albedo_color = Color(0.851, 0.627, 0.455, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_pipe"]
+albedo_color = Color(0.604, 0.631, 0.671, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_poster"]
+albedo_color = Color(0.184, 0.710, 0.659, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_rug"]
+albedo_color = Color(0.949, 0.439, 0.361, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="mesh_Floor"]
+material = SubResource("mat_floor")
+size = Vector3(6.0, 0.2, 5.0)
+
+[sub_resource type="BoxMesh" id="mesh_Rug"]
+material = SubResource("mat_rug")
+size = Vector3(2.4, 0.02, 1.6)
+
+[sub_resource type="BoxMesh" id="mesh_BackWall"]
+material = SubResource("mat_wall")
+size = Vector3(6.0, 2.6, 0.15)
+
+[sub_resource type="BoxMesh" id="mesh_LeftWall"]
+material = SubResource("mat_accent")
+size = Vector3(0.15, 2.6, 5.0)
+
+[sub_resource type="BoxMesh" id="mesh_BackSkirting"]
+material = SubResource("mat_skirting")
+size = Vector3(6.0, 0.12, 0.04)
+
+[sub_resource type="BoxMesh" id="mesh_LeftSkirting"]
+material = SubResource("mat_skirting")
+size = Vector3(0.04, 0.12, 5.0)
+
+[sub_resource type="BoxMesh" id="mesh_DoorFrame"]
+material = SubResource("mat_frame")
+size = Vector3(1.1, 2.1, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_Door"]
+material = SubResource("mat_door")
+size = Vector3(0.9, 2.0, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_Poster"]
+material = SubResource("mat_poster")
+size = Vector3(0.9, 0.6, 0.03)
+
+[sub_resource type="BoxMesh" id="mesh_Machine"]
+material = SubResource("mat_machine")
+size = Vector3(1.3, 1.1, 0.7)
+
+[sub_resource type="BoxMesh" id="mesh_MachinePanel"]
+material = SubResource("mat_panel")
+size = Vector3(0.9, 0.45, 0.04)
+
+[sub_resource type="BoxMesh" id="mesh_MachineTop"]
+material = SubResource("mat_panel")
+size = Vector3(1.4, 0.08, 0.8)
+
+[sub_resource type="BoxMesh" id="mesh_Crate"]
+material = SubResource("mat_crate")
+size = Vector3(0.55, 0.55, 0.55)
+
+[sub_resource type="BoxMesh" id="mesh_CrateLid"]
+material = SubResource("mat_crate_trim")
+size = Vector3(0.6, 0.05, 0.6)
+
+[sub_resource type="CylinderMesh" id="mesh_Knob"]
+material = SubResource("mat_knob")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.08
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="mesh_BigRedButton"]
+material = SubResource("mat_button")
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.08
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="mesh_LeverBase"]
+material = SubResource("mat_pipe")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.05
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="mesh_Chimney"]
+material = SubResource("mat_pipe")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.9
+radial_segments = 24
+
+[sub_resource type="CapsuleMesh" id="mesh_Lever"]
+material = SubResource("mat_lever")
+radius = 0.03
+height = 0.34
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.749, 0.890, 0.949, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.863, 0.922, 0.980, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 0
+
+[node name="TestRoom" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8192, 0.4699, -0.329, 0, 0.5736, 0.8192, 0.5736, -0.6711, 0.4699, 0, 4, 0)
+light_energy = 0.95
+shadow_enabled = true
+shadow_blur = 2.0
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.3)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.75, 4.4)
+fov = 42.0
+
+[node name="Hero" parent="." instance=ExtResource("2_hero")]
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("mesh_Floor")
+
+[node name="Rug" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0.2)
+mesh = SubResource("mesh_Rug")
+
+[node name="BackWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -2.575)
+mesh = SubResource("mesh_BackWall")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.075, 1.3, 0)
+mesh = SubResource("mesh_LeftWall")
+
+[node name="BackSkirting" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -2.48)
+mesh = SubResource("mesh_BackSkirting")
+
+[node name="LeftSkirting" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.98, 0.06, 0)
+mesh = SubResource("mesh_LeftSkirting")
+
+[node name="DoorFrame" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.05, -2.48)
+mesh = SubResource("mesh_DoorFrame")
+
+[node name="Door" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.0, -2.47)
+mesh = SubResource("mesh_Door")
+
+[node name="Poster" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.55, -2.49)
+mesh = SubResource("mesh_Poster")
+
+[node name="Machine" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.55, -2.05)
+mesh = SubResource("mesh_Machine")
+
+[node name="MachinePanel" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.75, -1.69)
+mesh = SubResource("mesh_MachinePanel")
+
+[node name="MachineTop" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.14, -2.05)
+mesh = SubResource("mesh_MachineTop")
+
+[node name="Crate" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.275, -0.9)
+mesh = SubResource("mesh_Crate")
+
+[node name="CrateLid" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.575, -0.9)
+mesh = SubResource("mesh_CrateLid")
+
+[node name="Knob" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.98, 1.0, -2.41)
+mesh = SubResource("mesh_Knob")
+
+[node name="BigRedButton" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.55, 0.78, -1.65)
+mesh = SubResource("mesh_BigRedButton")
+
+[node name="LeverBase" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 2.05, 0.78, -1.66)
+mesh = SubResource("mesh_LeverBase")
+
+[node name="Chimney" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.63, -2.2)
+mesh = SubResource("mesh_Chimney")
+
+[node name="Lever" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 2.05, 0.9, -1.58)
+mesh = SubResource("mesh_Lever")

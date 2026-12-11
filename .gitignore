@@ -21,6 +21,9 @@ node_modules/
 .vscode/
 .idea/
 
+# Address of the private review board (local only)
+.board.json
+
 # Never commit
 .env
 *.p12

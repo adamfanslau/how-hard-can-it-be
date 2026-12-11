@@ -1,0 +1,13 @@
+{
+  "name": "how-hard-can-it-be-tools",
+  "private": true,
+  "type": "module",
+  "description": "Asset pipeline helpers: glTF validation and inspection.",
+  "scripts": {
+    "validate": "node validate_glb.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.1.0",
+    "gltf-validator": "^2.0.0-dev.3.10"
+  }
+}

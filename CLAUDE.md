@@ -50,7 +50,7 @@ Run from the repo root.
 | Command | Does |
 |---|---|
 | `make setup` | Checks every tool is installed and prints versions |
-| `make asset NAME=characters/placeholder` | Runs one Blender generator, validates the `.glb`, copies it into `game/assets/models/` |
+| `make asset NAME=characters/blockout_man_b` | Runs one Blender generator, validates the `.glb`, copies it into `game/assets/models/` |
 | `make assets` | Rebuilds every generated model |
 | `make renders` | Turntable contact sheets for every model into `build/renders/` |
 | `make shot SCENE=res://levels/test_room.tscn` | Godot screenshot into `build/shots/` |
@@ -58,7 +58,7 @@ Run from the repo root.
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make run` | Runs the game |
 | `make test` | GUT tests, headless |
-| `make lint` | `gdlint` and `gdformat --check` |
+| `make lint` | `gdlint` and `gdformat --check` (`make format` rewrites) |
 | `make export-mac` / `make export-win` | Builds into `build/export/` |
 
 ## Layout
@@ -70,8 +70,9 @@ game/        Godot project
   levels/    one scene per mission, plus test rooms
   mechanics/ reusable puzzle parts (button, lever, door, valve, fuse box …), one scene each
   ui/        HUD, menus, mission cards
+  dev/       capture and debug scripts, left out of exported builds
   assets/    models/ textures/ sprites/ audio/   (models here are build outputs, see below)
-  tests/     GUT tests
+  tests/     GUT tests, left out of exported builds
 art/
   blender/   Python generators: lib/ shared helpers, characters/, props/, env/
   concepts/  SVG concept sheets and sprite sources
@@ -87,12 +88,16 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **Both the script and its `.glb` are committed**, so the Godot project opens without Blender.
 - **Look before showing.** After generating a model or scene, render it, open the image and fix what
   looks wrong. Adam should never be the first to see a render.
-- **Units and axes:** metres, Y up in Godot, character faces +Z in Blender (so -Z forward in Godot
-  after glTF import is handled by the exporter). Hero height about 1.2 m; doors 2.0 m.
+- **Units and axes:** metres. In Blender, Z is up and a character faces -Y, with its left at +X.
+  The exporter turns that into Y up and facing +Z, which is how it arrives in Godot. Hero height
+  1.2 m; doors 2.0 m.
 - **Shared look:** colours come from `art/blender/lib/palette.py`. Do not invent colours in a
   generator. Once the art bible exists, it is the source for the palette.
 - **Humanoid skeleton:** heroes use bone names that map to Godot's `SkeletonProfileHumanoid`, so
-  clips from CC0 animation libraries can be retargeted.
+  clips from CC0 animation libraries can be retargeted. The man and the woman share one skeleton:
+  joint positions are identical and only the meshes differ. `game/tests/test_pipeline.gd` checks it.
+- **Characters are built by `art/blender/lib/person.py`** from a `PersonSpec`. A generator file in
+  `art/blender/characters/` is a few lines that pick a spec and export it.
 - **Sprites and UI** are authored as SVG in `art/concepts/` and imported by Godot directly.
 - **Third-party assets:** CC0 only. Keep the kit's licence file beside it in `art/third_party/` and
   add a line to `CREDITS.md` in the same commit. Nothing with unclear terms goes in a public repo.
@@ -104,9 +109,13 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
 - **Nothing is built on unapproved art or design.** Gates: 0 Frame, 1 Style, 2 Characters,
   3 Sprites and UI, 4 Environment, M Mechanics, 5 Vertical slice.
 - **Review happens on the review board**, a private Claude artifact assembled by `make board` and
-  republished at each gate. Its link and the status of each gate are in `docs/workflow.md`.
-- **Every review item has an id** (`CH-01-b`) and a status: proposed, approved or rework. Record
-  Adam's decision in `tools/board/manifest.json` and, when a gate closes, in `docs/workflow.md`.
+  republished at each gate. Its address is in `.board.json`, which is local and not committed; the
+  status of each gate is in `docs/workflow.md`.
+- **The board host serves no `.glb` files.** `make board` wraps each model as base64 in a `.json`
+  file, and the viewer decodes it. Publish every file in `build/board/`.
+- **Every review item has an id** (`F-01`, `P-B`, `CH-01-b`) and a status: proposed, approved or
+  rework. The board's text and statuses live in `tools/board/manifest.json`. Record Adam's decision
+  there and, when a gate closes, in `docs/workflow.md`.
 - **Present options, not a single answer,** at the narrowing steps, and say which one you would pick.
 
 ## Code conventions
@@ -119,6 +128,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
 - Mission objectives are data (`Resource` files), not code in the level script.
 - Puzzle logic that can be tested without rendering gets a GUT test.
 - `make lint` and `make test` pass before every commit.
+- Capturing a screenshot or clip opens a Godot window for a few seconds. That is expected: Godot
+  cannot render without one.
 
 ## Puzzle design
 

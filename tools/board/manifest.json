@@ -1,0 +1,91 @@
+{
+  "updated": "2026-12-11",
+  "gates": [
+    { "id": "0", "name": "Frame", "status": "review", "note": "Two decisions waiting" },
+    { "id": "1", "name": "Style", "status": "todo" },
+    { "id": "2", "name": "Characters", "status": "todo" },
+    { "id": "3", "name": "Sprites and UI", "status": "todo" },
+    { "id": "4", "name": "Environment", "status": "todo" },
+    { "id": "M", "name": "Mechanics", "status": "todo" },
+    { "id": "5", "name": "Vertical slice", "status": "todo" }
+  ],
+  "frames": [
+    {
+      "id": "F-01",
+      "title": "The Temp",
+      "status": "proposed",
+      "recommended": true,
+      "logline": "A staffing agency sends you to a different workplace every day. Nobody is ever there to show you around, and the handover note is never enough.",
+      "structure": "Each mission is one shift at one workplace.",
+      "locations": ["Biscuit factory", "Town waterworks", "Local radio station", "Hotel boiler room", "Hilltop observatory", "Self-service laundry"],
+      "puzzles": [
+        "Start the biscuit line: three fuses for four sockets, a conveyor running backwards and an oven that only lights once the steam valve is open.",
+        "Get the radio station on air: patch the right cables, crank the mast up and find out why the red light stays off.",
+        "The stock room door has shut behind you. The key is on a hook by the window, and there are a lot of crates."
+      ],
+      "briefing": "Shift 3: Crumbly & Sons Biscuits. Your job today is to \"keep an eye on the oven\". The oven is off. So are the lights. Gary has gone to lunch and left a note: \"It's easy, just turn it on.\"",
+      "why": "The widest range of rooms and buildings, a natural mission structure, and new missions can be added without bending the story."
+    },
+    {
+      "id": "F-02",
+      "title": "The House-sitter",
+      "status": "proposed",
+      "recommended": false,
+      "logline": "You agreed to mind your Aunt Mo's house for a week. Aunt Mo is an inventor, and nothing in the house works the way a house should.",
+      "structure": "Each mission is one chore from the list on the fridge.",
+      "locations": ["Kitchen", "Cellar and boiler", "Greenhouse", "Attic workshop", "Garage", "Garden shed"],
+      "puzzles": [
+        "Make a cup of tea: the kettle is plumbed into the boiler, so first get the pressure up and send the water the right way round the pipes.",
+        "The pantry door locks when it shuts. It has shut. There is a dumbwaiter, and it needs a counterweight.",
+        "Start the cat feeder: one gear is missing, and the cat is sitting on it."
+      ],
+      "briefing": "Thanks for house-sitting! The heating is simple: green lever, then the wheel, then wait for the whistle. Not the red lever. Love, Aunt Mo. P.S. If the pantry door shuts, it locks. Don't let it shut.",
+      "why": "The cosiest option and one coherent world, but every location is a room in the same house, so less variety of buildings."
+    },
+    {
+      "id": "F-03",
+      "title": "The Wrong Door",
+      "status": "proposed",
+      "recommended": false,
+      "logline": "On a museum tour you stepped through a staff door and it locked behind you. The only way back to the gift shop is through the back rooms of every hall, and it is closing time.",
+      "structure": "Each mission gets you through one hall: escape the back room, then restart the exhibit that blocks the way.",
+      "locations": ["Hall of Steam", "Planetarium", "Printing works", "Clock tower", "Model dam", "Gift shop"],
+      "puzzles": [
+        "Restart the beam engine so its flywheel lifts the gate: light the boiler, free the stuck governor and release the brake, in that order.",
+        "The planetarium projector is stuck on Saturn. Line up three lens wheels to project the exit sign on the right wall.",
+        "Set the clock tower to opening time so the doors unlock, using weights you have to carry up yourself."
+      ],
+      "briefing": "Your audio guide is still running: \"Welcome to Hall 4, the Age of Steam! Please do not touch the exhibits.\" You are going to have to touch the exhibits.",
+      "why": "The cheerful audio guide is a ready-made comic narrator, but one museum is a narrower world than a new workplace every day."
+    }
+  ],
+  "proportions": [
+    {
+      "id": "P-A",
+      "option": "a",
+      "title": "A: very large head",
+      "status": "proposed",
+      "recommended": false,
+      "head_ratio": 0.42,
+      "note": "Cutest and most cartoonish. The arms are short, so reaching levers and carrying things will look awkward."
+    },
+    {
+      "id": "P-B",
+      "option": "b",
+      "title": "B: large head",
+      "status": "proposed",
+      "recommended": true,
+      "head_ratio": 0.36,
+      "note": "Clearly a big head on a small body, and the arms and legs are still long enough to push, carry and climb convincingly."
+    },
+    {
+      "id": "P-C",
+      "option": "c",
+      "title": "C: slightly large head",
+      "status": "proposed",
+      "recommended": false,
+      "head_ratio": 0.30,
+      "note": "Closest to realistic. Animates most easily, but loses some of the cartoon charm."
+    }
+  ]
+}

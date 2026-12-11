@@ -7,8 +7,8 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 
 | Gate | State |
 |---|---|
-| Toolchain and pipeline proof | in progress |
-| 0 Frame | not started |
+| Toolchain and pipeline proof | done 2026-12-11 |
+| 0 Frame | in review since 2026-12-11: story frame (F-01 to F-03) and head size (P-A to P-C) |
 | 1 Style | not started |
 | 2 Characters | not started |
 | 3 Sprites and UI | not started |
@@ -16,7 +16,7 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | M Mechanics | not started |
 | 5 Vertical slice | not started |
 
-Review board: _link added when first published_.
+The review board is a private page; its address is kept in the local file `.board.json`.
 
 ## How artwork is reviewed
 
@@ -46,7 +46,7 @@ build/models/<name>.glb           validated with gltf-validator
         │
         ├──► game/assets/models/<name>.glb     used by Godot, committed
         ├──► build/renders/<name>.png          8-angle turntable contact sheet
-        └──► build/board/models/<name>.glb     shown in the review board viewer
+        └──► build/board/models/<name>.json    the same .glb, wrapped for the review board viewer
 
 game/levels/<scene>.tscn
         │  godot (windowed, quits by itself)

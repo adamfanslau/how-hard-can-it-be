@@ -45,7 +45,7 @@ test: import ## Run GUT tests headless
 	@$(GODOT) --headless --path game -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 
 lint: ## gdlint and gdformat --check
-	@gdlint game --exclude game/addons 2>/dev/null || gdlint $$(find game -name '*.gd' -not -path 'game/addons/*')
+	@gdlint $$(find game -name '*.gd' -not -path 'game/addons/*')
 	@gdformat --check $$(find game -name '*.gd' -not -path 'game/addons/*')
 
 format: ## Reformat GDScript in place
