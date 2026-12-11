@@ -1,0 +1,63 @@
+GODOT   ?= godot
+BLENDER ?= blender
+SCENE   ?= res://levels/test_room.tscn
+
+# Every generator script outside lib/ is one asset: art/blender/characters/placeholder.py -> characters/placeholder
+GENERATORS := $(shell find art/blender -mindepth 2 -name '*.py' -not -path 'art/blender/lib/*' 2>/dev/null | sort)
+NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
+
+export GODOT BLENDER
+
+.PHONY: help setup asset assets renders import shot clip board run test lint format export-mac export-win clean
+
+help:
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
+
+setup: ## Check every tool is installed and print versions
+	@tools/check_tools.sh
+
+asset: ## Build one model: make asset NAME=characters/placeholder
+	@test -n "$(NAME)" || (echo "usage: make asset NAME=characters/placeholder" && exit 1)
+	@tools/build_asset.sh $(NAME)
+
+assets: ## Rebuild every generated model
+	@for n in $(NAMES); do tools/build_asset.sh $$n || exit 1; done
+
+renders: ## Turntable contact sheets into build/renders/
+	@for n in $(NAMES); do tools/render_asset.sh $$n || exit 1; done
+
+import: ## Let Godot import new or changed assets
+	@$(GODOT) --headless --path game --import >/dev/null 2>&1 || true
+
+shot: import ## Screenshot a scene: make shot SCENE=res://levels/test_room.tscn
+	@tools/capture.sh shot $(SCENE)
+
+clip: import ## Short MP4 of a scene: make clip SCENE=res://levels/test_room.tscn
+	@tools/capture.sh clip $(SCENE)
+
+board: ## Assemble the review board into build/board/
+	@python3 tools/board/build_board.py
+
+run: import ## Run the game
+	@$(GODOT) --path game
+
+test: import ## Run GUT tests headless
+	@$(GODOT) --headless --path game -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
+
+lint: ## gdlint and gdformat --check
+	@gdlint game --exclude game/addons 2>/dev/null || gdlint $$(find game -name '*.gd' -not -path 'game/addons/*')
+	@gdformat --check $$(find game -name '*.gd' -not -path 'game/addons/*')
+
+format: ## Reformat GDScript in place
+	@gdformat $$(find game -name '*.gd' -not -path 'game/addons/*')
+
+export-mac: import ## Build the macOS .dmg into build/export/mac/
+	@mkdir -p build/export/mac
+	@$(GODOT) --headless --path game --export-release "macOS" ../build/export/mac/HowHardCanItBe.dmg
+
+export-win: import ## Build the Windows .exe into build/export/win/
+	@mkdir -p build/export/win
+	@$(GODOT) --headless --path game --export-release "Windows Desktop" ../build/export/win/HowHardCanItBe.exe
+
+clean: ## Remove build outputs
+	@rm -rf build

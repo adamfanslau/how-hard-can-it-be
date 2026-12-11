@@ -1,0 +1,28 @@
+# Build outputs: renders, shots, clips, exports, assembled review board
+build/
+
+# Godot
+game/.godot/
+game/android/
+*.translation
+export_credentials.cfg
+
+# Blender
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# macOS, editors
+.DS_Store
+.vscode/
+.idea/
+
+# Never commit
+.env
+*.p12
+*.pem
+*.keystore

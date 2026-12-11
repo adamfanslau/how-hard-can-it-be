@@ -1,0 +1,132 @@
+# How Hard Can It Be?
+
+A 3D puzzle-platformer for macOS (`.dmg`) and Windows (`.exe`). An ordinary, casually dressed
+person gets out of locked rooms and switches on absurdly complicated machines. Claude writes the code
+and makes the art; Adam reviews and decides at each gate.
+
+## Pillars
+
+Every design and art choice is checked against these.
+
+- **Light and funny.** The joke is an ordinary person against a ridiculous machine. Humour comes from
+  the situation, the machines and the hero's reactions, never from cruelty.
+- **Colourful.** Saturated, friendly palette. No grim or grey-brown rooms.
+- **Non-violent.** No enemies, weapons, injury or death. Failure is slapstick: a puff of steam, a
+  shrug, try again.
+- **Fair puzzles.** A level can always be reset and can never be softlocked. A machine must read
+  clearly: what connects to what, and what state each part is in.
+- **Lightweight.** Small download, runs on modest laptops.
+
+## Direction (decided 2026-12-11)
+
+- **Hero:** a man and a woman, slightly cartoonish, large head and small body, casual clothes. The
+  player picks one at the start. Both share one skeleton and one animation set.
+- **World:** cartoonish but realistic rooms, buildings and outdoor areas. Real-world proportions and
+  furnishings (offices, workshops, boiler rooms, labs), stylised. No toy or fantasy look.
+- **Puzzles:** escape the room, or get the machine running: fuses, valves, levers, gears, wiring,
+  gauges, things to carry and plug in.
+- **Level format:** one mission per compact 3D location. Rooms are cutaways (near walls hidden or
+  fading), third-person hero, follow camera the player can swing.
+- **Missions** run 3 to 8 minutes. Teach one mechanic alone, then combine, then twist.
+
+## Stack
+
+| Tool | Version | Role |
+|---|---|---|
+| Godot | 4.7.2 (GDScript, Mobile renderer) | Engine, editor, command-line export |
+| Blender | 5.2 LTS | Headless model generation, rigging, glTF export, renders |
+| gdtoolkit | 4.x | `gdlint`, `gdformat` |
+| GUT | vendored in `game/addons/gut` | Unit tests for puzzle logic |
+| Node 22 | `tools/package.json` | glTF validation and optimisation |
+| ImageMagick, librsvg, ffmpeg | any recent | Contact sheets, SVG to PNG, clips |
+
+Do not upgrade Godot or Blender casually. A version change is its own commit, with all assets rebuilt
+and all tests rerun.
+
+## Commands
+
+Run from the repo root.
+
+| Command | Does |
+|---|---|
+| `make setup` | Checks every tool is installed and prints versions |
+| `make asset NAME=characters/placeholder` | Runs one Blender generator, validates the `.glb`, copies it into `game/assets/models/` |
+| `make assets` | Rebuilds every generated model |
+| `make renders` | Turntable contact sheets for every model into `build/renders/` |
+| `make shot SCENE=res://levels/test_room.tscn` | Godot screenshot into `build/shots/` |
+| `make clip SCENE=…` | Short MP4 of a scene into `build/clips/` |
+| `make board` | Assembles the review board into `build/board/` for publishing |
+| `make run` | Runs the game |
+| `make test` | GUT tests, headless |
+| `make lint` | `gdlint` and `gdformat --check` |
+| `make export-mac` / `make export-win` | Builds into `build/export/` |
+
+## Layout
+
+```
+docs/        workflow.md (the gates), gdd.md, art-bible.md, puzzles/<mission>.md
+game/        Godot project
+  actors/    hero, side characters
+  levels/    one scene per mission, plus test rooms
+  mechanics/ reusable puzzle parts (button, lever, door, valve, fuse box …), one scene each
+  ui/        HUD, menus, mission cards
+  assets/    models/ textures/ sprites/ audio/   (models here are build outputs, see below)
+  tests/     GUT tests
+art/
+  blender/   Python generators: lib/ shared helpers, characters/, props/, env/
+  concepts/  SVG concept sheets and sprite sources
+  third_party/  CC0 kits, each with its licence file
+tools/       asset build, render and capture scripts; board/ is the review page source
+build/       gitignored: renders, shots, clips, exports, assembled board
+```
+
+## Asset pipeline
+
+- **Models are code.** Every original model is produced by a script in `art/blender/`. Change the
+  script and rebuild; never hand-edit a `.glb`. There are no `.blend` files in the repo.
+- **Both the script and its `.glb` are committed**, so the Godot project opens without Blender.
+- **Look before showing.** After generating a model or scene, render it, open the image and fix what
+  looks wrong. Adam should never be the first to see a render.
+- **Units and axes:** metres, Y up in Godot, character faces +Z in Blender (so -Z forward in Godot
+  after glTF import is handled by the exporter). Hero height about 1.2 m; doors 2.0 m.
+- **Shared look:** colours come from `art/blender/lib/palette.py`. Do not invent colours in a
+  generator. Once the art bible exists, it is the source for the palette.
+- **Humanoid skeleton:** heroes use bone names that map to Godot's `SkeletonProfileHumanoid`, so
+  clips from CC0 animation libraries can be retargeted.
+- **Sprites and UI** are authored as SVG in `art/concepts/` and imported by Godot directly.
+- **Third-party assets:** CC0 only. Keep the kit's licence file beside it in `art/third_party/` and
+  add a line to `CREDITS.md` in the same commit. Nothing with unclear terms goes in a public repo.
+
+## Review gates
+
+The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bind every session:
+
+- **Nothing is built on unapproved art or design.** Gates: 0 Frame, 1 Style, 2 Characters,
+  3 Sprites and UI, 4 Environment, M Mechanics, 5 Vertical slice.
+- **Review happens on the review board**, a private Claude artifact assembled by `make board` and
+  republished at each gate. Its link and the status of each gate are in `docs/workflow.md`.
+- **Every review item has an id** (`CH-01-b`) and a status: proposed, approved or rework. Record
+  Adam's decision in `tools/board/manifest.json` and, when a gate closes, in `docs/workflow.md`.
+- **Present options, not a single answer,** at the narrowing steps, and say which one you would pick.
+
+## Code conventions
+
+- GDScript with static types everywhere (`var speed: float = 4.0`, typed function signatures).
+- `snake_case` files, functions and variables; `PascalCase` classes and node names.
+- One reusable puzzle part is one scene plus one script in `game/mechanics/`. Parts talk through
+  signals (`activated`, `deactivated`, `state_changed`), never by reaching into each other's nodes.
+  A level wires parts together; a part knows nothing about the level.
+- Mission objectives are data (`Resource` files), not code in the level script.
+- Puzzle logic that can be tested without rendering gets a GUT test.
+- `make lint` and `make test` pass before every commit.
+
+## Puzzle design
+
+Each mission starts as a one-page design in `docs/puzzles/` before any level is built: goal, verbs
+used, the "aha", solution steps, and a softlock check (for every state the player can reach, how do
+they get back or reset?). Then greybox, playtest by Adam, art pass, review clip.
+
+## Git
+
+- Public repository: no secrets, keys, tokens or personal details in any file or commit.
+- Commit with the machine's configured git identity. Do not override the author.
