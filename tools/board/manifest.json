@@ -462,17 +462,18 @@
   "items": [
    {
     "id": "E-01",
-    "status": "proposed",
+    "status": "approved",
     "title": "The puzzle parts",
     "note": "Fuse and fuse box, lever, pedal, crate, machine, door, lift, button and exit mat, each shown switched off and switched on, with the cables that join them. Every part is drawn by one script and keeps the size and behaviour it had as a plain block.",
     "image": "shots/env_kit.png",
     "width": 1600,
     "height": 624,
-    "alt": "Two rows of the same parts on a pale floor. Top row, off: a fuse box with a red lamp and the fuse beside it, a lever with a red knob, a red pedal with a crate next to it, three dark server racks with grey lights, a closed teal door under a red lamp, a lift flush with the floor, a yellow button and a green exit mat, joined by grey cables. Bottom row, on: the fuse in its box under a green lamp, the lever down with a green knob, the crate on a green pedal, the racks with three green lights, the door open under a green lamp, the lift raised with a yellow edge, and all cables yellow."
+    "alt": "Two rows of the same parts on a pale floor. Top row, off: a fuse box with a red lamp and the fuse beside it, a lever with a red knob, a red pedal with a crate next to it, three dark server racks with grey lights, a closed teal door under a red lamp, a lift flush with the floor, a yellow button and a green exit mat, joined by grey cables. Bottom row, on: the fuse in its box under a green lamp, the lever down with a green knob, the crate on a green pedal, the racks with three green lights, the door open under a green lamp, the lift raised with a yellow edge, and all cables yellow.",
+    "decided": "2026-12-13"
    },
    {
     "id": "E-02",
-    "status": "proposed",
+    "status": "approved",
     "title": "The server room of Clever Clogs AI",
     "note": "Nine metres by seven. A teal wall with windows and the office corner on the left, the machines along the back, stores and the way out on the right. Built from a small kit of furniture: desk, chair, monitor, shelves, storage unit, windows, whiteboard, cooling unit and pipes, plants, clock, signs.",
     "shots": [
@@ -502,7 +503,8 @@
     "clip_note": "A flight round the room, 28 seconds.",
     "spoiler": "server_room_demo",
     "spoiler_poster": "env_play.png",
-    "spoiler_note": "Shift 1 played by script in the new room, 45 seconds. It gives the solution away."
+    "spoiler_note": "Shift 1 played by script in the new room, 45 seconds. It gives the solution away.",
+    "decided": "2026-12-13"
    }
   ],
   "dressing": {
@@ -511,10 +513,10 @@
     {
      "id": "E-A",
      "key": "lived",
-     "status": "proposed",
-     "recommended": true,
+     "status": "approved",
      "title": "Lived-in",
-     "note": "Cardboard boxes, a beanbag, pizza on the desk, a bin that has been missed, a noticeboard and two posters. My pick: this is where the jokes go, and it makes each workplace somebody's."
+     "note": "Cardboard boxes, a beanbag, pizza on the desk, a bin that has been missed, a noticeboard and two posters. My pick: this is where the jokes go, and it makes each workplace somebody's.",
+     "decided": "2026-12-13"
     },
     {
      "id": "E-B",
@@ -537,7 +539,8 @@
      "at": 25,
      "what": "the wall by the door"
     }
-   ]
+   ],
+   "chosen": "E-A"
   },
   "caveats": [
    "Shifts 2 and 3 have the new parts but still stand in plain rooms, and the dish itself is still a block. They are step 2, together with one outdoor scene.",
@@ -553,6 +556,10 @@
    "Filler: I would carry on making everything by script and bring in no CC0 kit for now. Say so if you would rather I used one for background clutter."
   ],
   "reply": "E-01 ok, E-02 ok, E-A, no filler",
-  "next": "Step 2 of this gate: the airlock and the dish dressed the same way, the dish itself as a machine, and one outdoor scene."
+  "next": "Step 2 of this gate: the airlock and the dish dressed the same way, the dish itself as a machine, and one outdoor scene.",
+  "filler": {
+   "decided": "2026-12-13",
+   "note": "No third-party kit for now: everything is made by the project's own scripts."
+  }
  }
 }

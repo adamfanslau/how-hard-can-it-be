@@ -12,7 +12,7 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | 1 Style | approved 2026-12-11: S-B, toon with outlines. See [art-bible.md](art-bible.md) |
 | 2 Characters | approved: looks CH-M2 and CH-W2 and faces CH-F1 on 2026-12-11, the 14 animation clips (CH-A1) on 2026-12-13. Side characters not started |
 | 3 Sprites and UI | approved, closed 2026-12-13: direction UI-B "Sticker" with the sticky notes of UI-A, open-licence fonts allowed; the screens in the game (UI-01), the sprites (UI-02), the logo (UI-03), and the glasses as app icon (AI-1). See [art-bible.md](art-bible.md) |
-| 4 Environment | step 1 of 2 in review since 2026-12-13: the puzzle parts as models (E-01), the server room dressed (E-02), and how messy a room is, lived-in (E-A) or tidy (E-B). Step 2: the other two rooms, the dish as a machine, one outdoor scene |
+| 4 Environment | step 1 approved 2026-12-13: the puzzle parts as models (E-01), the server room dressed (E-02), rooms lived-in, with clutter (E-A), and no third-party filler for now. Step 2 in progress: the other two rooms, the dish as a machine, one outdoor scene. See [art-bible.md](art-bible.md) |
 | M Mechanics | approved, closed 2026-12-13: movement, jump and camera (M-01); the parts kit and three greybox rooms: a machine start, [the server room](puzzles/server-room.md) (M-02); an escape, [the airlock](puzzles/airlock.md) (M-03); and both together with a goods lift, [the dish](puzzles/dish.md) (M-04) |
 | 5 Vertical slice | not started |
 

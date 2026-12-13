@@ -1,6 +1,6 @@
 # Shift 1: the server room
 
-Workplace: Clever Clogs AI (AI startup). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-02); the room's art is in review at Gate 4.
+Workplace: Clever Clogs AI (AI startup). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-02); the room's art approved at Gate 4 on 2026-12-13 (E-02).
 Kind: machine start.
 
 ## Briefing
