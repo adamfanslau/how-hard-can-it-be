@@ -17,6 +17,7 @@ const KEYS: Dictionary = {
 	&"reset": [KEY_R],
 	&"briefing": [KEY_B],
 	&"next_shift": [KEY_N],
+	&"fullscreen": [KEY_Z, KEY_F11],
 }
 ## Gamepad: left stick moves, right stick turns the camera.
 const STICK: Dictionary = {

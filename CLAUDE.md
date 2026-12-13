@@ -70,7 +70,7 @@ Run from the repo root.
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
 | `make ui-shots` | Screenshots of the real screens: title, job sheet, play, end of shift |
 | `make board` | Assembles the review board into `build/board/` for publishing |
-| `make run` | Runs the game from the title screen; `make run SHIFT=2` goes straight into a shift. The shifts are greyboxes for now |
+| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift. The shifts are greyboxes for now |
 | `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement |
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless |
@@ -215,6 +215,11 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   the input actions in code, or from its `autopilot` callable, which is how tests and the demo
   clip steer it. Movement numbers are the constants at the top of `hero.gd`.
 - `make lint` and `make test` pass before every commit.
+- **The game starts in full screen;** Z or F11 switches to a window and back. That is done by
+  `game/ui/window_keys.gd`, an autoload, and not by the project setting, because the engine's
+  `--windowed` flag does not override that setting. It leaves the window alone for a tool script
+  (`-s`), a recording (`--write-movie`) or `-- --windowed` after the scene, so anything that
+  captures must use one of those, as `tools/capture.sh` does.
 - Capturing a screenshot or clip opens a Godot window for a few seconds. That is expected: Godot
   cannot render without one. The window must stay visible: while it is hidden or covered, game
   time crawls and a capture that waits for a moment in the game looks stuck.

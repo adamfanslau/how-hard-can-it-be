@@ -366,6 +366,7 @@
     "note": "The direction you chose, built: every screen below is the game itself, and every sprite is the file the game loads. Play it rather than judge it from pictures.",
     "run": "cd ~/dev/how-hard-can-it-be && make run",
     "try": [
+      "The game now starts in full screen. Z (or F11) switches to a window and back.",
       "On the title screen, pick with A and D (or click a card) and clock in with F.",
       "Each shift opens with its job sheet. F starts the shift; B brings the sheet back; starting again with R skips it.",
       "Press F where there is nothing to use: the hero asks a question.",

@@ -64,6 +64,16 @@ func _ready() -> void:
 	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
 	centre.add_child(both)
 	add_child(centre)
+
+	var screen_keys: HBoxContainer = UiKit.row(8)
+	screen_keys.add_child(_keys.cap(&"fullscreen", 24.0))
+	screen_keys.add_child(UiKit.label("Full screen", 13))
+	var corner: PanelContainer = UiKit.pill(screen_keys)
+	corner.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	corner.size_flags_vertical = Control.SIZE_SHRINK_END
+	var frame: MarginContainer = UiKit.margin(corner, 22, 22, 22, 22)
+	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(frame)
 	choose(Session.build)
 
 

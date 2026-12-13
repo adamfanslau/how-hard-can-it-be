@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Screenshot or short clip of a Godot scene. A window opens briefly and closes by itself.
+# The game itself starts in full screen; captures ask for a 1280x720 window.
 #   tools/capture.sh shot res://levels/test_room.tscn
 #   tools/capture.sh clip res://levels/test_room.tscn
 # Optional environment:
@@ -27,7 +28,7 @@ case "$mode" in
     seconds="${SECONDS_ARG:-1.5}"
     out="$root/build/shots/$name.png"
     mkdir -p "$(dirname "$out")"
-    if ! "$GODOT" --path game ${flags[@]+"${flags[@]}"} --resolution 1280x720 -s res://dev/shot.gd -- \
+    if ! "$GODOT" --path game ${flags[@]+"${flags[@]}"} --windowed --resolution 1280x720 -s res://dev/shot.gd -- \
         "$scene" "$out" "$seconds" ${scene_args[@]+"${scene_args[@]}"} >"$log" 2>&1; then
       cat "$log" >&2; exit 1
     fi
@@ -41,7 +42,7 @@ case "$mode" in
     raw="$root/build/clips/$name.avi"
     out="$root/build/clips/$name.mp4"
     mkdir -p "$(dirname "$out")"
-    if ! "$GODOT" --path game ${flags[@]+"${flags[@]}"} --resolution 1280x720 --write-movie "$raw" --fixed-fps "$fps" \
+    if ! "$GODOT" --path game ${flags[@]+"${flags[@]}"} --windowed --resolution 1280x720 --write-movie "$raw" --fixed-fps "$fps" \
         --quit-after "$frames" "$scene" -- ${scene_args[@]+"${scene_args[@]}"} >"$log" 2>&1; then
       cat "$log" >&2; exit 1
     fi

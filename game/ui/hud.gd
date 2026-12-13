@@ -201,7 +201,10 @@ func _held_chip() -> Control:
 
 func _hints() -> Control:
 	var line: HBoxContainer = UiKit.row(8)
-	for hint: Array in [[&"briefing", "Job sheet"], [&"reset", "Start again"]]:
+	var hints: Array[Array] = [
+		[&"briefing", "Job sheet"], [&"reset", "Start again"], [&"fullscreen", "Full screen"]
+	]
+	for hint: Array in hints:
 		line.add_child(_keys.cap(hint[0], 24.0))
 		line.add_child(UiKit.label(hint[1], 13))
 	return UiKit.pill(line)

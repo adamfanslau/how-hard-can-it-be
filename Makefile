@@ -44,7 +44,7 @@ look-shots: import ## The reference room in the game's look, and every expressio
 	@NAME=look_room SECONDS_ARG=8 tools/capture.sh clip res://levels/look_room.tscn
 	@NAME=look_faces SCENE_ARGS="--close" SECONDS_ARG=10 tools/capture.sh clip res://levels/look_room.tscn
 	@mkdir -p build/shots/faces
-	@$(GODOT) --path game --resolution 480x480 -s res://dev/face_shots.gd -- "$(CURDIR)/build/shots/faces" 2>&1 | grep -E "ERROR|faces\]"
+	@$(GODOT) --path game --windowed --resolution 480x480 -s res://dev/face_shots.gd -- "$(CURDIR)/build/shots/faces" 2>&1 | grep -E "ERROR|faces\]"
 
 move-clips: import ## Every animation clip on both heroes, and a scripted run round the gym
 	@NAME=moves_reel SECONDS_ARG=29 tools/capture.sh clip res://dev/reel.tscn
@@ -77,8 +77,8 @@ board: ## Assemble the review board into build/board/
 
 SHIFTS := server_room airlock dish
 
-run: import ## Run the game from the title screen, or straight into a shift: make run SHIFT=2
-	@$(GODOT) --path game $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn)
+run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window)
+	@$(GODOT) --path game $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW),-- --windowed)
 
 gym: import ## Run the plain test room for trying movement
 	@$(GODOT) --path game res://levels/gym.tscn

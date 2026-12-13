@@ -123,6 +123,7 @@ func test_key_caps_name_the_key_or_the_gamepad_button() -> void:
 	Controls.ensure()
 	assert_eq(Controls.glyph(&"interact"), "F")
 	assert_eq(Controls.glyph(&"jump"), "Space")
+	assert_eq(Controls.glyph(&"fullscreen"), "Z")
 	assert_eq(Controls.glyph(&"interact", true), "X")
 	assert_eq(Controls.glyph(&"move_left", true), "A", "no button for it: the key is shown")
 
