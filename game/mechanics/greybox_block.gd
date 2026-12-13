@@ -4,8 +4,11 @@ extends StaticBody3D
 
 @export var size: Vector3 = Vector3.ONE
 @export var colour: Color = Color("b7aceb")
+## Off when a room's art draws this block: it then only stops the hero.
+@export var shown: bool = true
 
 
 func _ready() -> void:
-	add_child(Greybox.box(size, colour))
+	if shown:
+		add_child(Greybox.box(size, colour))
 	add_child(Greybox.collider(size))

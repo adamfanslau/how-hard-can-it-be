@@ -7,7 +7,10 @@ extends Node3D
 
 const LIT: Color = Color("f7c948")
 const DARK: Color = Color("5b6478")
-const WIDTH: float = 0.09
+const SLEEVE: Color = Color("2e3445")
+## The dark sleeve and, on top of it, the strip that lights up.
+const WIDTH: float = 0.14
+const CORE: float = 0.06
 
 @export var source: NodePath
 @export var target: NodePath
@@ -59,10 +62,16 @@ func _draw_cable() -> void:
 	else:
 		points.append_array(Array(route))
 	points.append(to)
+	var sleeve: StandardMaterial3D = Greybox.material(SLEEVE)
 	for index: int in points.size() - 1:
-		var a: Vector3 = points[index] + Vector3.UP * 0.012
-		var b: Vector3 = points[index + 1] + Vector3.UP * 0.012
-		var span: Vector3 = (b - a).abs() + Vector3(WIDTH, 0.024, WIDTH)
-		var piece: MeshInstance3D = Greybox.box(span, DARK, Vector3.ZERO, _material)
-		add_child(piece)
-		piece.global_position = (a + b) / 2.0
+		var a: Vector3 = points[index]
+		var b: Vector3 = points[index + 1]
+		var run: Vector3 = (b - a).abs()
+		_strip(run + Vector3(WIDTH, 0.02, WIDTH), (a + b) / 2.0 + Vector3.UP * 0.01, sleeve)
+		_strip(run + Vector3(CORE, 0.012, CORE), (a + b) / 2.0 + Vector3.UP * 0.024, _material)
+
+
+func _strip(size: Vector3, at: Vector3, material: StandardMaterial3D) -> void:
+	var piece: MeshInstance3D = Greybox.box(size, DARK, Vector3.ZERO, material)
+	add_child(piece)
+	piece.global_position = at

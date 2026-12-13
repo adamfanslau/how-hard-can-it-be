@@ -6,6 +6,8 @@ extends Powered
 
 const SHUT_COLOUR: Color = Color("e4572e")
 const OPEN_COLOUR: Color = Color("3fb96b")
+## The size the door model is drawn at.
+const MODEL_SIZE: Vector3 = Vector3(1.2, 2.0, 0.16)
 
 @export var size: Vector3 = Vector3(1.2, 2.0, 0.16)
 
@@ -18,12 +20,18 @@ var _doorway: Area3D
 func _ready() -> void:
 	_panel = StaticBody3D.new()
 	_panel.position = Vector3(0.0, size.y / 2.0, 0.0)
-	_panel.add_child(Greybox.box(size, Color("1f9a8e")))
 	_collider = Greybox.collider(size)
 	_panel.add_child(_collider)
 	add_child(_panel)
-	_lamp = Greybox.material(SHUT_COLOUR)
-	add_child(Greybox.box(Vector3(0.3, 0.16, 0.3), SHUT_COLOUR, Vector3(0, size.y + 0.2, 0), _lamp))
+	var model: Node3D = Kit.model("door")
+	model.scale = size / MODEL_SIZE
+	add_child(model)
+	_lamp = Kit.lamp(model, "lamp", SHUT_COLOUR)
+	# The leaf rides on the body that blocks the doorway; the frame stays put.
+	var leaf: MeshInstance3D = Kit.take(model, "panel")
+	leaf.scale = model.scale
+	leaf.position = Vector3(0.0, -size.y / 2.0, 0.0)
+	_panel.add_child(leaf)
 	_doorway = Area3D.new()
 	_doorway.add_child(
 		Greybox.collider(

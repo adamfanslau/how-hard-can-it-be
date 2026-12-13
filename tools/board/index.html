@@ -238,7 +238,8 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#ui">Waiting for you: the screens and icons</a>
+      <a href="#env">Waiting for you: the server room and the parts</a>
+      <a href="#ui">The screens and icons</a>
       <a href="#room">The three shifts</a>
       <a href="#characters">The heroes</a>
       <a href="#look">The look</a>
@@ -248,18 +249,51 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
 </header>
 
 <main>
-  <section id="ui">
+  <section id="env">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate 3, step 2 of 2</p>
-        <h2>Play it: the screens and the icon set</h2>
-        <p id="ui-note"></p>
+        <p class="kicker">Gate 4, step 1 of 2</p>
+        <h2>The first real room, and the parts kit</h2>
+        <p id="env-note"></p>
       </div>
 
       <div class="option-note">
-        <p>Run this in a terminal. It now starts at the title screen:</p>
-        <pre class="command"><code id="ui-run"></code></pre>
-        <ul id="ui-try" class="plain"></ul>
+        <p>Run this in a terminal. It goes straight into shift 1:</p>
+        <pre class="command"><code id="env-run"></code></pre>
+        <ul id="env-try" class="plain"></ul>
+      </div>
+
+      <div class="stack" id="env-items" style="gap:26px; margin-top:26px"></div>
+
+      <div class="section-head" style="margin-top:34px">
+        <h3>How messy should a workplace be?</h3>
+        <p id="env-dressing-note"></p>
+      </div>
+      <div class="frames" id="env-options"></div>
+      <div class="stack" id="env-views" style="gap:14px; margin-top:18px"></div>
+
+      <div class="notes-card">
+        <div>
+          <p class="label">What is not there yet, and what I have not checked</p>
+          <ul id="env-caveats"></ul>
+        </div>
+      </div>
+
+      <div class="reply" style="margin-top:22px">
+        <h3>How to answer</h3>
+        <ul id="env-questions"></ul>
+        <p>Reply in the chat, for example: <code id="env-reply"></code>, or with what to change.</p>
+        <p id="env-next"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ui">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker calm">Gate 3, closed</p>
+        <h2>The screens and the icon set</h2>
+        <p id="ui-note"></p>
       </div>
 
       <div class="stack" id="ui-items" style="gap:26px; margin-top:26px"></div>
@@ -277,12 +311,6 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
         </div>
       </div>
 
-      <div class="reply" style="margin-top:22px">
-        <h3>How to answer</h3>
-        <ul id="ui-questions"></ul>
-        <p>Reply in the chat, for example: <code>UI-01 ok, UI-02 ok, UI-03 ok, AI-1</code>, or with what to change.</p>
-        <p>Next after this: Gate 4, the environment. A kit of walls, floors, furniture and machine parts, and the server room rebuilt with it.</p>
-      </div>
     </div>
   </section>
 
@@ -498,8 +526,6 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   // ---- UI: the screens and sprites in review
   var ui = manifest.ui;
   document.getElementById("ui-note").textContent = ui.note;
-  document.getElementById("ui-run").textContent = ui.run;
-  list("ui-try", ui.try);
   function picture(src, alt, width, height) {
     var link = document.createElement("a");
     link.href = src; link.target = "_blank"; link.rel = "noopener";
@@ -559,7 +585,82 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     uiIcons.appendChild(card);
   });
   list("ui-caveats", ui.caveats);
-  list("ui-questions", ui.questions);
+
+  // ---- environment: the room and parts in review
+  var env = manifest.env;
+  document.getElementById("env-note").textContent = env.note;
+  document.getElementById("env-run").textContent = env.run;
+  list("env-try", env.try);
+  function film(clip, poster) {
+    var video = document.createElement("video");
+    video.className = "media-main"; video.controls = true; video.muted = true;
+    video.playsInline = true; video.preload = "none";
+    video.poster = "shots/" + poster; video.src = "clips/" + clip + ".mp4";
+    return video;
+  }
+  var envItems = document.getElementById("env-items");
+  env.items.forEach(function (item) {
+    var card = el("article", "card");
+    card.appendChild(cardTop(item));
+    card.appendChild(el("h3", null, item.title));
+    card.appendChild(el("p", "logline", item.note));
+    if (item.image) {
+      var wide = el("div", "ui-wide");
+      wide.appendChild(picture(item.image, item.alt, item.width, item.height));
+      card.appendChild(wide);
+    }
+    if (item.clip) {
+      var tour = el("figure");
+      tour.appendChild(film(item.clip, item.clip_poster));
+      tour.appendChild(el("figcaption", null, item.clip_note));
+      card.appendChild(tour);
+    }
+    if (item.shots) {
+      var grid = el("div", "ui-pair");
+      item.shots.forEach(function (shot) {
+        var figure = el("figure");
+        figure.appendChild(picture("shots/" + shot.file, shot.alt, 1280, 720));
+        figure.appendChild(el("figcaption", null, shot.caption));
+        grid.appendChild(figure);
+      });
+      card.appendChild(grid);
+    }
+    if (item.spoiler) {
+      var spoiler = el("details", "spoiler");
+      spoiler.appendChild(el("summary", null, "Watch it played: " + item.spoiler_note));
+      var played = el("figure");
+      played.appendChild(film(item.spoiler, item.spoiler_poster));
+      spoiler.appendChild(played);
+      card.appendChild(spoiler);
+    }
+    envItems.appendChild(card);
+  });
+  var dressing = env.dressing;
+  document.getElementById("env-dressing-note").textContent = dressing.note;
+  var envOptions = document.getElementById("env-options");
+  dressing.options.forEach(function (option) {
+    var card = el("article", "card" + (option.recommended ? " is-pick" : ""));
+    card.appendChild(cardTop(option));
+    card.appendChild(el("h3", null, option.title));
+    card.appendChild(el("p", null, option.note));
+    envOptions.appendChild(card);
+  });
+  var envViews = document.getElementById("env-views");
+  dressing.views.forEach(function (view) {
+    var grid = el("div", "ui-pair");
+    dressing.options.forEach(function (option) {
+      var figure = el("figure");
+      var alt = option.title + ": " + view.what + ".";
+      figure.appendChild(picture("shots/env_" + option.key + "_" + view.at + ".png", alt, 1280, 720));
+      figure.appendChild(el("figcaption", null, option.id + " " + option.title.toLowerCase() + ": " + view.what));
+      grid.appendChild(figure);
+    });
+    envViews.appendChild(grid);
+  });
+  list("env-caveats", env.caveats);
+  list("env-questions", env.questions);
+  document.getElementById("env-reply").textContent = env.reply;
+  document.getElementById("env-next").textContent = "Next after this: " + env.next;
 
   // ---- the three shifts (decided)
   var rooms = manifest.rooms;

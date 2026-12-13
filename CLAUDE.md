@@ -70,7 +70,8 @@ Run from the repo root.
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
 | `make ui-shots` | Screenshots of the real screens: title, job sheet, play, end of shift |
 | `make board` | Assembles the review board into `build/board/` for publishing |
-| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift. The shifts are greyboxes for now |
+| `make env-shots` | The parts kit sheet (`dev/kit_sheet.tscn`), stills of the server room with and without clutter, a camera flight round it (`dev/tour.tscn`) and the solution clip |
+| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter. Shift 1 has its art; shifts 2 and 3 are greyboxes for now |
 | `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement |
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless |
@@ -118,9 +119,17 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **Characters are built by `art/blender/lib/person.py`** from a `PersonSpec` (hair, glasses, top,
   accessories, colours). The two heroes are the `HEROES` entries there; `characters/hero_man.py`
   and `hero_woman.py` only export them. The approved head ratio is the `HEAD_RATIO` constant.
-- **Rooms are one `.glb` each**, built in `art/blender/env/` from the furniture and machine builders
-  in `art/blender/lib/props.py`. Objects named `shell_…` are floor and walls; objects named
-  `prop_…` are everything else. Godot code relies on that prefix (outlines skip the shell).
+- **Rooms are one `.glb` each**, built in `art/blender/env/` from the furniture builders in
+  `art/blender/lib/props.py`. The game reads meaning from object names: `shell_…` is floor and
+  walls (no outline) and `prop_…` everything else; a second word of `north`, `east`, `south` or
+  `west` makes the object hide with that wall; `clutter` anywhere in the name leaves it out of the
+  tidy room; `col_…-colonly` becomes an invisible collider. A level shows its room by setting
+  `GreyboxRoom.art`, and must agree with it on size, doorway and anything the hero stands on.
+- **Puzzle parts are models too**, drawn by `art/blender/lib/parts.py` (one stub per part in
+  `art/blender/props/`). The pieces a part moves or recolours have fixed names, listed at the top
+  of `parts.py`; the part's script finds them through `Kit` (`game/mechanics/kit.gd`). A part's
+  collider is made in its script, not taken from the model, so changing a model never changes
+  how a puzzle plays.
 - **The look is applied in Godot, in one place:** `game/look/toon_look.gd`. A level calls
   `ToonLook.environment()`, `ToonLook.light(sun)` and `ToonLook.apply(model, width)`; it does not
   set up its own materials. Change the look there and in the art bible together.
@@ -178,7 +187,9 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   `state_changed(on)`. `Powered` parts (door, machine) run while their inputs are on; a `Wire`
   node joins a source to a `Powered` target and draws the floor cable that lights up. Things the
   hero can use extend `Interactable`; things that hold a pressure plate down are in the group
-  `heavy`. Rooms are a `GreyboxRoom`, whose walls hide when the camera is behind them.
+  `heavy`. Rooms are a `GreyboxRoom`, whose walls hide when the camera is behind them. A
+  `GreyboxBlock` with `shown` off is a collider only, for where the room's model draws the thing;
+  a `Machine` with no `model` set is still a plain block.
   A wire with `inverted` set carries its signal while its source is off (an interlock). A
   `Powered` part that takes time to switch (a `Door` waits for a clear doorway) reports its real
   state with `is_on()` and what its inputs ask for with `is_powered()`.
@@ -206,7 +217,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
 - **Every shift has a `SOLUTION`**: a constant list of `Autopilot` steps (`goto`, `use`, `wait` …)
   that solves it, and a test that plays it and checks its dead ends (the tests extend
   `game/tests/shift_test.gd`). Running the scene with `-- --demo` plays it on screen;
-  `-- --no-card` skips the job sheet and `-- --no-hud` hides the whole HUD, for screenshots.
+  `-- --no-card` skips the job sheet and `-- --no-hud` hides the whole HUD, for screenshots;
+  `-- --tidy` leaves out the room's clutter.
 - **To run physics faster than real time,** in a test or tool, call `Autopilot.fast_forward(times)`.
   Never set `Engine.time_scale` alone: that lengthens the physics step, and a level can then pass
   in the test and fail on screen.

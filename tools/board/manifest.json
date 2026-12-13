@@ -1,466 +1,558 @@
 {
-  "updated": "2026-12-13",
-  "gates": [
-    {
-      "id": "0",
-      "name": "Frame",
-      "status": "approved"
-    },
-    {
-      "id": "1",
-      "name": "Style",
-      "status": "approved"
-    },
-    {
-      "id": "2",
-      "name": "Characters",
-      "status": "approved"
-    },
-    {
-      "id": "3",
-      "name": "Sprites and UI",
-      "status": "review",
-      "note": "Step 2 of 2: icons and screens"
-    },
-    {
-      "id": "4",
-      "name": "Environment",
-      "status": "todo"
-    },
-    {
-      "id": "M",
-      "name": "Mechanics",
-      "status": "approved"
-    },
-    {
-      "id": "5",
-      "name": "Vertical slice",
-      "status": "todo"
-    }
-  ],
-  "frame": {
-    "id": "F-01",
-    "title": "The Temp, tech edition",
-    "status": "approved",
-    "decided": "2026-12-11",
-    "feedback": "Approved with a change: make the workplaces tech-related (AI startup, NASA, big pharma lab).",
-    "logline": "A staffing agency sends you to a different high-tech workplace every day. You have no idea how any of it works, nobody is there to ask, and the handover note is never enough.",
-    "structure": "Each mission is one shift at one workplace.",
-    "locations": [
-      "AI startup office",
-      "Space agency mission control",
-      "Pharma lab clean room",
-      "Data centre",
-      "Robot warehouse",
-      "Quantum computing lab"
-    ],
-    "puzzles": [
-      "AI startup: the office assistant has locked the server room \"for efficiency\". Get the GPU rack running again: three power cables for four sockets, a cooling loop plumbed backwards, and breakers that only hold in the right order.",
-      "Space agency: launch is in ten minutes and mission control is empty. Open the fuel valves in sequence, swing the gantry arm clear and find the key for the launch button. It is in the vending machine.",
-      "Pharma lab: the clean-room airlock will not open until the pressure on both sides matches. Balance three fans and one leaky vent, then get the pill-coating drum turning with the belt on the right pulleys."
-    ],
-    "briefing": "Shift 3: Clever Clogs AI. Your job today is to \"keep an eye on the servers\". The servers are off. So is the air conditioning. The whole team is at an offsite and Gary has left a sticky note: \"It's easy, just turn it back on.\"",
-    "note": "All company names are invented. NASA's name and logo need NASA's permission before they can appear in a product, so the space agency is a made-up one in the same spirit unless you want to ask them."
+ "updated": "2026-12-13",
+ "gates": [
+  {
+   "id": "0",
+   "name": "Frame",
+   "status": "approved"
   },
-  "not_chosen": [
-    {
-      "id": "F-02",
-      "title": "The House-sitter"
-    },
-    {
-      "id": "F-03",
-      "title": "The Wrong Door"
-    }
-  ],
-  "proportion": {
-    "id": "P-A",
-    "title": "Very large head",
-    "status": "approved",
-    "decided": "2026-12-11",
-    "head_ratio": 0.42,
-    "note": "The head is 42% of total height, about 2.4 heads tall. The short arms are the thing to watch when the push, carry and lever animations are made."
+  {
+   "id": "1",
+   "name": "Style",
+   "status": "approved"
   },
-  "palette": [
-    {
-      "name": "Teal",
-      "hex": "#1F9A8E"
-    },
-    {
-      "name": "Mint wall",
-      "hex": "#7FD1C4"
-    },
-    {
-      "name": "Coral",
-      "hex": "#F2705C"
-    },
-    {
-      "name": "Lilac",
-      "hex": "#B7ACEB"
-    },
-    {
-      "name": "Yellow",
-      "hex": "#F7C948"
-    },
-    {
-      "name": "Sky",
-      "hex": "#A9D4F5"
-    },
-    {
-      "name": "Pipe blue",
-      "hex": "#3F8FD6"
-    },
-    {
-      "name": "Pipe red",
-      "hex": "#E4572E"
-    },
-    {
-      "name": "Wood",
-      "hex": "#E2B987"
-    },
-    {
-      "name": "Floor",
-      "hex": "#BCC6D6"
-    },
-    {
-      "name": "Rack",
-      "hex": "#2E3445"
-    },
-    {
-      "name": "Wall",
-      "hex": "#F4F1EA"
-    }
-  ],
-  "heroes": [
-    {
-      "id": "CH-M2",
-      "build": "man",
-      "title": "The man",
-      "status": "approved",
-      "note": "Square frames, side parting with a cowlick, shirt with three pens, belt, chinos, red socks, temp badge."
-    },
-    {
-      "id": "CH-W2",
-      "build": "woman",
-      "title": "The woman",
-      "status": "approved",
-      "note": "Square tortoiseshell frames, high ponytail, shirt with three pens, belt, charcoal trousers, yellow socks, temp badge."
-    }
-  ],
-  "hero_changes": "The two heroes, chosen at Gate 2 step 1, from the front, three-quarter and back.",
-  "look": {
-    "id": "S-B",
-    "title": "Toon with outlines",
-    "status": "approved",
-    "decided": "2026-12-11",
-    "note": "Two tones per colour and a dark line round every object. The most cartoonish of the three, and the easiest to read: every lever and button stands out.",
-    "rules": [
-      "Every colour has a lit tone and a shade tone, with a clean edge between them. No gloss or metal shine.",
-      "The line is dark navy, not black: 12 mm on furniture and machines, 9 mm on the heroes.",
-      "No line on floors and walls, or on eyes, brows and mouths.",
-      "LEDs, screens and windows stay bright in shade.",
-      "It runs on the engine's light renderer, so it suits modest laptops."
-    ],
-    "weakness": "Still to fix: thin parts such as cables and pens get a line as thick as the part. I will tune that when the machine kit is made (Gate 4).",
-    "scale": "Hero 1.2 m, desk 0.74 m, door and server racks 2.0 m, ceiling 3.0 m. The hero is deliberately small next to the machines.",
-    "not_chosen": [
-      {
-        "id": "S-A",
-        "title": "Flat and bright"
-      },
-      {
-        "id": "S-C",
-        "title": "Soft and solid"
-      }
-    ]
+  {
+   "id": "2",
+   "name": "Characters",
+   "status": "approved"
   },
-  "faces": {
-    "id": "CH-F1",
-    "title": "Faces and expressions",
-    "status": "approved",
-    "note": "Dot eyes with a glint, brows above the glasses, a simple mouth. Seven expressions that blend into each other, and blinking.",
-    "expressions": [
-      {
-        "key": "Neutral",
-        "use": "The default: a small, hopeful smile."
-      },
-      {
-        "key": "Happy",
-        "use": "Puzzle solved, machine running."
-      },
-      {
-        "key": "Surprised",
-        "use": "Something moved that should not have."
-      },
-      {
-        "key": "Puzzled",
-        "use": "Reading a note or studying a machine. Goes with the shrug."
-      },
-      {
-        "key": "Worried",
-        "use": "A gauge is in the red, or time is running out."
-      },
-      {
-        "key": "Determined",
-        "use": "Starting a job: \"how hard can it be?\""
-      },
-      {
-        "key": "Oops",
-        "use": "The slapstick fail: steam, sparks, the wrong lever."
-      },
-      {
-        "key": "Blink",
-        "use": "Happens by itself every few seconds."
-      }
-    ],
-    "decided": "2026-12-11"
+  {
+   "id": "3",
+   "name": "Sprites and UI",
+   "status": "approved"
   },
-  "moves": {
-    "id": "CH-A1",
-    "title": "Animation",
-    "status": "approved",
-    "note": "Fourteen clips, the same for both heroes, keyed by a script pose by pose. Approved as they are.",
-    "clips": [
-      {
-        "key": "Idle",
-        "loops": true,
-        "use": "Standing: a slow breath."
-      },
-      {
-        "key": "Walk",
-        "loops": true,
-        "use": "Careful movement, with Shift held."
-      },
-      {
-        "key": "Run",
-        "loops": true,
-        "use": "Normal movement."
-      },
-      {
-        "key": "Jump",
-        "loops": false,
-        "use": "Springing up."
-      },
-      {
-        "key": "Fall",
-        "loops": true,
-        "use": "In the air on the way down."
-      },
-      {
-        "key": "Land",
-        "loops": false,
-        "use": "A crouch after a real drop."
-      },
-      {
-        "key": "Push",
-        "loops": true,
-        "use": "Shoving crates and trolleys."
-      },
-      {
-        "key": "Carry",
-        "loops": true,
-        "use": "Holding a box, a fuse, a battery."
-      },
-      {
-        "key": "PullLever",
-        "loops": false,
-        "use": "Reach up, haul down."
-      },
-      {
-        "key": "PressButton",
-        "loops": false,
-        "use": "Point and poke."
-      },
-      {
-        "key": "Shrug",
-        "loops": false,
-        "use": "\"How hard can it be?\""
-      },
-      {
-        "key": "Wave",
-        "loops": false,
-        "use": "Greeting."
-      },
-      {
-        "key": "Celebrate",
-        "loops": false,
-        "use": "Mission complete: two hops."
-      },
-      {
-        "key": "Fail",
-        "loops": false,
-        "use": "A startled hop, a slump, a shake of the head."
-      }
-    ],
-    "caveats": [
-      "Hand-keyed, not motion from a library, so they are simple and a little stiff.",
-      "The legs are very short, so crouches (Jump, Land) read weakly.",
-      "There is no turning-on-the-spot or stop-and-start animation; the hero blends between clips."
-    ],
-    "viewer_note": "Drag to turn, scroll or pinch to zoom. Clips that play once in the game repeat here. Simplified shading, no outlines.",
-    "decided": "2026-12-13"
+  {
+   "id": "4",
+   "name": "Environment",
+   "status": "review",
+   "note": "Step 1 of 2 in review"
   },
-  "movement": {
-    "id": "M-01",
-    "title": "Movement and camera",
-    "status": "approved",
-    "note": "Run 2.6 m/s, walk 1.0 m/s, a full jump of about 0.75 m, and a follow camera you swing with Q and E. Approved as it is. The plain test room is still there: make gym.",
-    "numbers": "Run 2.6 m/s, walk 1.0 m/s. A full jump is about 0.75 m high: enough for the 0.6 m block, not the 0.9 m one. A jump still works a tenth of a second after stepping off an edge, and if pressed just before landing.",
-    "decided": "2026-12-13"
+  {
+   "id": "M",
+   "name": "Mechanics",
+   "status": "approved"
   },
-  "rooms": {
-    "note": "Three playable rooms in plain blocks: a machine to start, a room to escape, and one that is both. You approved all three, which closes the mechanics gate. They stay as they are until the art gates give them real rooms and machines.",
-    "run": "cd ~/dev/how-hard-can-it-be && make run",
-    "run_note": "N goes on to the next shift once one is complete. Keys 1, 2 and 3 jump straight to a shift.",
-    "items": [
-      {
-        "id": "M-02",
-        "name": "server_room",
-        "title": "Shift 1: the server room",
-        "status": "approved",
-        "decided": "2026-12-13",
-        "kind": "Machine start",
-        "workplace": "Clever Clogs AI, an AI startup",
-        "briefing": "Your job today is to \"keep an eye on the servers\". The servers are off. Gary has left a note: \"It's easy, just turn it back on.\"",
-        "goal": "Get the server rack running, then leave through the door.",
-        "alt": "The server room at the start of the shift: the hero, a crate, a tall dark server rack, a lilac storage platform, a red floor pedal and a teal door, with grey cables on the floor joining them.",
-        "design": "docs/puzzles/server-room.md"
-      },
-      {
-        "id": "M-03",
-        "name": "airlock",
-        "title": "Shift 2: the airlock",
-        "status": "approved",
-        "kind": "Escape",
-        "workplace": "Placebo Works, a pharma lab",
-        "briefing": "You only came in to empty the bins. Now you are on the wrong side of the airlock, and it has one rule: its two doors are never open at the same time. Brenda's note says: \"It's easy, just walk through.\"",
-        "goal": "Get out through the outer door.",
-        "alt": "The airlock room at the start of the shift: the hero and a crate in the lab half, a handle on the far wall, and a low glass wall with a bench dividing the lab from the airlock.",
-        "seconds": 21,
-        "design": "docs/puzzles/airlock.md",
-        "decided": "2026-12-13"
-      },
-      {
-        "id": "M-04",
-        "name": "dish",
-        "title": "Shift 3: the dish",
-        "status": "approved",
-        "kind": "Machine and escape together",
-        "workplace": "Upwards Space Agency",
-        "briefing": "Your job today is to \"point the dish at the sky\". The dish is upstairs. The goods lift runs off a fuse. There is one fuse. Pat's note says: \"It's easy. The fuse does both.\"",
-        "goal": "Get the dish running, then leave through the door.",
-        "alt": "The dish room at the start of the shift: the hero and a crate on the ground floor, a fuse box and a handle on the far wall, a goods lift set into the floor, and a raised deck with a red pedal on it.",
-        "seconds": 36,
-        "design": "docs/puzzles/dish.md",
-        "decided": "2026-12-13"
-      }
-    ]
-  },
-  "ui": {
-    "direction": {
-      "id": "UI-B",
-      "status": "approved",
-      "decided": "2026-12-13",
-      "title": "The screen: sticker, with sticky notes",
-      "note": "White panels with the navy line and a hard shadow, yellow for what you can press. Notes from staff are yellow sticky notes in handwriting, taken from UI-A. Lettering in Fredoka, Figtree and Caveat, which you allowed as open-licence fonts."
-    },
-    "note": "The direction you chose, built: every screen below is the game itself, and every sprite is the file the game loads. Play it rather than judge it from pictures.",
-    "run": "cd ~/dev/how-hard-can-it-be && make run",
-    "try": [
-      "The game now starts in full screen. Z (or F11) switches to a window and back.",
-      "On the title screen, pick with A and D (or click a card) and clock in with F.",
-      "Each shift opens with its job sheet. F starts the shift; B brings the sheet back; starting again with R skips it.",
-      "Press F where there is nothing to use: the hero asks a question.",
-      "Pick up the fuse and watch the top right corner and the prompt.",
-      "Finish a shift for the sign, the confetti and the \"ha!\".",
-      "With a gamepad the key caps should turn into its buttons. I have no gamepad here, so that is untested."
-    ],
-    "items": [
-      {
-        "id": "UI-01",
-        "status": "proposed",
-        "title": "The screens, in the game",
-        "note": "Title and pick-your-temp, the job sheet, the screen during a shift, and the end of a shift.",
-        "shots": [
-          {
-            "file": "ui_title.png",
-            "caption": "Title: both temps are live models; the one you pick waves.",
-            "alt": "Title screen: the logo How hard can it be? on the left with a sticky note from the Agency, and two cards on the right, Him picked in yellow and waving, Her in white."
-          },
-          {
-            "file": "ui_card.png",
-            "caption": "The job sheet that opens a shift, with Gary's note.",
-            "alt": "A white card over the dimmed server room: shift 1, Clever Clogs AI, The server room, the briefing, a yellow sticky note signed Gary and a green Start shift button."
-          },
-          {
-            "file": "ui_play.png",
-            "caption": "During a shift: checklist, the note, what you carry, the prompt.",
-            "alt": "The server room in play: the checklist top left with a sticky note under it, a chip top right that says Carrying: fuse, and a prompt at the bottom, F Put the fuse in."
-          },
-          {
-            "file": "ui_done.png",
-            "caption": "End of a shift.",
-            "alt": "A tilted yellow sign that says Shift complete! How hard was that?, confetti, the hero cheering with a ha! bubble, and keys for Next shift and Do it again."
-          }
-        ],
-        "clip": "server_room_demo",
-        "clip_note": "The whole of shift 1 played by script, 45 seconds. It gives the solution away."
-      },
-      {
-        "id": "UI-02",
-        "status": "proposed",
-        "title": "The sprites",
-        "note": "39 icons, 6 reaction bubbles, key caps and gamepad buttons, 4 particles. All drawn by one script, so a change of line weight or colour is one edit.",
-        "image": "concepts/sheet.png",
-        "alt": "A sheet of 39 icons in navy line with yellow, sky and coral fills (fuse, fuse box, lever, button, pedal, crate, door and so on), the logo, six reaction bubbles, key caps, four particles and three app icon candidates."
-      },
-      {
-        "id": "UI-03",
-        "status": "proposed",
-        "title": "The logo",
-        "note": "Three crooked lines in Fredoka with the navy line and shadow. The question mark is the only coral thing on the title screen.",
-        "image": "concepts/logo.png",
-        "alt": "The logo: How hard in white, can it in yellow, be in mint and a coral question mark, each with a thick navy outline."
-      }
-    ],
-    "app_icons": {
-      "note": "You did not say which, so here are three on the same tile. The glasses are in place for now.",
-      "options": [
-        {
-          "id": "AI-1",
-          "key": "glasses",
-          "status": "proposed",
-          "recommended": true,
-          "title": "The glasses",
-          "note": "The square glasses both heroes wear, with one raised eyebrow. The only one with a character in it, and it still reads at 16 pixels."
-        },
-        {
-          "id": "AI-2",
-          "key": "question",
-          "status": "proposed",
-          "title": "The question mark",
-          "note": "The logo's question mark. Ties to the title, but a question mark on a yellow tile looks like a help button."
-        },
-        {
-          "id": "AI-3",
-          "key": "lever",
-          "status": "proposed",
-          "title": "The lever",
-          "note": "The thing you pull. Says machine, but says nothing about who is pulling it."
-        }
-      ]
-    },
-    "caveats": [
-      "Most sprites are drawn ahead of need. In the game today: the fuse icon, the question and ha! bubbles, and the confetti. The rest wait for menus, hints and later rooms.",
-      "There is no pause or settings menu and no sound yet. Those come with the vertical slice.",
-      "The title screen is the logo on a plain sky. A proper backdrop needs the environment gate.",
-      "\"Him\" and \"Her\" on the cards are placeholders, as are the staff names.",
-      "The app icon is set for the project, but the exports were not rebuilt, and a Windows .exe needs one more tool to carry an icon.",
-      "The three fonts are under the SIL Open Font Licence 1.1, which I confirmed from the licence files that came with them. Each licence is kept beside its font and listed in the credits."
-    ],
-    "questions": [
-      "Are the screens right (UI-01)? Say what feels off when you play: size, position, wording, too much on screen.",
-      "Is the icon set right (UI-02), and the logo (UI-03)? Name any drawing that does not read.",
-      "Which app icon: AI-1, AI-2 or AI-3?"
-    ]
+  {
+   "id": "5",
+   "name": "Vertical slice",
+   "status": "todo"
   }
+ ],
+ "frame": {
+  "id": "F-01",
+  "title": "The Temp, tech edition",
+  "status": "approved",
+  "decided": "2026-12-11",
+  "feedback": "Approved with a change: make the workplaces tech-related (AI startup, NASA, big pharma lab).",
+  "logline": "A staffing agency sends you to a different high-tech workplace every day. You have no idea how any of it works, nobody is there to ask, and the handover note is never enough.",
+  "structure": "Each mission is one shift at one workplace.",
+  "locations": [
+   "AI startup office",
+   "Space agency mission control",
+   "Pharma lab clean room",
+   "Data centre",
+   "Robot warehouse",
+   "Quantum computing lab"
+  ],
+  "puzzles": [
+   "AI startup: the office assistant has locked the server room \"for efficiency\". Get the GPU rack running again: three power cables for four sockets, a cooling loop plumbed backwards, and breakers that only hold in the right order.",
+   "Space agency: launch is in ten minutes and mission control is empty. Open the fuel valves in sequence, swing the gantry arm clear and find the key for the launch button. It is in the vending machine.",
+   "Pharma lab: the clean-room airlock will not open until the pressure on both sides matches. Balance three fans and one leaky vent, then get the pill-coating drum turning with the belt on the right pulleys."
+  ],
+  "briefing": "Shift 3: Clever Clogs AI. Your job today is to \"keep an eye on the servers\". The servers are off. So is the air conditioning. The whole team is at an offsite and Gary has left a sticky note: \"It's easy, just turn it back on.\"",
+  "note": "All company names are invented. NASA's name and logo need NASA's permission before they can appear in a product, so the space agency is a made-up one in the same spirit unless you want to ask them."
+ },
+ "not_chosen": [
+  {
+   "id": "F-02",
+   "title": "The House-sitter"
+  },
+  {
+   "id": "F-03",
+   "title": "The Wrong Door"
+  }
+ ],
+ "proportion": {
+  "id": "P-A",
+  "title": "Very large head",
+  "status": "approved",
+  "decided": "2026-12-11",
+  "head_ratio": 0.42,
+  "note": "The head is 42% of total height, about 2.4 heads tall. The short arms are the thing to watch when the push, carry and lever animations are made."
+ },
+ "palette": [
+  {
+   "name": "Teal",
+   "hex": "#1F9A8E"
+  },
+  {
+   "name": "Mint wall",
+   "hex": "#7FD1C4"
+  },
+  {
+   "name": "Coral",
+   "hex": "#F2705C"
+  },
+  {
+   "name": "Lilac",
+   "hex": "#B7ACEB"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#F7C948"
+  },
+  {
+   "name": "Sky",
+   "hex": "#A9D4F5"
+  },
+  {
+   "name": "Pipe blue",
+   "hex": "#3F8FD6"
+  },
+  {
+   "name": "Pipe red",
+   "hex": "#E4572E"
+  },
+  {
+   "name": "Wood",
+   "hex": "#E2B987"
+  },
+  {
+   "name": "Floor",
+   "hex": "#BCC6D6"
+  },
+  {
+   "name": "Rack",
+   "hex": "#2E3445"
+  },
+  {
+   "name": "Wall",
+   "hex": "#F4F1EA"
+  }
+ ],
+ "heroes": [
+  {
+   "id": "CH-M2",
+   "build": "man",
+   "title": "The man",
+   "status": "approved",
+   "note": "Square frames, side parting with a cowlick, shirt with three pens, belt, chinos, red socks, temp badge."
+  },
+  {
+   "id": "CH-W2",
+   "build": "woman",
+   "title": "The woman",
+   "status": "approved",
+   "note": "Square tortoiseshell frames, high ponytail, shirt with three pens, belt, charcoal trousers, yellow socks, temp badge."
+  }
+ ],
+ "hero_changes": "The two heroes, chosen at Gate 2 step 1, from the front, three-quarter and back.",
+ "look": {
+  "id": "S-B",
+  "title": "Toon with outlines",
+  "status": "approved",
+  "decided": "2026-12-11",
+  "note": "Two tones per colour and a dark line round every object. The most cartoonish of the three, and the easiest to read: every lever and button stands out.",
+  "rules": [
+   "Every colour has a lit tone and a shade tone, with a clean edge between them. No gloss or metal shine.",
+   "The line is dark navy, not black: 12 mm on furniture and machines, 9 mm on the heroes.",
+   "No line on floors and walls, or on eyes, brows and mouths.",
+   "LEDs, screens and windows stay bright in shade.",
+   "It runs on the engine's light renderer, so it suits modest laptops."
+  ],
+  "weakness": "Still to fix: thin parts such as cables and pens get a line as thick as the part. I will tune that when the machine kit is made (Gate 4).",
+  "scale": "Hero 1.2 m, desk 0.74 m, door and server racks 2.0 m, ceiling 3.0 m. The hero is deliberately small next to the machines.",
+  "not_chosen": [
+   {
+    "id": "S-A",
+    "title": "Flat and bright"
+   },
+   {
+    "id": "S-C",
+    "title": "Soft and solid"
+   }
+  ]
+ },
+ "faces": {
+  "id": "CH-F1",
+  "title": "Faces and expressions",
+  "status": "approved",
+  "note": "Dot eyes with a glint, brows above the glasses, a simple mouth. Seven expressions that blend into each other, and blinking.",
+  "expressions": [
+   {
+    "key": "Neutral",
+    "use": "The default: a small, hopeful smile."
+   },
+   {
+    "key": "Happy",
+    "use": "Puzzle solved, machine running."
+   },
+   {
+    "key": "Surprised",
+    "use": "Something moved that should not have."
+   },
+   {
+    "key": "Puzzled",
+    "use": "Reading a note or studying a machine. Goes with the shrug."
+   },
+   {
+    "key": "Worried",
+    "use": "A gauge is in the red, or time is running out."
+   },
+   {
+    "key": "Determined",
+    "use": "Starting a job: \"how hard can it be?\""
+   },
+   {
+    "key": "Oops",
+    "use": "The slapstick fail: steam, sparks, the wrong lever."
+   },
+   {
+    "key": "Blink",
+    "use": "Happens by itself every few seconds."
+   }
+  ],
+  "decided": "2026-12-11"
+ },
+ "moves": {
+  "id": "CH-A1",
+  "title": "Animation",
+  "status": "approved",
+  "note": "Fourteen clips, the same for both heroes, keyed by a script pose by pose. Approved as they are.",
+  "clips": [
+   {
+    "key": "Idle",
+    "loops": true,
+    "use": "Standing: a slow breath."
+   },
+   {
+    "key": "Walk",
+    "loops": true,
+    "use": "Careful movement, with Shift held."
+   },
+   {
+    "key": "Run",
+    "loops": true,
+    "use": "Normal movement."
+   },
+   {
+    "key": "Jump",
+    "loops": false,
+    "use": "Springing up."
+   },
+   {
+    "key": "Fall",
+    "loops": true,
+    "use": "In the air on the way down."
+   },
+   {
+    "key": "Land",
+    "loops": false,
+    "use": "A crouch after a real drop."
+   },
+   {
+    "key": "Push",
+    "loops": true,
+    "use": "Shoving crates and trolleys."
+   },
+   {
+    "key": "Carry",
+    "loops": true,
+    "use": "Holding a box, a fuse, a battery."
+   },
+   {
+    "key": "PullLever",
+    "loops": false,
+    "use": "Reach up, haul down."
+   },
+   {
+    "key": "PressButton",
+    "loops": false,
+    "use": "Point and poke."
+   },
+   {
+    "key": "Shrug",
+    "loops": false,
+    "use": "\"How hard can it be?\""
+   },
+   {
+    "key": "Wave",
+    "loops": false,
+    "use": "Greeting."
+   },
+   {
+    "key": "Celebrate",
+    "loops": false,
+    "use": "Mission complete: two hops."
+   },
+   {
+    "key": "Fail",
+    "loops": false,
+    "use": "A startled hop, a slump, a shake of the head."
+   }
+  ],
+  "caveats": [
+   "Hand-keyed, not motion from a library, so they are simple and a little stiff.",
+   "The legs are very short, so crouches (Jump, Land) read weakly.",
+   "There is no turning-on-the-spot or stop-and-start animation; the hero blends between clips."
+  ],
+  "viewer_note": "Drag to turn, scroll or pinch to zoom. Clips that play once in the game repeat here. Simplified shading, no outlines.",
+  "decided": "2026-12-13"
+ },
+ "movement": {
+  "id": "M-01",
+  "title": "Movement and camera",
+  "status": "approved",
+  "note": "Run 2.6 m/s, walk 1.0 m/s, a full jump of about 0.75 m, and a follow camera you swing with Q and E. Approved as it is. The plain test room is still there: make gym.",
+  "numbers": "Run 2.6 m/s, walk 1.0 m/s. A full jump is about 0.75 m high: enough for the 0.6 m block, not the 0.9 m one. A jump still works a tenth of a second after stepping off an edge, and if pressed just before landing.",
+  "decided": "2026-12-13"
+ },
+ "rooms": {
+  "note": "Three playable shifts: a machine to start, a room to escape, and one that is both. You approved all three as plain blocks, which closed the mechanics gate. Shift 1 now has its room; shifts 2 and 3 have the new parts in plain rooms until step 2 of the environment gate.",
+  "run": "cd ~/dev/how-hard-can-it-be && make run",
+  "run_note": "N goes on to the next shift once one is complete. Keys 1, 2 and 3 jump straight to a shift.",
+  "items": [
+   {
+    "id": "M-02",
+    "name": "server_room",
+    "title": "Shift 1: the server room",
+    "status": "approved",
+    "decided": "2026-12-13",
+    "kind": "Machine start",
+    "workplace": "Clever Clogs AI, an AI startup",
+    "briefing": "Your job today is to \"keep an eye on the servers\". The servers are off. Gary has left a note: \"It's easy, just turn it back on.\"",
+    "goal": "Get the server rack running, then leave through the door.",
+    "alt": "The server room at the start of the shift: the hero, a crate, a tall dark server rack, a lilac storage platform, a red floor pedal and a teal door, with grey cables on the floor joining them.",
+    "design": "docs/puzzles/server-room.md"
+   },
+   {
+    "id": "M-03",
+    "name": "airlock",
+    "title": "Shift 2: the airlock",
+    "status": "approved",
+    "kind": "Escape",
+    "workplace": "Placebo Works, a pharma lab",
+    "briefing": "You only came in to empty the bins. Now you are on the wrong side of the airlock, and it has one rule: its two doors are never open at the same time. Brenda's note says: \"It's easy, just walk through.\"",
+    "goal": "Get out through the outer door.",
+    "alt": "The airlock room at the start of the shift: the hero and a crate in the lab half, a handle on the far wall, and a low glass wall with a bench dividing the lab from the airlock.",
+    "seconds": 21,
+    "design": "docs/puzzles/airlock.md",
+    "decided": "2026-12-13"
+   },
+   {
+    "id": "M-04",
+    "name": "dish",
+    "title": "Shift 3: the dish",
+    "status": "approved",
+    "kind": "Machine and escape together",
+    "workplace": "Upwards Space Agency",
+    "briefing": "Your job today is to \"point the dish at the sky\". The dish is upstairs. The goods lift runs off a fuse. There is one fuse. Pat's note says: \"It's easy. The fuse does both.\"",
+    "goal": "Get the dish running, then leave through the door.",
+    "alt": "The dish room at the start of the shift: the hero and a crate on the ground floor, a fuse box and a handle on the far wall, a goods lift set into the floor, and a raised deck with a red pedal on it.",
+    "seconds": 36,
+    "design": "docs/puzzles/dish.md",
+    "decided": "2026-12-13"
+   }
+  ]
+ },
+ "ui": {
+  "direction": {
+   "id": "UI-B",
+   "status": "approved",
+   "decided": "2026-12-13",
+   "title": "The screen: sticker, with sticky notes",
+   "note": "White panels with the navy line and a hard shadow, yellow for what you can press. Notes from staff are yellow sticky notes in handwriting, taken from UI-A. Lettering in Fredoka, Figtree and Caveat, which you allowed as open-licence fonts."
+  },
+  "note": "The sticker look, built. You approved the screens, the icon set and the logo on 13 December, and chose the glasses as the app icon.",
+  "items": [
+   {
+    "id": "UI-01",
+    "status": "approved",
+    "title": "The screens, in the game",
+    "note": "Title and pick-your-temp, the job sheet, the screen during a shift, and the end of a shift.",
+    "shots": [
+     {
+      "file": "ui_title.png",
+      "caption": "Title: both temps are live models; the one you pick waves.",
+      "alt": "Title screen: the logo How hard can it be? on the left with a sticky note from the Agency, and two cards on the right, Him picked in yellow and waving, Her in white."
+     },
+     {
+      "file": "ui_card.png",
+      "caption": "The job sheet that opens a shift, with Gary's note.",
+      "alt": "A white card over the dimmed server room: shift 1, Clever Clogs AI, The server room, the briefing, a yellow sticky note signed Gary and a green Start shift button."
+     },
+     {
+      "file": "ui_play.png",
+      "caption": "During a shift: checklist, the note, what you carry, the prompt.",
+      "alt": "The server room in play: the checklist top left with a sticky note under it, a chip top right that says Carrying: fuse, and a prompt at the bottom, F Put the fuse in."
+     },
+     {
+      "file": "ui_done.png",
+      "caption": "End of a shift.",
+      "alt": "A tilted yellow sign that says Shift complete! How hard was that?, confetti, the hero cheering with a ha! bubble, and keys for Next shift and Do it again."
+     }
+    ],
+    "decided": "2026-12-13"
+   },
+   {
+    "id": "UI-02",
+    "status": "approved",
+    "title": "The sprites",
+    "note": "39 icons, 6 reaction bubbles, key caps and gamepad buttons, 4 particles. All drawn by one script, so a change of line weight or colour is one edit.",
+    "image": "concepts/sheet.png",
+    "alt": "A sheet of 39 icons in navy line with yellow, sky and coral fills (fuse, fuse box, lever, button, pedal, crate, door and so on), the logo, six reaction bubbles, key caps, four particles and three app icon candidates.",
+    "decided": "2026-12-13"
+   },
+   {
+    "id": "UI-03",
+    "status": "approved",
+    "title": "The logo",
+    "note": "Three crooked lines in Fredoka with the navy line and shadow. The question mark is the only coral thing on the title screen.",
+    "image": "concepts/logo.png",
+    "alt": "The logo: How hard in white, can it in yellow, be in mint and a coral question mark, each with a thick navy outline.",
+    "decided": "2026-12-13"
+   }
+  ],
+  "app_icons": {
+   "note": "You chose AI-1, the glasses. The other two are kept here for the record.",
+   "options": [
+    {
+     "id": "AI-1",
+     "key": "glasses",
+     "status": "approved",
+     "title": "The glasses",
+     "note": "The square glasses both heroes wear, with one raised eyebrow. The only one with a character in it, and it still reads at 16 pixels.",
+     "decided": "2026-12-13"
+    },
+    {
+     "id": "AI-2",
+     "key": "question",
+     "status": "proposed",
+     "title": "The question mark",
+     "note": "The logo's question mark. Ties to the title, but a question mark on a yellow tile looks like a help button."
+    },
+    {
+     "id": "AI-3",
+     "key": "lever",
+     "status": "proposed",
+     "title": "The lever",
+     "note": "The thing you pull. Says machine, but says nothing about who is pulling it."
+    }
+   ],
+   "chosen": "AI-1"
+  },
+  "caveats": [
+   "Most sprites are drawn ahead of need. In the game today: the fuse icon, the question and ha! bubbles, and the confetti. The rest wait for menus, hints and later rooms.",
+   "There is no pause or settings menu and no sound yet. Those come with the vertical slice.",
+   "\"Him\" and \"Her\" on the cards are placeholders, as are the staff names.",
+   "The app icon is set for the project, but the exports were not rebuilt, and a Windows .exe needs one more tool to carry an icon.",
+   "The three fonts are under the SIL Open Font Licence 1.1, which I confirmed from the licence files that came with them. Each licence is kept beside its font and listed in the credits.",
+   "The title screen is still the logo on a plain sky. It gets a backdrop once a room or an outdoor scene is approved."
+  ]
+ },
+ "env": {
+  "note": "The first room with real art, and the puzzle parts that go in every room. Shift 1 plays exactly as you approved it: only what it looks like has changed.",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1",
+  "try": [
+   "Swing the camera with Q and E: each wall, and what hangs on it, hides when you look from behind it.",
+   "Watch the cables and lamps as you work: grey or red is off, yellow is power on its way, green is running.",
+   "Walk into the furniture. Everything on the floor is solid.",
+   "To see the room without its clutter: make run SHIFT=1 TIDY=1"
+  ],
+  "items": [
+   {
+    "id": "E-01",
+    "status": "proposed",
+    "title": "The puzzle parts",
+    "note": "Fuse and fuse box, lever, pedal, crate, machine, door, lift, button and exit mat, each shown switched off and switched on, with the cables that join them. Every part is drawn by one script and keeps the size and behaviour it had as a plain block.",
+    "image": "shots/env_kit.png",
+    "width": 1600,
+    "height": 624,
+    "alt": "Two rows of the same parts on a pale floor. Top row, off: a fuse box with a red lamp and the fuse beside it, a lever with a red knob, a red pedal with a crate next to it, three dark server racks with grey lights, a closed teal door under a red lamp, a lift flush with the floor, a yellow button and a green exit mat, joined by grey cables. Bottom row, on: the fuse in its box under a green lamp, the lever down with a green knob, the crate on a green pedal, the racks with three green lights, the door open under a green lamp, the lift raised with a yellow edge, and all cables yellow."
+   },
+   {
+    "id": "E-02",
+    "status": "proposed",
+    "title": "The server room of Clever Clogs AI",
+    "note": "Nine metres by seven. A teal wall with windows and the office corner on the left, the machines along the back, stores and the way out on the right. Built from a small kit of furniture: desk, chair, monitor, shelves, storage unit, windows, whiteboard, cooling unit and pipes, plants, clock, signs.",
+    "shots": [
+     {
+      "file": "env_play.png",
+      "caption": "As you play it.",
+      "alt": "The server room in play, seen from above: the hero in the middle, a lilac storage unit with the fuse on it, the fuse box, three dark racks, the lever, a cooling unit and shelves along the back wall, a desk and beanbag on the left, a crate by a red pedal, and the checklist and Gary's note on the left of the screen."
+     },
+     {
+      "file": "env_lived_0.png",
+      "caption": "The whole room.",
+      "alt": "The whole room from high up as a cutaway with two walls: a teal wall with windows on the left, a white wall with the sign Clever Clogs AI at the back, and a white wall with the teal exit door on the right leading to a green exit mat."
+     },
+     {
+      "file": "env_lived_13.png",
+      "caption": "From inside: the spares unit, with the fuse on top.",
+      "alt": "Inside the room: a window in the teal wall, the lilac unit marked Spares with a yellow fuse on it, a whiteboard with a drawing of a neural network and a question mark, the fuse box and the edge of the racks."
+     },
+     {
+      "file": "env_lived_17.png",
+      "caption": "The machines: fuse box, racks, breaker, cooling.",
+      "alt": "The back wall from inside: the fuse box with a red lamp, three racks with a status panel of three grey lights, red and blue pipes running from the racks to a white cooling unit, the lever and a shelf of boxes and binders."
+     }
+    ],
+    "clip": "env_tour",
+    "clip_poster": "env_lived_9.png",
+    "clip_note": "A flight round the room, 28 seconds.",
+    "spoiler": "server_room_demo",
+    "spoiler_poster": "env_play.png",
+    "spoiler_note": "Shift 1 played by script in the new room, 45 seconds. It gives the solution away."
+   }
+  ],
+  "dressing": {
+   "note": "The same room at two levels of mess. Everything that differs is against a wall or in the office corner, away from where the puzzle is played.",
+   "options": [
+    {
+     "id": "E-A",
+     "key": "lived",
+     "status": "proposed",
+     "recommended": true,
+     "title": "Lived-in",
+     "note": "Cardboard boxes, a beanbag, pizza on the desk, a bin that has been missed, a noticeboard and two posters. My pick: this is where the jokes go, and it makes each workplace somebody's."
+    },
+    {
+     "id": "E-B",
+     "key": "tidy",
+     "status": "proposed",
+     "title": "Tidy",
+     "note": "The furniture and the machines, nothing else. Easier to read at a glance, but it could be any office."
+    }
+   ],
+   "views": [
+    {
+     "at": 0,
+     "what": "the whole room"
+    },
+    {
+     "at": 9,
+     "what": "the office corner"
+    },
+    {
+     "at": 25,
+     "what": "the wall by the door"
+    }
+   ]
+  },
+  "caveats": [
+   "Shifts 2 and 3 have the new parts but still stand in plain rooms, and the dish itself is still a block. They are step 2, together with one outdoor scene.",
+   "The room has no ceiling and no lamps: it is a cutaway, lit like the reference room you approved.",
+   "Nobody has played the new room by hand yet. The scripted solution runs through it and all 45 tests pass, which says the puzzle still works, not that it feels right.",
+   "Lettering on the walls is in Blender's built-in typeface, not the game's. I would switch it to Fredoka in step 2.",
+   "Nothing here comes from a third-party kit. Everything is made by the project's own scripts."
+  ],
+  "questions": [
+   "Are the parts right (E-01)? Name any that does not read, off or on.",
+   "Is the room right (E-02)? Colours, furniture, how full it is, anything that gets in the way when you play.",
+   "How messy: E-A lived-in or E-B tidy?",
+   "Filler: I would carry on making everything by script and bring in no CC0 kit for now. Say so if you would rather I used one for background clutter."
+  ],
+  "reply": "E-01 ok, E-02 ok, E-A, no filler",
+  "next": "Step 2 of this gate: the airlock and the dish dressed the same way, the dish itself as a machine, and one outdoor scene."
+ }
 }

@@ -4,6 +4,9 @@ extends Area3D
 
 signal state_changed(on: bool)
 
+## The width and depth the mat model is drawn at.
+const MAT_SIZE: Vector2 = Vector2(1.6, 2.0)
+
 @export var size: Vector3 = Vector3(1.6, 2.0, 2.0)
 
 var _inside: int = 0
@@ -11,7 +14,9 @@ var _inside: int = 0
 
 func _ready() -> void:
 	add_child(Greybox.collider(size, Vector3(0.0, size.y / 2.0, 0.0)))
-	add_child(Greybox.box(Vector3(size.x, 0.02, size.z), Color("3fb96b"), Vector3(0, 0.011, 0)))
+	var mat: Node3D = Kit.model("exit_mat")
+	mat.scale = Vector3(size.x / MAT_SIZE.x, 1.0, size.z / MAT_SIZE.y)
+	add_child(mat)
 	body_entered.connect(_on_body.bind(1))
 	body_exited.connect(_on_body.bind(-1))
 

@@ -6,13 +6,14 @@ signal pressed
 
 const PRESS_MOMENT: float = 0.32
 
-var _cap: MeshInstance3D
+var _cap: Node3D
 
 
 func _ready() -> void:
-	add_child(Greybox.solid(Vector3(0.4, 0.7, 0.4), Color("2e3445"), Vector3(0.0, 0.35, 0.0)))
-	_cap = Greybox.box(Vector3(0.28, 0.1, 0.28), Color("f7c948"), Vector3(0.0, 0.75, 0.0))
-	add_child(_cap)
+	add_child(Kit.blocker(Vector3(0.4, 0.7, 0.4), Vector3(0.0, 0.35, 0.0)))
+	var model: Node3D = Kit.model("button")
+	add_child(model)
+	_cap = Kit.pivot(model, ["cap"])
 
 
 func can_interact(hero: Hero) -> bool:
@@ -25,6 +26,6 @@ func interact(hero: Hero) -> void:
 	hero.look_towards(global_position)
 	await get_tree().create_timer(PRESS_MOMENT).timeout
 	var dip: Tween = create_tween()
-	dip.tween_property(_cap, "position:y", 0.71, 0.06)
-	dip.tween_property(_cap, "position:y", 0.75, 0.2)
+	dip.tween_property(_cap, "position:y", -0.045, 0.06)
+	dip.tween_property(_cap, "position:y", 0.0, 0.2)
 	pressed.emit()

@@ -78,6 +78,25 @@ Approved at Gate 2 step 4 (CH-A1) on 2026-12-13.
 - Failure is slapstick: a startled hop, a slump, a shake of the head. Never pain.
 - Each clip is paired with an expression by the game, not baked into the clip.
 
+## Rooms and parts (proposed, in review at Gate 4)
+
+Not approved yet; this records what was built for review.
+
+- **A room is a cutaway box**: floor, four walls, no ceiling. A wall, and whatever hangs on it,
+  disappears when the camera is behind it.
+- **One accent wall** in the workplace's colour (teal for Clever Clogs AI); the others white with a
+  thin stripe of the accent. The floor is pale grey with tile lines.
+- **Machines along the back wall, furniture along the sides, the middle of the floor clear.** What
+  the player needs is never behind furniture.
+- **Puzzle parts are darker and bolder than furniture**: navy bodies with a yellow band, so they
+  stand out from a room in pastels.
+- **A part's state is a colour.** Red or grey: off. Yellow: power is on its way (a live cable, a
+  machine's input, a lift's edge). Green: on, running, open. Nothing relies on red against green
+  alone: a lever also moves, a pedal sinks, a door opens, a fuse is in the box or is not.
+- **Clutter tells the joke** (a poster, pizza on the desk) and stays out of the way: against a
+  wall or in a corner. A room can be shown without it (`-- --tidy`).
+- Lettering on walls is short and in capitals.
+
 ## The screen
 
 Chosen at Gate 3 on 2026-12-13: direction UI-B "Sticker", with the sticky notes of UI-A. The rules

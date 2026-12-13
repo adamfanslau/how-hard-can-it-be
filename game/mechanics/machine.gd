@@ -8,12 +8,24 @@ const WAITING: Color = Color("f7c948")
 const RUNNING: Color = Color("3fb96b")
 
 @export var size: Vector3 = Vector3(2.4, 2.0, 0.8)
+## The model that stands for the machine: "rack" (drawn at the default size),
+## or empty for a plain block, which is what a machine is until it has art.
+@export var model: StringName = &""
+
+var _art: Node3D
 
 var _lights: Array[StandardMaterial3D] = []
 var _blink: float = 0.0
 
 
 func _ready() -> void:
+	if model != &"":
+		add_child(Kit.blocker(size, Vector3(0.0, size.y / 2.0, 0.0)))
+		_art = Kit.model(model)
+		add_child(_art)
+		_hide_spare_lights.call_deferred()
+		_show.call_deferred()
+		return
 	add_child(Greybox.solid(size, Color("2e3445"), Vector3(0.0, size.y / 2.0, 0.0)))
 	for row: int in 4:
 		var y: float = 0.35 + row * 0.42
@@ -27,6 +39,9 @@ func _ready() -> void:
 
 func add_input(source: Node) -> void:
 	super(source)
+	if _art:
+		_lights.append(Kit.lamp(_art, "light_%d" % _lights.size(), DEAD))
+		return
 	var light: StandardMaterial3D = Greybox.material(DEAD)
 	var x: float = -size.x * 0.34 + _lights.size() * 0.3
 	add_child(
@@ -48,6 +63,14 @@ func _process(delta: float) -> void:
 	for index: int in _lights.size():
 		var dim: bool = int(_blink * 6.0 + index * 1.7) % 5 == 0
 		_lights[index].albedo_color = RUNNING.darkened(0.35) if dim else RUNNING
+
+
+## A model has more lights than most machines have inputs.
+func _hide_spare_lights() -> void:
+	var index: int = _lights.size()
+	while Kit.piece(_art, "light_%d" % index):
+		Kit.piece(_art, "light_%d" % index).hide()
+		index += 1
 
 
 func _show() -> void:

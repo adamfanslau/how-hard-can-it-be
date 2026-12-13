@@ -6,6 +6,8 @@ extends CharacterBody3D
 const GRAVITY: float = 22.0
 ## The highest edge between two floors that a pushed crate rides over.
 const LIP: float = 0.03
+## The size the crate model is drawn at.
+const MODEL_SIZE: Vector3 = Vector3(0.8, 0.6, 0.8)
 
 @export var size: Vector3 = Vector3(0.8, 0.6, 0.8)
 
@@ -15,8 +17,9 @@ var _start: Vector3
 func _ready() -> void:
 	add_to_group(&"heavy")
 	var middle: Vector3 = Vector3(0.0, size.y / 2.0, 0.0)
-	add_child(Greybox.box(size, Color("e2b987"), middle))
-	add_child(Greybox.box(size * Vector3(1.02, 0.16, 1.02), Color("b98a55"), middle))
+	var model: Node3D = Kit.model("crate")
+	model.scale = size / MODEL_SIZE
+	add_child(model)
 	add_child(Greybox.collider(size, middle))
 	_start = global_position
 

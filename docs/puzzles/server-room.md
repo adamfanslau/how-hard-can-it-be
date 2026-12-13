@@ -1,6 +1,6 @@
 # Shift 1: the server room
 
-Workplace: Clever Clogs AI (AI startup). Status: greybox, approved at Gate M on 2026-12-13 (M-02).
+Workplace: Clever Clogs AI (AI startup). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-02); the room's art is in review at Gate 4.
 Kind: machine start.
 
 ## Briefing
@@ -32,6 +32,15 @@ breaker, crate button). Nothing else.
 
 A cable on the floor joins each input to the rack and the rack to the door. A cable lights up
 when its input is on, so the player can see what is connected to what and what is still missing.
+
+## The room's art
+
+The room is drawn by `art/blender/env/server_room.py` and has to agree with the level
+(`game/levels/server_room.tscn`): 9 by 7 metres, the doorway in the east wall, and the storage
+unit exactly where the level's platform block is. Furniture stands against the walls: the desk,
+beanbag and boxes on the west side, shelves and the cooling unit on the east. The floor between
+the storage unit, the rack, the pedal, the crate button and the door is kept clear, because the
+hero and the crate cross it in the solution. Every piece of furniture on the floor is solid.
 
 ## The "aha"
 

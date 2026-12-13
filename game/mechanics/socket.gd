@@ -17,10 +17,10 @@ var _lamp: StandardMaterial3D
 
 func _ready() -> void:
 	reach = 1.3
-	add_child(Greybox.solid(Vector3(0.7, 0.9, 0.24), Color("d9dce1"), Vector3(0.0, 0.75, 0.0)))
-	add_child(Greybox.box(Vector3(0.34, 0.5, 0.06), Color("2e3445"), Vector3(0.0, 0.72, 0.13)))
-	_lamp = Greybox.material(Lever.OFF_COLOUR)
-	add_child(Greybox.box(Vector3(0.14, 0.1, 0.06), Lever.OFF_COLOUR, Vector3(0, 1.1, 0.13), _lamp))
+	add_child(Kit.blocker(Vector3(0.7, 0.9, 0.24), Vector3(0.0, 0.75, 0.0)))
+	var model: Node3D = Kit.model("fuse_box")
+	add_child(model)
+	_lamp = Kit.lamp(model, "lamp", Lever.OFF_COLOUR)
 	_slot = Node3D.new()
 	_slot.position = Vector3(0.0, 0.54, 0.2)
 	add_child(_slot)

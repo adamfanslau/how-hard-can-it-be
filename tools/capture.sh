@@ -7,6 +7,7 @@
 #   NAME=style_toon          output file name (default: the scene's name)
 #   SECONDS_ARG=8            clip length, or wait before a shot
 #   SCENE_ARGS="--look=toon" passed to the scene (read with OS.get_cmdline_user_args)
+#   SIZE_ARG=1920x1080       window size in pixels (default 1280x720)
 #   GODOT_FLAGS="--rendering-method forward_plus"
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,6 +17,7 @@ scene="${2:?scene path, e.g. res://levels/test_room.tscn}"
 GODOT="${GODOT:-godot}"
 name="${NAME:-$(basename "$scene" .tscn)}"
 root="$(pwd)"
+size="${SIZE_ARG:-1280x720}"
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 # shellcheck disable=SC2206
@@ -28,7 +30,7 @@ case "$mode" in
     seconds="${SECONDS_ARG:-1.5}"
     out="$root/build/shots/$name.png"
     mkdir -p "$(dirname "$out")"
-    if ! "$GODOT" --path game ${flags[@]+"${flags[@]}"} --windowed --resolution 1280x720 -s res://dev/shot.gd -- \
+    if ! "$GODOT" --path game ${flags[@]+"${flags[@]}"} --windowed --resolution "$size" -s res://dev/shot.gd -- \
         "$scene" "$out" "$seconds" ${scene_args[@]+"${scene_args[@]}"} >"$log" 2>&1; then
       cat "$log" >&2; exit 1
     fi
@@ -42,7 +44,7 @@ case "$mode" in
     raw="$root/build/clips/$name.avi"
     out="$root/build/clips/$name.mp4"
     mkdir -p "$(dirname "$out")"
-    if ! "$GODOT" --path game ${flags[@]+"${flags[@]}"} --windowed --resolution 1280x720 --write-movie "$raw" --fixed-fps "$fps" \
+    if ! "$GODOT" --path game ${flags[@]+"${flags[@]}"} --windowed --resolution "$size" --write-movie "$raw" --fixed-fps "$fps" \
         --quit-after "$frames" "$scene" -- ${scene_args[@]+"${scene_args[@]}"} >"$log" 2>&1; then
       cat "$log" >&2; exit 1
     fi

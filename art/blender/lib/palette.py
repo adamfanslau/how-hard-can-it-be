@@ -89,6 +89,16 @@ PALETTE = {
     "marker_blue": "#3F6FB0",
     "marker_red": "#D9463E",
     "marker_green": "#2F8F58",
+    # puzzle parts
+    "crate_rail": "#C4935A",
+    "mat_green": "#3FB96B",
+    "hazard_yellow": "#F7C948",
+    "platform_lilac": "#B7ACEB",
+    "platform_lilac_dark": "#9A8CE0",
+    "binder_coral": "#F2705C",
+    "binder_teal": "#2FB5A8",
+    "binder_yellow": "#F7C948",
+    "corridor_mint": "#CDEDE6",
     # neutral
     "grey_light": "#D9DCE1",
     "grey_mid": "#9AA1AB",

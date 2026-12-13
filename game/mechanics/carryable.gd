@@ -11,6 +11,10 @@ extends Interactable
 func _ready() -> void:
 	prompt = "Pick up the %s" % kind
 	reach = 1.0
+	if kind == &"fuse":
+		add_child(Kit.model("fuse"))
+		return
+	# Anything without a model yet is a plain block in its colour.
 	add_child(Greybox.box(Vector3(0.2, 0.36, 0.2), colour, Vector3(0.0, 0.18, 0.0)))
 	add_child(Greybox.box(Vector3(0.24, 0.07, 0.24), Color("d9dce1"), Vector3(0.0, 0.035, 0.0)))
 	add_child(Greybox.box(Vector3(0.24, 0.07, 0.24), Color("d9dce1"), Vector3(0.0, 0.325, 0.0)))

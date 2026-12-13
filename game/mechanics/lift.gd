@@ -6,6 +6,9 @@ extends Powered
 
 const DEAD_COLOUR: Color = Color("5b6478")
 const LIVE_COLOUR: Color = Color("f7c948")
+## The platform size and column depth the lift model is drawn at.
+const MODEL_SIZE: Vector2 = Vector2(2.0, 2.0)
+const MODEL_DEPTH: float = 2.0
 
 ## How wide (x) and deep (z) the platform is.
 @export var size: Vector2 = Vector2(2.0, 2.0)
@@ -22,17 +25,11 @@ func _ready() -> void:
 	var block: Vector3 = Vector3(size.x, rise + 0.2, size.y)
 	_body = AnimatableBody3D.new()
 	_body.sync_to_physics = true
-	_body.add_child(Greybox.box(block, Color("2e3445"), Vector3(0, -block.y / 2.0, 0)))
 	_body.add_child(Greybox.collider(block, Vector3(0, -block.y / 2.0, 0)))
-	_edge = Greybox.material(DEAD_COLOUR)
-	_body.add_child(
-		Greybox.box(Vector3(size.x, 0.02, size.y), DEAD_COLOUR, Vector3(0, 0.004, 0), _edge)
-	)
-	_body.add_child(
-		Greybox.box(
-			Vector3(size.x - 0.3, 0.02, size.y - 0.3), Color("d9dce1"), Vector3(0, 0.008, 0)
-		)
-	)
+	var model: Node3D = Kit.model("lift")
+	model.scale = Vector3(size.x / MODEL_SIZE.x, block.y / MODEL_DEPTH, size.y / MODEL_SIZE.y)
+	_body.add_child(model)
+	_edge = Kit.lamp(model, "edge", DEAD_COLOUR)
 	add_child(_body)
 
 

@@ -4,8 +4,8 @@ Every builder takes a name and the position of the prop's base (centre of its
 footprint, on the floor or on the wall) and returns one joined object. Props
 face -Y, towards the open front of the room.
 
-These are first-pass props for the style comparison. The real kits are made at
-the Environment gate.
+The room kit of the Environment gate. The puzzle parts, which the game moves
+and recolours, are in parts.py.
 """
 
 from __future__ import annotations
@@ -246,4 +246,134 @@ def pizza_box(name, origin):
         box("box", "cardboard", _at(origin, dz=0.022), (0.36, 0.36, 0.044), 0.008),
         cylinder("logo", "pipe_red", _at(origin, dz=0.044), 0.1, 0.004),
     ]
+    return core.join(parts, name, crisp=True)
+
+
+def window(name, origin, width=1.3, height=1.0):
+    """Wall-mounted window with daylight behind it. `origin` is the centre of its back."""
+    parts = [
+        box("frame", "skirting", _at(origin, dy=-0.025), (width + 0.14, 0.05, height + 0.14), 0.015),
+        box("pane", "glass_blue|lit", _at(origin, dy=-0.05), (width, 0.02, height), 0.004),
+        box("mullion", "skirting", _at(origin, dy=-0.06), (0.05, 0.03, height), 0.006),
+        box("sill", "skirting", _at(origin, dy=-0.07, dz=-height / 2 - 0.07), (width + 0.2, 0.14, 0.04), 0.01),
+    ]
+    return core.join(parts, name, crisp=True)
+
+
+def shelf_unit(name, origin, width=1.7, depth=0.42, height=1.8):
+    """Open metal shelving with binders and boxes, its back against the wall."""
+    parts = [box("back", "grey_mid", _at(origin, dy=depth / 2 - 0.01, dz=height / 2), (width, 0.02, height), 0.006)]
+    for sx in (-1, 1):
+        parts.append(box("side", "grey_light", _at(origin, dx=sx * (width / 2 - 0.02), dz=height / 2),
+                         (0.04, depth, height), 0.01))
+    levels = [0.1, 0.55, 1.0, 1.45, height - 0.02]
+    for z in levels:
+        parts.append(box("board", "grey_light", _at(origin, dz=z), (width, depth, 0.04), 0.01))
+    binders = ("binder_coral", "binder_teal", "binder_yellow", "badge_white", "binder_teal", "binder_coral")
+    for i, colour in enumerate(binders):
+        parts.append(box("binder", colour, _at(origin, dx=-width / 2 + 0.16 + 0.085 * i, dy=-0.03, dz=1.02 + 0.17),
+                         (0.07, depth * 0.7, 0.32 - 0.03 * (i % 2)), 0.008))
+    parts.append(box("carton", "cardboard", _at(origin, dx=width * 0.22, dy=-0.02, dz=1.02 + 0.13),
+                     (0.42, depth * 0.78, 0.26), 0.012))
+    parts.append(box("carton", "cardboard", _at(origin, dx=-width * 0.2, dy=-0.02, dz=0.57 + 0.15),
+                     (0.5, depth * 0.8, 0.3), 0.012))
+    parts.append(box("case", "vent_dark", _at(origin, dx=width * 0.2, dy=-0.02, dz=0.57 + 0.1),
+                     (0.46, depth * 0.8, 0.2), 0.02))
+    parts.append(box("drum", "pipe_blue", _at(origin, dx=-width * 0.22, dy=-0.02, dz=0.12 + 0.17),
+                     (0.36, depth * 0.8, 0.34), 0.03))
+    parts.append(box("carton", "cardboard", _at(origin, dx=width * 0.2, dy=-0.02, dz=0.12 + 0.14),
+                     (0.52, depth * 0.8, 0.28), 0.012))
+    parts.append(box("spool", "hazard_yellow", _at(origin, dx=0.0, dy=-0.02, dz=1.47 + 0.09),
+                     (0.3, depth * 0.6, 0.18), 0.04))
+    return core.join(parts, name, crisp=True)
+
+
+def storage_unit(name, centre, size, label="SPARES"):
+    """A squat storage cabinet you can stand on. `centre` is the middle of the
+    whole block and `size` its width, depth and height; the top is flat."""
+    w, d, h = size
+    front = centre[1] - d / 2
+    parts = [
+        box("body", "platform_lilac", _at(centre, dz=-0.005), (w, d, h - 0.01), 0.03),
+        box("top", "grey_light", _at(centre, dz=h / 2 - 0.012), (w - 0.06, d - 0.06, 0.024), 0.008),
+        box("plinth", "vent_dark", _at(centre, dz=-h / 2 + 0.04), (w + 0.02, d + 0.02, 0.08), 0.01),
+    ]
+    for sx in (-1, 1):
+        x = centre[0] + sx * w * 0.24
+        parts.append(box("door", "platform_lilac_dark", (x, front - 0.004, centre[2] - 0.08), (w * 0.44, 0.02, h * 0.62), 0.012))
+        parts.append(capsule("handle", "grey_light", (x - sx * w * 0.16, front - 0.03, centre[2] - 0.18),
+                             (x - sx * w * 0.16, front - 0.03, centre[2] + 0.02), 0.018, segments=8))
+    parts.append(core.text("label", "badge_white", label, (centre[0], front - 0.004, centre[2] + h * 0.36), 0.13, depth=0.02))
+    return core.join(parts, name, crisp=True)
+
+
+def wall_clock(name, origin):
+    """Wall-mounted. `origin` is the centre of its back."""
+    parts = [
+        cylinder("rim", "screen_dark", origin, 0.19, 0.04, axis="-Y", bevel=0.01),
+        cylinder("face", "badge_white", _at(origin, dy=-0.035), 0.165, 0.012, axis="-Y"),
+        capsule("hour", "screen_dark", _at(origin, dy=-0.052), _at(origin, dx=0.06, dy=-0.052, dz=0.06), 0.012, segments=6),
+        capsule("minute", "screen_dark", _at(origin, dy=-0.052), _at(origin, dx=-0.02, dy=-0.052, dz=0.125), 0.009, segments=6),
+    ]
+    return core.join(parts, name, crisp=True)
+
+
+def exit_sign(name, origin):
+    """Lit sign over a door. `origin` is the centre of its back."""
+    parts = [
+        box("plate", "mat_green|lit", _at(origin, dy=-0.03), (0.66, 0.06, 0.24), 0.02),
+        core.text("word", "badge_white", "EXIT", _at(origin, dy=-0.062), 0.15, depth=0.016),
+    ]
+    return core.join(parts, name, crisp=True)
+
+
+def extinguisher(name, origin):
+    """Wall-mounted. `origin` is on the wall, at the height of its middle."""
+    parts = [
+        box("bracket", "grey_mid", _at(origin, dy=-0.015), (0.18, 0.03, 0.3), 0.008),
+        cylinder("tank", "valve_red", _at(origin, dy=-0.11, dz=-0.22), 0.075, 0.4, bevel=0.03),
+        cylinder("neck", "screen_dark", _at(origin, dy=-0.11, dz=0.18), 0.03, 0.07),
+        box("lever", "screen_dark", _at(origin, dx=0.03, dy=-0.11, dz=0.27), (0.12, 0.03, 0.03), 0.008),
+        box("label", "badge_white", _at(origin, dy=-0.186, dz=-0.02), (0.08, 0.008, 0.12), 0.003),
+    ]
+    return core.join(parts, name, crisp=True)
+
+
+def waste_bin(name, origin):
+    """Open bin with screwed-up paper in it and beside it."""
+    parts = [core.lathe("bin", "vent_dark", [(0.0, 0.0), (0.0, 0.13), (0.36, 0.17), (0.36, 0.15), (0.03, 0.115),
+                                             (0.03, 0.0)], segments=18, transform=core.Matrix.Translation(origin))]
+    for dx, dy, dz in ((0.02, 0.0, 0.34), (-0.05, 0.04, 0.31), (0.27, -0.1, 0.045), (0.2, 0.16, 0.04)):
+        parts.append(ellipsoid("paper", "badge_white", _at(origin, dx=dx, dy=dy, dz=dz), (0.055, 0.05, 0.045),
+                               segments=8, rings=6))
+    return core.join(parts, name)
+
+
+def noticeboard(name, origin, width=1.2, height=0.8):
+    """Cork board with notes. `origin` is the centre of its back."""
+    parts = [
+        box("frame", "wood_light", _at(origin, dy=-0.02), (width + 0.08, 0.04, height + 0.08), 0.012),
+        box("cork", "cardboard", _at(origin, dy=-0.035), (width, 0.02, height), 0.004),
+    ]
+    notes = ((-0.36, 0.16, "sticky_yellow", 0.2), (-0.08, 0.2, "badge_white", 0.26), (0.3, 0.12, "tee_coral", 0.2),
+             (-0.3, -0.18, "badge_white", 0.3), (0.1, -0.16, "sticky_yellow", 0.2), (0.38, -0.2, "wall_teal", 0.18))
+    for i, (dx, dz, colour, side) in enumerate(notes):
+        parts.append(box(f"note_{i}", colour, _at(origin, dx=dx, dy=-0.047, dz=dz), (side, 0.006, side * 1.05), 0.002))
+        parts.append(ellipsoid(f"pin_{i}", "valve_red", _at(origin, dx=dx, dy=-0.055, dz=dz + side * 0.42),
+                               (0.016, 0.012, 0.016), segments=8, rings=6))
+    return core.join(parts, name, crisp=True)
+
+
+def poster(name, origin, lines, colour="tee_coral", width=0.7, height=0.9, size=0.1):
+    """Framed poster with a few short lines of lettering. `origin` is the
+    centre of its back."""
+    parts = [
+        box("frame", "screen_dark", _at(origin, dy=-0.012), (width + 0.06, 0.024, height + 0.06), 0.008),
+        box("sheet", colour, _at(origin, dy=-0.022), (width, 0.012, height), 0.003),
+    ]
+    step = size * 1.45
+    top = (len(lines) - 1) * step / 2
+    for i, line in enumerate(lines):
+        parts.append(core.text(f"line_{i}", "badge_white", line, _at(origin, dy=-0.03, dz=top - i * step), size,
+                               depth=0.008))
     return core.join(parts, name, crisp=True)

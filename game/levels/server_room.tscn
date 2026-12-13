@@ -19,6 +19,8 @@
 [ext_resource type="Resource" path="res://levels/server_room_mission.tres" id="17_mission"]
 [ext_resource type="Script" path="res://ui/hud.gd" id="18_hud"]
 
+[ext_resource type="PackedScene" path="res://assets/models/env/server_room.glb" id="19_art"]
+
 [node name="ServerRoom" type="Node3D"]
 script = ExtResource("1_script")
 
@@ -33,18 +35,22 @@ directional_shadow_max_distance = 30.0
 size = Vector3(9, 3, 7)
 doorway = 2
 doorway_at = 2.0
+art = ExtResource("19_art")
 
 [node name="ExitFloor" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, -0.1, 2)
 size = Vector3(2.4, 0.2, 2.4)
 colour = Color(0.737, 0.776, 0.839, 1)
+shown = false
 
 [node name="Platform" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.6, -1.9)
 size = Vector3(1.6, 1.2, 1.4)
+shown = false
 
 [node name="Rack" parent="." instance=ExtResource("4_machine")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -3.1)
+model = &"rack"
 
 [node name="FuseBox" parent="." instance=ExtResource("5_socket")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, -3.38)

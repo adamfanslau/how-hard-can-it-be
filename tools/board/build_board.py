@@ -3,7 +3,7 @@
 
 Takes the page (tools/board/index.html), the decisions and content
 (tools/board/manifest.json) and the current build outputs: models, renders,
-shots and clips. Run `make assets renders look-shots move-clips shift-clips sprites ui-shots` first.
+shots and clips. Run `make assets renders look-shots move-clips shift-clips sprites ui-shots env-shots` first.
 """
 
 from __future__ import annotations
@@ -61,14 +61,26 @@ def main() -> None:
         hint = "make look-shots" if name == "look_room" else "make shift-clips"
         shutil.copy(need(BUILD / "shots" / f"{name}.png", hint), OUT / "shots")
 
+    # Gate 4: the parts sheet, the dressed room both ways, and its two clips.
+    env = manifest["env"]
+    wanted = {"env_kit.png"}
+    for item in env["items"]:
+        wanted |= {shot["file"] for shot in item.get("shots", [])}
+        wanted |= {item[key] for key in ("clip_poster", "spoiler_poster") if key in item}
+        for key in ("clip", "spoiler"):
+            if key in item:
+                shutil.copy(need(BUILD / "clips" / f"{item[key]}.mp4", "make env-shots"), OUT / "clips")
+    wanted |= {f"env_{option['key']}_{view['at']}.png"
+               for option in env["dressing"]["options"] for view in env["dressing"]["views"]}
+    for name in sorted(wanted):
+        shutil.copy(need(BUILD / "shots" / name, "make env-shots"), OUT / "shots")
+
     # Gate 3: the real screens, the sprite sheet, and the logo and app icon
     # candidates turned into PNG.
     ui = manifest["ui"]
     for item in ui["items"]:
         for shot in item.get("shots", []):
             shutil.copy(need(BUILD / "shots" / shot["file"], "make ui-shots"), OUT / "shots")
-        if "clip" in item:
-            shutil.copy(need(BUILD / "clips" / f"{item['clip']}.mp4", "make ui-shots"), OUT / "clips")
     shutil.copy(need(BUILD / "concepts" / "ui" / "sheet.png", "make sprites"), OUT / "concepts")
     sprites = ROOT / "game" / "assets" / "sprites"
     pictures = [(sprites / "logo.svg", "logo.png", "900")]

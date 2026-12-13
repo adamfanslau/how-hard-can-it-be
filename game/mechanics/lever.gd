@@ -21,15 +21,11 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	add_child(Greybox.solid(Vector3(0.36, 1.0, 0.22), Color("2e3445"), Vector3(0.0, 0.5, 0.0)))
-	_handle = Node3D.new()
-	_handle.position = Vector3(0.0, 0.8, 0.14)
-	add_child(_handle)
-	_handle.add_child(Greybox.box(Vector3(0.06, 0.42, 0.06), Color("d9dce1"), Vector3(0, 0.2, 0)))
-	_knob = Greybox.material(OFF_COLOUR)
-	_handle.add_child(
-		Greybox.box(Vector3(0.16, 0.16, 0.16), OFF_COLOUR, Vector3(0, 0.44, 0), _knob)
-	)
+	add_child(Kit.blocker(Vector3(0.36, 1.0, 0.22), Vector3(0.0, 0.5, 0.0)))
+	var model: Node3D = Kit.model("lever")
+	add_child(model)
+	_handle = Kit.pivot(model, ["handle", "knob"], Vector3(0.0, 0.8, 0.14))
+	_knob = Kit.lamp(model, "knob", OFF_COLOUR)
 	_show(false)
 
 
