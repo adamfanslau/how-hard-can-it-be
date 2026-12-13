@@ -8,6 +8,8 @@ const NAMES: Dictionary = {"man": "Him", "woman": "Her"}
 ## The heroes are drawn at twice the size they are shown, to stay sharp.
 const PHOTO: Vector2i = Vector2i(400, 520)
 const FIRST_SHIFT: String = "res://levels/server_room.tscn"
+## The music is used on terms that ask for this credit: see CREDITS.md.
+const MUSIC_CREDIT: String = "Music made with Suno"
 
 var _cards: Dictionary = {}
 var _heroes: Dictionary = {}
@@ -69,9 +71,14 @@ func _ready() -> void:
 	screen_keys.add_child(_keys.cap(&"fullscreen", 24.0))
 	screen_keys.add_child(UiKit.label("Full screen", 13))
 	var corner: PanelContainer = UiKit.pill(screen_keys)
-	corner.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	corner.size_flags_vertical = Control.SIZE_SHRINK_END
-	var frame: MarginContainer = UiKit.margin(corner, 22, 22, 22, 22)
+	var foot_gap: Control = Control.new()
+	foot_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var foot: HBoxContainer = UiKit.row(8)
+	foot.add_child(corner)
+	foot.add_child(foot_gap)
+	foot.add_child(UiKit.label(MUSIC_CREDIT, 13))
+	foot.size_flags_vertical = Control.SIZE_SHRINK_END
+	var frame: MarginContainer = UiKit.margin(foot, 22, 22, 22, 22)
 	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(frame)
 	choose(Session.build)

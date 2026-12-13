@@ -35,7 +35,7 @@
    "id": "5",
    "name": "Vertical slice",
    "status": "review",
-   "note": "Step 1 of 4 in review: sound"
+   "note": "Step 2 of 4 being built"
   }
  ],
  "frame": {
@@ -733,13 +733,14 @@
   "run": "cd ~/dev/how-hard-can-it-be && make run",
   "music": {
    "id": "A-01",
-   "status": "proposed",
+   "status": "approved",
    "title": "The music: your two tracks, taking turns",
-   "note": "Level Up! plays to its end, then the second Level Up!, then the first again, for as long as the game runs, across the title screen and every shift. It starts with the game and does not restart when a shift does. It plays 10 decibels quieter than the files, so the effects can be heard over it. The files are your MP3s with the tags and cover picture removed: the sound itself is untouched."
+   "note": "Level Up! plays to its end, then the second Level Up!, then the first again, for as long as the game runs, across the title screen and every shift. It starts with the game and does not restart when a shift does. It plays 10 decibels quieter than the files, so the effects can be heard over it. The files are your MP3s with the tags and cover picture removed: the sound itself is untouched. The title screen credits Suno.",
+   "decided": "2026-12-13"
   },
   "effects": {
    "id": "A-02",
-   "status": "proposed",
+   "status": "approved",
    "title": "The effects",
    "note": "Press a button to hear a sound. Beside each is what I was aiming for, so you can tell a sound that is wrong from one that is only not to your taste. Notes are tuned to C, the key both your tracks are in.",
    "groups": [
@@ -971,11 +972,12 @@
       }
      ]
     }
-   ]
+   ],
+   "decided": "2026-12-13"
   },
   "clips": {
    "id": "A-03",
-   "status": "proposed",
+   "status": "approved",
    "title": "In the game",
    "note": "The three shifts played by script, now with sound. Each gives its solution away. The clips start silent in some browsers: use the speaker button on the player.",
    "items": [
@@ -994,21 +996,17 @@
      "poster": "env_dish_play.png",
      "caption": "Shift 3, 42 seconds: the lift, the fuse and the dish."
     }
-   ]
+   ],
+   "decided": "2026-12-13"
   },
   "caveats": [
    "I cannot hear. Everything above is checked by measurement only.",
    "Footsteps are spaced by distance, not matched to the feet in the animation.",
    "There is no volume setting yet. It comes with the pause menu.",
    "A scene is silent for its first half second, so the job sheet arrives without its sound at the start of a shift.",
-   "The music files are on this Mac only, not in the public repository yet: see the question below."
+   "If the game is ever sold or earns money, the music has to be replaced first: Suno gives no commercial rights to tracks made on the free plan, even after an upgrade."
   ],
-  "questions": [
-   "Is the music right (A-01): the order, and how loud it is against the effects?",
-   "Which effects should be redone (A-02)? Name them, and say what is wrong if you can: too loud, too long, too harsh, not funny.",
-   "May the two tracks go into the public repository? That depends on your Suno plan: tracks made on the free plan belong to Suno and are for non-commercial use only; tracks made on a paid plan come with commercial rights. Either way they would be marked as yours and kept out of the art's CC BY licence."
-  ],
-  "reply": "A-01 ok, A-02 redo lever_on (too harsh), music: paid plan, publish",
-  "next": "the start-up sequence for the server room and the arrival on the street, shown as clips."
+  "next": "the start-up sequence for the server room and the arrival on the street, shown as clips.",
+  "approved_note": "Approved on 13 December: the music (A-01) and the effects (A-02), as they are. The music was made on Suno's free plan: it is in the repository marked as not open source, for non-commercial use only, and the title screen says \"Music made with Suno\"."
  }
 }

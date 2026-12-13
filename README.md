@@ -16,7 +16,7 @@ levers. How hard can it be?
 `make run` opens a title screen and three missions, each in its own room: a server room, a lab
 airlock and a space agency's dish room. `make outside` is a street to walk about on. The screen
 design (menus, icons, lettering) is in place. There are sound effects, made by script like the
-models; the music is not in the repository yet.
+models, and music made with Suno.
 
 ## How it is made
 
@@ -42,3 +42,7 @@ make test     # run the tests
 
 Code is under the [MIT licence](LICENSE). Original artwork is under
 [CC BY 4.0](LICENSE-ART.md). Third-party assets are CC0 and listed in [CREDITS.md](CREDITS.md).
+
+**The music is the exception.** The two tracks in `game/assets/audio/music/` were made with
+[Suno](https://suno.com/) on its free plan: Suno owns them and they may be used for non-commercial
+purposes only. They are not under any of the licences above. See [CREDITS.md](CREDITS.md).

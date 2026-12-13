@@ -64,3 +64,15 @@ func test_a_crate_scrapes_only_while_it_is_pushed() -> void:
 	assert_true(scrape.playing, "a pushed crate scrapes")
 	await wait_physics_frames(20)
 	assert_false(scrape.playing, "and stops when the pushing stops")
+
+
+func test_the_music_is_there_and_credited() -> void:
+	for path: String in Music.TRACKS:
+		assert_true(ResourceLoader.exists(path), "%s is in the game" % path)
+	var title: Title = load("res://ui/title.tscn").instantiate()
+	add_child_autofree(title)
+	await wait_physics_frames(2)  # the screen lays itself out a frame late
+	var credits: Array[Node] = title.find_children("*", "Label", true, false).filter(
+		func(label: Label) -> bool: return label.text == Title.MUSIC_CREDIT
+	)
+	assert_eq(credits.size(), 1, "the title screen credits the music")

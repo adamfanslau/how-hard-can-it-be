@@ -169,8 +169,11 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **Claude cannot hear.** A sound is checked by its numbers (`build/sounds/sounds.json`) and by a
   spectrogram, and a clip by the loudness of its recording. Say so when presenting sound: Adam is
   always the first to listen.
-- **The music** is two tracks Adam made, in `game/assets/audio/music/`. They are not in the
-  repository (see `.gitignore`) until he has said they may be published; the game runs without them.
+- **The music** is two tracks Adam made with Suno on its free plan, in `game/assets/audio/music/`.
+  Suno owns them and allows non-commercial use with credit, so they are outside the repository's
+  licences (`CREDITS.md`, `LICENSE-ART.md`), the title screen credits Suno, and the game must run
+  without them. If the game is ever sold, the music has to be replaced first. A track's tags are
+  stripped before it is committed: Suno writes the account name into them.
 - **Mock-ups** for choosing a direction are an HTML page in `art/concepts/`, turned into PNG by
   `tools/render_page.sh` (headless Chrome). A mock-up may load web fonts; the game may not.
 - **Third-party assets:** CC0 only, with one exception Adam agreed to on 2026-12-13: fonts under

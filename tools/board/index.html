@@ -256,7 +256,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#sound">Waiting for you: the sound</a>
+      <a href="#sound">The sound</a>
       <a href="#slice">The plan for the slice</a>
       <a href="#env">The rooms and the street</a>
       <a href="#ui">The screens and icons</a>
@@ -272,9 +272,10 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   <section id="sound">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate 5, step 1 of 4</p>
+        <p class="kicker calm">Gate 5, step 1 of 4, approved</p>
         <h2>The sound</h2>
         <p id="sound-note"></p>
+        <p id="sound-approved"></p>
       </div>
 
       <div class="option-note">
@@ -295,12 +296,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
         </div>
       </div>
 
-      <div class="reply" style="margin-top:22px">
-        <h3>How to answer</h3>
-        <ul id="sound-questions"></ul>
-        <p>Reply in the chat, for example: <code id="sound-reply"></code></p>
-        <p id="sound-next"></p>
-      </div>
+      <p id="sound-next" style="margin-top:22px"></p>
     </div>
   </section>
 
@@ -795,9 +791,8 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   });
   clipsCard.appendChild(clipGrid);
   list("sound-caveats", sound.caveats);
-  list("sound-questions", sound.questions);
-  document.getElementById("sound-reply").textContent = sound.reply;
-  document.getElementById("sound-next").textContent = "Next after this: " + sound.next;
+  document.getElementById("sound-approved").textContent = sound.approved_note;
+  document.getElementById("sound-next").textContent = "Being built now: " + sound.next;
 
   // ---- the three shifts (decided)
   var rooms = manifest.rooms;
