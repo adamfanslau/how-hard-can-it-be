@@ -9,11 +9,14 @@ fixed names; the game finds them by name, so do not rename them:
     fuse_box  body, lamp                  pedal    frame, pad, feet
     door      frame, panel, lamp          lift     body, edge
     rack      body, light_0 .. light_3    fuse, crate, exit_mat: one object
+    dish      body, light_0 .. light_3, spin (turns while the machine runs)
 
 The sizes are the default sizes of the parts in the game. Change both together.
 """
 
 from __future__ import annotations
+
+import math
 
 from . import core, props
 from .core import box, capsule, cylinder, ellipsoid
@@ -181,6 +184,53 @@ def rack(size=(2.4, 2.0, 0.8), lights=4):
                   f"light_{i}")
 
 
+def dish(size=(2.4, 2.0, 0.8), lights=4):
+    """The machine of shift 3: a control cabinet with a status panel and, on a
+    mast high above it, the dish. The dish and its mast are one piece, `spin`,
+    standing on the model's own vertical axis so the game can turn it."""
+    w, _, d = size
+    front = -d / 2
+    tall = 1.0
+    panel_x = -w * 0.34 + 0.3 * (lights - 1) / 2
+    cabinet = [
+        box("cabinet", "unit_white", (0, 0, tall / 2 + 0.03), (w, d - 0.04, tall), 0.035),
+        box("plinth", "vent_dark", (0, 0, 0.04), (w * 0.96, d * 0.9, 0.08), 0.01),
+        box("panel", "screen_dark", (panel_x, front - 0.015, 0.72), (0.3 * lights + 0.12, 0.05, 0.32), 0.02),
+        box("screen_rim", "screen_dark", (w * 0.27, front - 0.012, 0.66), (0.78, 0.04, 0.46), 0.02),
+        box("screen", "screen_blue|lit", (w * 0.27, front - 0.034, 0.66), (0.68, 0.01, 0.36), 0.004),
+        box("grille", "vent_dark", (0, front - 0.004, 0.25), (w * 0.8, 0.02, 0.16), 0.008),
+        cylinder("collar", "grey_mid", (0, 0, tall + 0.03), 0.2, 0.1, segments=18, bevel=0.02),
+    ]
+    wave = [(w * 0.27 - 0.28 + 0.07 * i, front - 0.042, 0.66 + 0.1 * math.sin(i * 1.1)) for i in range(9)]
+    cabinet += core.polyline("wave", "badge_white", wave, 0.012, segments=6)
+    core.join(cabinet, "body", crisp=True)
+    for i in range(lights):
+        core.join([box("light", "led_off", (-w * 0.34 + 0.3 * i, front - 0.048, 0.72), (0.17, 0.05, 0.17), 0.012)],
+                  f"light_{i}")
+
+    hub = 3.3
+    turning = [
+        cylinder("mast", "grey_light", (0, 0, tall + 0.1), 0.075, hub - tall - 0.1, segments=14),
+        ellipsoid("joint", "vent_dark", (0, 0, hub), (0.17, 0.17, 0.17), segments=14, rings=10),
+    ]
+    tilt = core.place((0, 0, hub), rotation=(math.radians(38), 0, 0))
+    turning.append(core.lathe("bowl", "badge_white", [(0.06, 0.0), (0.08, 0.25), (0.14, 0.5), (0.25, 0.75), (0.4, 0.95),
+                                                      (0.43, 0.95), (0.29, 0.75), (0.18, 0.5), (0.12, 0.25),
+                                                      (0.1, 0.0)], segments=28, transform=tilt))
+    turning.append(core.lathe("rim", "tee_coral", [(0.39, 0.93), (0.39, 0.99), (0.45, 0.99), (0.45, 0.93)], segments=28,
+                              transform=tilt))
+    focus = (0.0, 0.0, 0.95)
+    struts = []
+    for i in range(3):
+        a = math.radians(90 + 120 * i)
+        struts += core.polyline(f"strut_{i}", "grey_mid", [(0.7 * math.cos(a), 0.7 * math.sin(a), 0.24), focus], 0.016,
+                                segments=6)
+    struts.append(cylinder("horn", "tee_coral", (0, 0, 0.86), 0.07, 0.16, segments=12, bevel=0.02))
+    for obj in struts:
+        obj.data.transform(tilt)
+    core.join(turning + struts, "spin")
+
+
 def exit_mat(size=(1.6, 2.0)):
     """The way out: a green mat with a white tick."""
     w, d = size
@@ -194,7 +244,7 @@ def exit_mat(size=(1.6, 2.0)):
 
 
 BUILDERS = {"fuse": fuse, "fuse_box": fuse_box, "lever": lever, "button": button, "pedal": pedal,
-            "crate": crate, "door": door, "lift": lift, "rack": rack, "exit_mat": exit_mat}
+            "crate": crate, "door": door, "lift": lift, "rack": rack, "dish": dish, "exit_mat": exit_mat}
 
 
 def build(name: str) -> None:

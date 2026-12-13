@@ -19,6 +19,7 @@
 [ext_resource type="Resource" path="res://levels/dish_mission.tres" id="17_mission"]
 [ext_resource type="Script" path="res://ui/hud.gd" id="18_hud"]
 [ext_resource type="PackedScene" path="res://mechanics/lift.tscn" id="19_lift"]
+[ext_resource type="PackedScene" path="res://assets/models/env/dish.glb" id="20_art"]
 
 [node name="Dish" type="Node3D"]
 script = ExtResource("1_script")
@@ -34,26 +35,31 @@ directional_shadow_max_distance = 30.0
 size = Vector3(11, 4.2, 7)
 doorway = 2
 doorway_at = 2.0
+art = ExtResource("20_art")
 
 [node name="ExitFloor" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, -0.1, 2)
 size = Vector3(2.4, 0.2, 2.4)
 colour = Color(0.737, 0.776, 0.839, 1)
+shown = false
 
 [node name="Deck" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.9, -1.6)
 size = Vector3(4, 1.8, 3.8)
 colour = Color(0.561, 0.639, 0.749, 1)
+shown = false
 
 [node name="Step1" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.3, 0.8)
 size = Vector3(1, 0.6, 1)
 colour = Color(0.498, 0.820, 0.769, 1)
+shown = false
 
 [node name="Step2" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.6, 0.8)
 size = Vector3(1, 1.2, 1)
 colour = Color(0.498, 0.820, 0.769, 1)
+shown = false
 
 [node name="Lift" parent="." instance=ExtResource("19_lift")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -2.5)
@@ -78,6 +84,7 @@ prompt = "Call the crate back"
 
 [node name="Dish" parent="." instance=ExtResource("4_machine")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1.8, -3.1)
+model = &"dish"
 
 [node name="DishFuseBox" parent="." instance=ExtResource("5_socket")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.38, 1.8, -1.3)

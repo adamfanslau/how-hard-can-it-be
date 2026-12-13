@@ -1,18 +1,22 @@
 class_name Machine
 extends Powered
-## A machine that runs while all its inputs are on: here, a server rack. Each
+## A machine that runs while all its inputs are on: a server rack, a dish. Each
 ## light on the front shows one input, so the player can see how many are missing.
 
 const DEAD: Color = Color("5b6478")
 const WAITING: Color = Color("f7c948")
 const RUNNING: Color = Color("3fb96b")
+## How fast a running machine's turning piece goes round, in radians a second.
+const SPIN: float = 0.9
 
 @export var size: Vector3 = Vector3(2.4, 2.0, 0.8)
-## The model that stands for the machine: "rack" (drawn at the default size),
-## or empty for a plain block, which is what a machine is until it has art.
+## The model that stands for the machine: "rack" or "dish" (both drawn at the
+## default size), or empty for a plain block.
 @export var model: StringName = &""
 
 var _art: Node3D
+## The piece of the model that turns while the machine runs, if it has one.
+var _spinner: Node3D
 
 var _lights: Array[StandardMaterial3D] = []
 var _blink: float = 0.0
@@ -23,6 +27,7 @@ func _ready() -> void:
 		add_child(Kit.blocker(size, Vector3(0.0, size.y / 2.0, 0.0)))
 		_art = Kit.model(model)
 		add_child(_art)
+		_spinner = Kit.piece(_art, "spin")
 		_hide_spare_lights.call_deferred()
 		_show.call_deferred()
 		return
@@ -60,6 +65,8 @@ func _process(delta: float) -> void:
 	if not is_on():
 		return
 	_blink += delta
+	if _spinner:
+		_spinner.rotate_y(delta * SPIN)
 	for index: int in _lights.size():
 		var dim: bool = int(_blink * 6.0 + index * 1.7) % 5 == 0
 		_lights[index].albedo_color = RUNNING.darkened(0.35) if dim else RUNNING

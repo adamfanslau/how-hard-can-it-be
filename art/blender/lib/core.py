@@ -314,10 +314,27 @@ def cylinder(name: str, colour: str, base, radius: float, height: float, axis: s
                    Matrix.Translation(base) @ rotation)
 
 
+# The game's Fredoka at the weight of its headings (600), cut from the variable
+# font by `make model-font`. Blender reads only a variable font's lightest weight.
+FONT_FILE = Path(__file__).resolve().parents[1] / "fonts" / "fredoka-semibold.ttf"
+
+
+def _lettering() -> bpy.types.VectorFont:
+    """The game's display typeface, so that signs match the screen."""
+    for font in bpy.data.fonts:
+        if font.filepath == str(FONT_FILE):
+            return font
+    return bpy.data.fonts.load(str(FONT_FILE))
+
+
 def text(name: str, colour: str, body: str, centre, height: float,
          depth: float = 0.03) -> bpy.types.Object:
     """Extruded lettering standing upright, facing -Y, centred on `centre`."""
     curve = bpy.data.curves.new(name, "FONT")
+    curve.font = _lettering()
+    # Few points per curve keeps the mesh small. No outline offset: it thins
+    # the crossbar of an A, which this font draws as a separate shape.
+    curve.resolution_u = 3
     curve.body = body
     curve.align_x = "CENTER"
     curve.align_y = "CENTER"

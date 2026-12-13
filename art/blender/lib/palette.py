@@ -99,6 +99,20 @@ PALETTE = {
     "binder_teal": "#2FB5A8",
     "binder_yellow": "#F7C948",
     "corridor_mint": "#CDEDE6",
+    # workplaces: one accent colour each (Clever Clogs AI is wall_teal)
+    "wall_lilac": "#C3B9F0",
+    "wall_blue": "#7DB1EC",
+    "deck_blue": "#8FA3BF",
+    "deck_blue_dark": "#6F84A6",
+    "night_blue": "#27325A",
+    # outdoors
+    "pavement": "#D5DBE6",
+    "kerb": "#F4F1EA",
+    "road_dark": "#5B6478",
+    "grass": "#8ED081",
+    "building_peach": "#F9D2B4",
+    "building_lilac": "#D9D2F5",
+    "tyre": "#2E3445",
     # neutral
     "grey_light": "#D9DCE1",
     "grey_mid": "#9AA1AB",

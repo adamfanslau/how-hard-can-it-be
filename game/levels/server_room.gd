@@ -1,5 +1,5 @@
 extends Shift
-## Shift 1: the server room. Greybox. The design is docs/puzzles/server-room.md.
+## Shift 1: the server room. The design is docs/puzzles/server-room.md.
 ## The parts are wired together by the Wire nodes in the scene.
 
 ## The solution from the design page, as Autopilot steps. The test plays it.

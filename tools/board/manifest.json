@@ -25,7 +25,7 @@
    "id": "4",
    "name": "Environment",
    "status": "review",
-   "note": "Step 1 of 2 in review"
+   "note": "Step 2 of 2 in review"
   },
   {
    "id": "M",
@@ -308,7 +308,7 @@
   "decided": "2026-12-13"
  },
  "rooms": {
-  "note": "Three playable shifts: a machine to start, a room to escape, and one that is both. You approved all three as plain blocks, which closed the mechanics gate. Shift 1 now has its room; shifts 2 and 3 have the new parts in plain rooms until step 2 of the environment gate.",
+  "note": "Three playable shifts: a machine to start, a room to escape, and one that is both. You approved all three as plain blocks, which closed the mechanics gate. They are shown here as they look now.",
   "run": "cd ~/dev/how-hard-can-it-be && make run",
   "run_note": "N goes on to the next shift once one is complete. Keys 1, 2 and 3 jump straight to a shift.",
   "items": [
@@ -451,15 +451,153 @@
   ]
  },
  "env": {
-  "note": "The first room with real art, and the puzzle parts that go in every room. Shift 1 plays exactly as you approved it: only what it looks like has changed.",
-  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1",
+  "note": "The other two shifts now have their rooms, the dish is a machine, and there is a street outside. Each room is built from the kit you approved, with its own accent colour: teal for the AI startup, lilac for the pharma lab, blue for the space agency.",
+  "run": "cd ~/dev/how-hard-can-it-be && make run",
   "try": [
-   "Swing the camera with Q and E: each wall, and what hangs on it, hides when you look from behind it.",
-   "Watch the cables and lamps as you work: grey or red is off, yellow is power on its way, green is running.",
-   "Walk into the furniture. Everything on the floor is solid.",
-   "To see the room without its clutter: make run SHIFT=1 TIDY=1"
+   "Keys 2 and 3 jump straight to the airlock and the dish, or run make run SHIFT=2.",
+   "In the airlock the partition now has glass above waist height, except at the two benches. That is the one change that touches play: you can no longer walk along the top of the wall.",
+   "Finish shift 3 and look up: the dish turns while it runs.",
+   "The street has no puzzle in it. To walk about on it: make outside"
   ],
   "items": [
+   {
+    "id": "E-03",
+    "status": "proposed",
+    "title": "The airlock of Placebo Works",
+    "note": "A pharma lab in lilac. The lab is on the left: a workbench with glassware, wall cupboards, the pill-coating drum and far too many bins. The airlock is on the right: air nozzles, a pressure gauge, lab coats and a sticky mat by the way out. The partition between them is glazed, and the two benches are where you swing over.",
+    "shots": [
+     {
+      "file": "env_airlock_play.png",
+      "caption": "As you play it.",
+      "alt": "The airlock shift in play, seen from above: the hero in the lab beside a workbench on a lilac wall, a crate, a handle on the back wall, a mint bench against a glazed partition, and the checklist and Brenda's note on the left."
+     },
+     {
+      "file": "env_airlock_0.png",
+      "caption": "The whole room.",
+      "alt": "The whole room as a cutaway: the lab on the left with a lilac wall, the sign Placebo Works, a glazed partition with a teal door across the middle, and the airlock on the right with a panel of air nozzles, a red pedal and the exit door."
+     },
+     {
+      "file": "env_airlock_9.png",
+      "caption": "The lab: workbench, cupboards, the coating drum, the bins.",
+      "alt": "Inside the lab: wall cupboards of bottles on the lilac wall above a white workbench with lilac doors, a monitor and coloured flasks, a coral coating drum, and three pedal bins, one overflowing."
+     },
+     {
+      "file": "env_airlock_13.png",
+      "caption": "The way over: a bench on each side of the low wall.",
+      "alt": "The back wall of the lab: a handle, a poster saying wash hands again, a poster saying shoes off, swing over, shoes on, and a mint bench with shoe cubbies against the low partition."
+     },
+     {
+      "file": "env_airlock_21.png",
+      "caption": "The airlock: air nozzles, the pressure gauge, the way out.",
+      "alt": "Inside the airlock: the word Airlock on the wall over a panel of nine air nozzles, a pressure gauge, the teal exit door with a blue sticky mat in front of it and cables leading to it."
+     },
+     {
+      "file": "env_airlock_25.png",
+      "caption": "Lab coats by the door.",
+      "alt": "The exit door under a green exit sign, with three lab coats on hooks beside it and a yellow bin."
+     }
+    ],
+    "clip": "env_airlock_tour",
+    "clip_poster": "env_airlock_9.png",
+    "clip_note": "A flight round the room, 28 seconds.",
+    "spoiler": "airlock_demo",
+    "spoiler_poster": "env_airlock_play.png",
+    "spoiler_note": "Shift 2 played by script, 28 seconds. It gives the solution away."
+   },
+   {
+    "id": "E-04",
+    "status": "proposed",
+    "title": "The dish room of Upwards Space Agency, and the dish",
+    "note": "Mission control in blue. Consoles, three clocks and a snack machine downstairs, a big screen over the lift's fuse box, a steel deck with yellow edges, and on it the dish: a control cabinet with the same status lights as the server rack, and the dish itself on a mast that goes up through where the roof would be.",
+    "shots": [
+     {
+      "file": "env_dish_play.png",
+      "caption": "As you play it.",
+      "alt": "The dish shift in play: the hero by a console on a blue wall, a crate, a snack machine, the fuse box and handle on the back wall, the lift in the floor and the raised steel deck on the right."
+     },
+     {
+      "file": "env_dish_0.png",
+      "caption": "The whole room. The dish stands above the walls.",
+      "alt": "The whole room as a cutaway: a blue wall with clocks and consoles on the left, a big map screen at the back, the steel deck in the far corner with a white cabinet on it and a white dish with a coral rim on a tall mast above the walls, steps up to the deck, a model rocket and the exit door."
+     },
+     {
+      "file": "env_dish_9.png",
+      "caption": "Mission control: clocks for Earth, Moon and lunch.",
+      "alt": "The blue wall with the words Upwards Space Agency, three clocks labelled Earth, Moon and Lunch, a console with three screens, two coral chairs and a coral snack machine."
+     },
+     {
+      "file": "env_dish_13.png",
+      "caption": "The big screen, over the lift's fuse box and handle.",
+      "alt": "A dark screen showing a map with an orbit drawn across it, above a snack machine, a fuse box with a fuse in it and a handle, with a cable running to the lift."
+     },
+     {
+      "file": "env_dish_21.png",
+      "caption": "On the deck: the dish and its cabinet.",
+      "alt": "The deck from above: a white control cabinet with a panel of three lights and a small screen, a mast rising from it to a white dish with a coral rim, a red pedal, a fuse box and a yellow handrail."
+     },
+     {
+      "file": "env_dish_25.png",
+      "caption": "The way out, and somebody's model rocket.",
+      "alt": "The teal exit door on the ground floor with a fire extinguisher beside it and a white and coral model rocket on a stand in the corner."
+     }
+    ],
+    "clip": "env_dish_tour",
+    "clip_poster": "env_dish_9.png",
+    "clip_note": "A flight round the room, 28 seconds.",
+    "spoiler": "dish_demo",
+    "spoiler_poster": "env_dish_play.png",
+    "spoiler_note": "Shift 3 played by script, 42 seconds. The dish starts up near the end and is in shot for a moment. It gives the solution away."
+   },
+   {
+    "id": "E-05",
+    "status": "proposed",
+    "title": "Outside: the street in front of Clever Clogs AI",
+    "note": "The one outdoor scene the plan asked for: where a shift starts. The agency's van at the kerb, the office with its neighbours, trees, a bench, a bike, and a sign telling temps to use the back door. You can walk about on the pavement; there is nothing to do there yet.",
+    "run": "cd ~/dev/how-hard-can-it-be && make outside",
+    "shots": [
+     {
+      "file": "env_outside_play.png",
+      "caption": "As you walk about on it.",
+      "alt": "The hero on the pavement in front of a glass door with a teal canopy, between a bench and a yellow pavement sign that says Temps: use the back door, with the nose of a yellow van in the corner."
+     },
+     {
+      "file": "env_outside_26.png",
+      "caption": "The whole street.",
+      "alt": "The street from across the road: a white two-storey office with a teal band and the sign Clever Clogs AI, a taller lilac building on its left and a lower peach one on its right, two trees, a street lamp, and a yellow van marked The Agency parked at the kerb."
+     },
+     {
+      "file": "env_outside_6.png",
+      "caption": "The agency's van.",
+      "alt": "A boxy yellow van with The Agency written on its side and a navy stripe, parked beside a tree."
+     },
+     {
+      "file": "env_outside_16.png",
+      "caption": "By the door: the sign, and a bike nobody has moved.",
+      "alt": "The pavement by the entrance: a yellow sign that says Temps: use the back door, a coral bike leaning on a rack of hoops, and a street lamp."
+     }
+    ],
+    "clip": "env_outside_tour",
+    "clip_poster": "env_outside_0.png",
+    "clip_note": "A flight along the street, 28 seconds."
+   }
+  ],
+  "caveats": [
+   "Nobody has played the two rooms by hand yet. The scripted solutions run through them and all 49 tests pass, which says the puzzles still work, not that they feel right.",
+   "The street is a scene on its own. Nothing leads from it into a shift, and the title screen does not use it yet: both belong to the vertical slice, once you have approved the street.",
+   "Since you approved the server room, its wall lettering has changed to Fredoka, the typeface of the logo. The words are the same.",
+   "A running dish turns, and that is all it does: no sound and no start-up sequence yet.",
+   "The rooms have no ceiling and no lamps: they are cutaways, lit like the reference room you approved.",
+   "The company names Placebo Works and Upwards Space Agency, and the staff names, are still my placeholders. They are now written on walls, which is easy to change but worth deciding."
+  ],
+  "questions": [
+   "Is the airlock right (E-03)? The glass in the partition is the thing to try.",
+   "Is the dish room right (E-04), and the dish itself?",
+   "Is the street right (E-05)?",
+   "Are the names Placebo Works and Upwards Space Agency fine, or would you like others?"
+  ],
+  "reply": "E-03 ok, E-04 ok, E-05 ok, names ok",
+  "next": "Gate 5, the vertical slice: one complete mission with its intro, sound, a title screen in front of the street, a pause menu, and a .dmg and .exe to hand to somebody. I will propose what goes into it before building.",
+  "approved": [
    {
     "id": "E-01",
     "status": "approved",
@@ -478,88 +616,35 @@
     "note": "Nine metres by seven. A teal wall with windows and the office corner on the left, the machines along the back, stores and the way out on the right. Built from a small kit of furniture: desk, chair, monitor, shelves, storage unit, windows, whiteboard, cooling unit and pipes, plants, clock, signs.",
     "shots": [
      {
-      "file": "env_play.png",
+      "file": "env_server_room_play.png",
       "caption": "As you play it.",
       "alt": "The server room in play, seen from above: the hero in the middle, a lilac storage unit with the fuse on it, the fuse box, three dark racks, the lever, a cooling unit and shelves along the back wall, a desk and beanbag on the left, a crate by a red pedal, and the checklist and Gary's note on the left of the screen."
      },
      {
-      "file": "env_lived_0.png",
+      "file": "env_server_room_0.png",
       "caption": "The whole room.",
       "alt": "The whole room from high up as a cutaway with two walls: a teal wall with windows on the left, a white wall with the sign Clever Clogs AI at the back, and a white wall with the teal exit door on the right leading to a green exit mat."
      },
      {
-      "file": "env_lived_13.png",
+      "file": "env_server_room_13.png",
       "caption": "From inside: the spares unit, with the fuse on top.",
       "alt": "Inside the room: a window in the teal wall, the lilac unit marked Spares with a yellow fuse on it, a whiteboard with a drawing of a neural network and a question mark, the fuse box and the edge of the racks."
      },
      {
-      "file": "env_lived_17.png",
+      "file": "env_server_room_17.png",
       "caption": "The machines: fuse box, racks, breaker, cooling.",
       "alt": "The back wall from inside: the fuse box with a red lamp, three racks with a status panel of three grey lights, red and blue pipes running from the racks to a white cooling unit, the lever and a shelf of boxes and binders."
      }
     ],
-    "clip": "env_tour",
-    "clip_poster": "env_lived_9.png",
+    "clip": "env_server_room_tour",
+    "clip_poster": "env_server_room_9.png",
     "clip_note": "A flight round the room, 28 seconds.",
     "spoiler": "server_room_demo",
-    "spoiler_poster": "env_play.png",
+    "spoiler_poster": "env_server_room_play.png",
     "spoiler_note": "Shift 1 played by script in the new room, 45 seconds. It gives the solution away.",
     "decided": "2026-12-13"
    }
   ],
-  "dressing": {
-   "note": "The same room at two levels of mess. Everything that differs is against a wall or in the office corner, away from where the puzzle is played.",
-   "options": [
-    {
-     "id": "E-A",
-     "key": "lived",
-     "status": "approved",
-     "title": "Lived-in",
-     "note": "Cardboard boxes, a beanbag, pizza on the desk, a bin that has been missed, a noticeboard and two posters. My pick: this is where the jokes go, and it makes each workplace somebody's.",
-     "decided": "2026-12-13"
-    },
-    {
-     "id": "E-B",
-     "key": "tidy",
-     "status": "proposed",
-     "title": "Tidy",
-     "note": "The furniture and the machines, nothing else. Easier to read at a glance, but it could be any office."
-    }
-   ],
-   "views": [
-    {
-     "at": 0,
-     "what": "the whole room"
-    },
-    {
-     "at": 9,
-     "what": "the office corner"
-    },
-    {
-     "at": 25,
-     "what": "the wall by the door"
-    }
-   ],
-   "chosen": "E-A"
-  },
-  "caveats": [
-   "Shifts 2 and 3 have the new parts but still stand in plain rooms, and the dish itself is still a block. They are step 2, together with one outdoor scene.",
-   "The room has no ceiling and no lamps: it is a cutaway, lit like the reference room you approved.",
-   "Nobody has played the new room by hand yet. The scripted solution runs through it and all 45 tests pass, which says the puzzle still works, not that it feels right.",
-   "Lettering on the walls is in Blender's built-in typeface, not the game's. I would switch it to Fredoka in step 2.",
-   "Nothing here comes from a third-party kit. Everything is made by the project's own scripts."
-  ],
-  "questions": [
-   "Are the parts right (E-01)? Name any that does not read, off or on.",
-   "Is the room right (E-02)? Colours, furniture, how full it is, anything that gets in the way when you play.",
-   "How messy: E-A lived-in or E-B tidy?",
-   "Filler: I would carry on making everything by script and bring in no CC0 kit for now. Say so if you would rather I used one for background clutter."
-  ],
-  "reply": "E-01 ok, E-02 ok, E-A, no filler",
-  "next": "Step 2 of this gate: the airlock and the dish dressed the same way, the dish itself as a machine, and one outdoor scene.",
-  "filler": {
-   "decided": "2026-12-13",
-   "note": "No third-party kit for now: everything is made by the project's own scripts."
-  }
+  "approved_note": "Approved on 13 December: the parts (E-01), the server room (E-02), rooms that look lived-in (E-A), and no third-party filler for now."
  }
 }

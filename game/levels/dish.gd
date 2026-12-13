@@ -1,5 +1,5 @@
 extends Shift
-## Shift 3: the dish. Greybox. The design is docs/puzzles/dish.md.
+## Shift 3: the dish. The design is docs/puzzles/dish.md.
 ## The parts are wired together by the Wire nodes in the scene.
 
 ## The solution from the design page, as Autopilot steps. The test plays it.

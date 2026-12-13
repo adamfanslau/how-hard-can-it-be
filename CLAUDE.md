@@ -70,8 +70,9 @@ Run from the repo root.
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
 | `make ui-shots` | Screenshots of the real screens: title, job sheet, play, end of shift |
 | `make board` | Assembles the review board into `build/board/` for publishing |
-| `make env-shots` | The parts kit sheet (`dev/kit_sheet.tscn`), stills of the server room with and without clutter, a camera flight round it (`dev/tour.tscn`) and the solution clip |
-| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter. Shift 1 has its art; shifts 2 and 3 are greyboxes for now |
+| `make env-shots` | The parts kit sheet (`dev/kit_sheet.tscn`), and for every room and the street: stills, a camera flight (`dev/tour.tscn`) and the solution clip |
+| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter |
+| `make outside` | Runs `levels/outside.tscn`, the street outside Clever Clogs AI, to walk about on |
 | `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement |
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless |
@@ -119,8 +120,9 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **Characters are built by `art/blender/lib/person.py`** from a `PersonSpec` (hair, glasses, top,
   accessories, colours). The two heroes are the `HEROES` entries there; `characters/hero_man.py`
   and `hero_woman.py` only export them. The approved head ratio is the `HEAD_RATIO` constant.
-- **Rooms are one `.glb` each**, built in `art/blender/env/` from the furniture builders in
-  `art/blender/lib/props.py`. The game reads meaning from object names: `shell_…` is floor and
+- **Rooms are one `.glb` each**, built in `art/blender/env/` from the shell in
+  `art/blender/lib/room.py` (floor, walls, doorway, one accent colour per workplace) and the
+  furniture builders in `art/blender/lib/props.py`. The game reads meaning from object names: `shell_…` is floor and
   walls (no outline) and `prop_…` everything else; a second word of `north`, `east`, `south` or
   `west` makes the object hide with that wall; `clutter` anywhere in the name leaves it out of the
   tidy room; `col_…-colonly` becomes an invisible collider. A level shows its room by setting
@@ -129,7 +131,12 @@ build/       gitignored: renders, shots, clips, exports, assembled board
   `art/blender/props/`). The pieces a part moves or recolours have fixed names, listed at the top
   of `parts.py`; the part's script finds them through `Kit` (`game/mechanics/kit.gd`). A part's
   collider is made in its script, not taken from the model, so changing a model never changes
-  how a puzzle plays.
+  how a puzzle plays. A machine's model may have a piece called `spin`, which turns while it runs.
+- **Lettering in a model** comes from `core.text`, which uses `art/blender/fonts/fredoka-semibold.ttf`:
+  the game's Fredoka fixed at weight 600 by `make model-font`, because Blender reads only the
+  lightest weight of a variable font.
+- **The outdoor scene** is `art/blender/env/street.py`, shown by `game/levels/outside.tscn`. It is
+  not a shift: no HUD, no mission, and nothing leads into it yet.
 - **The look is applied in Godot, in one place:** `game/look/toon_look.gd`. A level calls
   `ToonLook.environment()`, `ToonLook.light(sun)` and `ToonLook.apply(model, width)`; it does not
   set up its own materials. Change the look there and in the art bible together.
@@ -189,7 +196,7 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   hero can use extend `Interactable`; things that hold a pressure plate down are in the group
   `heavy`. Rooms are a `GreyboxRoom`, whose walls hide when the camera is behind them. A
   `GreyboxBlock` with `shown` off is a collider only, for where the room's model draws the thing;
-  a `Machine` with no `model` set is still a plain block.
+  a `Machine` shows the model named in `model` (`rack`, `dish`), or a plain block without one.
   A wire with `inverted` set carries its signal while its source is off (an interlock). A
   `Powered` part that takes time to switch (a `Door` waits for a clear doorway) reports its real
   state with `is_on()` and what its inputs ask for with `is_powered()`.

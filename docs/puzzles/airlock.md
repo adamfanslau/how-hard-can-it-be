@@ -1,6 +1,6 @@
 # Shift 2: the airlock
 
-Workplace: Placebo Works (pharma lab; working name). Status: greybox, approved at Gate M on 2026-12-13 (M-03).
+Workplace: Placebo Works (pharma lab; working name). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-03); the room's art is in review at Gate 4 (E-03).
 Kind: escape.
 
 ## Briefing
@@ -33,6 +33,18 @@ Two halves: the lab, where the hero starts, and the airlock, with the way out.
 
 Cables on the floor show what feeds the outer door: one from the pedal, and one from the inner
 door that is lit only while the inner door is shut.
+
+## The room's art
+
+The room is drawn by `art/blender/env/airlock.py` and has to agree with the level
+(`game/levels/airlock.tscn`): 10 by 6 metres, the doorway in the east wall, the partition at
+x = 0.5 and the two benches. The lab's furniture stands against its west and south walls; the
+airlock has nothing on its floor but a bin in the corner. The crate's way along the south side,
+through the inner door and onto the pedal, is kept clear.
+
+One thing the art adds to the puzzle: above its 1.2 m of solid panel the partition is glazed, up
+to door height, everywhere except at the benches. The glass is solid, so the top of the wall can
+no longer be walked along. The solution does not use it, and its test still passes.
 
 ## The "aha"
 

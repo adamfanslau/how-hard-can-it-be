@@ -19,6 +19,7 @@
 [ext_resource type="Resource" path="res://levels/airlock_mission.tres" id="17_mission"]
 [ext_resource type="Script" path="res://ui/hud.gd" id="18_hud"]
 [ext_resource type="PackedScene" path="res://mechanics/lift.tscn" id="19_lift"]
+[ext_resource type="PackedScene" path="res://assets/models/env/airlock.glb" id="20_art"]
 
 [node name="Airlock" type="Node3D"]
 script = ExtResource("1_script")
@@ -34,31 +35,37 @@ directional_shadow_max_distance = 30.0
 size = Vector3(10, 3, 6)
 doorway = 2
 doorway_at = -1.5
+art = ExtResource("20_art")
 
 [node name="ExitFloor" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, -0.1, -1.5)
 size = Vector3(2.4, 0.2, 2.4)
 colour = Color(0.737, 0.776, 0.839, 1)
+shown = false
 
 [node name="LowWall" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.6, -1.05)
 size = Vector3(0.3, 1.2, 3.9)
 colour = Color(0.663, 0.831, 0.961, 1)
+shown = false
 
 [node name="LowWallSouth" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.6, 2.55)
 size = Vector3(0.3, 1.2, 0.9)
 colour = Color(0.663, 0.831, 0.961, 1)
+shown = false
 
 [node name="BenchLab" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -2.2)
 size = Vector3(0.7, 0.6, 1.4)
 colour = Color(0.498, 0.820, 0.769, 1)
+shown = false
 
 [node name="BenchAirlock" parent="." instance=ExtResource("3_block")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.3, -2.2)
 size = Vector3(0.7, 0.6, 1.4)
 colour = Color(0.498, 0.820, 0.769, 1)
+shown = false
 
 [node name="InnerHandle" parent="." instance=ExtResource("9_lever")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -2.89)

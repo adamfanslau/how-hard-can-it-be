@@ -6,75 +6,26 @@ them, and has to agree with that level: the room's size, its doorway, the
 storage platform, and the floor the hero and the crate need. Routes used by
 the level's solution are kept clear; see docs/puzzles/server-room.md.
 
-Coordinates: metres, Z up. Blender (x, y) is the game's (x, -z), so north, the
-back wall with the rack, is +Y. The room's inside is 9 x 7 x 3.
-
-Names matter to the game:
-  shell_<side>_...   floor and walls; no outline. A side is north, east,
-  prop_<side>_...    south or west: the object hides with that wall when the
-                     camera is behind it.
-  ..._clutter_...    left out of the tidy version of the room, colliders included.
-  col_...-colonly    an invisible box the hero cannot walk through.
+How a room is laid out, and what its object names mean to the game, is at
+the top of lib/room.py. The room's inside is 9 x 7 x 3.
 """
 
-import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mathutils import Matrix  # noqa: E402
-
 from lib import core, props  # noqa: E402
 from lib.core import box  # noqa: E402
-
-W, D, H, T = 9.0, 7.0, 3.0, 0.2
-NORTH, SOUTH, WEST, EAST = D / 2, -D / 2, -W / 2, W / 2
-DOOR_Y, DOOR_W, DOOR_H = -2.0, 1.2, 2.0
+from lib.room import Room, put, solid  # noqa: E402
 
 args = core.parse_args()
 core.reset_scene()
 
-
-def put(obj, at, turn=0.0):
-    """Moves a prop built at the origin to `at`, turned `turn` degrees about
-    the vertical. Props face -Y; 90 faces +X, -90 faces -X, 180 faces +Y."""
-    obj.data.transform(Matrix.Translation(at) @ Matrix.Rotation(math.radians(turn), 4, "Z"))
-    return obj
-
-
-def solid(name, centre, size):
-    box(f"col_{name}-colonly", "grey_mid", centre, size, 0.0)
-
-
-# ---- floor
-core.join([box("floor", "floor_grey", (0, 0, -0.1), (W + 2 * T, D + 2 * T, 0.2), 0.01)], "shell_floor", crisp=True)
-core.join([box("corridor", "corridor_mint", (5.9, DOOR_Y, -0.1), (2.4, 2.4, 0.2), 0.01)], "shell_exit_floor", crisp=True)
-lines = [box("line", "floor_tile_line", (x, 0, 0.001), (0.014, D, 0.004), 0.001) for x in range(-4, 5)]
-lines += [box("line", "floor_tile_line", (0, y, 0.001), (W, 0.014, 0.004), 0.001) for y in range(-3, 4)]
-core.join(lines, "shell_floor_tiles")
-
-# ---- walls: white, with a teal one on the west and a teal stripe round the rest
-core.join([box("wall", "wall_white", (0, NORTH + T / 2, H / 2), (W + 2 * T, T, H), 0.01),
-           box("skirting", "grey_mid", (0, NORTH - 0.015, 0.06), (W, 0.03, 0.12), 0.008),
-           box("stripe", "wall_teal", (0, NORTH - 0.004, 2.2), (W, 0.01, 0.1), 0.002)],
-          "shell_north_wall", crisp=True)
-core.join([box("wall", "wall_white", (0, SOUTH - T / 2, H / 2), (W + 2 * T, T, H), 0.01),
-           box("skirting", "grey_mid", (0, SOUTH + 0.015, 0.06), (W, 0.03, 0.12), 0.008),
-           box("stripe", "wall_teal", (0, SOUTH + 0.004, 2.2), (W, 0.01, 0.1), 0.002)],
-          "shell_south_wall", crisp=True)
-core.join([box("wall", "wall_teal", (WEST - T / 2, 0, H / 2), (T, D, H), 0.01),
-           box("skirting", "grey_mid", (WEST + 0.015, 0, 0.06), (0.03, D, 0.12), 0.008)],
-          "shell_west_wall", crisp=True)
-door_low, door_high = DOOR_Y - DOOR_W / 2, DOOR_Y + DOOR_W / 2
-east = [
-    box("wall_a", "wall_white", (EAST + T / 2, (SOUTH + door_low) / 2, H / 2), (T, door_low - SOUTH, H), 0.01),
-    box("wall_b", "wall_white", (EAST + T / 2, (door_high + NORTH) / 2, H / 2), (T, NORTH - door_high, H), 0.01),
-    box("wall_c", "wall_white", (EAST + T / 2, DOOR_Y, (DOOR_H + H) / 2), (T, DOOR_W, H - DOOR_H), 0.01),
-    box("skirting", "grey_mid", (EAST - 0.015, (door_high + NORTH) / 2, 0.06), (0.03, NORTH - door_high, 0.12), 0.008),
-    box("stripe", "wall_teal", (EAST - 0.004, (door_high + NORTH) / 2 + 0.4, 2.2), (0.01, NORTH - door_high - 0.8, 0.1), 0.002),
-]
-core.join(east, "shell_east_wall", crisp=True)
+room = Room(9.0, 7.0, 3.0, door_y=-2.0, accent="wall_teal")
+room.shell()
+NORTH, SOUTH, WEST, EAST = room.north, room.south, room.west, room.east
+DOOR_Y = room.door_y
 
 # ---- north wall: the machines' side
 core.join([core.text("sign", "door_teal", "CLEVER CLOGS AI", (-1.05, NORTH - 0.02, 2.62), 0.3, depth=0.05)],

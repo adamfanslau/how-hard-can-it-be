@@ -8,7 +8,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets renders sprites import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots board run gym trace test lint format export-mac export-win clean
+.PHONY: help setup asset assets model-font renders sprites import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots board run outside gym trace test lint format export-mac export-win clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -22,6 +22,10 @@ asset: ## Build one model: make asset NAME=characters/placeholder
 
 assets: ## Rebuild every generated model
 	@for n in $(NAMES); do tools/build_asset.sh $$n || exit 1; done
+
+model-font: ## Cut the semi-bold Fredoka that model lettering uses from the game's variable font
+	@uv run --quiet --with fonttools fonttools varLib.instancer game/assets/fonts/fredoka.ttf \
+		wght=600 wdth=100 --no-recalc-timestamp -o art/blender/fonts/fredoka-semibold.ttf
 
 renders: ## Turntable contact sheets into build/renders/
 	@for n in $(NAMES); do tools/render_asset.sh $$n || exit 1; done
@@ -72,24 +76,36 @@ ui-shots: import ## The screens of Gate 3 as they are in the game: title, job sh
 	@ffmpeg -y -loglevel error -ss 39.5 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/ui_done.png
 	@echo "[shot] frames of the demo -> build/shots/ui_play.png, ui_done.png"
 
-env-shots: import ## Gate 4: the parts kit sheet, the dressed server room both ways, a fly-through and the solution clip
+# The shifts in the order they are played.
+SHIFTS := server_room airlock dish
+
+env-shots: import ## Gate 4: the parts kit sheet, and stills, a camera flight and the solution clip of every room and the street
 	@NAME=env_kit SIZE_ARG=2560x1440 SECONDS_ARG=3.0 tools/capture.sh shot res://dev/kit_sheet.tscn
 	@magick build/shots/env_kit.png -crop 2360x920+100+190 +repage -resize 1600x build/shots/env_kit.png
-	@for t in 0 9 13 17 25; do \
-		NAME=env_lived_$$t SECONDS_ARG=1.0 SCENE_ARGS="--no-hud --at=$$t" tools/capture.sh shot res://dev/tour.tscn || exit 1; \
-		NAME=env_tidy_$$t SECONDS_ARG=1.0 SCENE_ARGS="--no-hud --tidy --at=$$t" tools/capture.sh shot res://dev/tour.tscn || exit 1; \
+	@for r in $(SHIFTS); do \
+		NAME=env_$${r}_play SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/$$r.tscn || exit 1; \
+		for t in 0 9 13 17 21 25; do \
+			NAME=env_$${r}_$$t SECONDS_ARG=1.0 SCENE_ARGS="--no-hud --room=res://levels/$$r.tscn --at=$$t" tools/capture.sh shot res://dev/tour.tscn || exit 1; \
+		done; \
+		NAME=env_$${r}_tour SECONDS_ARG=28 SCENE_ARGS="--no-hud --room=res://levels/$$r.tscn" tools/capture.sh clip res://dev/tour.tscn || exit 1; \
 	done
-	@NAME=env_play SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/server_room.tscn
-	@NAME=env_tour SECONDS_ARG=28 SCENE_ARGS="--no-hud" tools/capture.sh clip res://dev/tour.tscn
+	@NAME=env_outside_play SECONDS_ARG=1.5 tools/capture.sh shot res://levels/outside.tscn
+	@for t in 0 6 11 16 21 26; do \
+		NAME=env_outside_$$t SECONDS_ARG=1.0 SCENE_ARGS="--room=res://levels/outside.tscn --at=$$t" tools/capture.sh shot res://dev/tour.tscn || exit 1; \
+	done
+	@NAME=env_outside_tour SECONDS_ARG=28 SCENE_ARGS="--room=res://levels/outside.tscn" tools/capture.sh clip res://dev/tour.tscn
 	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=28 tools/capture.sh clip res://levels/airlock.tscn
+	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=42 tools/capture.sh clip res://levels/dish.tscn
 
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-SHIFTS := server_room airlock dish
-
 run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter)
 	@$(GODOT) --path game $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy))
+
+outside: import ## Walk about on the street outside Clever Clogs AI (WINDOW=1 for a window)
+	@$(GODOT) --path game res://levels/outside.tscn $(if $(WINDOW),-- --windowed)
 
 gym: import ## Run the plain test room for trying movement
 	@$(GODOT) --path game res://levels/gym.tscn

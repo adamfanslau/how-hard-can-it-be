@@ -21,6 +21,11 @@ licence files are included in exported builds.
 The logo and the reaction bubbles contain letter shapes from Fredoka, turned into outlines by
 `art/sprites/build_sprites.py`.
 
+Signs and labels in the 3D models are also Fredoka. Blender cannot pick a weight from a variable
+font, so `art/blender/fonts/fredoka-semibold.ttf` is a modified copy: the same font fixed at weight
+600 by `make model-font`, under the same licence, which is beside it. It is used to build the models
+and is not part of the game.
+
 ## Other third-party assets
 
 Only CC0 assets are used. Each kit is kept in `art/third_party/` with its licence file.

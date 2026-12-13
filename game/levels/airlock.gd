@@ -1,5 +1,5 @@
 extends Shift
-## Shift 2: the airlock. Greybox. The design is docs/puzzles/airlock.md.
+## Shift 2: the airlock. The design is docs/puzzles/airlock.md.
 ## The parts are wired together by the Wire nodes in the scene.
 
 ## The solution from the design page, as Autopilot steps. The test plays it.

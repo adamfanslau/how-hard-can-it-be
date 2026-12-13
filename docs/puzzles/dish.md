@@ -1,6 +1,6 @@
 # Shift 3: the dish
 
-Workplace: Upwards Space Agency (working name). Status: greybox, approved at Gate M on 2026-12-13 (M-04).
+Workplace: Upwards Space Agency (working name). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-04); the room's art is in review at Gate 4 (E-04).
 Kind: machine start and escape combined.
 
 ## Briefing
@@ -34,6 +34,18 @@ crate cannot.
 | Crate | Ground floor | Heavy enough for the pedal. Needs the lift to get upstairs |
 | Crate button | Ground floor | Sends the crate back to where it started |
 | Exit door | Ground floor | Open while the dish runs |
+
+## The room's art
+
+The room is drawn by `art/blender/env/dish.py` and has to agree with the level
+(`game/levels/dish.tscn`): 11 by 7 metres and 4.2 high, the doorway in the east wall, the deck
+and the two steps. Furniture stands against the west and north walls of the ground floor. The
+floor between the crate, the lift, the foot of the deck and the door is kept clear, and so is the
+whole deck: the only thing added up there is a handrail on the stretch of edge nobody needs to
+step off.
+
+The dish is a `Machine` with the model `dish`: a cabinet with the status lights, and the dish on
+a mast above the walls. It turns while the machine runs.
 
 ## The "aha"
 

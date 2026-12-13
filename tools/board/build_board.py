@@ -57,21 +57,25 @@ def main() -> None:
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", poster_at, "-i",
                             str(OUT / "clips" / f"{name}.mp4"), "-frames:v", "1",
                             str(OUT / "shots" / f"{name}.png")], check=True)
-    for name in ["look_room", *rooms]:
-        hint = "make look-shots" if name == "look_room" else "make shift-clips"
-        shutil.copy(need(BUILD / "shots" / f"{name}.png", hint), OUT / "shots")
+    shutil.copy(need(BUILD / "shots" / "look_room.png", "make look-shots"), OUT / "shots")
+    for name in rooms:
+        shutil.copy(need(BUILD / "shots" / f"env_{name}_play.png", "make env-shots"),
+                    OUT / "shots" / f"{name}.png")
 
-    # Gate 4: the parts sheet, the dressed room both ways, and its two clips.
+    # Gate 4: the parts sheet, and the stills and clips of every room and the
+    # street. The clips are made smaller: they are a third of the page's weight.
     env = manifest["env"]
     wanted = {"env_kit.png"}
-    for item in env["items"]:
+    for item in env["items"] + env["approved"]:
         wanted |= {shot["file"] for shot in item.get("shots", [])}
         wanted |= {item[key] for key in ("clip_poster", "spoiler_poster") if key in item}
         for key in ("clip", "spoiler"):
             if key in item:
-                shutil.copy(need(BUILD / "clips" / f"{item[key]}.mp4", "make env-shots"), OUT / "clips")
-    wanted |= {f"env_{option['key']}_{view['at']}.png"
-               for option in env["dressing"]["options"] for view in env["dressing"]["views"]}
+                source = need(BUILD / "clips" / f"{item[key]}.mp4", "make env-shots")
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-an",
+                                "-vf", "scale=960:-2", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                                "-crf", "27", "-preset", "slow", "-movflags", "+faststart",
+                                str(OUT / "clips" / source.name)], check=True)
     for name in sorted(wanted):
         shutil.copy(need(BUILD / "shots" / name, "make env-shots"), OUT / "shots")
 

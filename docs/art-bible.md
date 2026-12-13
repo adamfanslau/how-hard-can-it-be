@@ -84,8 +84,10 @@ Approved at Gate 4, step 1, on 2026-12-13 (parts E-01, the server room E-02, liv
 
 - **A room is a cutaway box**: floor, four walls, no ceiling. A wall, and whatever hangs on it,
   disappears when the camera is behind it.
-- **One accent wall** in the workplace's colour (teal for Clever Clogs AI); the others white with a
-  thin stripe of the accent. The floor is pale grey with tile lines.
+- **One accent wall** in the workplace's colour; the others white with a thin stripe of the
+  accent. The floor is pale grey with tile lines. Teal for Clever Clogs AI; proposed at step 2:
+  lilac for Placebo Works and blue for Upwards Space Agency. An accent has to stay a clear colour
+  in shadow: orange was tried for the space agency and turned brown.
 - **Machines along the back wall, furniture along the sides, the middle of the floor clear.** What
   the player needs is never behind furniture.
 - **Puzzle parts are darker and bolder than furniture**: navy bodies with a yellow band, so they
@@ -96,7 +98,9 @@ Approved at Gate 4, step 1, on 2026-12-13 (parts E-01, the server room E-02, liv
 - **Rooms are lived-in.** Clutter tells the joke (a poster, pizza on the desk) and stays out of
   the way: against a wall or in a corner. A room can still be shown without it (`-- --tidy`).
 - **Everything is made by the project's own scripts.** No third-party kit is used as filler.
-- Lettering on walls is short and in capitals.
+- Lettering on walls and signs is short, in capitals, and in Fredoka, the typeface of the logo.
+- **Outdoors** (proposed at step 2): pastel buildings with darker blue windows, a pale pavement,
+  a dark road. The agency's van is yellow, like everything on screen that can be pressed.
 
 ## The screen
 
