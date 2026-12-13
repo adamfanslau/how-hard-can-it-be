@@ -18,7 +18,8 @@ room: a server room, a lab airlock and a space agency's dish room. `make outside
 walk about on. The screen
 design (menus, icons, lettering) is in place. There are sound effects, made by script like the
 models, and music made with Suno. Escape opens a pause menu with the volumes, and a shift gives a
-hint when you are stuck.
+hint when you are stuck. `make export-mac export-win` builds version 0.1.0 as a `.dmg` and an
+`.exe`; neither is signed yet.
 
 ## How it is made
 

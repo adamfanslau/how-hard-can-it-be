@@ -244,6 +244,7 @@ ul.plain { margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: c
 .spoiler summary { padding: 14px 16px; font-weight: 600; cursor: pointer; }
 .spoiler summary:hover { color: var(--accent); }
 .spoiler figure { padding: 0 16px 16px; }
+.small-shot { max-width: 180px; }
 .hint-list { padding: 0 16px 16px; }
 .hint-list h4 { margin: 14px 0 6px; }
 .hint-list dt { font-weight: 600; margin-top: 8px; }
@@ -260,7 +261,8 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#step3">Waiting for you: the pause menu, the hint, the title</a>
+      <a href="#step4">Waiting for you: the builds</a>
+      <a href="#step3">The pause menu, the hint, the title</a>
       <a href="#step2">The arrival and the start-up</a>
       <a href="#sound">The sound</a>
       <a href="#slice">The plan for the slice</a>
@@ -687,8 +689,8 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     if (item.shots) {
       var grid = el("div", "ui-pair");
       item.shots.forEach(function (shot) {
-        var figure = el("figure");
-        figure.appendChild(picture("shots/" + shot.file, shot.alt, 1280, 720));
+        var figure = el("figure", shot.small ? "small-shot" : null);
+        figure.appendChild(picture("shots/" + shot.file, shot.alt, shot.small ? 256 : 1280, shot.small ? 256 : 720));
         figure.appendChild(el("figcaption", null, shot.caption));
         grid.appendChild(figure);
       });
@@ -814,7 +816,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     wrap.appendChild(head);
 
     var run = el("div", "option-note");
-    run.appendChild(el("p", null, "Run this in a terminal. It starts at the title screen:"));
+    run.appendChild(el("p", null, step.run_note || "Run this in a terminal. It starts at the title screen:"));
     var command = el("pre", "command");
     command.appendChild(el("code", null, step.run));
     run.appendChild(command);
@@ -879,7 +881,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     section.appendChild(wrap);
     return section;
   }
-  ["step3", "step2"].forEach(function (key) {
+  ["step4", "step3", "step2"].forEach(function (key) {
     document.getElementById("steps").appendChild(stepSection(key, manifest[key]));
   });
   document.getElementById("sound-next").textContent = "";

@@ -35,7 +35,7 @@
    "id": "5",
    "name": "Vertical slice",
    "status": "review",
-   "note": "Step 3 of 4 in review: pause menu, hint, title"
+   "note": "Step 4 of 4 in review: the builds. Then go or no-go"
   }
  ],
  "frame": {
@@ -1028,8 +1028,72 @@
   "next": "the pause menu, the hint and the title screen with the street behind it.",
   "approved_note": "Approved on 13 December: the music (A-01) and the effects (A-02), as they are. The music was made on Suno's free plan: it is in the repository marked as not open source, for non-commercial use only, and the title screen says \"Music made with Suno\"."
  },
+ "step4": {
+  "kicker": "Gate 5, step 4 of 4",
+  "heading": "The builds: a .dmg and an .exe",
+  "note": "The slice as two files you can hand to someone: a Mac disk image and a Windows program, both with the glasses icon and the version number 0.1.0. After this step the gate's own question is left: go or no-go for production.",
+  "run_note": "The Mac build. Run this in a terminal, then double-click the app in the window that opens:",
+  "run": "open ~/dev/how-hard-can-it-be/build/export/mac/HowHardCanItBe-0.1.0.dmg",
+  "try": [
+   "On this Mac it opens straight away, because it was built here. On another Mac, macOS refuses it the first time: right-click the app and choose Open, or allow it under System Settings, Privacy and Security.",
+   "The Windows build is one file: ~/dev/how-hard-can-it-be/build/export/win/HowHardCanItBe-0.1.0.exe. Copy it to your PC and double-click it. Windows will warn that it does not know the publisher: choose More info, then Run anyway. Nothing is installed.",
+   "In either, play shift 1 from the title screen to the end: the arrival, the job sheet, the puzzle, the racks starting, the pause menu, the volumes.",
+   "To make them again: make export-mac export-win check-builds"
+  ],
+  "items": [
+   {
+    "id": "D-01",
+    "status": "proposed",
+    "title": "The Mac build",
+    "note": "HowHardCanItBe-0.1.0.dmg, 75 MB, for both Apple and Intel processors. I copied the app out of the disk image and ran it twice, in a window and muted: once at the title screen, and once playing shift 1 by its script, which it finishes. These two pictures are frames it recorded of itself. The version is at the bottom right of the title screen.",
+    "shots": [
+     {
+      "file": "build_mac_title.png",
+      "caption": "The title screen, from the built app.",
+      "alt": "The title screen with the street behind it; the label at the bottom right reads Music made with Suno, v0.1.0."
+     },
+     {
+      "file": "build_mac_shift.png",
+      "caption": "Shift 1 finished, in the built app.",
+      "alt": "The server room with all four jobs ticked, a yellow Shift complete banner with confetti, and the hero on the exit mat."
+     }
+    ]
+   },
+   {
+    "id": "D-02",
+    "status": "proposed",
+    "title": "The Windows build",
+    "note": "HowHardCanItBe-0.1.0.exe, 115 MB, one file with everything inside it. It cannot be run on a Mac, so I have not seen it start. I read its details out of the file: it carries this icon in six sizes, and Windows will show its version as 0.1.0.0 and its name as How Hard Can It Be?",
+    "shots": [
+     {
+      "file": "build_icon.png",
+      "caption": "The icon in both builds.",
+      "alt": "A teal rounded square with a navy outline, and on it a face in square glasses with one raised eyebrow and a half smile.",
+      "small": true
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "The .exe has never been run. You are the first to start it. It needs a graphics card that Windows has a Vulkan or Direct3D 12 driver for, which any PC from the last ten years should have, but I cannot check yours.",
+   "In the Mac app I have not checked full screen, the sound, or real keys: it was run in a window, muted, and played by script. Sound and keys are the same code that runs with make run.",
+   "Neither build is signed, as agreed. Hence the warnings on first opening.",
+   "There is no Quit on the title screen. Quit is in the pause menu during a shift; on the title it is Cmd+Q on a Mac and Alt+F4 on Windows. Say if you want one added.",
+   "The builds are files on this Mac only. I have not uploaded them anywhere, and they are not in the repository.",
+   "The version number 0.1.0 is my choice. It is set in one place, the project file.",
+   "The .exe's properties name no company or author. Say if you want your name there.",
+   "The export folders also hold two files from the first day, without a version in their names. Ignore those."
+  ],
+  "questions": [
+   "Does the Mac build open and play (D-01)?",
+   "Does the .exe run on your PC (D-02)? Worth a look there: the icon, full screen, the sound, the keys.",
+   "And the gate itself: is the slice good enough to go into production, which means more shifts built the same way?"
+  ],
+  "reply": "D-01 ok, D-02 ok, go",
+  "next": "if it is a go, the plan for production: which shifts come next, and saving progress."
+ },
  "step3": {
-  "kicker": "Gate 5, step 3 of 4",
+  "kicker": "Gate 5, step 3 of 4, approved",
   "heading": "The pause menu, the hint, and the street behind the title",
   "note": "The game can now be stopped, turned down and left properly; it helps you when you are stuck; and the title screen has the street outside the first workplace behind it.",
   "run": "cd ~/dev/how-hard-can-it-be && make run",
@@ -1042,7 +1106,7 @@
   "items": [
    {
     "id": "C-01",
-    "status": "proposed",
+    "status": "approved",
     "title": "The pause menu",
     "note": "Carry on, start again, music, sound effects, full screen, back to the title, quit. The game stands still behind it and the music plays on, so you hear the volume you are setting. Pressing a volume row switches it off and on. The two volumes are kept for next time.",
     "shots": [
@@ -1055,7 +1119,7 @@
    },
    {
     "id": "C-02",
-    "status": "proposed",
+    "status": "approved",
     "title": "The hint",
     "note": "After a minute and a half at work with nothing new ticked off, the member of staff adds a PS to their note about the next thing to do, and a light bulb pops up over the temp. If you stay stuck on the same thing, a PPS says it more plainly. The PS goes when that job is done. Time spent reading the job sheet or in the pause menu does not count.",
     "shots": [
@@ -1068,7 +1132,7 @@
    },
    {
     "id": "C-03",
-    "status": "proposed",
+    "status": "approved",
     "title": "The street behind the title",
     "note": "The title screen you approved, with the street outside Clever Clogs AI behind it instead of plain sky. The camera drifts slowly along the road and back. The van is not there yet: it arrives when you clock in.",
     "clip": "title",
@@ -1164,7 +1228,6 @@
    "The volumes are the first thing the game saves on your computer. Progress is still not saved.",
    "Changed on a screen you approved (UI-02): the keys at the bottom left of a shift now end with Pause instead of Full screen. Full screen is in the menu, and Z still works.",
    "Changed on the title screen you approved (UI-01): the loose lettering now sits on white labels, and the street has a pale wash over it, so the menu stands clear.",
-   "The plan said one volume setting. I made it two, music and effects, because turning the music down is what people most often want.",
    "In the dish room the first hint is about the crate, not the first job on the list, because the crate has to go up before the fuse moves."
   ],
   "questions": [
@@ -1173,7 +1236,8 @@
    "Is the title screen right with the street behind it (C-03)?"
   ],
   "reply": "C-01 ok, C-02 ok, C-03 ok",
-  "next": "the last step: the .dmg and the .exe, with the app icon and a version number. I launch the Mac one here; the Windows one is for you to try."
+  "next": "the last step: the .dmg and the .exe, with the app icon and a version number. I launch the Mac one here; the Windows one is for you to try.",
+  "approved_note": "Approved on 13 December: the pause menu with two volumes (C-01), the hint (C-02) and the street behind the title (C-03), as they are."
  },
  "step2": {
   "note": "Shift 1 now has its beginning and its big moment. Clocking in takes you to the street, where the van drops the temp off; in the server room the racks start with a proper sequence, and getting it wrong gets a joke.",

@@ -1,6 +1,8 @@
 GODOT   ?= godot
 BLENDER ?= blender
 SCENE   ?= res://levels/test_room.tscn
+# The game's version, set in one place: the project file. Builds are named after it.
+VERSION := $(shell sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)
 
 # Every generator script outside lib/ is one asset: art/blender/characters/placeholder.py -> characters/placeholder
 GENERATORS := $(shell find art/blender -mindepth 2 -name '*.py' -not -path 'art/blender/lib/*' 2>/dev/null | sort)
@@ -8,7 +10,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips board run outside gym trace test lint format export-mac export-win clean
+.PHONY: help setup asset assets model-font renders sprites sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips board run outside gym trace test lint format export-mac export-win check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -33,6 +35,7 @@ renders: ## Turntable contact sheets into build/renders/
 sprites: ## Redraw every 2D sprite (icons, bubbles, logo, app icon) and the review sheet
 	@uv run --quiet --with fonttools python3 art/sprites/build_sprites.py
 	@tools/render_page.sh build/concepts/ui/sheet.html build/concepts/ui/sheet.png 1280 860
+	@rsvg-convert -w 1024 -h 1024 game/assets/sprites/app_icon.svg -o game/assets/sprites/app_icon_1024.png
 
 sounds: ## Make every sound effect from art/audio/build_sounds.py into game/assets/audio/sfx/
 	@uv run --quiet --with numpy python3 art/audio/build_sounds.py
@@ -139,13 +142,18 @@ lint: ## gdlint and gdformat --check
 format: ## Reformat GDScript in place
 	@gdformat $$(find game -name '*.gd' -not -path 'game/addons/*')
 
-export-mac: import ## Build the macOS .dmg into build/export/mac/
+export-mac: import ## Build the macOS .dmg into build/export/mac/, named after the version
 	@mkdir -p build/export/mac
-	@$(GODOT) --headless --path game --export-release "macOS" ../build/export/mac/HowHardCanItBe.dmg
+	@$(GODOT) --headless --path game --export-release "macOS" ../build/export/mac/HowHardCanItBe-$(VERSION).dmg >build/export/mac/export.log 2>&1 || (cat build/export/mac/export.log; exit 1)
+	@echo "[export] build/export/mac/HowHardCanItBe-$(VERSION).dmg"
 
-export-win: import ## Build the Windows .exe into build/export/win/
+export-win: import ## Build the Windows .exe into build/export/win/, named after the version
 	@mkdir -p build/export/win
-	@$(GODOT) --headless --path game --export-release "Windows Desktop" ../build/export/win/HowHardCanItBe.exe
+	@$(GODOT) --headless --path game --export-release "Windows Desktop" ../build/export/win/HowHardCanItBe-$(VERSION).exe >build/export/win/export.log 2>&1 || (cat build/export/win/export.log; exit 1)
+	@echo "[export] build/export/win/HowHardCanItBe-$(VERSION).exe"
+
+check-builds: ## Check both builds' contents, icon and version, and launch the Mac one (a window opens twice)
+	@tools/check_build.sh $(VERSION)
 
 clean: ## Remove build outputs
 	@rm -rf build

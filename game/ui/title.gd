@@ -3,6 +3,9 @@ extends Control
 ## The first screen: the logo and the choice between the two temps, with the
 ## street outside the first workplace behind them. The pick is kept in
 ## `Session.build`, where every shift reads it.
+##
+## `-- --shift=2` on the command line goes straight on to that shift. It is
+## for checking a finished build, which cannot be told which scene to open.
 
 const BUILDS: Array[String] = ["man", "woman"]
 const NAMES: Dictionary = {"man": "Him", "woman": "Her"}
@@ -101,7 +104,9 @@ func _ready() -> void:
 	var foot: HBoxContainer = UiKit.row(8)
 	foot.add_child(corner)
 	foot.add_child(foot_gap)
-	var credit: PanelContainer = UiKit.pill(UiKit.label(MUSIC_CREDIT, 13))
+	var credit: PanelContainer = UiKit.pill(
+		UiKit.label("%s  ·  %s" % [MUSIC_CREDIT, version()], 13)
+	)
 	(credit.get_theme_stylebox("panel") as StyleBoxFlat).content_margin_left = 20.0
 	foot.add_child(credit)
 	foot.size_flags_vertical = Control.SIZE_SHRINK_END
@@ -109,6 +114,9 @@ func _ready() -> void:
 	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(frame)
 	choose(Session.build)
+	var asked: String = shift_asked(OS.get_cmdline_user_args())
+	if asked != "":
+		get_tree().change_scene_to_file.call_deferred(asked)
 
 
 func _process(_delta: float) -> void:
@@ -148,6 +156,22 @@ func _backdrop() -> void:
 	drift.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	drift.tween_property(self, "_drift", 1.0, DRIFT_SECONDS)
 	drift.tween_property(self, "_drift", 0.0, DRIFT_SECONDS)
+
+
+## The shift that `--shift=N` among `args` asks for, as its scene, or "".
+static func shift_asked(args: PackedStringArray) -> String:
+	for arg: String in args:
+		if arg.begins_with("--shift="):
+			var number: int = arg.trim_prefix("--shift=").to_int()
+			if number >= 1 and number <= Shift.ORDER.size():
+				return Shift.ORDER[number - 1]
+	return ""
+
+
+## The game's version as shown to the player: "v0.1.0". It is set in the
+## project file, and the builds are named after it.
+static func version() -> String:
+	return "v%s" % ProjectSettings.get_setting("application/config/version", "0")
 
 
 ## Picks "man" or "woman": marks the card and makes that hero wave.

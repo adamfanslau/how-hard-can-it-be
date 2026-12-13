@@ -199,3 +199,9 @@ func test_escape_is_the_pause_key() -> void:
 	assert_eq(Controls.glyph(&"pause"), "Esc")
 	assert_eq(Controls.glyph(&"pause", true), "Start")
 	assert_eq(Controls.glyph(&"next_shift", true), "RB")
+
+
+func test_a_build_can_be_started_in_a_shift() -> void:
+	assert_eq(Title.shift_asked(["--demo", "--shift=2"]), Shift.ORDER[1])
+	assert_eq(Title.shift_asked(["--shift=9"]), "", "there is no ninth shift")
+	assert_eq(Title.shift_asked(["--windowed"]), "", "not asked for: the title stays")

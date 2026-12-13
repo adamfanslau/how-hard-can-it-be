@@ -79,7 +79,8 @@ Run from the repo root.
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless |
 | `make lint` | `gdlint` and `gdformat --check` (`make format` rewrites) |
-| `make export-mac` / `make export-win` | Builds into `build/export/` |
+| `make export-mac` / `make export-win` | Builds `HowHardCanItBe-<version>.dmg` and `.exe` into `build/export/` |
+| `make check-builds` | Checks both builds' contents, icon and version, and launches the Mac app: at its title screen, then playing shift 1 by script (a window opens twice) |
 
 ## Layout
 
@@ -285,6 +286,12 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   `--windowed` flag does not override that setting. It leaves the window alone for a tool script
   (`-s`), a recording (`--write-movie`) or `-- --windowed` after the scene, so anything that
   captures must use one of those, as `tools/capture.sh` does.
+- **The version is set in one place:** `config/version` in `game/project.godot`. The builds are
+  named after it, both carry it, and the title screen shows it. Their icon is
+  `app_icon_1024.png`, made from the SVG by `make sprites`.
+- **A build cannot be told which scene to open.** `-- --shift=2` after the app's name starts it in
+  that shift (the title screen reads it), and `-- --demo --windowed --mute` work as they do with
+  the editor. `tools/check_build.sh` uses them, with `--write-movie`, to see a build run.
 - A recorded clip keeps the game's sound.
 - Capturing a screenshot or clip opens a Godot window for a few seconds. That is expected: Godot
   cannot render without one. The window must stay visible: while it is hidden or covered, game

@@ -73,9 +73,11 @@ func test_the_music_is_there_and_credited() -> void:
 	add_child_autofree(title)
 	await wait_physics_frames(2)  # the screen lays itself out a frame late
 	var credits: Array[Node] = title.find_children("*", "Label", true, false).filter(
-		func(label: Label) -> bool: return label.text == Title.MUSIC_CREDIT
+		func(label: Label) -> bool: return label.text.begins_with(Title.MUSIC_CREDIT)
 	)
 	assert_eq(credits.size(), 1, "the title screen credits the music")
+	assert_true((credits[0] as Label).text.ends_with(Title.version()), "and says which version")
+	assert_true(Title.version().begins_with("v0."), "the version comes from the project file")
 
 
 func test_a_scenes_first_sound_is_heard_once_it_has_settled() -> void:
