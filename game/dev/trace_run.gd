@@ -18,6 +18,14 @@ func _initialize() -> void:
 		await create_timer(0.5).timeout
 		elapsed += 0.5
 		var crate: Node3D = level.get_node_or_null("Crate")
+		var lift: Lift = level.get_node_or_null("Lift")
+		if lift:
+			print(
+				(
+					"       lift on=%s inputs=%s height=%.2f"
+					% [lift.is_on(), lift.inputs_on(), lift.height()]
+				)
+			)
 		print(
 			(
 				"%5.1fs step %2d %-8s hero (%.2f, %.2f, %.2f) floor=%s wall=%s clip=%s crate (%.2f, %.2f, %.2f)"

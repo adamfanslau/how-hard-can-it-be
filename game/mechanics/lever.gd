@@ -16,8 +16,11 @@ var _knob: StandardMaterial3D
 var _moving: bool = false
 
 
+func _init() -> void:
+	prompt = "Pull the lever"
+
+
 func _ready() -> void:
-	prompt = "Pull the breaker"
 	add_child(Greybox.solid(Vector3(0.36, 1.0, 0.22), Color("2e3445"), Vector3(0.0, 0.5, 0.0)))
 	_handle = Node3D.new()
 	_handle.position = Vector3(0.0, 0.8, 0.14)

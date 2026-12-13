@@ -19,7 +19,12 @@ func _ready() -> void:
 		var watched: Node = get_parent().get_node(mission.objectives[index].source)
 		_done.append(false)
 		watched.connect(&"state_changed", _on_changed.bind(index))
-		_on_changed.call_deferred(watched.call(&"is_on"), index)
+		_read.call_deferred(watched, index)
+
+
+## Reads an objective's starting state once the level is ready.
+func _read(watched: Node, index: int) -> void:
+	_on_changed(watched.call(&"is_on"), index)
 
 
 func is_done(index: int) -> bool:

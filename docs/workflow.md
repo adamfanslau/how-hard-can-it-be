@@ -13,7 +13,7 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | 2 Characters | approved: looks CH-M2 and CH-W2 and faces CH-F1 on 2026-12-11, the 14 animation clips (CH-A1) on 2026-12-13. Side characters not started |
 | 3 Sprites and UI | not started |
 | 4 Environment | not started |
-| M Mechanics | step 1 approved 2026-12-13: movement, jump and camera (M-01). Step 2 in review since 2026-12-13: the parts kit (push, carry, use, wired machines, objectives, cutaway walls, reset) and the first puzzle room, [the server room](puzzles/server-room.md) (M-02). The other two rooms not started |
+| M Mechanics | steps 1 and 2 approved 2026-12-13: movement, jump and camera (M-01); the parts kit and the first puzzle room, [the server room](puzzles/server-room.md) (M-02). Step 3 in review since 2026-12-13: an escape room, [the airlock](puzzles/airlock.md) (M-03), and a combined room with a goods lift, [the dish](puzzles/dish.md) (M-04) |
 | 5 Vertical slice | not started |
 
 The review board is a private page; its address is kept in the local file `.board.json`.

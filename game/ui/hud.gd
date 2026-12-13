@@ -14,11 +14,13 @@ var _boxes: Array[ColorRect] = []
 var _prompt: Label
 var _prompt_panel: PanelContainer
 var _briefing: PanelContainer
+var _briefing_left: float = BRIEFING_SECONDS
 var _banner: PanelContainer
 
 
-## Call once from the level, after its nodes are ready.
-func bind(hero: Hero, tracker: MissionTracker) -> void:
+## Call once from the level, after its nodes are ready. `has_next` says
+## whether another shift follows this one.
+func bind(hero: Hero, tracker: MissionTracker, has_next: bool = false) -> void:
 	_hero = hero
 	_tracker = tracker
 	var mission: Mission = tracker.mission
@@ -37,6 +39,9 @@ func bind(hero: Hero, tracker: MissionTracker) -> void:
 		row.add_child(box)
 		row.add_child(_label(mission.objectives[index].text, 17))
 		list.add_child(row)
+	var keys: Label = _label("B: job sheet    R: start again", 13)
+	keys.modulate.a = 0.7
+	list.add_child(keys)
 	var checklist: PanelContainer = _panel(list)
 	checklist.position = Vector2(16.0, 16.0)
 	add_child(checklist)
@@ -48,7 +53,6 @@ func bind(hero: Hero, tracker: MissionTracker) -> void:
 	words.custom_minimum_size = Vector2(520.0, 0.0)
 	_briefing = _panel(words)
 	_place(_briefing, Control.PRESET_CENTER_TOP, Vector2(0.0, 24.0))
-	get_tree().create_timer(BRIEFING_SECONDS).timeout.connect(_briefing.hide)
 
 	_prompt = _label("", 20)
 	_prompt_panel = _panel(_prompt)
@@ -59,7 +63,8 @@ func bind(hero: Hero, tracker: MissionTracker) -> void:
 	var headline: Label = _label("Shift complete!", 44)
 	headline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	done.add_child(headline)
-	var sub: Label = _label("How hard can it be?   R: do it again", 18)
+	var after: String = "N: next shift" if has_next else "That was the last shift for now."
+	var sub: Label = _label("%s    R: do it again" % after, 18)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	done.add_child(sub)
 	_banner = _panel(done)
@@ -67,9 +72,12 @@ func bind(hero: Hero, tracker: MissionTracker) -> void:
 	_banner.hide()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _hero == null:
 		return
+	_briefing_left -= delta
+	if _briefing_left <= 0.0:
+		_briefing.hide()
 	var text: String = ""
 	if _hero.focus:
 		text = _hero.focus.prompt_for(_hero)
@@ -84,8 +92,15 @@ func _on_objective_changed(index: int, done: bool) -> void:
 
 
 func _on_completed() -> void:
-	_briefing.hide()
+	_briefing_left = 0.0
 	_banner.show()
+
+
+## B shows the job sheet again, or puts it away.
+func _unhandled_input(event: InputEvent) -> void:
+	if _briefing and event.is_action_pressed(&"briefing") and not _banner.visible:
+		_briefing_left = 0.0 if _briefing.visible else BRIEFING_SECONDS
+		_briefing.visible = not _briefing.visible
 
 
 func _label(text: String, font_size: int) -> Label:

@@ -3,7 +3,7 @@
 
 Takes the page (tools/board/index.html), the decisions and content
 (tools/board/manifest.json) and the current build outputs: models, renders,
-shots and clips. Run `make assets renders look-shots move-clips` first.
+shots and clips. Run `make assets renders look-shots move-clips shift-clips` first.
 """
 
 from __future__ import annotations
@@ -49,16 +49,17 @@ def main() -> None:
     # Clips. The reel gets a poster frame taken from it; the rooms have proper
     # screenshots, which are sharper than a video frame.
     (OUT / "shots" / "faces").mkdir()
-    for name, hint, poster_at in (("moves_reel", "make move-clips", "3.4"),
-                                  ("server_room_demo", "make move-clips", None),
-                                  ("look_room", "make look-shots", None)):
+    rooms = [room["name"] for room in manifest["rooms"]["items"]]
+    clips = [("moves_reel", "make move-clips", "3.4"), ("look_room", "make look-shots", None)]
+    clips += [(f"{room}_demo", "make shift-clips", None) for room in rooms]
+    for name, hint, poster_at in clips:
         shutil.copy(need(BUILD / "clips" / f"{name}.mp4", hint), OUT / "clips")
         if poster_at:
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", poster_at, "-i",
                             str(OUT / "clips" / f"{name}.mp4"), "-frames:v", "1",
                             str(OUT / "shots" / f"{name}.png")], check=True)
-    for name in ("look_room", "server_room"):
-        hint = "make look-shots" if name == "look_room" else "make move-clips"
+    for name in ["look_room", *rooms]:
+        hint = "make look-shots" if name == "look_room" else "make shift-clips"
         shutil.copy(need(BUILD / "shots" / f"{name}.png", hint), OUT / "shots")
 
     # One still per hero per expression.

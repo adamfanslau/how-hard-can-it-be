@@ -13,8 +13,8 @@ levers. How hard can it be?
 
 **Status:** early pre-production. The story frame and character proportions are decided (see
 [docs/gdd.md](docs/gdd.md)); the two heroes, their animation and the visual style (toon shading with outlines) are chosen.
-`make run` opens the first mission as a greybox: a server room built from plain blocks, to test
-whether the puzzle is fun before any art is made for it.
+`make run` opens three missions as greyboxes: rooms built from plain blocks, to test whether the
+puzzles are fun before any art is made for them.
 
 ## How it is made
 

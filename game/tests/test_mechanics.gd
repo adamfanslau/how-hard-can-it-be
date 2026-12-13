@@ -62,6 +62,38 @@ func test_fuse_can_be_put_down_and_picked_up() -> void:
 	assert_true(fuse.can_interact(_hero), "and can be picked up again")
 
 
+func test_fuse_is_not_put_down_inside_the_rack() -> void:
+	var fuse: Carryable = _level.get_node("Fuse")
+	var rack: Machine = _level.get_node("Rack")
+	_hero.global_position = rack.global_position + Vector3(0.0, 0.0, 0.7)
+	_hero.rotation.y = PI  # facing the rack
+	await wait_physics_frames(3)
+	_hero.pick_up(fuse)
+	_hero.put_down()
+	assert_null(_hero.carrying)
+	assert_gt(fuse.global_position.z, rack.global_position.z + 0.4, "the fuse is in front of it")
+
+
+func test_inverted_wire_carries_a_signal_while_its_source_is_off() -> void:
+	var source: Lever = autofree(Lever.new())
+	var target: Powered = Powered.new()
+	var wire: Wire = Wire.new()
+	source.name = "Source"
+	target.name = "Target"
+	wire.source = NodePath("../Source")
+	wire.target = NodePath("../Target")
+	wire.inverted = true
+	var holder: Node3D = Node3D.new()
+	holder.add_child(source)
+	holder.add_child(target)
+	holder.add_child(wire)
+	add_child_autofree(holder)
+	await wait_physics_frames(2)
+	assert_true(target.is_on(), "source off: the inverted wire is live")
+	source.set_on(true)
+	assert_false(target.is_on(), "source on: the inverted wire is dead")
+
+
 func test_standing_on_the_pedal_holds_it_only_while_there() -> void:
 	var pedal: PressurePlate = _level.get_node("CoolingPedal")
 	assert_false(pedal.is_on())
@@ -95,5 +127,5 @@ func test_door_opens_only_while_the_rack_runs() -> void:
 	await wait_physics_frames(2)
 	assert_true(door.is_on(), "a running rack opens the door")
 	rack.set_input(_level.get_node("WireCooling"), false)
-	await wait_physics_frames(2)
+	await wait_physics_frames(4)
 	assert_false(door.is_on(), "losing the cooling shuts it again")

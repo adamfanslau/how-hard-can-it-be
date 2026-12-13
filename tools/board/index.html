@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Hard Can It Be? review board</title>
-<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Presents the first playable puzzle room, a greybox server room, with how to run it, the controls, what is new and a hidden solution clip. Also shows the two hero characters in an interactive 3D viewer with their animations and expressions, the toon art style, the palette and the decisions made so far. A game art and design review page, light and dark themes, colourful and friendly.">
+<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Presents two new playable greybox puzzle rooms, an airlock escape and a dish room with a goods lift, with how to run them, the controls, what is new and hidden solution clips. Also shows the two hero characters in an interactive 3D viewer with their animations and expressions, the toon art style, the palette and the decisions made so far. A game art and design review page, light and dark themes, colourful and friendly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
@@ -232,7 +232,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#room">Waiting for you: play the first puzzle</a>
+      <a href="#room">Waiting for you: play two more rooms</a>
       <a href="#characters">The heroes</a>
       <a href="#look">The look</a>
       <a href="#decided">Decided so far</a>
@@ -244,49 +244,41 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   <section id="room">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate M, step 2</p>
-        <h2>Play it: the first puzzle room</h2>
-        <p id="room-note"></p>
+        <p class="kicker">Gate M, step 3</p>
+        <h2>Play them: two more puzzle rooms</h2>
+        <p id="rooms-note"></p>
       </div>
 
-      <div class="viewer-grid">
-        <figure>
-          <img class="media-main" src="shots/server_room.png" alt="The server room at the start of the shift: the hero, a crate, a tall dark server rack, a lilac storage platform, a red floor pedal and a teal door, with grey cables on the floor joining them." width="1280" height="720">
-          <figcaption>The room as the shift starts. Everything is a plain block for now.</figcaption>
-        </figure>
-        <div class="controls">
-          <div class="option-note" id="room-card"></div>
-        </div>
+      <div class="option-note">
+        <p>To play, run this in a terminal:</p>
+        <pre class="command"><code id="rooms-run"></code></pre>
+        <p class="why" id="rooms-run-note"></p>
       </div>
+
+      <div class="frames" id="rooms" style="margin-top:20px"></div>
 
       <div class="notes-card">
         <div>
           <p class="label">Controls</p>
-          <dl class="uses" id="room-controls"></dl>
+          <dl class="uses" id="rooms-controls"></dl>
         </div>
         <div>
-          <p class="label">What is new since the test room</p>
-          <ul id="room-new"></ul>
+          <p class="label">What is new since the server room</p>
+          <ul id="rooms-new"></ul>
         </div>
         <div>
           <p class="label">What is weak or missing</p>
-          <ul id="room-caveats"></ul>
+          <ul id="rooms-caveats"></ul>
         </div>
       </div>
 
-      <details class="spoiler">
-        <summary>Stuck, or finished? Watch the solution (spoiler)</summary>
-        <figure>
-          <video class="media-main" controls muted playsinline preload="none" src="clips/server_room_demo.mp4"></video>
-          <figcaption>A scripted run of the whole shift, 38 seconds, recorded from the game. It shows the room can be solved. The design page is <code>docs/puzzles/server-room.md</code> in the repository.</figcaption>
-        </figure>
-      </details>
+      <div id="rooms-spoilers"></div>
 
       <div class="reply" style="margin-top:22px">
         <h3>How to answer</h3>
-        <ul id="room-questions"></ul>
-        <p>Reply in the chat: <code>M-02 ok</code>, or say what to change.</p>
-        <p>Next after this: the other two rooms for this gate, one escape and one that combines escape and machine.</p>
+        <ul id="rooms-questions"></ul>
+        <p>Reply in the chat: <code>M-03 ok, M-04 ok</code>, or say what to change in either.</p>
+        <p>Next after this: if the three rooms are enough, Gate M closes and the art gates follow: icons and screens (Gate 3), then rooms and machines (Gate 4).</p>
       </div>
     </div>
   </section>
@@ -397,7 +389,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
       <div class="section-head">
         <p class="kicker calm">Gates 0, 1, 2 and M</p>
         <h2>Decided so far</h2>
-        <p>The story frame, the head size, the two heroes, their faces and animation, and how the hero moves.</p>
+        <p>The story frame, the head size, the two heroes, their faces and animation, how the hero moves, and the first puzzle room.</p>
       </div>
       <div class="frames" id="decisions"></div>
     </div>
@@ -484,23 +476,48 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     clipRow.appendChild(button);
   });
 
-  // ---- the puzzle room
-  var room = manifest.room;
-  document.getElementById("room-note").textContent = room.note;
-  var roomCard = document.getElementById("room-card");
-  roomCard.appendChild(cardTop(room));
-  roomCard.appendChild(el("h3", null, room.title));
-  roomCard.appendChild(el("blockquote", "briefing", room.briefing));
-  roomCard.appendChild(el("p", null, room.goal));
-  roomCard.appendChild(el("p", null, "To play, run this in a terminal:"));
-  var command = el("pre", "command");
-  command.appendChild(el("code", null, room.run));
-  roomCard.appendChild(command);
-  roomCard.appendChild(el("p", "why", "A window opens with the room. Close it to stop."));
-  pairs("room-controls", room.controls, "keys", "does");
-  list("room-new", room["new"]);
-  list("room-caveats", room.caveats);
-  list("room-questions", room.questions);
+  // ---- the puzzle rooms in review
+  var rooms = manifest.rooms;
+  document.getElementById("rooms-note").textContent = rooms.note;
+  document.getElementById("rooms-run").textContent = rooms.run;
+  document.getElementById("rooms-run-note").textContent = rooms.run_note;
+  var roomCards = document.getElementById("rooms");
+  var spoilers = document.getElementById("rooms-spoilers");
+  rooms.items.forEach(function (room) {
+    var card = el("article", "card");
+    var still = document.createElement("img");
+    still.className = "media-main";
+    still.src = "shots/" + room.name + ".png";
+    still.alt = room.alt;
+    still.width = 1280; still.height = 720;
+    card.appendChild(still);
+    card.appendChild(cardTop(room));
+    card.appendChild(el("h3", null, room.title));
+    card.appendChild(el("p", "why", room.kind + " · " + room.workplace));
+    card.appendChild(el("blockquote", "briefing", room.briefing));
+    card.appendChild(el("p", null, room.goal));
+    roomCards.appendChild(card);
+
+    var details = el("details", "spoiler");
+    details.appendChild(el("summary", null, room.title + ": stuck, or finished? Watch the solution (spoiler)"));
+    var figure = el("figure");
+    var video = document.createElement("video");
+    video.className = "media-main";
+    video.controls = true; video.muted = true; video.playsInline = true; video.preload = "none";
+    video.src = "clips/" + room.name + "_demo.mp4";
+    figure.appendChild(video);
+    var caption = el("figcaption", null, "A scripted run of the whole shift, " + room.seconds +
+      " seconds, recorded from the game. The design page is ");
+    caption.appendChild(el("code", null, room.design));
+    caption.appendChild(document.createTextNode(" in the repository."));
+    figure.appendChild(caption);
+    details.appendChild(figure);
+    spoilers.appendChild(details);
+  });
+  pairs("rooms-controls", rooms.controls, "keys", "does");
+  list("rooms-new", rooms["new"]);
+  list("rooms-caveats", rooms.caveats);
+  list("rooms-questions", rooms.questions);
 
   // ---- faces (decided)
   var faces = manifest.faces;
@@ -574,7 +591,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   propCard.appendChild(el("p", "logline", prop.note));
   decisions.appendChild(propCard);
 
-  manifest.heroes.concat([faces, moves, manifest.movement]).forEach(function (item) {
+  manifest.heroes.concat([faces, moves, manifest.movement, manifest.room]).forEach(function (item) {
     var card = el("article", "card");
     card.appendChild(cardTop(item));
     card.appendChild(el("h3", null, item.title));

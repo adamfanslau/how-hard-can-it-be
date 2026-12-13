@@ -46,8 +46,8 @@ example, need NASA's permission before they can appear in a product.
 | Workplace | Working name | What is there to break and fix |
 |---|---|---|
 | AI startup office | Clever Clogs AI | Server room, GPU racks, cooling loop, an over-helpful office assistant, beanbags |
-| Space agency mission control | not named yet | Consoles, fuel valves, gantry arm, the launch button |
-| Pharma lab clean room | not named yet | Airlock, pressure fans, pill-coating drum, conveyor, centrifuge |
+| Space agency mission control | Upwards Space Agency (placeholder, not reviewed) | Consoles, fuel valves, gantry arm, the launch button |
+| Pharma lab clean room | Placebo Works (placeholder, not reviewed) | Airlock, pressure fans, pill-coating drum, conveyor, centrifuge |
 | Data centre | not named yet | Raised floor, cable trays, cold aisle doors, backup generator |
 | Robot warehouse | not named yet | Conveyors, sorting arms, charging docks, a very long shelf |
 | Quantum computing lab | not named yet | The chandelier-shaped fridge, helium lines, a room that must stay very cold |

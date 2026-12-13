@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://missions/mission.gd" id="1_mission"]
+[ext_resource type="Script" path="res://missions/objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="fuse"]
+script = ExtResource("2_objective")
+id = &"fuse"
+text = "Put a fuse in the dish"
+source = NodePath("DishFuseBox")
+
+[sub_resource type="Resource" id="start"]
+script = ExtResource("2_objective")
+id = &"start"
+text = "Pull the start handle"
+source = NodePath("StartHandle")
+
+[sub_resource type="Resource" id="brake"]
+script = ExtResource("2_objective")
+id = &"brake"
+text = "Keep the brake pedal down"
+source = NodePath("BrakePedal")
+
+[sub_resource type="Resource" id="leave"]
+script = ExtResource("2_objective")
+id = &"leave"
+text = "Leave through the door"
+source = NodePath("Exit")
+
+[resource]
+script = ExtResource("1_mission")
+workplace = "Shift 3 · Upwards Space Agency"
+title = "The dish"
+briefing = "Your job today is to \"point the dish at the sky\". The dish is upstairs. The goods lift runs off a fuse. There is one fuse. Pat's note says: \"It's easy. The fuse does both.\""
+objectives = Array[ExtResource("2_objective")]([SubResource("fuse"), SubResource("start"), SubResource("brake"), SubResource("leave")])

@@ -15,6 +15,8 @@ const KEYS: Dictionary = {
 	&"camera_right": [KEY_E],
 	&"swap_hero": [KEY_TAB],
 	&"reset": [KEY_R],
+	&"briefing": [KEY_B],
+	&"next_shift": [KEY_N],
 }
 ## Gamepad: left stick moves, right stick turns the camera.
 const STICK: Dictionary = {
@@ -31,6 +33,7 @@ const BUTTONS: Dictionary = {
 	&"interact": JOY_BUTTON_X,
 	&"swap_hero": JOY_BUTTON_Y,
 	&"reset": JOY_BUTTON_BACK,
+	&"next_shift": JOY_BUTTON_START,
 }
 
 

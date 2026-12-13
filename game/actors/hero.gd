@@ -124,17 +124,29 @@ func pick_up(item: Carryable) -> void:
 	item.transform = Transform3D.IDENTITY
 
 
-## Puts the carried thing on the floor just in front.
+## Puts the carried thing on the floor just in front, or at the hero's feet
+## if something is in the way there.
 func put_down() -> void:
-	var item: Carryable = take_carried()
-	if item == null:
+	if carrying == null:
 		return
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var chest: Vector3 = global_position + Vector3.UP * 0.4
 	var spot: Vector3 = global_position + global_basis.z * 0.55
+	var reach: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		chest, spot + Vector3.UP * 0.4
+	)
+	reach.exclude = [get_rid()]
+	if not space.intersect_ray(reach).is_empty():
+		spot = global_position
 	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
 		spot + Vector3.UP * 0.6, spot + Vector3.DOWN * 6.0
 	)
 	ray.exclude = [get_rid()]
-	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray)
+	var hit: Dictionary = space.intersect_ray(ray)
+	# Not onto something that moves, such as a crate: it would be left in the air.
+	if hit.get("collider") is CharacterBody3D:
+		return
+	var item: Carryable = take_carried()
 	item.reparent(get_parent(), false)
 	item.global_transform = Transform3D(Basis.IDENTITY, hit.get("position", spot))
 	item.enabled = true

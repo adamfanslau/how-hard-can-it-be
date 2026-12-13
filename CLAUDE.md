@@ -64,9 +64,10 @@ Run from the repo root.
 | `make shot SCENE=res://levels/test_room.tscn` | Godot screenshot into `build/shots/` |
 | `make clip SCENE=…` | Short MP4 of a scene into `build/clips/` |
 | `make look-shots` | Shot and clips of the reference room `levels/look_room.tscn`, and a photo of every hero expression into `build/shots/faces/` |
-| `make move-clips` | Clips of every animation on both heroes (`dev/reel.tscn`), and scripted runs of the gym and the server room |
+| `make move-clips` | Clips of every animation on both heroes (`dev/reel.tscn`), and a scripted run round the gym |
+| `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
 | `make board` | Assembles the review board into `build/board/` for publishing |
-| `make run` | Runs the game. For now that is `levels/server_room.tscn`, the first mission as a greybox |
+| `make run` | Runs the game from the first shift; `make run SHIFT=2` starts at another. The shifts are greyboxes for now |
 | `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement |
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless |
@@ -165,12 +166,20 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   node joins a source to a `Powered` target and draws the floor cable that lights up. Things the
   hero can use extend `Interactable`; things that hold a pressure plate down are in the group
   `heavy`. Rooms are a `GreyboxRoom`, whose walls hide when the camera is behind them.
+  A wire with `inverted` set carries its signal while its source is off (an interlock). A
+  `Powered` part that takes time to switch (a `Door` waits for a clear doorway) reports its real
+  state with `is_on()` and what its inputs ask for with `is_powered()`.
+- **A part's starting state is read deferred,** after the whole level is ready (`Wire`,
+  `MissionTracker`). Read it at that moment, never pass a value captured in `_ready`: a part that
+  settles into its start state later (a fuse box that starts filled) would be overwritten.
+- **A shift is a level whose script extends `Shift`** (`game/levels/shift.gd`), which sets up the
+  look, HUD and mission, and handles restart and moving on. The order of play is `Shift.ORDER`.
 - Mission objectives are data (`Resource` files), not code in the level script: a `Mission` holds
   `Objective`s, each naming a level node to watch. `MissionTracker` reports progress and `Hud`
   shows it.
-- **Every level has a `SOLUTION`**: a constant list of `Autopilot` steps (`goto`, `use`, `wait` …)
-  that solves it, and a test that plays it (see `game/tests/test_server_room.gd`). Running the
-  scene with `-- --demo` plays it on screen.
+- **Every shift has a `SOLUTION`**: a constant list of `Autopilot` steps (`goto`, `use`, `wait` …)
+  that solves it, and a test that plays it and checks its dead ends (the tests extend
+  `game/tests/shift_test.gd`). Running the scene with `-- --demo` plays it on screen.
 - **To run physics faster than real time,** in a test or tool, call `Autopilot.fast_forward(times)`.
   Never set `Engine.time_scale` alone: that lengthens the physics step, and a level can then pass
   in the test and fail on screen.

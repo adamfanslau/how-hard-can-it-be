@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://missions/mission.gd" id="1_mission"]
+[ext_resource type="Script" path="res://missions/objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="outer"]
+script = ExtResource("2_objective")
+id = &"outer"
+text = "Get the outer door open"
+source = NodePath("ExitDoor")
+
+[sub_resource type="Resource" id="leave"]
+script = ExtResource("2_objective")
+id = &"leave"
+text = "Leave through the airlock"
+source = NodePath("Exit")
+
+[resource]
+script = ExtResource("1_mission")
+workplace = "Shift 2 · Placebo Works"
+title = "The airlock"
+briefing = "You only came in to empty the bins. Now you are on the wrong side of the airlock, and it has one rule: its two doors are never open at the same time. Brenda's note says: \"It's easy, just walk through.\""
+objectives = Array[ExtResource("2_objective")]([SubResource("outer"), SubResource("leave")])

@@ -6,6 +6,8 @@ extends Interactable
 signal state_changed(on: bool)
 
 @export var accepts: StringName = &"fuse"
+## A carryable in the level that is in the slot when the shift starts.
+@export var holds: NodePath
 
 var item: Carryable
 
@@ -22,6 +24,8 @@ func _ready() -> void:
 	_slot = Node3D.new()
 	_slot.position = Vector3(0.0, 0.54, 0.2)
 	add_child(_slot)
+	if not holds.is_empty():
+		_start_filled.call_deferred()
 
 
 func is_on() -> bool:
@@ -50,5 +54,17 @@ func interact(hero: Hero) -> void:
 		var taken: Carryable = item
 		item = null
 		hero.pick_up(taken)
+	_changed()
+
+
+func _start_filled() -> void:
+	item = get_node(holds) as Carryable
+	item.enabled = false
+	item.reparent(_slot, false)
+	item.transform = Transform3D.IDENTITY
+	_changed()
+
+
+func _changed() -> void:
 	_lamp.albedo_color = Lever.ON_COLOUR if is_on() else Lever.OFF_COLOUR
 	state_changed.emit(is_on())

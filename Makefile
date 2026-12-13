@@ -8,7 +8,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets renders import shot clip look-shots move-clips board run gym trace test lint format export-mac export-win clean
+.PHONY: help setup asset assets renders import shot clip look-shots move-clips shift-clips board run gym trace test lint format export-mac export-win clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -42,17 +42,25 @@ look-shots: import ## The reference room in the game's look, and every expressio
 	@mkdir -p build/shots/faces
 	@$(GODOT) --path game --resolution 480x480 -s res://dev/face_shots.gd -- "$(CURDIR)/build/shots/faces" 2>&1 | grep -E "ERROR|faces\]"
 
-move-clips: import ## Every animation clip on both heroes, and scripted runs of the gym and the server room
+move-clips: import ## Every animation clip on both heroes, and a scripted run round the gym
 	@NAME=moves_reel SECONDS_ARG=29 tools/capture.sh clip res://dev/reel.tscn
 	@NAME=gym_demo SCENE_ARGS="--demo" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
+
+shift-clips: import ## A screenshot of every shift, and a clip of its scripted solution
 	@NAME=server_room SECONDS_ARG=1.0 tools/capture.sh shot res://levels/server_room.tscn
 	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=38 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=airlock SECONDS_ARG=1.0 tools/capture.sh shot res://levels/airlock.tscn
+	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=24 tools/capture.sh clip res://levels/airlock.tscn
+	@NAME=dish SECONDS_ARG=1.0 tools/capture.sh shot res://levels/dish.tscn
+	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=38 tools/capture.sh clip res://levels/dish.tscn
 
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-run: import ## Run the game: the first mission, the server room
-	@$(GODOT) --path game
+SHIFTS := server_room airlock dish
+
+run: import ## Run the game from the first shift, or from another: make run SHIFT=2
+	@$(GODOT) --path game $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn)
 
 gym: import ## Run the plain test room for trying movement
 	@$(GODOT) --path game res://levels/gym.tscn

@@ -30,7 +30,7 @@
       "id": "M",
       "name": "Mechanics",
       "status": "review",
-      "note": "Step 2: first puzzle room"
+      "note": "Step 3: two more puzzle rooms"
     },
     {
       "id": "5",
@@ -310,11 +310,42 @@
   "room": {
     "id": "M-02",
     "title": "Shift 1: the server room",
-    "status": "proposed",
-    "note": "The first real puzzle, in plain blocks with no art yet. This one is for playing, not watching: the question is whether working it out is fun. It should take a few minutes.",
-    "run": "cd ~/dev/how-hard-can-it-be && make run",
-    "briefing": "Your job today is to \"keep an eye on the servers\". The servers are off. Gary has left a note: \"It's easy, just turn it back on.\"",
-    "goal": "Get the server rack running, then leave through the door.",
+    "status": "approved",
+    "decided": "2026-12-13",
+    "note": "The first puzzle room and the parts it is built from: pushing, carrying, using, wired machines, the checklist. Approved as played."
+  },
+  "rooms": {
+    "note": "The other two rooms planned for this gate. Like the first, they are plain blocks with no art or sound, and they are for playing, not watching. Each should take a few minutes.",
+    "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=2",
+    "run_note": "A window opens with shift 2. When a shift is complete, N goes on to the next. Keys 1, 2 and 3 jump straight to a shift.",
+    "items": [
+      {
+        "id": "M-03",
+        "name": "airlock",
+        "title": "Shift 2: the airlock",
+        "status": "proposed",
+        "kind": "Escape",
+        "workplace": "Placebo Works, a pharma lab",
+        "briefing": "You only came in to empty the bins. Now you are on the wrong side of the airlock, and it has one rule: its two doors are never open at the same time. Brenda's note says: \"It's easy, just walk through.\"",
+        "goal": "Get out through the outer door.",
+        "alt": "The airlock room at the start of the shift: the hero and a crate in the lab half, a handle on the far wall, and a low glass wall with a bench dividing the lab from the airlock.",
+        "seconds": 21,
+        "design": "docs/puzzles/airlock.md"
+      },
+      {
+        "id": "M-04",
+        "name": "dish",
+        "title": "Shift 3: the dish",
+        "status": "proposed",
+        "kind": "Machine and escape together",
+        "workplace": "Upwards Space Agency",
+        "briefing": "Your job today is to \"point the dish at the sky\". The dish is upstairs. The goods lift runs off a fuse. There is one fuse. Pat's note says: \"It's easy. The fuse does both.\"",
+        "goal": "Get the dish running, then leave through the door.",
+        "alt": "The dish room at the start of the shift: the hero and a crate on the ground floor, a fuse box and a handle on the far wall, a goods lift set into the floor, and a raised deck with a red pedal on it.",
+        "seconds": 36,
+        "design": "docs/puzzles/dish.md"
+      }
+    ],
     "controls": [
       {
         "keys": "W A S D or arrows",
@@ -333,41 +364,44 @@
         "does": "Swing the camera"
       },
       {
-        "keys": "Shift",
-        "does": "Walk"
-      },
-      {
-        "keys": "Tab",
-        "does": "Switch between the man and the woman"
-      },
-      {
         "keys": "R",
         "does": "Start the shift again"
+      },
+      {
+        "keys": "B",
+        "does": "Read the job sheet again"
+      },
+      {
+        "keys": "N",
+        "does": "Next shift, once this one is complete"
+      },
+      {
+        "keys": "1, 2, 3",
+        "does": "Jump straight to a shift"
       }
     ],
     "new": [
-      "Pushing: walk into a crate and it slides. It cannot be pulled, so a floor button calls it back to where it started.",
-      "Carrying: pick up a small thing, walk and jump with it, put it down or plug it in.",
-      "Using: levers, buttons and sockets, with a prompt that names the action.",
-      "Machines: a part runs when the parts wired to it are on. Cables on the floor show what is joined to what and turn yellow when live.",
-      "A checklist of the shift's jobs in the top left corner, ticked as each one is done.",
-      "Walls that hide when they come between the camera and the room.",
-      "No dead ends: nothing is used up, and R starts the shift again."
+      "A goods lift: a block that rises out of the floor while it has power and its handle is pulled. It carries the hero and the crate.",
+      "Interlocks: a cable can carry its signal while the thing it comes from is off. That is how the airlock keeps its two doors from opening together.",
+      "Doors never shut on the hero or the crate: they wait until the doorway is clear.",
+      "A fuse box can start with its fuse in, and cables can run across an upper floor and down its side.",
+      "Shifts follow one another, and the job sheet can be read again with B.",
+      "Small fixes: a carried thing is no longer put down inside a machine or on top of a crate."
     ],
     "caveats": [
-      "Nobody has played it by hand. A scripted run solves it, and the tests replay that run, which shows it can be solved, not that it is fun or fair.",
-      "It is made of plain blocks. Art for rooms and machines is Gate 4. There is no sound.",
-      "There are no hints yet. If you are stuck for more than a few minutes, that is a finding: tell me where, then open the solution below.",
-      "The crate slides without weight or sound, and nothing reacts when you get something wrong: no steam, no sparks, no shrug. Those come with the art and sound.",
-      "A gamepad is mapped but I could not test it.",
-      "This is one room of the three planned for this gate. The other two wait for your verdict on this one."
+      "Nobody has played these two by hand. A scripted run solves each one, and the tests replay those runs and check the dead ends, which shows they can be solved, not that they are fun or fair.",
+      "The interlock is the thing I am least sure reads well: the only signs are the job sheet, a cable that goes dark and the lamp over the door. Tell me if you had to guess.",
+      "The dish is a dark box with lights, not a dish, and the stairs are two green blocks. Art is Gate 4.",
+      "The workplace names (Placebo Works, Upwards Space Agency) and the note-writers (Brenda, Pat) are placeholders of mine.",
+      "Still no hints, no sound, and nothing reacts when you get something wrong.",
+      "A gamepad is mapped but I could not test it."
     ],
     "questions": [
-      "Was there a moment of \"oh, that is what the crate is for\"? Too easy, too hard?",
-      "Do pushing, carrying and using feel right?",
-      "Could you tell what was wired to what, and what was still missing?",
-      "Camera: is the distance right for a room this size?",
-      "Did you get stuck anywhere, or find a way to break it?"
+      "Airlock: did the two-door rule make sense once you saw it? Was closing the door behind the crate a good moment, or just fiddly?",
+      "Dish: did you take the fuse upstairs first and get caught out? Was that funny or annoying?",
+      "Does the lift feel right: speed, riding it, pushing the crate on and off?",
+      "Are three rooms like these enough to say the mechanics work, so Gate M can close?",
+      "Did you get stuck anywhere, or find a way to break either room?"
     ]
   }
 }

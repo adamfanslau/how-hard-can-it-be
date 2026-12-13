@@ -1,9 +1,6 @@
-extends Node3D
+extends Shift
 ## Shift 1: the server room. Greybox. The design is docs/puzzles/server-room.md.
-## The parts are wired together by the Wire nodes in the scene; this script
-## only starts things up and handles restarting.
-##
-## `-- --demo` plays the solution instead of reading the keyboard.
+## The parts are wired together by the Wire nodes in the scene.
 
 ## The solution from the design page, as Autopilot steps. The test plays it.
 const SOLUTION: Array[Array] = [
@@ -41,34 +38,7 @@ const SOLUTION: Array[Array] = [
 	["wait", 3.0],
 ]
 
-@onready var _hero: Hero = $Hero
-@onready var _start: Vector3 = $Hero.position
-
 
 func _ready() -> void:
-	Controls.ensure()
-	$WorldEnvironment.environment = ToonLook.environment()
-	ToonLook.light($Sun)
+	super()
 	$CrateButton.pressed.connect($Crate.reset)
-	$Hud.bind(_hero, $Tracker)
-	$Tracker.completed.connect(_on_completed)
-	if OS.get_cmdline_user_args().has("--demo"):
-		Autopilot.steer(_hero, SOLUTION)
-
-
-func _process(_delta: float) -> void:
-	if _hero.position.y < -5.0:
-		_hero.position = _start
-		_hero.velocity = Vector3.ZERO
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"reset"):
-		get_tree().reload_current_scene()
-	elif event.is_action_pressed(&"swap_hero"):
-		_hero.set_build("woman" if _hero.build == "man" else "man")
-
-
-func _on_completed() -> void:
-	await get_tree().create_timer(0.4).timeout
-	_hero.emote(&"Celebrate", &"Happy")

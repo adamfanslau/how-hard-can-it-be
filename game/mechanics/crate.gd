@@ -4,6 +4,8 @@ extends CharacterBody3D
 ## to hold a pressure plate down. Its origin is the middle of its base.
 
 const GRAVITY: float = 22.0
+## The highest edge between two floors that a pushed crate rides over.
+const LIP: float = 0.03
 
 @export var size: Vector3 = Vector3(0.8, 0.6, 0.8)
 
@@ -26,7 +28,15 @@ func _physics_process(delta: float) -> void:
 
 ## Moves the crate by `motion`, as far as it can go.
 func push(motion: Vector3) -> void:
-	move_and_collide(motion)
+	var hit: KinematicCollision3D = move_and_collide(motion)
+	if hit == null or absf(hit.get_normal().y) > 0.3:
+		return
+	# Stopped by something upright. If it is only the edge where one floor
+	# meets another (a lift, say), ride over it.
+	var rest: Vector3 = hit.get_remainder()
+	if not test_move(global_transform.translated(Vector3.UP * LIP), rest):
+		global_position.y += LIP
+		move_and_collide(rest)
 
 
 ## Back to where it started.
