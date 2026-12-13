@@ -7,7 +7,8 @@ const BUILDS: Array[String] = ["man", "woman"]
 const NAMES: Dictionary = {"man": "Him", "woman": "Her"}
 ## The heroes are drawn at twice the size they are shown, to stay sharp.
 const PHOTO: Vector2i = Vector2i(400, 520)
-const FIRST_SHIFT: String = "res://levels/server_room.tscn"
+## Where "Clock in" leads: the arrival in the street, which goes on to the first shift.
+const ARRIVAL: String = "res://levels/arrival.tscn"
 ## The music is used on terms that ask for this credit: see CREDITS.md.
 const MUSIC_CREDIT: String = "Music made with Suno"
 
@@ -99,10 +100,10 @@ func choose(build: String) -> void:
 	_wave(_heroes[build])
 
 
-## Goes on to the first shift with the hero that is picked.
+## Goes on to the arrival, and so the first shift, with the hero that is picked.
 func start() -> void:
 	Sfx.play(&"ui_select")
-	get_tree().change_scene_to_file(FIRST_SHIFT)
+	get_tree().change_scene_to_file(ARRIVAL)
 
 
 func _unhandled_input(event: InputEvent) -> void:

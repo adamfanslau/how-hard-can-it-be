@@ -30,6 +30,8 @@ const SOUNDS: Array[StringName] = [
 	&"machine_hum",
 	&"machine_stop",
 	&"scrape",
+	&"van_in",
+	&"van_out",
 	&"ui_move",
 	&"ui_select",
 	&"card_in",
@@ -54,7 +56,7 @@ var _streams: Dictionary = {}
 var _voices: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
 var _scene: Node
-var _scene_since: int = 0
+var _scene_age: float = 0.0
 
 
 func _ready() -> void:
@@ -65,6 +67,18 @@ func _ready() -> void:
 		voice.bus = BUS
 		add_child(voice)
 		_voices.append(voice)
+
+
+## Counts how long the scene on screen has been there. It is counted here and
+## not when a sound is asked for, or a scene's first sound would start the
+## clock and never be heard.
+func _process(delta: float) -> void:
+	var scene: Node = get_tree().current_scene
+	if scene != _scene:
+		_scene = scene
+		_scene_age = 0.0
+	else:
+		_scene_age += delta
 
 
 ## Plays a sound once. `spread` varies its pitch a little each time, so that
@@ -137,7 +151,4 @@ func silent_run() -> bool:
 
 func _settling() -> bool:
 	var scene: Node = get_tree().current_scene
-	if scene != _scene:
-		_scene = scene
-		_scene_since = Time.get_ticks_msec()
-	return scene == null or Time.get_ticks_msec() - _scene_since < SETTLE * 1000.0
+	return scene == null or scene != _scene or _scene_age < SETTLE

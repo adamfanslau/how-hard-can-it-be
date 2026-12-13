@@ -43,6 +43,11 @@ func is_on() -> bool:
 	return _source.call(&"is_on") != inverted
 
 
+## The part this wire carries the signal of.
+func source_node() -> Node:
+	return _source
+
+
 func _read_source() -> void:
 	_on_source_changed(_source.call(&"is_on"))
 

@@ -3,11 +3,23 @@ extends Powered
 ## A machine that runs while all its inputs are on: a server rack, a dish. Each
 ## light on the front shows one input, so the player can see how many are missing.
 
+## It tried to start and could not: a start handle was pulled while something
+## else is still missing. The level makes the joke of it.
+signal sputtered
+
 const DEAD: Color = Color("5b6478")
 const WAITING: Color = Color("f7c948")
 const RUNNING: Color = Color("3fb96b")
 ## How fast a running machine's turning piece goes round, in radians a second.
 const SPIN: float = 0.9
+## The models whose piece is a fan, not a dish, and so goes faster.
+const FAST_SPIN: Dictionary = {&"rack": 11.0}
+## How long the turning piece takes to get up to speed, or to stop, in seconds.
+const SPIN_UP: float = 1.2
+## When, after starting, each light in turn goes green: on the beeps of the
+## starting-up sound (art/audio/build_sounds.py).
+const LIGHT_UP: Array[float] = [0.25, 0.55, 0.85]
+const PUFF: Texture2D = preload("res://assets/sprites/particles/puff.svg")
 ## How long the starting-up sound runs before the steady hum takes over, in seconds.
 const START_SECONDS: float = 2.2
 
@@ -24,6 +36,9 @@ var _lights: Array[StandardMaterial3D] = []
 var _blink: float = 0.0
 var _hum: AudioStreamPlayer
 var _hum_fade: Tween
+var _speed: float = 0.0
+## Seconds since it started; the lights come on in a row over the first of them.
+var _running: float = 0.0
 
 
 func _ready() -> void:
@@ -61,8 +76,12 @@ func add_input(source: Node) -> void:
 
 
 func set_input(source: Node, on: bool) -> void:
+	var was: bool = _inputs.get(source, false)
 	super(source, on)
 	_show()
+	# Somebody pulled the handle and it is not enough: say so.
+	if on and not was and not is_powered() and (source_part(source) is Lever):
+		sputter()
 
 
 func _power_changed(now_on: bool) -> void:
@@ -75,7 +94,9 @@ func _power_changed(now_on: bool) -> void:
 	if not is_on():
 		_hum.stop()
 		Sfx.play(&"machine_stop")
+		_show()
 		return
+	_running = 0.0
 	# The start-up sound first; the hum comes up underneath as it ends.
 	Sfx.play(&"machine_start")
 	_hum.volume_db = -40.0
@@ -85,14 +106,62 @@ func _power_changed(now_on: bool) -> void:
 	_hum_fade.tween_property(_hum, "volume_db", 0.0, 0.5)
 
 
+## A cough and a puff of steam: the machine cannot start yet.
+func sputter() -> void:
+	Sfx.play(&"fizz")
+	var steam: CPUParticles3D = CPUParticles3D.new()
+	steam.one_shot = true
+	steam.amount = 9
+	steam.lifetime = 1.1
+	steam.explosiveness = 0.7
+	steam.direction = Vector3.UP
+	steam.spread = 28.0
+	steam.gravity = Vector3(0.0, 0.5, 0.0)
+	steam.initial_velocity_min = 0.5
+	steam.initial_velocity_max = 1.1
+	steam.scale_amount_min = 0.5
+	steam.scale_amount_max = 0.9
+	var quad: QuadMesh = QuadMesh.new()
+	quad.size = Vector2(0.5, 0.5)
+	var look: StandardMaterial3D = StandardMaterial3D.new()
+	look.albedo_texture = PUFF
+	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	look.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	quad.material = look
+	steam.mesh = quad
+	var fade: Gradient = Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0.95))
+	fade.set_color(1, Color(1, 1, 1, 0.0))
+	steam.color_ramp = fade
+	steam.position = Vector3(0.0, size.y + 0.1, 0.0)
+	add_child(steam)
+	steam.emitting = true
+	steam.finished.connect(steam.queue_free)
+	sputtered.emit()
+
+
+## The part a wire carries the signal of, or the source itself.
+static func source_part(source: Node) -> Node:
+	if source is Wire:
+		return (source as Wire).source_node()
+	return source
+
+
 func _process(delta: float) -> void:
+	if _spinner:
+		var top: float = FAST_SPIN.get(model, SPIN)
+		_speed = move_toward(_speed, top if is_on() else 0.0, top / SPIN_UP * delta)
+		_spinner.rotate_y(delta * _speed)
 	# A running rack flickers its lights; anything else holds them steady.
 	if not is_on():
 		return
 	_blink += delta
-	if _spinner:
-		_spinner.rotate_y(delta * SPIN)
+	_running += delta
 	for index: int in _lights.size():
+		# Starting up, the lights go green one after another, on the beeps.
+		if _running < LIGHT_UP[mini(index, LIGHT_UP.size() - 1)]:
+			continue
 		var dim: bool = int(_blink * 6.0 + index * 1.7) % 5 == 0
 		_lights[index].albedo_color = RUNNING.darkened(0.35) if dim else RUNNING
 

@@ -256,6 +256,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
+      <a href="#step2">Waiting for you: the arrival and the start-up</a>
       <a href="#sound">The sound</a>
       <a href="#slice">The plan for the slice</a>
       <a href="#env">The rooms and the street</a>
@@ -269,6 +270,38 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
 </header>
 
 <main>
+  <section id="step2">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Gate 5, step 2 of 4</p>
+        <h2>The arrival, the racks starting, and a wrong move</h2>
+        <p id="step2-note"></p>
+      </div>
+
+      <div class="option-note">
+        <p>Run this in a terminal. It starts at the title screen:</p>
+        <pre class="command"><code id="step2-run"></code></pre>
+        <ul id="step2-try" class="plain"></ul>
+      </div>
+
+      <div class="stack" id="step2-items" style="gap:26px; margin-top:26px"></div>
+
+      <div class="notes-card" style="margin-top:26px">
+        <div>
+          <p class="label">What is not there, and what I have not checked</p>
+          <ul id="step2-caveats"></ul>
+        </div>
+      </div>
+
+      <div class="reply" style="margin-top:22px">
+        <h3>How to answer</h3>
+        <ul id="step2-questions"></ul>
+        <p>Reply in the chat, for example: <code id="step2-reply"></code>, or with what to change.</p>
+        <p id="step2-next"></p>
+      </div>
+    </div>
+  </section>
+
   <section id="sound">
     <div class="wrap">
       <div class="section-head">
@@ -792,7 +825,23 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   clipsCard.appendChild(clipGrid);
   list("sound-caveats", sound.caveats);
   document.getElementById("sound-approved").textContent = sound.approved_note;
-  document.getElementById("sound-next").textContent = "Being built now: " + sound.next;
+
+  // ---- step 2 of the slice: in review. Its clips have sound.
+  var step2 = manifest.step2;
+  document.getElementById("step2-note").textContent = step2.note;
+  document.getElementById("step2-run").textContent = step2.run;
+  list("step2-try", step2.try);
+  var step2Items = document.getElementById("step2-items");
+  step2.items.forEach(function (item) {
+    var card = envCard(item);
+    card.querySelectorAll("video").forEach(function (video) { video.muted = false; });
+    step2Items.appendChild(card);
+  });
+  list("step2-caveats", step2.caveats);
+  list("step2-questions", step2.questions);
+  document.getElementById("step2-reply").textContent = step2.reply;
+  document.getElementById("step2-next").textContent = "Next after this: " + step2.next;
+  document.getElementById("sound-next").textContent = "";
 
   // ---- the three shifts (decided)
   var rooms = manifest.rooms;

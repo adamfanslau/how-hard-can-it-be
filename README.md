@@ -13,8 +13,9 @@ levers. How hard can it be?
 
 **Status:** early pre-production. The story frame and character proportions are decided (see
 [docs/gdd.md](docs/gdd.md)); the two heroes, their animation and the visual style (toon shading with outlines) are chosen.
-`make run` opens a title screen and three missions, each in its own room: a server room, a lab
-airlock and a space agency's dish room. `make outside` is a street to walk about on. The screen
+`make run` opens a title screen, the temp's arrival by van, and three missions, each in its own
+room: a server room, a lab airlock and a space agency's dish room. `make outside` is a street to
+walk about on. The screen
 design (menus, icons, lettering) is in place. There are sound effects, made by script like the
 models, and music made with Suno.
 

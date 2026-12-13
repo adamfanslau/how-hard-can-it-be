@@ -14,6 +14,9 @@ extends Node3D
 var yaw: float = 0.0
 
 var _camera: Camera3D
+var _pull: Tween
+var _shake: float = 0.0
+var _shake_size: float = 0.0
 
 
 func _ready() -> void:
@@ -38,6 +41,32 @@ func _process(delta: float) -> void:
 	if target:
 		var goal: Vector3 = target.global_position + Vector3.UP * look_height
 		global_position = global_position.lerp(goal, 1.0 - exp(-follow_speed * delta))
+	_shake = maxf(_shake - delta, 0.0)
+	var tremble: float = _shake_size * minf(_shake, 1.0)
+	_camera.h_offset = randf_range(-tremble, tremble)
+	_camera.v_offset = randf_range(-tremble, tremble)
+
+
+## Draws back by `extra` metres to take in more of the room, holds, and
+## comes in again: for a moment worth looking at.
+func pull_back(extra: float, hold: float) -> void:
+	if _pull:
+		_pull.kill()
+	_pull = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_pull.tween_property(_camera, "position:z", distance + extra, 0.7)
+	_pull.tween_interval(hold)
+	_pull.tween_property(_camera, "position:z", distance, 1.1)
+
+
+## Trembles for `seconds`, by up to `metres` on screen, dying away at the end.
+func shake(seconds: float, metres: float = 0.012) -> void:
+	_shake = seconds
+	_shake_size = metres
+
+
+## How far back the camera is now, in metres.
+func drawn_back() -> float:
+	return _camera.position.z
 
 
 func _unhandled_input(event: InputEvent) -> void:

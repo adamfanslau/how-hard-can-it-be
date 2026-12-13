@@ -66,19 +66,19 @@ def main() -> None:
     # street. The clips are made smaller: they are a third of the page's weight.
     env = manifest["env"]
     wanted = {"env_kit.png"}
-    for item in env["approved"]:
+    for item in env["approved"] + manifest["step2"]["items"]:
         wanted |= {shot["file"] for shot in item.get("shots", [])}
         wanted |= {item[key] for key in ("clip_poster", "spoiler_poster") if key in item}
         for key in ("clip", "spoiler"):
             if key in item:
-                source = need(BUILD / "clips" / f"{item[key]}.mp4", "make env-shots")
+                source = need(BUILD / "clips" / f"{item[key]}.mp4", "make env-shots slice-clips")
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source),
                                 "-c:a", "aac", "-b:a", "96k",
                                 "-vf", "scale=960:-2", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                                 "-crf", "27", "-preset", "slow", "-movflags", "+faststart",
                                 str(OUT / "clips" / source.name)], check=True)
     for name in sorted(wanted):
-        shutil.copy(need(BUILD / "shots" / name, "make env-shots"), OUT / "shots")
+        shutil.copy(need(BUILD / "shots" / name, "make env-shots slice-clips"), OUT / "shots")
 
     # Gate 5: every sound effect as the game has it, and which of them loop.
     (OUT / "sounds").mkdir(exist_ok=True)

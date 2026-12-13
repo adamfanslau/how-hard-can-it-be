@@ -70,6 +70,7 @@ Run from the repo root.
 | `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
 | `make ui-shots` | Screenshots of the real screens: title, job sheet, play, end of shift |
+| `make slice-clips` | Gate 5: a clip of the arrival and of shift 1's scripted solution, and stills taken from them |
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make env-shots` | The parts kit sheet (`dev/kit_sheet.tscn`), and for every room and the street: stills, a camera flight (`dev/tour.tscn`) and the solution clip |
 | `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter |
@@ -134,12 +135,15 @@ build/       gitignored: renders, shots, clips, exports, assembled board
   `art/blender/props/`). The pieces a part moves or recolours have fixed names, listed at the top
   of `parts.py`; the part's script finds them through `Kit` (`game/mechanics/kit.gd`). A part's
   collider is made in its script, not taken from the model, so changing a model never changes
-  how a puzzle plays. A machine's model may have a piece called `spin`, which turns while it runs.
+  how a puzzle plays. A machine's model may have a piece called `spin`, which turns while it
+  runs, and lights that go green one after another as it starts.
 - **Lettering in a model** comes from `core.text`, which uses `art/blender/fonts/fredoka-semibold.ttf`:
   the game's Fredoka fixed at weight 600 by `make model-font`, because Blender reads only the
   lightest weight of a variable font.
 - **The outdoor scene** is `art/blender/env/street.py`, shown by `game/levels/outside.tscn`. It is
-  not a shift: no HUD, no mission, and nothing leads into it yet.
+  not a shift: no HUD and no mission. `game/levels/arrival.tscn` (`Arrival`) plays the opening on
+  the same street: the agency's van drops the temp off, and the scene hands over to shift 1. The
+  title screen's Clock in leads there; any key skips it.
 - **The look is applied in Godot, in one place:** `game/look/toon_look.gd`. A level calls
   `ToonLook.environment()`, `ToonLook.light(sun)` and `ToonLook.apply(model, width)`; it does not
   set up its own materials. Change the look there and in the art bible together.
@@ -235,11 +239,16 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   `UiKit.tilted`.
 - **A sound is asked for by name:** `Sfx.play(&"lever_on")`, from the part that makes it. `Sfx`
   (`game/audio/sfx.gd`, an autoload) keeps a new scene silent for its first moments, while parts
-  settle into their starting states. A sound that lasts as long as something does (a crate being
-  pushed, a machine running) is a player from `Sfx.loop`, started and stopped by its owner.
+  settle into their starting states; a scene's own first sound must come after `Sfx.SETTLE`. A
+  sound that lasts as long as something does (a crate being pushed, a machine running) is a
+  player from `Sfx.loop`, started and stopped by its owner.
 - **Music is the `Music` autoload:** its tracks take turns, each played to its end, and it is not
   restarted by a change of scene. It mixes on its own bus, below the effects (`Sfx.MUSIC_DB`).
   Nothing plays in a headless run, under a tool script, or with `-- --mute`.
+- **A machine's big moments belong to `Shift`,** not to the level: when a `Machine` starts, the
+  camera draws back and trembles (`FollowCamera.pull_back`, `shake`), the room flashes brighter and
+  the temp is pleased. When a handle is pulled and the machine still lacks something, the machine
+  coughs (`Machine.sputter`: a fizz, a puff of steam, the `sputtered` signal) and the temp shrugs.
 - **What carries over between scenes** is in `Session` (static variables): the hero that was
   picked, and which shift has already shown its job sheet.
 - **The hero reacts with a bubble:** `Hero.bubble(kind)`, or an emote whose expression has one in

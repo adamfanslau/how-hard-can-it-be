@@ -35,7 +35,7 @@
    "id": "5",
    "name": "Vertical slice",
    "status": "review",
-   "note": "Step 2 of 4 being built"
+   "note": "Step 2 of 4 in review: start-up and arrival"
   }
  ],
  "frame": {
@@ -961,6 +961,25 @@
      ]
     },
     {
+     "title": "The van (new with the arrival, not yet approved)",
+     "rows": [
+      {
+       "name": "van_in",
+       "heard": "The agency's van pulls up",
+       "like": "An engine arriving and slowing, with a short squeak of brakes at the end.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "van_out",
+       "heard": "The van drives off",
+       "like": "A door slam, then the engine revving up through a gear change and fading away.",
+       "wired": true,
+       "loops": false
+      }
+     ]
+    },
+    {
      "title": "Made, not used yet",
      "rows": [
       {
@@ -1006,7 +1025,95 @@
    "A scene is silent for its first half second, so the job sheet arrives without its sound at the start of a shift.",
    "If the game is ever sold or earns money, the music has to be replaced first: Suno gives no commercial rights to tracks made on the free plan, even after an upgrade."
   ],
-  "next": "the start-up sequence for the server room and the arrival on the street, shown as clips.",
+  "next": "the pause menu, the hint and the title screen with the street behind it.",
   "approved_note": "Approved on 13 December: the music (A-01) and the effects (A-02), as they are. The music was made on Suno's free plan: it is in the repository marked as not open source, for non-commercial use only, and the title screen says \"Music made with Suno\"."
+ },
+ "step2": {
+  "note": "Shift 1 now has its beginning and its big moment. Clocking in takes you to the street, where the van drops the temp off; in the server room the racks start with a proper sequence, and getting it wrong gets a joke.",
+  "run": "cd ~/dev/how-hard-can-it-be && make run",
+  "try": [
+   "Press Clock in: the arrival plays, then the job sheet. Any of F, Enter, Space, R or Escape skips it.",
+   "In the server room, pull the breaker before the cooling pedal is held down. The racks cough, steam comes off them and the temp shrugs.",
+   "Then finish the job and watch the racks start."
+  ],
+  "items": [
+   {
+    "id": "B-01",
+    "status": "proposed",
+    "title": "The arrival",
+    "note": "About ten seconds. The street with the company's name on it; the agency's van pulls up, braking late; it drives off and the temp is left standing on the pavement; a shrug; over to the sign that says temps use the back door; off round the back. Then the job sheet of shift 1.",
+    "clip": "arrival",
+    "clip_poster": "slice_arrival_van.png",
+    "clip_note": "The arrival, 13 seconds with the start of the shift. With sound.",
+    "shots": [
+     {
+      "file": "slice_arrival_van.png",
+      "caption": "The van pulls up.",
+      "alt": "A street with a white office named Clever Clogs AI between a lilac and a peach building; a yellow van marked The Agency has stopped at the kerb in front of it."
+     },
+     {
+      "file": "slice_arrival_left.png",
+      "caption": "And leaves. There is the temp.",
+      "alt": "The yellow van driving out of the right of the picture; the hero stands alone on the pavement beside a bench, looking after it."
+     },
+     {
+      "file": "slice_arrival_sign.png",
+      "caption": "Temps: use the back door.",
+      "alt": "The hero stopped in front of a yellow pavement sign by the office door, with a question mark bubble."
+     }
+    ]
+   },
+   {
+    "id": "B-02",
+    "status": "proposed",
+    "title": "The racks start",
+    "note": "When the last thing is in place: the three lights go green one after another, on the three beeps of the starting sound; the fan on the roof of the racks spins up; the camera draws back and trembles while it does; the room flashes brighter; the temp is pleased. The fan is new: I added it to the rack you approved, so that something visibly turns.",
+    "shots": [
+     {
+      "file": "slice_start.png",
+      "caption": "The camera draws back as the racks come on.",
+      "alt": "The server room seen from further back than usual: the crate on the green pedal, the hero beside it with an exclamation bubble, the racks at the back."
+     },
+     {
+      "file": "slice_running.png",
+      "caption": "Running: three green lights.",
+      "alt": "The server room with the racks' three status lights green and the hero walking to the exit."
+     }
+    ],
+    "spoiler": "server_room_demo",
+    "spoiler_poster": "env_server_room_play.png",
+    "spoiler_note": "Shift 1 played by script, 45 seconds, with sound. The wrong move is at 24 seconds and the start at 38. It gives the solution away."
+   },
+   {
+    "id": "B-03",
+    "status": "proposed",
+    "title": "A wrong move",
+    "note": "Pull a machine's handle while something else is still missing and it tries, and fails: a fizz, a puff of steam from the top, and the temp shrugs with a question mark. It tells you the handle worked and something else did not. The dish in shift 3 does the same.",
+    "shots": [
+     {
+      "file": "slice_sputter.png",
+      "caption": "Breaker pulled, no cooling: steam and a question.",
+      "alt": "The hero at the breaker beside the racks with a question mark bubble, and a white puff of steam rising from the top of the racks."
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "I cannot hear the two new van sounds, any more than the others. They are in the sound list below with play buttons.",
+   "While checking the arrival's recording I found a fault in the sound from step 1: the first sound of every screen was never heard, such as your first move on the title screen. It is fixed, and a test now covers it.",
+   "You do not see the temp get out: the van is between you and the door. The temp appears as it drives away.",
+   "The temp is not holding the job sheet, and there is no back door in the model: the temp walks off round the side and the scene fades.",
+   "The arrival runs nearer ten seconds than the eight I said.",
+   "The title screen with the street behind it is not done. I have moved it to the next step, with the menus.",
+   "Nobody has played this by hand. The scripted run and all 62 tests pass."
+  ],
+  "questions": [
+   "Is the arrival right (B-01)? Too long, too short, anything missing?",
+   "Is the start of the racks right (B-02), and the fan on their roof?",
+   "Is the wrong move right (B-03)?",
+   "Are the two van sounds all right?"
+  ],
+  "reply": "B-01 ok, B-02 ok, B-03 ok, van sounds ok",
+  "next": "the pause menu with a volume setting, the hint after a while without progress, and the title screen with the street behind it."
  }
 }

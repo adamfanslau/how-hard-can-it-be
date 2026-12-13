@@ -9,6 +9,7 @@ fixed names; the game finds them by name, so do not rename them:
     fuse_box  body, lamp                  pedal    frame, pad, feet
     door      frame, panel, lamp          lift     body, edge
     rack      body, light_0 .. light_3    fuse, crate, exit_mat: one object
+    rack      body, light_0 .. light_3, spin (the roof fan; turns while the machine runs)
     dish      body, light_0 .. light_3, spin (turns while the machine runs)
 
 The sizes are the default sizes of the parts in the game. Change both together.
@@ -178,10 +179,18 @@ def rack(size=(2.4, 2.0, 0.8), lights=4):
     panel_x = -w * 0.34 + 0.3 * (lights - 1) / 2
     cabinets.append(box("panel", "screen_dark", (panel_x, front - 0.035, 1.61), (0.3 * lights + 0.12, 0.05, 0.32), 0.02))
     cabinets.append(box("panel_rim", METAL, (panel_x, front - 0.02, 1.61), (0.3 * lights + 0.18, 0.04, 0.38), 0.02))
+    top = h - 0.06
+    cabinets.append(cylinder("fan_well", "vent_dark", (0, 0, top - 0.01), 0.31, 0.05, segments=24, bevel=0.012))
     core.join(cabinets, "body", crisp=True)
     for i in range(lights):
         core.join([box("light", "led_off", (-w * 0.34 + 0.3 * i, front - 0.068, 1.61), (0.17, 0.05, 0.17), 0.012)],
                   f"light_{i}")
+    # The cooling fan on the roof, on the model's own vertical axis so the game can turn it.
+    core.join([
+        box("blade_x", "grey_light", (0, 0, top + 0.075), (0.54, 0.1, 0.022), 0.008),
+        box("blade_y", "grey_light", (0, 0, top + 0.075), (0.1, 0.54, 0.022), 0.008),
+        cylinder("hub", "hazard_yellow", (0, 0, top + 0.04), 0.075, 0.07, segments=16, bevel=0.015),
+    ], "spin")
 
 
 def dish(size=(2.4, 2.0, 0.8), lights=4):

@@ -267,6 +267,30 @@ def scrape() -> np.ndarray:
     return grit * judder + 0.12 * np.sin(2 * np.pi * 64 * t) * judder
 
 
+def van(arriving: bool) -> np.ndarray:
+    """The agency's van: pulling up with a squeak of brakes, or driving off."""
+    length = 1.8 if arriving else 1.6
+    t = seconds(length)
+    along = t / length
+    if arriving:
+        hertz = 150 - 85 * along ** 0.6
+        loud = np.clip(along / 0.5, 0, 1) ** 1.5 * np.clip((length - t) / 0.3, 0.25, 1)
+    else:
+        # Up through the revs, a gear change, up again, and away.
+        hertz = np.where(along < 0.45, 70 + 150 * along, 95 + 150 * (along - 0.45))
+        loud = np.clip(t / 0.08, 0, 1) * (1 - along) ** 1.3
+    phase = 2 * np.pi * np.cumsum(hertz) / RATE
+    engine = sum(np.sin(k * phase) / k for k in range(1, 7)) / 1.6
+    engine *= 1 + 0.25 * np.sin(phase / 2)
+    tyres = hiss(length, 250, 1400) * 0.35
+    sound = (engine + tyres) * loud
+    if arriving:
+        squeak = tone((2300, 1900), 0.2) * fade(0.2, 0.02, 0.07) * (1 + 0.5 * tone(31, 0.2))
+        return mix(sound, (length - 0.42, 0.22 * squeak))
+    slam = tone((150, 70), 0.12) * fade(0.12, 0.002, 0.03) + hiss(0.12, 300, 2500) * fade(0.12, 0.001, 0.012)
+    return mix(sound, 0.8 * slam)
+
+
 def ui_move() -> np.ndarray:
     return note(C6, 0.05, "sine", 0.012)
 
@@ -340,6 +364,8 @@ SOUNDS: dict[str, tuple] = {
     "machine_hum": (machine_hum, -21, True, "A machine is running"),
     "machine_stop": (machine_stop, -8, False, "A machine loses power"),
     "scrape": (scrape, -20, True, "A crate is pushed"),
+    "van_in": (lambda: van(True), -9, False, "The agency's van pulls up"),
+    "van_out": (lambda: van(False), -8, False, "The van drives off"),
     "ui_move": (ui_move, -16, False, "Moving between choices on a menu"),
     "ui_select": (ui_select, -11, False, "Choosing on a menu"),
     "card_in": (lambda: card(True), -14, False, "The job sheet arrives"),

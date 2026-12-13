@@ -76,3 +76,17 @@ func test_the_music_is_there_and_credited() -> void:
 		func(label: Label) -> bool: return label.text == Title.MUSIC_CREDIT
 	)
 	assert_eq(credits.size(), 1, "the title screen credits the music")
+
+
+func test_a_scenes_first_sound_is_heard_once_it_has_settled() -> void:
+	# The clock runs from when the scene arrived, not from the first sound asked for.
+	var before: Node = get_tree().current_scene
+	var scene: Node = Node.new()
+	get_tree().root.add_child(scene)
+	get_tree().current_scene = scene
+	assert_true(Sfx._settling(), "a scene that has just arrived is silent")
+	Sfx._process(0.0)
+	Sfx._process(Sfx.SETTLE + 0.1)
+	assert_false(Sfx._settling(), "and is heard after it has settled")
+	get_tree().current_scene = before
+	scene.free()

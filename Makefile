@@ -8,7 +8,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots board run outside gym trace test lint format export-mac export-win clean
+.PHONY: help setup asset assets model-font renders sprites sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips board run outside gym trace test lint format export-mac export-win clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -100,6 +100,16 @@ env-shots: import ## Gate 4: the parts kit sheet, and stills, a camera flight an
 	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
 	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=28 tools/capture.sh clip res://levels/airlock.tscn
 	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=42 tools/capture.sh clip res://levels/dish.tscn
+
+slice-clips: import ## Gate 5: the arrival and the server room's start-up as clips, and stills from them
+	@NAME=arrival SECONDS_ARG=13 tools/capture.sh clip res://levels/arrival.tscn
+	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@ffmpeg -y -loglevel error -ss 1.6 -i build/clips/arrival.mp4 -frames:v 1 build/shots/slice_arrival_van.png
+	@ffmpeg -y -loglevel error -ss 3.8 -i build/clips/arrival.mp4 -frames:v 1 build/shots/slice_arrival_left.png
+	@ffmpeg -y -loglevel error -ss 8.9 -i build/clips/arrival.mp4 -frames:v 1 build/shots/slice_arrival_sign.png
+	@ffmpeg -y -loglevel error -ss 23.7 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/slice_sputter.png
+	@ffmpeg -y -loglevel error -ss 38.7 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/slice_start.png
+	@ffmpeg -y -loglevel error -ss 40.2 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/slice_running.png
 
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py

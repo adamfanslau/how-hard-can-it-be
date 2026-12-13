@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/arrival.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://actors/hero.tscn" id="2_hero"]
+
+[node name="Arrival" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8192, 0.4699, -0.329, 0, 0.5736, 0.8192, 0.5736, -0.6711, 0.4699, 0, 5, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 50.0
+
+[node name="Hero" parent="." instance=ExtResource("2_hero")]
+
+[node name="Camera" type="Camera3D" parent="."]
+fov = 36.0
+current = true
+
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="Curtain" type="ColorRect" parent="Screen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.827, 0.918, 0.965, 0)

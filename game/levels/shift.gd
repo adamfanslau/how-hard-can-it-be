@@ -21,6 +21,14 @@ const ORDER: Array[String] = [
 ]
 ## How long the job sheet stays up in a demo before the solution starts.
 const DEMO_CARD_SECONDS: float = 3.0
+## A machine starting: how far the camera draws back, and for how long.
+const START_PULL: float = 2.6
+const START_HOLD: float = 1.6
+## How much brighter the room flashes as the machine comes on.
+const START_FLASH: float = 1.4
+## How long after a machine fails to start the temp shrugs: the handle's own
+## animation has to finish first.
+const SHRUG_AFTER: float = 0.75
 
 var _done: bool = false
 
@@ -41,6 +49,9 @@ func _ready() -> void:
 	Session.briefed = scene_file_path
 	$Hud.bind(_hero, $Tracker, _next() != "", with_card)
 	$Tracker.completed.connect(_on_completed)
+	for machine: Node in find_children("*", "Machine", true, false):
+		(machine as Machine).state_changed.connect(_on_machine_changed)
+		(machine as Machine).sputtered.connect(_on_machine_sputtered)
 	if args.has("--no-hud"):
 		$Hud.hide()
 	if args.has("--demo"):
@@ -76,6 +87,30 @@ func _unhandled_input(event: InputEvent) -> void:
 func _next() -> String:
 	var index: int = ORDER.find(scene_file_path)
 	return ORDER[index + 1] if index >= 0 and index + 1 < ORDER.size() else ""
+
+
+## The moment the level is for: the machine runs. The camera draws back to
+## show it, the room flashes brighter, and the temp is pleased.
+func _on_machine_changed(on: bool) -> void:
+	if not on:
+		return
+	var camera: FollowCamera = get_node_or_null("FollowCamera") as FollowCamera
+	if camera:
+		camera.pull_back(START_PULL, START_HOLD)
+		camera.shake(Machine.START_SECONDS)
+	var sun: DirectionalLight3D = $Sun
+	var usual: float = sun.light_energy
+	var flash: Tween = create_tween()
+	flash.tween_property(sun, "light_energy", usual * START_FLASH, 0.25)
+	flash.tween_property(sun, "light_energy", usual, 0.9)
+	_hero.face.show_expression(&"Happy")
+	_hero.bubble(&"exclaim")
+
+
+## A wrong move: the machine coughed. The temp shrugs it off.
+func _on_machine_sputtered() -> void:
+	await get_tree().create_timer(SHRUG_AFTER).timeout
+	_hero.emote(&"Shrug", &"Puzzled")
 
 
 func _on_completed() -> void:
