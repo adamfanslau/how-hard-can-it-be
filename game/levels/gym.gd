@@ -22,11 +22,7 @@ const EMOTES: Dictionary = {
 	KEY_5: [&"PullLever", &"Determined"],
 	KEY_6: [&"PressButton", &"Neutral"],
 }
-## The scripted run. Each step is one of:
-##   ["wait", seconds]
-##   ["goto", place on the floor (x, z), walk?]   jumps by itself when blocked
-##   ["jump", seconds to hold the button]
-##   ["emote", clip, expression, seconds]
+## The scripted run: see Autopilot for what a step is.
 const DEMO: Array[Array] = [
 	["wait", 1.0],
 	["goto", Vector2(-1.6, 1.2), true],
@@ -45,11 +41,6 @@ const DEMO: Array[Array] = [
 	["wait", 1.2],
 	["emote", &"Wave", &"Happy", 2.4],
 ]
-const DEMO_STEP_LIMIT: float = 6.0
-
-var _demo_time: float = 0.0
-var _demo_step: int = -1
-
 @onready var _hero: Hero = $Hero
 @onready var _start: Vector3 = $Hero.position
 
@@ -67,13 +58,11 @@ func _ready() -> void:
 		var block: Array = BLOCKS[index]
 		_add_block("shell_block_%d" % index, block[0], block[1], Color(block[2]))
 	if OS.get_cmdline_user_args().has("--demo"):
-		_hero.autopilot = _demo_input
+		Autopilot.steer(_hero, DEMO, true)
 		$Hint.hide()
 
 
-func _process(delta: float) -> void:
-	if _hero.autopilot.is_valid():
-		_run_demo(delta)
+func _process(_delta: float) -> void:
 	if _hero.position.y < -5.0:
 		_reset()
 
@@ -115,37 +104,3 @@ func _add_block(block_name: String, centre: Vector3, size: Vector3, colour: Colo
 	body.add_child(mesh_instance)
 	add_child(body)
 	ToonLook.apply(body)
-
-
-func _run_demo(delta: float) -> void:
-	_demo_time -= delta
-	var step: Array = DEMO[maxi(_demo_step, 0)]
-	var arrived: bool = step[0] == "goto" and _to_goal(step[1]).length() < 0.12
-	if _demo_step >= 0 and _demo_time > 0.0 and not arrived:
-		return
-	_demo_step = (_demo_step + 1) % DEMO.size()
-	step = DEMO[_demo_step]
-	match step[0]:
-		"goto":
-			_demo_time = DEMO_STEP_LIMIT
-		"emote":
-			_demo_time = step[3]
-			_hero.emote(step[1], step[2])
-		_:
-			_demo_time = step[1]
-
-
-func _demo_input() -> Dictionary:
-	var step: Array = DEMO[maxi(_demo_step, 0)]
-	var input: Dictionary = {"move": Vector2.ZERO, "jump": step[0] == "jump", "walk": false}
-	if step[0] == "goto":
-		input.move = _to_goal(step[1]).limit_length(1.0)
-		input.walk = step[2]
-		input.jump = _hero.is_on_wall() and _hero.is_on_floor()
-	return input
-
-
-## From the hero to a place on the floor, as stick input. The demo keeps the
-## camera where it starts, so the floor's x and z are the stick's x and y.
-func _to_goal(place: Vector2) -> Vector2:
-	return place - Vector2(_hero.position.x, _hero.position.z)

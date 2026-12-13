@@ -46,18 +46,20 @@ def main() -> None:
         sys.exit("index.html has no /*MANIFEST*/ placeholder")
     (OUT / "index.html").write_text(page.replace("/*MANIFEST*/", inline))
 
-    # Clips, each with a poster frame taken from it. The look room also has a
-    # proper screenshot, which is sharper than a video frame.
+    # Clips. The reel gets a poster frame taken from it; the rooms have proper
+    # screenshots, which are sharper than a video frame.
     (OUT / "shots" / "faces").mkdir()
     for name, hint, poster_at in (("moves_reel", "make move-clips", "3.4"),
-                                  ("gym_demo", "make move-clips", "5.6"),
+                                  ("server_room_demo", "make move-clips", None),
                                   ("look_room", "make look-shots", None)):
         shutil.copy(need(BUILD / "clips" / f"{name}.mp4", hint), OUT / "clips")
         if poster_at:
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", poster_at, "-i",
                             str(OUT / "clips" / f"{name}.mp4"), "-frames:v", "1",
                             str(OUT / "shots" / f"{name}.png")], check=True)
-    shutil.copy(need(BUILD / "shots" / "look_room.png", "make look-shots"), OUT / "shots")
+    for name in ("look_room", "server_room"):
+        hint = "make look-shots" if name == "look_room" else "make move-clips"
+        shutil.copy(need(BUILD / "shots" / f"{name}.png", hint), OUT / "shots")
 
     # One still per hero per expression.
     for hero in manifest["heroes"]:

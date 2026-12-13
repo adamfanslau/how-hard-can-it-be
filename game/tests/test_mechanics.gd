@@ -1,0 +1,99 @@
+extends GutTest
+## Checks the puzzle parts one at a time, and the ways out of a dead end that
+## docs/puzzles/server-room.md promises.
+
+const LEVEL: PackedScene = preload("res://levels/server_room.tscn")
+
+var _level: Node3D
+var _hero: Hero
+
+
+func before_each() -> void:
+	_level = LEVEL.instantiate()
+	add_child_autofree(_level)
+	_hero = _level.get_node("Hero")
+	_hero.autopilot = func() -> Dictionary:
+		return {"move": Vector2.ZERO, "jump": false, "walk": false}
+	await wait_physics_frames(3)
+
+
+func test_powered_needs_all_inputs_by_default() -> void:
+	var lamp: Powered = autofree(Powered.new())
+	var first: Node = autofree(Node.new())
+	var second: Node = autofree(Node.new())
+	lamp.add_input(first)
+	lamp.add_input(second)
+	lamp.set_input(first, true)
+	assert_false(lamp.is_on(), "one of two inputs is not enough")
+	lamp.set_input(second, true)
+	assert_true(lamp.is_on(), "both inputs switch it on")
+	lamp.set_input(first, false)
+	assert_false(lamp.is_on(), "losing one switches it off")
+	lamp.require_all = false
+	lamp.set_input(second, true)
+	assert_true(lamp.is_on(), "with require_all off, one input is enough")
+
+
+func test_fuse_goes_into_the_fuse_box_and_comes_out_again() -> void:
+	var fuse: Carryable = _level.get_node("Fuse")
+	var box: Socket = _level.get_node("FuseBox")
+	var rack: Machine = _level.get_node("Rack")
+	assert_false(box.can_interact(_hero), "empty hands cannot fill the fuse box")
+	_hero.pick_up(fuse)
+	assert_eq(_hero.carrying, fuse)
+	box.interact(_hero)
+	await wait_physics_frames(2)
+	assert_true(box.is_on(), "the fuse box is on")
+	assert_null(_hero.carrying, "the hero's hands are empty")
+	assert_eq(rack.inputs_on(), Vector2i(1, 3), "the rack sees one input of three")
+	box.interact(_hero)
+	await wait_physics_frames(2)
+	assert_false(box.is_on(), "the fuse box is off again")
+	assert_eq(_hero.carrying, fuse, "the hero has the fuse back")
+
+
+func test_fuse_can_be_put_down_and_picked_up() -> void:
+	var fuse: Carryable = _level.get_node("Fuse")
+	_hero.pick_up(fuse)
+	assert_false(fuse.can_interact(_hero), "a carried fuse cannot be picked up again")
+	_hero.put_down()
+	assert_null(_hero.carrying)
+	assert_almost_eq(fuse.global_position.y, 0.0, 0.02, "the fuse is on the floor")
+	assert_true(fuse.can_interact(_hero), "and can be picked up again")
+
+
+func test_standing_on_the_pedal_holds_it_only_while_there() -> void:
+	var pedal: PressurePlate = _level.get_node("CoolingPedal")
+	assert_false(pedal.is_on())
+	_hero.global_position = pedal.global_position
+	await wait_physics_frames(4)
+	assert_true(pedal.is_on(), "the hero's weight holds it down")
+	_hero.global_position = Vector3(-0.5, 0.0, 2.5)
+	await wait_physics_frames(4)
+	assert_false(pedal.is_on(), "stepping off lets it up")
+
+
+func test_crate_button_brings_the_crate_back_from_a_corner() -> void:
+	var crate: Crate = _level.get_node("Crate")
+	var start: Vector3 = crate.global_position
+	crate.global_position = Vector3(4.05, 0.0, -3.05)
+	await wait_physics_frames(2)
+	(_level.get_node("CrateButton") as PushButton).pressed.emit()
+	await wait_physics_frames(2)
+	assert_almost_eq(
+		crate.global_position, start, Vector3.ONE * 0.02, "the crate is back at its start"
+	)
+
+
+func test_door_opens_only_while_the_rack_runs() -> void:
+	var rack: Machine = _level.get_node("Rack")
+	var door: Door = _level.get_node("ExitDoor")
+	for wire: String in ["WireFuse", "WireBreaker", "WireCooling"]:
+		assert_false(door.is_on(), "the door is shut before %s is on" % wire)
+		rack.set_input(_level.get_node(wire), true)
+	assert_true(rack.is_on(), "three inputs start the rack")
+	await wait_physics_frames(2)
+	assert_true(door.is_on(), "a running rack opens the door")
+	rack.set_input(_level.get_node("WireCooling"), false)
+	await wait_physics_frames(2)
+	assert_false(door.is_on(), "losing the cooling shuts it again")

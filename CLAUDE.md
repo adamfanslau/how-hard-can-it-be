@@ -64,9 +64,11 @@ Run from the repo root.
 | `make shot SCENE=res://levels/test_room.tscn` | Godot screenshot into `build/shots/` |
 | `make clip SCENE=…` | Short MP4 of a scene into `build/clips/` |
 | `make look-shots` | Shot and clips of the reference room `levels/look_room.tscn`, and a photo of every hero expression into `build/shots/faces/` |
-| `make move-clips` | Clips of every animation on both heroes (`dev/reel.tscn`) and a scripted run round the gym |
+| `make move-clips` | Clips of every animation on both heroes (`dev/reel.tscn`), and scripted runs of the gym and the server room |
 | `make board` | Assembles the review board into `build/board/` for publishing |
-| `make run` | Runs the game. For now that is `levels/gym.tscn`, a greybox room for trying movement |
+| `make run` | Runs the game. For now that is `levels/server_room.tscn`, the first mission as a greybox |
+| `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement |
+| `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless |
 | `make lint` | `gdlint` and `gdformat --check` (`make format` rewrites) |
 | `make export-mac` / `make export-win` | Builds into `build/export/` |
@@ -80,6 +82,7 @@ game/        Godot project
   look/      the toon look: materials, outlines, lighting
   levels/    one scene per mission, plus test rooms
   mechanics/ reusable puzzle parts (button, lever, door, valve, fuse box …), one scene each
+  missions/  mission and objective resources, and the tracker that watches them
   ui/        HUD, menus, mission cards
   dev/       capture and debug scripts, left out of exported builds
   assets/    models/ textures/ sprites/ audio/   (models here are build outputs, see below)
@@ -157,7 +160,20 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
 - One reusable puzzle part is one scene plus one script in `game/mechanics/`. Parts talk through
   signals (`activated`, `deactivated`, `state_changed`), never by reaching into each other's nodes.
   A level wires parts together; a part knows nothing about the level.
-- Mission objectives are data (`Resource` files), not code in the level script.
+- **The parts kit** (`game/mechanics/`): anything that can be on or off has `is_on()` and emits
+  `state_changed(on)`. `Powered` parts (door, machine) run while their inputs are on; a `Wire`
+  node joins a source to a `Powered` target and draws the floor cable that lights up. Things the
+  hero can use extend `Interactable`; things that hold a pressure plate down are in the group
+  `heavy`. Rooms are a `GreyboxRoom`, whose walls hide when the camera is behind them.
+- Mission objectives are data (`Resource` files), not code in the level script: a `Mission` holds
+  `Objective`s, each naming a level node to watch. `MissionTracker` reports progress and `Hud`
+  shows it.
+- **Every level has a `SOLUTION`**: a constant list of `Autopilot` steps (`goto`, `use`, `wait` …)
+  that solves it, and a test that plays it (see `game/tests/test_server_room.gd`). Running the
+  scene with `-- --demo` plays it on screen.
+- **To run physics faster than real time,** in a test or tool, call `Autopilot.fast_forward(times)`.
+  Never set `Engine.time_scale` alone: that lengthens the physics step, and a level can then pass
+  in the test and fail on screen.
 - Puzzle logic that can be tested without rendering gets a GUT test.
 - The hero is `game/actors/hero.tscn` (`Hero`). It reads input through `Controls`, which registers
   the input actions in code, or from its `autopilot` callable, which is how tests and the demo

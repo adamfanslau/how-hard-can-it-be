@@ -1,0 +1,70 @@
+class_name GreyboxRoom
+extends Node3D
+## A plain room: a floor and four walls, with an optional doorway. A wall is
+## hidden whenever the camera is behind it, so the room is always seen as a
+## cutaway. Hidden walls still stop the hero. The origin is the middle of the floor.
+
+enum Wall { NONE, NORTH, EAST, SOUTH, WEST }
+
+const THICKNESS: float = 0.2
+
+## Inside width (x), height and depth (z), in metres.
+@export var size: Vector3 = Vector3(9.0, 3.0, 7.0)
+@export var doorway: Wall = Wall.NONE
+## Where along the wall the doorway is, measured from the wall's middle.
+@export var doorway_at: float = 0.0
+@export var doorway_size: Vector2 = Vector2(1.2, 2.0)
+@export var floor_colour: Color = Color("bcc6d6")
+@export var wall_colour: Color = Color("f4f1ea")
+
+## Each wall with the direction that points into the room.
+var _walls: Array[Array] = []
+
+
+func _ready() -> void:
+	var floor_size: Vector3 = Vector3(size.x + THICKNESS * 2.0, THICKNESS, size.z + THICKNESS * 2.0)
+	add_child(Greybox.solid(floor_size, floor_colour, Vector3(0.0, -THICKNESS / 2.0, 0.0)))
+	_add_wall(Wall.NORTH, Vector3(0, 0, -1), size.x)
+	_add_wall(Wall.SOUTH, Vector3(0, 0, 1), size.x)
+	_add_wall(Wall.EAST, Vector3(1, 0, 0), size.z)
+	_add_wall(Wall.WEST, Vector3(-1, 0, 0), size.z)
+
+
+func _process(_delta: float) -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	for entry: Array in _walls:
+		var wall: Node3D = entry[0]
+		var inward: Vector3 = entry[1]
+		wall.visible = (camera.global_position - wall.global_position).dot(inward) > 0.0
+
+
+## Builds the wall on one side. `outward` points from the room's middle to the
+## wall; `length` is how long the wall is.
+func _add_wall(side: Wall, outward: Vector3, length: float) -> void:
+	var wall: Node3D = Node3D.new()
+	wall.name = "shell_wall_%s" % Wall.keys()[side].to_lower()
+	var half_depth: float = (size.z if outward.z != 0.0 else size.x) / 2.0
+	wall.position = outward * (half_depth + THICKNESS / 2.0)
+	add_child(wall)
+	_walls.append([wall, -outward])
+	var along: Vector3 = Vector3(absf(outward.z), 0.0, absf(outward.x))
+	if side != doorway or side == Wall.NONE:
+		_add_piece(wall, along, -length / 2.0 - THICKNESS, length / 2.0 + THICKNESS, 0.0, size.y)
+		return
+	var left: float = doorway_at - doorway_size.x / 2.0
+	var right: float = doorway_at + doorway_size.x / 2.0
+	_add_piece(wall, along, -length / 2.0 - THICKNESS, left, 0.0, size.y)
+	_add_piece(wall, along, right, length / 2.0 + THICKNESS, 0.0, size.y)
+	_add_piece(wall, along, left, right, doorway_size.y, size.y)
+
+
+## One slab of wall, from `from` to `to` along the wall and `low` to `high` up it.
+func _add_piece(
+	wall: Node3D, along: Vector3, from: float, to: float, low: float, high: float
+) -> void:
+	var across: Vector3 = Vector3(along.z, 0.0, along.x)
+	var slab: Vector3 = along * (to - from) + across * THICKNESS + Vector3.UP * (high - low)
+	var centre: Vector3 = along * (from + to) / 2.0 + Vector3.UP * (low + high) / 2.0
+	wall.add_child(Greybox.solid(slab, wall_colour, centre))

@@ -1,0 +1,24 @@
+class_name Carryable
+extends Interactable
+## A small thing the hero can pick up, carry and put down or plug in: a fuse.
+## Its origin is the middle of its base.
+
+## What it is, so that a socket can tell whether it fits.
+@export var kind: StringName = &"fuse"
+@export var colour: Color = Color("f7c948")
+
+
+func _ready() -> void:
+	prompt = "Pick up the %s" % kind
+	reach = 1.0
+	add_child(Greybox.box(Vector3(0.2, 0.36, 0.2), colour, Vector3(0.0, 0.18, 0.0)))
+	add_child(Greybox.box(Vector3(0.24, 0.07, 0.24), Color("d9dce1"), Vector3(0.0, 0.035, 0.0)))
+	add_child(Greybox.box(Vector3(0.24, 0.07, 0.24), Color("d9dce1"), Vector3(0.0, 0.325, 0.0)))
+
+
+func can_interact(hero: Hero) -> bool:
+	return enabled and hero.carrying == null
+
+
+func interact(hero: Hero) -> void:
+	hero.pick_up(self)

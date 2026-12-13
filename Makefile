@@ -8,7 +8,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets renders import shot clip look-shots move-clips board run test lint format export-mac export-win clean
+.PHONY: help setup asset assets renders import shot clip look-shots move-clips board run gym trace test lint format export-mac export-win clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -42,15 +42,23 @@ look-shots: import ## The reference room in the game's look, and every expressio
 	@mkdir -p build/shots/faces
 	@$(GODOT) --path game --resolution 480x480 -s res://dev/face_shots.gd -- "$(CURDIR)/build/shots/faces" 2>&1 | grep -E "ERROR|faces\]"
 
-move-clips: import ## Every animation clip on both heroes, and a scripted run round the gym
+move-clips: import ## Every animation clip on both heroes, and scripted runs of the gym and the server room
 	@NAME=moves_reel SECONDS_ARG=29 tools/capture.sh clip res://dev/reel.tscn
 	@NAME=gym_demo SCENE_ARGS="--demo" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
+	@NAME=server_room SECONDS_ARG=1.0 tools/capture.sh shot res://levels/server_room.tscn
+	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=38 tools/capture.sh clip res://levels/server_room.tscn
 
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-run: import ## Run the game
+run: import ## Run the game: the first mission, the server room
 	@$(GODOT) --path game
+
+gym: import ## Run the plain test room for trying movement
+	@$(GODOT) --path game res://levels/gym.tscn
+
+trace: import ## Play a level's scripted solution headless and print what happens: make trace SCENE=res://levels/server_room.tscn
+	@$(GODOT) --headless --path game -s res://dev/trace_run.gd -- $(SCENE)
 
 test: import ## Run GUT tests headless
 	@$(GODOT) --headless --path game -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit

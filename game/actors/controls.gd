@@ -10,6 +10,7 @@ const KEYS: Dictionary = {
 	&"move_back": [KEY_S, KEY_DOWN],
 	&"jump": [KEY_SPACE],
 	&"walk": [KEY_SHIFT],
+	&"interact": [KEY_F, KEY_ENTER],
 	&"camera_left": [KEY_Q],
 	&"camera_right": [KEY_E],
 	&"swap_hero": [KEY_TAB],
@@ -27,6 +28,7 @@ const STICK: Dictionary = {
 const BUTTONS: Dictionary = {
 	&"jump": JOY_BUTTON_A,
 	&"walk": JOY_BUTTON_B,
+	&"interact": JOY_BUTTON_X,
 	&"swap_hero": JOY_BUTTON_Y,
 	&"reset": JOY_BUTTON_BACK,
 }

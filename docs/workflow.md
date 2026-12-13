@@ -10,10 +10,10 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | Toolchain and pipeline proof | done 2026-12-11 |
 | 0 Frame | approved 2026-12-11: F-01 The Temp, changed to tech workplaces; head size P-A (42%). See [gdd.md](gdd.md) |
 | 1 Style | approved 2026-12-11: S-B, toon with outlines. See [art-bible.md](art-bible.md) |
-| 2 Characters | steps 1 to 3 approved 2026-12-11: looks CH-M2 and CH-W2, faces and expressions CH-F1. Step 4 (14 animation clips, CH-A1) in review since 2026-12-11 |
+| 2 Characters | approved: looks CH-M2 and CH-W2 and faces CH-F1 on 2026-12-11, the 14 animation clips (CH-A1) on 2026-12-13. Side characters not started |
 | 3 Sprites and UI | not started |
 | 4 Environment | not started |
-| M Mechanics | step 1 in review since 2026-12-11: movement, jump and camera in a test room (M-01). Cutaway walls, push, carry, interact, machine parts, objectives and reset not started |
+| M Mechanics | step 1 approved 2026-12-13: movement, jump and camera (M-01). Step 2 in review since 2026-12-13: the parts kit (push, carry, use, wired machines, objectives, cutaway walls, reset) and the first puzzle room, [the server room](puzzles/server-room.md) (M-02). The other two rooms not started |
 | 5 Vertical slice | not started |
 
 The review board is a private page; its address is kept in the local file `.board.json`.
@@ -137,7 +137,8 @@ After the vertical slice, each mission follows the same loop:
 
 1. One-page puzzle design in `docs/puzzles/`: goal, verbs used, the "aha", solution steps, and a
    softlock check.
-2. Greybox level.
+2. Greybox level, with its solution written down as scripted input and a test that plays it, so a
+   level that stops being solvable fails `make test`.
 3. Adam plays it.
 4. Art pass.
 5. Review clip on the board.

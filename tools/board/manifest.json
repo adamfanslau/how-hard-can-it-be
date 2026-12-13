@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "gates": [
     {
       "id": "0",
@@ -14,8 +14,7 @@
     {
       "id": "2",
       "name": "Characters",
-      "status": "review",
-      "note": "Step 4 of 4: animation"
+      "status": "approved"
     },
     {
       "id": "3",
@@ -31,7 +30,7 @@
       "id": "M",
       "name": "Mechanics",
       "status": "review",
-      "note": "Step 1: movement"
+      "note": "Step 2: first puzzle room"
     },
     {
       "id": "5",
@@ -218,8 +217,8 @@
   "moves": {
     "id": "CH-A1",
     "title": "Animation",
-    "status": "proposed",
-    "note": "Fourteen clips, the same for both heroes. They are keyed by a script, pose by pose, and the feet are planted on the floor automatically. The reel shows each one with the expression the game pairs it with.",
+    "status": "approved",
+    "note": "Fourteen clips, the same for both heroes, keyed by a script pose by pose. Approved as they are.",
     "clips": [
       {
         "key": "Idle",
@@ -293,43 +292,49 @@
       }
     ],
     "caveats": [
-      "These are hand-keyed, not motion from a library, so they are simple and a little stiff. The plan allowed for free library animation instead; I have not tried it, and can if these are not good enough.",
+      "Hand-keyed, not motion from a library, so they are simple and a little stiff.",
       "The legs are very short, so crouches (Jump, Land) read weakly.",
-      "Push, Carry, PullLever and PressButton are shown in the air: there is nothing to push or pull yet. They get tested against real objects in the next mechanics step.",
       "There is no turning-on-the-spot or stop-and-start animation; the hero blends between clips."
     ],
     "viewer_note": "Drag to turn, scroll or pinch to zoom. Clips that play once in the game repeat here. Simplified shading, no outlines.",
-    "questions": [
-      "Do the movements fit the character?",
-      "Which clips need redoing, if any?"
-    ]
+    "decided": "2026-12-13"
   },
   "movement": {
     "id": "M-01",
     "title": "Movement and camera",
+    "status": "approved",
+    "note": "Run 2.6 m/s, walk 1.0 m/s, a full jump of about 0.75 m, and a follow camera you swing with Q and E. Approved as it is. The plain test room is still there: make gym.",
+    "numbers": "Run 2.6 m/s, walk 1.0 m/s. A full jump is about 0.75 m high: enough for the 0.6 m block, not the 0.9 m one. A jump still works a tenth of a second after stepping off an edge, and if pressed just before landing.",
+    "decided": "2026-12-13"
+  },
+  "room": {
+    "id": "M-02",
+    "title": "Shift 1: the server room",
     "status": "proposed",
-    "note": "The hero can now be played in a plain test room with blocks to climb. The clip is a scripted run, so it shows that it works, not how it feels. For that you need to play it.",
+    "note": "The first real puzzle, in plain blocks with no art yet. This one is for playing, not watching: the question is whether working it out is fun. It should take a few minutes.",
     "run": "cd ~/dev/how-hard-can-it-be && make run",
+    "briefing": "Your job today is to \"keep an eye on the servers\". The servers are off. Gary has left a note: \"It's easy, just turn it back on.\"",
+    "goal": "Get the server rack running, then leave through the door.",
     "controls": [
       {
         "keys": "W A S D or arrows",
-        "does": "Move (runs by default)"
-      },
-      {
-        "keys": "Shift",
-        "does": "Walk"
+        "does": "Move. Walk into the crate to push it"
       },
       {
         "keys": "Space",
         "does": "Jump: tap for a hop, hold for a full jump"
       },
       {
+        "keys": "F or Enter",
+        "does": "Use the thing in front of you, pick up, put down. A prompt at the bottom of the screen says what it will do"
+      },
+      {
         "keys": "Q and E, or drag with the right mouse button",
         "does": "Swing the camera"
       },
       {
-        "keys": "1 to 6",
-        "does": "Shrug, Wave, Celebrate, Fail, PullLever, PressButton"
+        "keys": "Shift",
+        "does": "Walk"
       },
       {
         "keys": "Tab",
@@ -337,15 +342,32 @@
       },
       {
         "keys": "R",
-        "does": "Back to the start"
+        "does": "Start the shift again"
       }
     ],
-    "numbers": "Run 2.6 m/s, walk 1.0 m/s. A full jump is about 0.75 m high: enough for the 0.6 m block, not the 0.9 m one. A jump still works a tenth of a second after stepping off an edge, and if pressed just before landing.",
-    "caveats": "A gamepad is mapped but I could not test it. Walls do not hide yet when they block the camera, and there is nothing to push, carry or switch on: those are the next mechanics steps.",
+    "new": [
+      "Pushing: walk into a crate and it slides. It cannot be pulled, so a floor button calls it back to where it started.",
+      "Carrying: pick up a small thing, walk and jump with it, put it down or plug it in.",
+      "Using: levers, buttons and sockets, with a prompt that names the action.",
+      "Machines: a part runs when the parts wired to it are on. Cables on the floor show what is joined to what and turn yellow when live.",
+      "A checklist of the shift's jobs in the top left corner, ticked as each one is done.",
+      "Walls that hide when they come between the camera and the room.",
+      "No dead ends: nothing is used up, and R starts the shift again."
+    ],
+    "caveats": [
+      "Nobody has played it by hand. A scripted run solves it, and the tests replay that run, which shows it can be solved, not that it is fun or fair.",
+      "It is made of plain blocks. Art for rooms and machines is Gate 4. There is no sound.",
+      "There are no hints yet. If you are stuck for more than a few minutes, that is a finding: tell me where, then open the solution below.",
+      "The crate slides without weight or sound, and nothing reacts when you get something wrong: no steam, no sparks, no shrug. Those come with the art and sound.",
+      "A gamepad is mapped but I could not test it.",
+      "This is one room of the three planned for this gate. The other two wait for your verdict on this one."
+    ],
     "questions": [
-      "Speed: too slow, too fast?",
-      "Jump: height and weight?",
-      "Camera: distance, angle, turning speed?"
+      "Was there a moment of \"oh, that is what the crate is for\"? Too easy, too hard?",
+      "Do pushing, carrying and using feel right?",
+      "Could you tell what was wired to what, and what was still missing?",
+      "Camera: is the distance right for a room this size?",
+      "Did you get stuck anywhere, or find a way to break it?"
     ]
   }
 }

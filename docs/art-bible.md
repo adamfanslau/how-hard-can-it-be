@@ -69,7 +69,7 @@ The hero is deliberately small next to the machines.
 
 ## Animation
 
-In review at Gate 2 step 4 (CH-A1).
+Approved at Gate 2 step 4 (CH-A1) on 2026-12-13.
 
 - Clips are keyed by script in `art/blender/lib/moves.py`, pose by pose, on the shared skeleton, so
   the man and the woman always have the same set.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Hard Can It Be? review board</title>
-<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Compares three art styles for the same AI startup server room, as screenshots and clips recorded from the game engine, and shows the two chosen hero characters in an interactive 3D viewer. Also lists the palette and the decisions made so far. A game art and design review page, light and dark themes, colourful and friendly.">
+<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Presents the first playable puzzle room, a greybox server room, with how to run it, the controls, what is new and a hidden solution clip. Also shows the two hero characters in an interactive 3D viewer with their animations and expressions, the toon art style, the palette and the decisions made so far. A game art and design review page, light and dark themes, colourful and friendly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
@@ -216,6 +216,11 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
 .reply ul, .notes-card ul:not(.swatches) { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 .command { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--stage); border: 1px solid var(--line); overflow-x: auto; }
 .command code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; white-space: pre; }
+.spoiler { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.spoiler summary { padding: 14px 16px; font-weight: 600; cursor: pointer; }
+.spoiler summary:hover { color: var(--accent); }
+.spoiler figure { padding: 0 16px 16px; }
+figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -227,8 +232,8 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#moves">Waiting for you: animation</a>
-      <a href="#play">Waiting for you: play it</a>
+      <a href="#room">Waiting for you: play the first puzzle</a>
+      <a href="#characters">The heroes</a>
       <a href="#look">The look</a>
       <a href="#decided">Decided so far</a>
     </nav>
@@ -236,11 +241,61 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
 </header>
 
 <main>
-  <section id="moves">
+  <section id="room">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate 2, step 4 of 4</p>
-        <h2>Animation</h2>
+        <p class="kicker">Gate M, step 2</p>
+        <h2>Play it: the first puzzle room</h2>
+        <p id="room-note"></p>
+      </div>
+
+      <div class="viewer-grid">
+        <figure>
+          <img class="media-main" src="shots/server_room.png" alt="The server room at the start of the shift: the hero, a crate, a tall dark server rack, a lilac storage platform, a red floor pedal and a teal door, with grey cables on the floor joining them." width="1280" height="720">
+          <figcaption>The room as the shift starts. Everything is a plain block for now.</figcaption>
+        </figure>
+        <div class="controls">
+          <div class="option-note" id="room-card"></div>
+        </div>
+      </div>
+
+      <div class="notes-card">
+        <div>
+          <p class="label">Controls</p>
+          <dl class="uses" id="room-controls"></dl>
+        </div>
+        <div>
+          <p class="label">What is new since the test room</p>
+          <ul id="room-new"></ul>
+        </div>
+        <div>
+          <p class="label">What is weak or missing</p>
+          <ul id="room-caveats"></ul>
+        </div>
+      </div>
+
+      <details class="spoiler">
+        <summary>Stuck, or finished? Watch the solution (spoiler)</summary>
+        <figure>
+          <video class="media-main" controls muted playsinline preload="none" src="clips/server_room_demo.mp4"></video>
+          <figcaption>A scripted run of the whole shift, 38 seconds, recorded from the game. It shows the room can be solved. The design page is <code>docs/puzzles/server-room.md</code> in the repository.</figcaption>
+        </figure>
+      </details>
+
+      <div class="reply" style="margin-top:22px">
+        <h3>How to answer</h3>
+        <ul id="room-questions"></ul>
+        <p>Reply in the chat: <code>M-02 ok</code>, or say what to change.</p>
+        <p>Next after this: the other two rooms for this gate, one escape and one that combines escape and machine.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="characters">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker calm">Gate 2, closed</p>
+        <h2>The heroes</h2>
         <p id="moves-note"></p>
       </div>
 
@@ -288,52 +343,18 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
           <dl class="uses" id="move-uses"></dl>
         </div>
         <div>
-          <p class="label">What is weak or missing</p>
+          <p class="label">Known limits</p>
           <ul id="move-caveats"></ul>
         </div>
       </div>
 
-      <div class="reply" style="margin-top:22px">
-        <h3>How to answer</h3>
-        <ul id="move-questions"></ul>
-        <p>Reply in the chat: <code>CH-A1 ok</code>, or name the clips to redo.</p>
+      <div class="figure-grid">
+        <figure>
+          <img src="renders/heroes.png" alt="The man from the front, three-quarter and back, then the woman from the front, three-quarter and back." width="2880" height="600" loading="lazy">
+          <figcaption id="hero-changes"></figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
-
-  <section id="play">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Gate M, step 1</p>
-        <h2>Play it: movement and camera</h2>
-        <p id="play-note"></p>
-      </div>
-
-      <div class="viewer-grid">
-        <video class="media-main" controls muted loop playsinline preload="metadata" poster="shots/gym_demo.png" src="clips/gym_demo.mp4"></video>
-        <div class="controls">
-          <div class="option-note" id="play-card"></div>
-        </div>
-      </div>
-
-      <div class="notes-card">
-        <div>
-          <p class="label">Controls</p>
-          <dl class="uses" id="play-controls"></dl>
-        </div>
-        <div>
-          <p class="label">How it is set</p>
-          <p id="play-numbers"></p>
-        </div>
-        <p class="why" id="play-caveats"></p>
-      </div>
-
-      <div class="reply" style="margin-top:22px">
-        <h3>How to answer</h3>
-        <ul id="play-questions"></ul>
-        <p>Reply in the chat: <code>M-01 ok</code>, or say what feels wrong.</p>
-        <p>Next after this: things to push, carry and switch on, walls that hide when they block the view, and the first real puzzle room.</p>
-      </div>
+      <div id="face-rows"></div>
     </div>
   </section>
 
@@ -374,18 +395,11 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
   <section id="decided">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker calm">Gates 0, 1 and 2, closed steps</p>
+        <p class="kicker calm">Gates 0, 1, 2 and M</p>
         <h2>Decided so far</h2>
-        <p>The story frame, the head size, the two heroes and their faces.</p>
+        <p>The story frame, the head size, the two heroes, their faces and animation, and how the hero moves.</p>
       </div>
       <div class="frames" id="decisions"></div>
-      <div class="figure-grid">
-        <figure>
-          <img src="renders/heroes.png" alt="The man from the front, three-quarter and back, then the woman from the front, three-quarter and back." width="2880" height="600">
-          <figcaption id="hero-changes"></figcaption>
-        </figure>
-      </div>
-      <div id="face-rows"></div>
     </div>
   </section>
 </main>
@@ -459,7 +473,6 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
   var moves = manifest.moves;
   document.getElementById("moves-note").textContent = moves.note;
   list("move-caveats", moves.caveats);
-  list("move-questions", moves.questions);
   var moveUses = document.getElementById("move-uses");
   var clipRow = document.getElementById("ctl-clip");
   moves.clips.forEach(function (clip) {
@@ -471,21 +484,23 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
     clipRow.appendChild(button);
   });
 
-  // ---- movement
-  var movement = manifest.movement;
-  document.getElementById("play-note").textContent = movement.note;
-  var playCard = document.getElementById("play-card");
-  playCard.appendChild(cardTop(movement));
-  playCard.appendChild(el("h3", null, movement.title));
-  playCard.appendChild(el("p", null, "To play, run this in a terminal:"));
+  // ---- the puzzle room
+  var room = manifest.room;
+  document.getElementById("room-note").textContent = room.note;
+  var roomCard = document.getElementById("room-card");
+  roomCard.appendChild(cardTop(room));
+  roomCard.appendChild(el("h3", null, room.title));
+  roomCard.appendChild(el("blockquote", "briefing", room.briefing));
+  roomCard.appendChild(el("p", null, room.goal));
+  roomCard.appendChild(el("p", null, "To play, run this in a terminal:"));
   var command = el("pre", "command");
-  command.appendChild(el("code", null, movement.run));
-  playCard.appendChild(command);
-  playCard.appendChild(el("p", "why", "A window opens with the test room. Close it to stop."));
-  pairs("play-controls", movement.controls, "keys", "does");
-  document.getElementById("play-numbers").textContent = movement.numbers;
-  document.getElementById("play-caveats").textContent = movement.caveats;
-  list("play-questions", movement.questions);
+  command.appendChild(el("code", null, room.run));
+  roomCard.appendChild(command);
+  roomCard.appendChild(el("p", "why", "A window opens with the room. Close it to stop."));
+  pairs("room-controls", room.controls, "keys", "does");
+  list("room-new", room["new"]);
+  list("room-caveats", room.caveats);
+  list("room-questions", room.questions);
 
   // ---- faces (decided)
   var faces = manifest.faces;
@@ -559,7 +574,7 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
   propCard.appendChild(el("p", "logline", prop.note));
   decisions.appendChild(propCard);
 
-  manifest.heroes.concat([faces]).forEach(function (item) {
+  manifest.heroes.concat([faces, moves, manifest.movement]).forEach(function (item) {
     var card = el("article", "card");
     card.appendChild(cardTop(item));
     card.appendChild(el("h3", null, item.title));

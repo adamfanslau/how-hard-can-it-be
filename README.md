@@ -12,9 +12,9 @@ levers. How hard can it be?
 - No enemies, no violence, no way to get permanently stuck.
 
 **Status:** early pre-production. The story frame and character proportions are decided (see
-[docs/gdd.md](docs/gdd.md)); the two heroes and the visual style (toon shading with outlines) are chosen, and animation and
-movement are in review. There are no missions yet: `make run` opens a test room where you can run
-and jump about.
+[docs/gdd.md](docs/gdd.md)); the two heroes, their animation and the visual style (toon shading with outlines) are chosen.
+`make run` opens the first mission as a greybox: a server room built from plain blocks, to test
+whether the puzzle is fun before any art is made for it.
 
 ## How it is made
 

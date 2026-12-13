@@ -16,6 +16,8 @@ const LOOPING: Array[StringName] = [&"Idle", &"Walk", &"Run", &"Fall", &"Push", 
 ## clips are played faster or slower to match the real speed, so feet do not slide.
 const WALK_SPEED: float = 1.0
 const RUN_SPEED: float = 2.6
+const CARRY_SPEED: float = 1.8
+const PUSH_SPEED: float = 1.0
 const ACCELERATION: float = 18.0
 const AIR_CONTROL: float = 0.6
 const TURN_SPEED: float = 12.0
@@ -30,14 +32,22 @@ const JUMP_BUFFER: float = 0.12
 ## Time in the air before the Fall clip starts, so small steps do not trigger it.
 const FALL_DELAY: float = 0.12
 const HARD_LANDING: float = 5.0
+## Must match the capsule in hero.tscn.
+const RADIUS: float = 0.24
+## Where a carried thing sits: in front of the belly.
+const HANDS: Vector3 = Vector3(0.0, 0.4, 0.36)
 
 @export_enum("man", "woman") var build: String = "man"
 
 ## When set, the hero is steered by this instead of the player: used for demos
-## and tests. It returns {"move": Vector2, "jump": bool, "walk": bool}.
+## and tests. It returns {"move": Vector2, "jump": bool, "walk": bool, "interact": bool}.
 var autopilot: Callable
 
 var face: HeroFace
+## What the hero is holding, if anything.
+var carrying: Carryable
+## The thing in reach that the interact key would use, if any.
+var focus: Interactable
 
 var _model: Node3D
 var _player: AnimationPlayer
@@ -47,10 +57,18 @@ var _buffer: float = 0.0
 var _air_time: float = 0.0
 var _fall_speed: float = 0.0
 var _jump_held: bool = false
+var _use_held: bool = false
+var _hands: Node3D
+var _push_crate: Crate
+var _push_direction: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
 	Controls.ensure()
+	add_to_group(&"heavy")
+	_hands = Node3D.new()
+	_hands.position = HANDS
+	add_child(_hands)
 	set_build(build)
 
 
@@ -90,6 +108,45 @@ func is_busy() -> bool:
 	return _busy != &""
 
 
+## Turns to face a point straight away.
+func look_towards(point: Vector3) -> void:
+	var offset: Vector3 = point - global_position
+	if Vector2(offset.x, offset.z).length() > 0.05:
+		rotation.y = atan2(offset.x, offset.z)
+
+
+func pick_up(item: Carryable) -> void:
+	if carrying:
+		return
+	carrying = item
+	item.enabled = false
+	item.reparent(_hands, false)
+	item.transform = Transform3D.IDENTITY
+
+
+## Puts the carried thing on the floor just in front.
+func put_down() -> void:
+	var item: Carryable = take_carried()
+	if item == null:
+		return
+	var spot: Vector3 = global_position + global_basis.z * 0.55
+	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		spot + Vector3.UP * 0.6, spot + Vector3.DOWN * 6.0
+	)
+	ray.exclude = [get_rid()]
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray)
+	item.reparent(get_parent(), false)
+	item.global_transform = Transform3D(Basis.IDENTITY, hit.get("position", spot))
+	item.enabled = true
+
+
+## Hands over the carried thing, for a socket to take. Null if there is none.
+func take_carried() -> Carryable:
+	var item: Carryable = carrying
+	carrying = null
+	return item
+
+
 func current_clip() -> StringName:
 	return _player.current_animation
 
@@ -100,8 +157,15 @@ func _physics_process(delta: float) -> void:
 	var direction: Vector3 = Vector3.ZERO
 	if not emoting:
 		direction = _camera_relative(input.move)
+	var pushing: bool = _keep_pushing(direction, delta)
+	if pushing:
+		direction = _push_direction
 
 	var top_speed: float = WALK_SPEED if input.walk else RUN_SPEED
+	if pushing:
+		top_speed = PUSH_SPEED
+	elif carrying:
+		top_speed = minf(top_speed, CARRY_SPEED)
 	var rate: float = ACCELERATION * (1.0 if is_on_floor() else AIR_CONTROL)
 	var flat: Vector2 = Vector2(velocity.x, velocity.z).move_toward(
 		Vector2(direction.x, direction.z) * top_speed, rate * delta
@@ -126,13 +190,73 @@ func _physics_process(delta: float) -> void:
 	if not was_on_floor:
 		_fall_speed = maxf(_fall_speed, -velocity.y)
 	move_and_slide()
+	if not pushing:
+		_look_for_crate(direction)
 
 	if direction.length() > 0.1:
 		rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z), TURN_SPEED * delta)
-	_animate(delta, flat.length(), is_on_floor() and not was_on_floor)
+	focus = null if emoting else _nearest_usable()
+	var use: bool = input.get("interact", false)
+	if use and not _use_held and not emoting:
+		if focus:
+			focus.interact(self)
+		elif carrying and is_on_floor():
+			put_down()
+	_use_held = use
+	_animate(delta, flat.length(), is_on_floor() and not was_on_floor, pushing)
 
 
-func _animate(delta: float, speed: float, just_landed: bool) -> void:
+## Carries on pushing the crate the hero is leaning on, moving it ahead of the
+## hero. Returns false when the hero has let go.
+func _keep_pushing(direction: Vector3, delta: float) -> bool:
+	if _push_crate == null:
+		return false
+	if (
+		not is_on_floor()
+		or direction.dot(_push_direction) < 0.6
+		or not _push_crate.is_pushed_from(global_position, _push_direction, RADIUS)
+	):
+		_push_crate = null
+		return false
+	_push_crate.push(_push_direction * PUSH_SPEED * delta)
+	return true
+
+
+## Starts a push if the hero has just walked squarely into the side of a crate.
+func _look_for_crate(direction: Vector3) -> void:
+	if not is_on_floor() or direction.length() < 0.5:
+		return
+	for index: int in get_slide_collision_count():
+		var collision: KinematicCollision3D = get_slide_collision(index)
+		var crate: Crate = collision.get_collider() as Crate
+		var into: Vector3 = -collision.get_normal()
+		if crate == null or absf(into.y) > 0.3 or direction.dot(into) < 0.7:
+			continue
+		_push_crate = crate
+		_push_direction = (
+			Vector3(signf(into.x), 0.0, 0.0)
+			if absf(into.x) > absf(into.z)
+			else Vector3(0.0, 0.0, signf(into.z))
+		)
+		return
+
+
+func _nearest_usable() -> Interactable:
+	var best: Interactable = null
+	var best_distance: float = INF
+	for node: Node in get_tree().get_nodes_in_group(&"interactable"):
+		var candidate: Interactable = node as Interactable
+		if candidate == null or not candidate.can_interact(self):
+			continue
+		var offset: Vector3 = candidate.global_position - global_position
+		var distance: float = Vector2(offset.x, offset.z).length()
+		if distance < minf(candidate.reach, best_distance) and absf(offset.y) < 0.7:
+			best = candidate
+			best_distance = distance
+	return best
+
+
+func _animate(delta: float, speed: float, just_landed: bool, pushing: bool) -> void:
 	if just_landed:
 		landed.emit()
 		if _fall_speed > HARD_LANDING and speed <= WALK_SPEED * 1.25:
@@ -153,6 +277,13 @@ func _animate(delta: float, speed: float, just_landed: bool) -> void:
 			_play(&"Fall", 0.2)
 			if _air_time > 0.6:
 				face.show_expression(&"Worried")
+	elif pushing:
+		_play(&"Push", 0.15)
+		_show(&"Determined")
+	elif carrying:
+		_play(&"Carry", 0.15)
+		_player.speed_scale = speed / WALK_SPEED
+		_show(HeroFace.NEUTRAL)
 	elif speed < 0.15:
 		_play(&"Idle", 0.2)
 		_show(HeroFace.NEUTRAL)
@@ -188,6 +319,7 @@ func _read_input() -> Dictionary:
 		"move": Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back"),
 		"jump": Input.is_action_pressed(&"jump"),
 		"walk": Input.is_action_pressed(&"walk"),
+		"interact": Input.is_action_pressed(&"interact"),
 	}
 
 

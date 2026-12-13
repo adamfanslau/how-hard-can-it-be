@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://missions/mission.gd" id="1_mission"]
+[ext_resource type="Script" path="res://missions/objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="fuse"]
+script = ExtResource("2_objective")
+id = &"fuse"
+text = "Put the fuse back in the fuse box"
+source = NodePath("FuseBox")
+
+[sub_resource type="Resource" id="breaker"]
+script = ExtResource("2_objective")
+id = &"breaker"
+text = "Switch on the breaker"
+source = NodePath("Breaker")
+
+[sub_resource type="Resource" id="cooling"]
+script = ExtResource("2_objective")
+id = &"cooling"
+text = "Keep the cooling pedal down"
+source = NodePath("CoolingPedal")
+
+[sub_resource type="Resource" id="leave"]
+script = ExtResource("2_objective")
+id = &"leave"
+text = "Leave through the door"
+source = NodePath("Exit")
+
+[resource]
+script = ExtResource("1_mission")
+workplace = "Shift 1 · Clever Clogs AI"
+title = "The server room"
+briefing = "Your job today is to \"keep an eye on the servers\". The servers are off. Gary has left a note: \"It's easy, just turn it back on.\""
+objectives = Array[ExtResource("2_objective")]([SubResource("fuse"), SubResource("breaker"), SubResource("cooling"), SubResource("leave")])
