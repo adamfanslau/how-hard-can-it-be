@@ -261,7 +261,8 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#step4">Waiting for you: the builds</a>
+      <a href="#production">Waiting for you: the plan for production</a>
+      <a href="#step4">The builds</a>
       <a href="#step3">The pause menu, the hint, the title</a>
       <a href="#step2">The arrival and the start-up</a>
       <a href="#sound">The sound</a>
@@ -277,6 +278,8 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
 </header>
 
 <main>
+  <div id="plans"></div>
+
   <div id="steps"></div>
 
   <section id="sound">
@@ -802,6 +805,79 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   clipsCard.appendChild(clipGrid);
   list("sound-caveats", sound.caveats);
   document.getElementById("sound-approved").textContent = sound.approved_note;
+
+  // ---- a plan in review: what is in it, what is not, and the choices, with Claude's pick marked
+  function planSection(key, plan) {
+    var section = el("section");
+    section.id = key;
+    var wrap = el("div", "wrap");
+    var head = el("div", "section-head");
+    head.appendChild(el("p", "kicker", plan.kicker));
+    head.appendChild(el("h2", null, plan.heading));
+    head.appendChild(el("p", null, plan.note));
+    wrap.appendChild(head);
+
+    var scope = el("article", "card");
+    scope.appendChild(cardTop(plan.scope));
+    scope.appendChild(el("h3", null, plan.scope.title));
+    var lists = el("div", "scope-lists");
+    [["in_label", "in"], ["out_label", "out"]].forEach(function (pair) {
+      var column = el("div");
+      column.appendChild(el("p", "label", plan.scope[pair[0]]));
+      var items = el("ul");
+      plan.scope[pair[1]].forEach(function (text) { items.appendChild(el("li", null, text)); });
+      column.appendChild(items);
+      lists.appendChild(column);
+    });
+    scope.appendChild(lists);
+    wrap.appendChild(scope);
+
+    var choices = el("div", "stack");
+    choices.style.gap = "26px";
+    choices.style.marginTop = "26px";
+    plan.choices.forEach(function (choice) {
+      var block = el("div");
+      block.appendChild(el("h3", "choice-title", choice.title));
+      var row = el("div", "frames");
+      choice.options.forEach(function (option) {
+        var picked = option.recommended || option.status === "approved";
+        var card = el("article", "card" + (picked ? " is-pick" : ""));
+        card.appendChild(cardTop(option));
+        card.appendChild(el("h3", null, option.title));
+        card.appendChild(el("p", null, option.note));
+        row.appendChild(card);
+      });
+      block.appendChild(row);
+      choices.appendChild(block);
+    });
+    wrap.appendChild(choices);
+
+    var notes = el("div", "notes-card");
+    notes.style.marginTop = "26px";
+    var inner = el("div");
+    inner.appendChild(el("p", "label", "What I am not sure of"));
+    var caveats = el("ul");
+    plan.caveats.forEach(function (text) { caveats.appendChild(el("li", null, text)); });
+    inner.appendChild(caveats);
+    notes.appendChild(inner);
+    wrap.appendChild(notes);
+
+    var reply = el("div", "reply");
+    reply.style.marginTop = "22px";
+    reply.appendChild(el("h3", null, "How to answer"));
+    var questions = el("ul");
+    plan.questions.forEach(function (text) { questions.appendChild(el("li", null, text)); });
+    reply.appendChild(questions);
+    var how = el("p", null, "Reply in the chat, for example: ");
+    how.appendChild(el("code", null, plan.reply));
+    how.appendChild(document.createTextNode(", or with what to change."));
+    reply.appendChild(how);
+    reply.appendChild(el("p", null, plan.order));
+    wrap.appendChild(reply);
+    section.appendChild(wrap);
+    return section;
+  }
+  document.getElementById("plans").appendChild(planSection("production", manifest.production));
 
   // ---- the steps of the slice after the sound, newest first. Their clips have sound.
   function stepSection(key, step) {
