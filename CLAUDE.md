@@ -307,3 +307,6 @@ they get back or reset?). Then greybox, playtest by Adam, art pass, review clip.
 
 - Public repository: no secrets, keys, tokens or personal details in any file or commit.
 - Commit with the machine's configured git identity. Do not override the author.
+- A release goes out only when Adam asks for one. The steps are under Release in
+  [docs/workflow.md](docs/workflow.md). Before uploading, search both build files for local paths
+  and personal details, as for a commit.

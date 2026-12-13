@@ -7,6 +7,9 @@ extends Control
 ## `-- --shift=2` on the command line goes straight on to that shift. It is
 ## for checking a finished build, which cannot be told which scene to open.
 
+## The player asked to leave the game.
+signal quit_asked
+
 const BUILDS: Array[String] = ["man", "woman"]
 const NAMES: Dictionary = {"man": "Him", "woman": "Her"}
 ## The heroes are drawn at twice the size they are shown, to stay sharp.
@@ -101,8 +104,20 @@ func _ready() -> void:
 	var corner: PanelContainer = UiKit.pill(screen_keys)
 	var foot_gap: Control = Control.new()
 	foot_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var foot: HBoxContainer = UiKit.row(8)
+	var quit_keys: HBoxContainer = UiKit.row(8)
+	quit_keys.add_child(_keys.cap(&"quit", 24.0))
+	quit_keys.add_child(UiKit.label("Quit", 13))
+	var way_out: PanelContainer = UiKit.pill(quit_keys)
+	way_out.mouse_filter = Control.MOUSE_FILTER_STOP
+	way_out.gui_input.connect(
+		func(event: InputEvent) -> void:
+			var click: InputEventMouseButton = event as InputEventMouseButton
+			if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+				quit_game()
+	)
+	var foot: HBoxContainer = UiKit.row(14)
 	foot.add_child(corner)
+	foot.add_child(way_out)
 	foot.add_child(foot_gap)
 	var credit: PanelContainer = UiKit.pill(
 		UiKit.label("%s  ·  %s" % [MUSIC_CREDIT, version()], 13)
@@ -195,8 +210,18 @@ func start() -> void:
 	get_tree().change_scene_to_file(ARRIVAL)
 
 
+## Leaves the game.
+func quit_game() -> void:
+	quit_asked.emit()
+	# Only when this is the scene being played, not a part of something else (a test).
+	if get_tree().current_scene == self:
+		get_tree().quit()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"move_left"):
+	if event.is_action_pressed(&"quit"):
+		quit_game()
+	elif event.is_action_pressed(&"move_left"):
 		choose(BUILDS[0])
 	elif event.is_action_pressed(&"move_right"):
 		choose(BUILDS[1])

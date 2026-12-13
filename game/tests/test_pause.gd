@@ -205,3 +205,17 @@ func test_a_build_can_be_started_in_a_shift() -> void:
 	assert_eq(Title.shift_asked(["--demo", "--shift=2"]), Shift.ORDER[1])
 	assert_eq(Title.shift_asked(["--shift=9"]), "", "there is no ninth shift")
 	assert_eq(Title.shift_asked(["--windowed"]), "", "not asked for: the title stays")
+
+
+func test_escape_on_the_title_asks_to_quit() -> void:
+	var title: Title = TITLE.instantiate()
+	add_child_autofree(title)
+	await wait_physics_frames(3)
+	watch_signals(title)
+	var key: InputEventAction = InputEventAction.new()
+	key.action = &"quit"
+	key.pressed = true
+	title._unhandled_input(key)
+	assert_signal_emitted(title, "quit_asked")
+	assert_eq(Controls.glyph(&"quit"), "Esc")
+	assert_eq(Controls.glyph(&"quit", true), "Back")

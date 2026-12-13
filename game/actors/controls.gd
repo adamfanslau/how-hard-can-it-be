@@ -19,6 +19,7 @@ const KEYS: Dictionary = {
 	&"next_shift": [KEY_N],
 	&"fullscreen": [KEY_Z, KEY_F11],
 	&"pause": [KEY_ESCAPE, KEY_P],
+	&"quit": [KEY_ESCAPE],
 }
 ## Keys whose full name is too long for a key cap.
 const SHORT: Dictionary = {KEY_ESCAPE: "Esc"}
@@ -40,6 +41,7 @@ const BUTTONS: Dictionary = {
 	&"briefing": JOY_BUTTON_LEFT_SHOULDER,
 	&"next_shift": JOY_BUTTON_RIGHT_SHOULDER,
 	&"pause": JOY_BUTTON_START,
+	&"quit": JOY_BUTTON_BACK,
 }
 ## What is printed on a gamepad button, for prompts on screen.
 const BUTTON_NAMES: Dictionary = {

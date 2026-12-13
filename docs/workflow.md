@@ -14,7 +14,7 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | 3 Sprites and UI | approved, closed 2026-12-13: direction UI-B "Sticker" with the sticky notes of UI-A, open-licence fonts allowed; the screens in the game (UI-01), the sprites (UI-02), the logo (UI-03), and the glasses as app icon (AI-1). See [art-bible.md](art-bible.md) |
 | 4 Environment | approved, closed 2026-12-13: the puzzle parts as models (E-01), the server room (E-02), the airlock room (E-03), the dish room and the dish as a machine (E-04), the street outside Clever Clogs AI (E-05); rooms lived-in, with clutter (E-A); no third-party filler for now; the company names Placebo Works and Upwards Space Agency. See [art-bible.md](art-bible.md) |
 | M Mechanics | approved, closed 2026-12-13: movement, jump and camera (M-01); the parts kit and three greybox rooms: a machine start, [the server room](puzzles/server-room.md) (M-02); an escape, [the airlock](puzzles/airlock.md) (M-03); and both together with a goods lift, [the dish](puzzles/dish.md) (M-04) |
-| 5 Vertical slice | plan approved 2026-12-13: the scope (V-01), shift 1 finished first (MI-1), the temp is dropped off by the agency's van (IN-A), effects made by script (SO-A) with two music tracks of Adam's own, played in turn. Built in four steps. Step 1 approved 2026-12-13: the music (A-01, made with Suno on its free plan, so non-commercial use only and credited on the title screen) and the 29 effects (A-02). Step 2 approved 2026-12-13: the arrival by van (B-01), the racks' start-up sequence (B-02), the joke for a wrong move (B-03), two van sounds. Step 3 approved 2026-12-13: the pause menu with two volumes (C-01), the hint as a PS on the staff note (C-02), the street behind the title screen (C-03). Step 4 in review: the Mac build (D-01) and the Windows build (D-02), version 0.1.0, and with them the gate's question, go or no-go |
+| 5 Vertical slice | plan approved 2026-12-13: the scope (V-01), shift 1 finished first (MI-1), the temp is dropped off by the agency's van (IN-A), effects made by script (SO-A) with two music tracks of Adam's own, played in turn. Built in four steps. Step 1 approved 2026-12-13: the music (A-01, made with Suno on its free plan, so non-commercial use only and credited on the title screen) and the 29 effects (A-02). Step 2 approved 2026-12-13: the arrival by van (B-01), the racks' start-up sequence (B-02), the joke for a wrong move (B-03), two van sounds. Step 3 approved 2026-12-13: the pause menu with two volumes (C-01), the hint as a PS on the staff note (C-02), the street behind the title screen (C-03). Step 4 approved 2026-12-13: the Mac build (D-01) and the Windows build (D-02), version 0.1.0. **Closed 2026-12-13 with a go for production.** Released on GitHub as v0.1.0 |
 
 The review board is a private page; its address is kept in the local file `.board.json`.
 
@@ -159,7 +159,10 @@ After the vertical slice, each mission follows the same loop:
 
 ## Release
 
-GitHub Actions exports both builds when a version tag is pushed. To open without a Gatekeeper
+A release is made by hand, when Adam asks for one: set the version in `game/project.godot`, run
+`make export-mac export-win check-builds`, then `gh release create v<version>` with the two files.
+The first, v0.1.0, was made that way on 2026-12-13, after Adam had run the `.exe` on his PC.
+Building on GitHub Actions when a version tag is pushed is still to come. To open without a Gatekeeper
 warning, the `.dmg` needs Developer ID signing and notarisation. The `.exe` shows a SmartScreen
 warning unless it is signed. Both are dealt with after Gate 5. The Windows build has to be tested on
 a real Windows PC before any release.

@@ -34,8 +34,7 @@
   {
    "id": "5",
    "name": "Vertical slice",
-   "status": "review",
-   "note": "Step 4 of 4 in review: the builds. Then go or no-go"
+   "status": "approved"
   }
  ],
  "frame": {
@@ -1029,7 +1028,7 @@
   "approved_note": "Approved on 13 December: the music (A-01) and the effects (A-02), as they are. The music was made on Suno's free plan: it is in the repository marked as not open source, for non-commercial use only, and the title screen says \"Music made with Suno\"."
  },
  "step4": {
-  "kicker": "Gate 5, step 4 of 4",
+  "kicker": "Gate 5, step 4 of 4, approved",
   "heading": "The builds: a .dmg and an .exe",
   "note": "The slice as two files you can hand to someone: a Mac disk image and a Windows program, both with the glasses icon and the version number 0.1.0. After this step the gate's own question is left: go or no-go for production.",
   "run_note": "The Mac build. Run this in a terminal, then double-click the app in the window that opens:",
@@ -1043,7 +1042,7 @@
   "items": [
    {
     "id": "D-01",
-    "status": "proposed",
+    "status": "approved",
     "title": "The Mac build",
     "note": "HowHardCanItBe-0.1.0.dmg, 75 MB, for both Apple and Intel processors. I copied the app out of the disk image and ran it twice, in a window and muted: once at the title screen, and once playing shift 1 by its script, which it finishes. These two pictures are frames it recorded of itself. The version is at the bottom right of the title screen.",
     "shots": [
@@ -1061,7 +1060,7 @@
    },
    {
     "id": "D-02",
-    "status": "proposed",
+    "status": "approved",
     "title": "The Windows build",
     "note": "HowHardCanItBe-0.1.0.exe, 115 MB, one file with everything inside it. It cannot be run on a Mac, so I have not seen it start. I read its details out of the file: it carries this icon in six sizes, and Windows will show its version as 0.1.0.0 and its name as How Hard Can It Be?",
     "shots": [
@@ -1075,11 +1074,9 @@
    }
   ],
   "caveats": [
-   "The .exe has never been run. You are the first to start it. It needs a graphics card that Windows has a Vulkan or Direct3D 12 driver for, which any PC from the last ten years should have, but I cannot check yours.",
+   "The files in the release were built again after you tried yours, because of the Quit on the title screen. The Mac one was launched again by the build check; the new .exe has not been run.",
    "In the Mac app I have not checked full screen, the sound, or real keys: it was run in a window, muted, and played by script. Sound and keys are the same code that runs with make run.",
    "Neither build is signed, as agreed. Hence the warnings on first opening.",
-   "There is no Quit on the title screen. Quit is in the pause menu during a shift; on the title it is Cmd+Q on a Mac and Alt+F4 on Windows. Say if you want one added.",
-   "The builds are files on this Mac only. I have not uploaded them anywhere, and they are not in the repository.",
    "The version number 0.1.0 is my choice. It is set in one place, the project file.",
    "The .exe's properties name no company or author. Say if you want your name there.",
    "The export folders also hold two files from the first day, without a version in their names. Ignore those."
@@ -1090,7 +1087,8 @@
    "And the gate itself: is the slice good enough to go into production, which means more shifts built the same way?"
   ],
   "reply": "D-01 ok, D-02 ok, go",
-  "next": "if it is a go, the plan for production: which shifts come next, and saving progress."
+  "next": "if it is a go, the plan for production: which shifts come next, and saving progress.",
+  "approved_note": "Approved on 13 December: the Mac build (D-01) and the Windows build (D-02), and a go for production. Quit was added to the title screen afterwards, as you asked (Escape, the Back button on a gamepad, or a click), and version 0.1.0 is released on GitHub with both files."
  },
  "step3": {
   "kicker": "Gate 5, step 3 of 4, approved",

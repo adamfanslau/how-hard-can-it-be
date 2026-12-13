@@ -11,15 +11,25 @@ levers. How hard can it be?
 - Short missions in compact, colourful, cartoonish-but-believable locations.
 - No enemies, no violence, no way to get permanently stuck.
 
-**Status:** early pre-production. The story frame and character proportions are decided (see
-[docs/gdd.md](docs/gdd.md)); the two heroes, their animation and the visual style (toon shading with outlines) are chosen.
-`make run` opens a title screen, the temp's arrival by van, and three missions, each in its own
-room: a server room, a lab airlock and a space agency's dish room. `make outside` is a street to
-walk about on. The screen
-design (menus, icons, lettering) is in place. There are sound effects, made by script like the
-models, and music made with Suno. Escape opens a pause menu with the volumes, and a shift gives a
-hint when you are stuck. `make export-mac export-win` builds version 0.1.0 as a `.dmg` and an
-`.exe`; neither is signed yet.
+**Status:** the first playable slice is out as version 0.1.0. It has a title screen, the temp's
+arrival by van, and three shifts, each in its own room: a server room, a lab airlock and a space
+agency's dish room. There are sound effects, made by script like the models, music made with Suno,
+a pause menu with the volumes, and a hint when you are stuck. The design is in
+[docs/gdd.md](docs/gdd.md). Next is production: more shifts, built the same way.
+
+## Play it
+
+Download the build for your computer from the
+[releases page](https://github.com/adamfanslau/how-hard-can-it-be/releases):
+
+- **macOS:** the `.dmg`, for Apple and Intel processors. Open it and double-click the app.
+- **Windows:** the `.exe`. It is one file and installs nothing.
+
+The builds are not signed yet, so both systems warn the first time. On a Mac, right-click the app
+and choose Open, or allow it under System Settings, Privacy and Security. On Windows, choose More
+info, then Run anyway.
+
+Move with WASD or the arrow keys, jump with Space, use things with F. Escape pauses.
 
 ## How it is made
 
