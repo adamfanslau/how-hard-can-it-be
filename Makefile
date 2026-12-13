@@ -71,13 +71,15 @@ ui-concepts: import ## The UI directions of Gate 3, each over a game screenshot 
 		tools/render_page.sh "art/concepts/ui/directions.html?d=$$d&v=$$v" build/concepts/ui/ui_$${d}_$$v.png || exit 1; \
 	done; done
 
-ui-shots: import ## The screens of Gate 3 as they are in the game: title, job sheet, play, end of shift
+ui-shots: import ## The screens as they are in the game: title, job sheet, play, end of shift, pause menu, a hint
 	@NAME=ui_title SECONDS_ARG=2.2 tools/capture.sh shot res://ui/title.tscn
 	@NAME=ui_card SECONDS_ARG=1.2 tools/capture.sh shot res://levels/server_room.tscn
 	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
 	@ffmpeg -y -loglevel error -ss 19.2 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/ui_play.png
 	@ffmpeg -y -loglevel error -ss 39.5 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/ui_done.png
 	@echo "[shot] frames of the demo -> build/shots/ui_play.png, ui_done.png"
+	@NAME=ui_pause SECONDS_ARG=1.8 SCENE_ARGS="--no-card --paused" tools/capture.sh shot res://levels/server_room.tscn
+	@NAME=ui_hint SECONDS_ARG=1.6 SCENE_ARGS="--no-card --hint" tools/capture.sh shot res://levels/server_room.tscn
 
 # The shifts in the order they are played.
 SHIFTS := server_room airlock dish
@@ -101,7 +103,8 @@ env-shots: import ## Gate 4: the parts kit sheet, and stills, a camera flight an
 	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=28 tools/capture.sh clip res://levels/airlock.tscn
 	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=42 tools/capture.sh clip res://levels/dish.tscn
 
-slice-clips: import ## Gate 5: the arrival and the server room's start-up as clips, and stills from them
+slice-clips: import ## Gate 5: the title, the arrival and the server room's start-up as clips, and stills from them
+	@NAME=title SECONDS_ARG=10 tools/capture.sh clip res://ui/title.tscn
 	@NAME=arrival SECONDS_ARG=13 tools/capture.sh clip res://levels/arrival.tscn
 	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
 	@ffmpeg -y -loglevel error -ss 1.6 -i build/clips/arrival.mp4 -frames:v 1 build/shots/slice_arrival_van.png

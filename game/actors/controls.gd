@@ -18,7 +18,10 @@ const KEYS: Dictionary = {
 	&"briefing": [KEY_B],
 	&"next_shift": [KEY_N],
 	&"fullscreen": [KEY_Z, KEY_F11],
+	&"pause": [KEY_ESCAPE, KEY_P],
 }
+## Keys whose full name is too long for a key cap.
+const SHORT: Dictionary = {KEY_ESCAPE: "Esc"}
 ## Gamepad: left stick moves, right stick turns the camera.
 const STICK: Dictionary = {
 	&"move_left": [JOY_AXIS_LEFT_X, -1.0],
@@ -35,7 +38,8 @@ const BUTTONS: Dictionary = {
 	&"swap_hero": JOY_BUTTON_Y,
 	&"reset": JOY_BUTTON_BACK,
 	&"briefing": JOY_BUTTON_LEFT_SHOULDER,
-	&"next_shift": JOY_BUTTON_START,
+	&"next_shift": JOY_BUTTON_RIGHT_SHOULDER,
+	&"pause": JOY_BUTTON_START,
 }
 ## What is printed on a gamepad button, for prompts on screen.
 const BUTTON_NAMES: Dictionary = {
@@ -46,6 +50,7 @@ const BUTTON_NAMES: Dictionary = {
 	JOY_BUTTON_BACK: "Back",
 	JOY_BUTTON_START: "Start",
 	JOY_BUTTON_LEFT_SHOULDER: "LB",
+	JOY_BUTTON_RIGHT_SHOULDER: "RB",
 }
 
 
@@ -76,4 +81,5 @@ static func glyph(action: StringName, pad: bool = false) -> String:
 		return BUTTON_NAMES.get(BUTTONS[action], "?")
 	if not KEYS.has(action):
 		return "?"
-	return OS.get_keycode_string(KEYS[action][0])
+	var key: Key = KEYS[action][0]
+	return SHORT.get(key, OS.get_keycode_string(key))

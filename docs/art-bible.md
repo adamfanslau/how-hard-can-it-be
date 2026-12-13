@@ -136,7 +136,8 @@ Text on the screen is never smaller than 13 px on a 1280 x 720 screen.
 
 ## Sound
 
-Approved at Gate 5, step 1, on 2026-12-13 (A-01 the music, A-02 the effects).
+Approved at Gate 5, step 1, on 2026-12-13 (A-01 the music, A-02 the effects); the two van sounds
+at step 2.
 
 - **The music leads; the effects answer it.** Two tracks play in turn, below the level of the
   effects. Tuned effects use the notes of C, the key of both tracks, and keep to the fifth and the

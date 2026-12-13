@@ -35,7 +35,7 @@
    "id": "5",
    "name": "Vertical slice",
    "status": "review",
-   "note": "Step 2 of 4 in review: start-up and arrival"
+   "note": "Step 3 of 4 in review: pause menu, hint, title"
   }
  ],
  "frame": {
@@ -961,7 +961,7 @@
      ]
     },
     {
-     "title": "The van (new with the arrival, not yet approved)",
+     "title": "The van",
      "rows": [
       {
        "name": "van_in",
@@ -1028,6 +1028,153 @@
   "next": "the pause menu, the hint and the title screen with the street behind it.",
   "approved_note": "Approved on 13 December: the music (A-01) and the effects (A-02), as they are. The music was made on Suno's free plan: it is in the repository marked as not open source, for non-commercial use only, and the title screen says \"Music made with Suno\"."
  },
+ "step3": {
+  "kicker": "Gate 5, step 3 of 4",
+  "heading": "The pause menu, the hint, and the street behind the title",
+  "note": "The game can now be stopped, turned down and left properly; it helps you when you are stuck; and the title screen has the street outside the first workplace behind it.",
+  "run": "cd ~/dev/how-hard-can-it-be && make run",
+  "try": [
+   "On the title screen, watch the street drift behind the menu.",
+   "In a shift, press Escape (or P, or Start on a gamepad). W and S choose a row, A and D change a volume, F or Enter presses the row. The mouse works too.",
+   "Turn the music down, quit, and start the game again: it remembers.",
+   "To see a hint, do nothing in a shift for a minute and a half. Or run: make run SHIFT=1 and wait."
+  ],
+  "items": [
+   {
+    "id": "C-01",
+    "status": "proposed",
+    "title": "The pause menu",
+    "note": "Carry on, start again, music, sound effects, full screen, back to the title, quit. The game stands still behind it and the music plays on, so you hear the volume you are setting. Pressing a volume row switches it off and on. The two volumes are kept for next time.",
+    "shots": [
+     {
+      "file": "ui_pause.png",
+      "caption": "Paused in the server room.",
+      "alt": "The server room dimmed behind a white menu headed Paused, with seven rows: Carry on (picked, in yellow), Start again, Music and Sound effects each with a bar of ten blocks, Full screen Off, Back to the title, Quit. Key hints under it."
+     }
+    ]
+   },
+   {
+    "id": "C-02",
+    "status": "proposed",
+    "title": "The hint",
+    "note": "After a minute and a half at work with nothing new ticked off, the member of staff adds a PS to their note about the next thing to do, and a light bulb pops up over the temp. If you stay stuck on the same thing, a PPS says it more plainly. The PS goes when that job is done. Time spent reading the job sheet or in the pause menu does not count.",
+    "shots": [
+     {
+      "file": "ui_hint.png",
+      "caption": "Gary adds a PS.",
+      "alt": "The server room in play. The yellow note at the left now reads: It's easy, just turn it back on. Gary. PS. The fuse is on top of the storage unit. Don't ask. The hero has a light bulb bubble."
+     }
+    ]
+   },
+   {
+    "id": "C-03",
+    "status": "proposed",
+    "title": "The street behind the title",
+    "note": "The title screen you approved, with the street outside Clever Clogs AI behind it instead of plain sky. The camera drifts slowly along the road and back. The van is not there yet: it arrives when you clock in.",
+    "clip": "title",
+    "clip_poster": "ui_title.png",
+    "clip_note": "The title screen, 10 seconds. With the music.",
+    "shots": []
+   }
+  ],
+  "hints_note": "Every hint, as written. They give the puzzles away.",
+  "hints": [
+   {
+    "title": "The server room (Gary)",
+    "rows": [
+     {
+      "job": "Put the fuse back in the fuse box",
+      "lines": [
+       "The fuse is on top of the storage unit. Don't ask.",
+       "The crate makes a good step."
+      ]
+     },
+     {
+      "job": "Switch on the breaker",
+      "lines": [
+       "The breaker is the big handle beside the racks."
+      ]
+     },
+     {
+      "job": "Keep the cooling pedal down",
+      "lines": [
+       "The pedal needs something heavy left on it. Not you. You have to leave."
+      ]
+     },
+     {
+      "job": "Leave through the door",
+      "lines": [
+       "The door is open. That means go home."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The airlock (Brenda)",
+    "rows": [
+     {
+      "job": "Get the outer door open",
+      "lines": [
+       "The pedal in the airlock wants something heavy left on it. The crate fits through the inner door.",
+       "The outer door sulks while the inner one is open. Shut it behind the crate and climb in over the bench."
+      ]
+     },
+     {
+      "job": "Leave through the airlock",
+      "lines": [
+       "Out is the door that is open."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The dish (Pat)",
+    "rows": [
+     {
+      "job": "Put a fuse in the dish",
+      "lines": [
+       "Once the crate is upstairs the lift can spare its fuse."
+      ]
+     },
+     {
+      "job": "Pull the start handle",
+      "lines": [
+       "The start handle is up on the deck, by the dish."
+      ]
+     },
+     {
+      "job": "Keep the brake pedal down",
+      "lines": [
+       "The brake pedal upstairs wants the crate. The crate can't do stairs. The lift can.",
+       "The lift only runs while the fuse is in its box downstairs. Crate first, fuse after."
+      ]
+     },
+     {
+      "job": "Leave through the door",
+      "lines": [
+       "The door downstairs is open now. Off you go."
+      ]
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "Nobody has played this by hand, and I cannot press keys in the running game. The menu and the hint are checked through their code by tests (74 pass) and seen in the stills here. Clicking with the mouse is not tested at all.",
+   "A gamepad has still never been tried. Start now pauses; Next shift moved from Start to the right shoulder button.",
+   "The volumes are the first thing the game saves on your computer. Progress is still not saved.",
+   "Changed on a screen you approved (UI-02): the keys at the bottom left of a shift now end with Pause instead of Full screen. Full screen is in the menu, and Z still works.",
+   "Changed on the title screen you approved (UI-01): the loose lettering now sits on white labels, and the street has a pale wash over it, so the menu stands clear.",
+   "The plan said one volume setting. I made it two, music and effects, because turning the music down is what people most often want.",
+   "In the dish room the first hint is about the crate, not the first job on the list, because the crate has to go up before the fuse moves."
+  ],
+  "questions": [
+   "Is the pause menu right (C-01)? Two volumes, or one?",
+   "Is the hint right (C-02)? Is a minute and a half the right wait, and are the hints worded well?",
+   "Is the title screen right with the street behind it (C-03)?"
+  ],
+  "reply": "C-01 ok, C-02 ok, C-03 ok",
+  "next": "the last step: the .dmg and the .exe, with the app icon and a version number. I launch the Mac one here; the Windows one is for you to try."
+ },
  "step2": {
   "note": "Shift 1 now has its beginning and its big moment. Clocking in takes you to the street, where the van drops the temp off; in the server room the racks start with a proper sequence, and getting it wrong gets a joke.",
   "run": "cd ~/dev/how-hard-can-it-be && make run",
@@ -1039,7 +1186,7 @@
   "items": [
    {
     "id": "B-01",
-    "status": "proposed",
+    "status": "approved",
     "title": "The arrival",
     "note": "About ten seconds. The street with the company's name on it; the agency's van pulls up, braking late; it drives off and the temp is left standing on the pavement; a shrug; over to the sign that says temps use the back door; off round the back. Then the job sheet of shift 1.",
     "clip": "arrival",
@@ -1065,7 +1212,7 @@
    },
    {
     "id": "B-02",
-    "status": "proposed",
+    "status": "approved",
     "title": "The racks start",
     "note": "When the last thing is in place: the three lights go green one after another, on the three beeps of the starting sound; the fan on the roof of the racks spins up; the camera draws back and trembles while it does; the room flashes brighter; the temp is pleased. The fan is new: I added it to the rack you approved, so that something visibly turns.",
     "shots": [
@@ -1086,7 +1233,7 @@
    },
    {
     "id": "B-03",
-    "status": "proposed",
+    "status": "approved",
     "title": "A wrong move",
     "note": "Pull a machine's handle while something else is still missing and it tries, and fails: a fizz, a puff of steam from the top, and the temp shrugs with a question mark. It tells you the handle worked and something else did not. The dish in shift 3 does the same.",
     "shots": [
@@ -1103,9 +1250,7 @@
    "While checking the arrival's recording I found a fault in the sound from step 1: the first sound of every screen was never heard, such as your first move on the title screen. It is fixed, and a test now covers it.",
    "You do not see the temp get out: the van is between you and the door. The temp appears as it drives away.",
    "The temp is not holding the job sheet, and there is no back door in the model: the temp walks off round the side and the scene fades.",
-   "The arrival runs nearer ten seconds than the eight I said.",
-   "The title screen with the street behind it is not done. I have moved it to the next step, with the menus.",
-   "Nobody has played this by hand. The scripted run and all 62 tests pass."
+   "The arrival runs nearer ten seconds than the eight I said."
   ],
   "questions": [
    "Is the arrival right (B-01)? Too long, too short, anything missing?",
@@ -1114,6 +1259,9 @@
    "Are the two van sounds all right?"
   ],
   "reply": "B-01 ok, B-02 ok, B-03 ok, van sounds ok",
-  "next": "the pause menu with a volume setting, the hint after a while without progress, and the title screen with the street behind it."
+  "next": "the pause menu with a volume setting, the hint after a while without progress, and the title screen with the street behind it.",
+  "kicker": "Gate 5, step 2 of 4, approved",
+  "heading": "The arrival, the racks starting, and a wrong move",
+  "approved_note": "Approved on 13 December: the arrival (B-01), the racks starting (B-02), the wrong move (B-03) and the two van sounds, as they are."
  }
 }

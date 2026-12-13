@@ -8,12 +8,14 @@ script = ExtResource("2_objective")
 id = &"outer"
 text = "Get the outer door open"
 source = NodePath("ExitDoor")
+hints = PackedStringArray("The pedal in the airlock wants something heavy left on it. The crate fits through the inner door.", "The outer door sulks while the inner one is open. Shut it behind the crate and climb in over the bench.")
 
 [sub_resource type="Resource" id="leave"]
 script = ExtResource("2_objective")
 id = &"leave"
 text = "Leave through the airlock"
 source = NodePath("Exit")
+hints = PackedStringArray("Out is the door that is open.")
 
 [resource]
 script = ExtResource("1_mission")

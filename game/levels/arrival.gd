@@ -12,7 +12,7 @@ const STREET: PackedScene = preload("res://assets/models/env/street.glb")
 const GROUND: Vector3 = Vector3(40.0, 0.2, 12.0)
 const NEXT: String = "res://levels/server_room.tscn"
 ## The keys that skip the scene.
-const SKIP: Array[StringName] = [&"interact", &"jump", &"reset", &"ui_cancel"]
+const SKIP: Array[StringName] = [&"interact", &"jump", &"reset", &"pause"]
 
 ## How far along the road the van starts, and how far it drives off, in metres.
 const VAN_FROM: float = -17.0

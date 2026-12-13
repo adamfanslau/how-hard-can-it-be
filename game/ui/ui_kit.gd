@@ -74,6 +74,21 @@ static func panel(content: Control, a_style: StyleBoxFlat) -> PanelContainer:
 	return result
 
 
+## A coloured strip across the top of a panel, with the navy line under it.
+static func head(content: Control, colour: Color) -> PanelContainer:
+	var a_style: StyleBoxFlat = StyleBoxFlat.new()
+	a_style.bg_color = colour
+	a_style.corner_radius_top_left = 14
+	a_style.corner_radius_top_right = 14
+	a_style.border_color = NAVY
+	a_style.border_width_bottom = 4
+	a_style.content_margin_left = 16.0
+	a_style.content_margin_right = 16.0
+	a_style.content_margin_top = 8.0
+	a_style.content_margin_bottom = 12.0
+	return panel(content, a_style)
+
+
 ## A pill: a panel with fully round ends and room for one line.
 static func pill(content: Control, colour: Color = WHITE) -> PanelContainer:
 	var a_style: StyleBoxFlat = style(colour, 24, 4, Vector2(4.0, 5.0))
@@ -199,6 +214,12 @@ static func sticky(
 	var lines: VBoxContainer = column(0)
 	lines.add_child(note)
 	lines.add_child(sign_off)
+	# Room for a PS, added later with `set_ps`.
+	var after: Label = label("", font_size - 2, hand(), STICKY_INK)
+	after.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	after.add_theme_constant_override("line_spacing", -4)
+	after.hide()
+	lines.add_child(after)
 	var a_style: StyleBoxFlat = StyleBoxFlat.new()
 	a_style.bg_color = STICKY
 	a_style.set_corner_radius_all(2)
@@ -210,6 +231,14 @@ static func sticky(
 	a_style.content_margin_top = 14.0
 	a_style.content_margin_bottom = 10.0
 	return panel(lines, a_style)
+
+
+## Writes a PS under the signature of a note made by `sticky`, or takes it
+## away again with "".
+static func set_ps(note: PanelContainer, words: String) -> void:
+	var after: Label = note.get_child(0).get_child(2)
+	after.text = words
+	after.visible = words != ""
 
 
 ## Wraps `content` so that it can sit in a container turned by `degrees`.

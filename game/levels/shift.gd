@@ -8,7 +8,8 @@ extends Node3D
 ## A shift scene needs these nodes: WorldEnvironment, Sun, Hero, Tracker, Hud.
 ## `-- --demo` plays the solution instead of reading the keyboard,
 ## `-- --no-card` starts without the job sheet, and `-- --no-hud` hides the
-## whole HUD: both for screenshots.
+## whole HUD: both for screenshots. So are `-- --paused`, which starts with
+## the pause menu up, and `-- --hint`, which starts with a hint on the note.
 ##
 ## The first time a shift is entered it opens with its job sheet; starting it
 ## again with R goes straight to work.
@@ -29,8 +30,10 @@ const START_FLASH: float = 1.4
 ## How long after a machine fails to start the temp shrugs: the handle's own
 ## animation has to finish first.
 const SHRUG_AFTER: float = 0.75
+const TITLE: String = "res://ui/title.tscn"
 
 var _done: bool = false
+var _menu: PauseMenu
 
 @onready var _hero: Hero = $Hero
 @onready var _start: Vector3 = $Hero.position
@@ -52,8 +55,16 @@ func _ready() -> void:
 	for machine: Node in find_children("*", "Machine", true, false):
 		(machine as Machine).state_changed.connect(_on_machine_changed)
 		(machine as Machine).sputtered.connect(_on_machine_sputtered)
+	_menu = PauseMenu.new()
+	_menu.chosen.connect(_on_menu_chosen)
+	add_child(_menu)
 	if args.has("--no-hud"):
 		$Hud.hide()
+	if args.has("--paused"):
+		# Once the camera has found the hero: it stands still with everything else.
+		get_tree().create_timer(0.8).timeout.connect(_menu.open)
+	if args.has("--hint"):
+		$Hud.give_hint.call_deferred()
 	if args.has("--demo"):
 		var steps: Array[Array] = []
 		steps.assign(get("SOLUTION"))
@@ -81,6 +92,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		var number: int = (event as InputEventKey).physical_keycode - KEY_1
 		if number >= 0 and number < ORDER.size():
 			get_tree().change_scene_to_file(ORDER[number])
+
+
+## What the pause menu was closed with.
+func _on_menu_chosen(what: StringName) -> void:
+	# Only when this is the scene being played, not a part of something else (a test).
+	if get_tree().current_scene != self:
+		return
+	match what:
+		&"start_again":
+			get_tree().reload_current_scene()
+		&"title":
+			Session.briefed = ""
+			get_tree().change_scene_to_file(TITLE)
+		&"quit":
+			get_tree().quit()
 
 
 ## The scene that follows this one, or "" after the last.

@@ -8,24 +8,28 @@ script = ExtResource("2_objective")
 id = &"fuse"
 text = "Put the fuse back in the fuse box"
 source = NodePath("FuseBox")
+hints = PackedStringArray("The fuse is on top of the storage unit. Don't ask.", "The crate makes a good step.")
 
 [sub_resource type="Resource" id="breaker"]
 script = ExtResource("2_objective")
 id = &"breaker"
 text = "Switch on the breaker"
 source = NodePath("Breaker")
+hints = PackedStringArray("The breaker is the big handle beside the racks.")
 
 [sub_resource type="Resource" id="cooling"]
 script = ExtResource("2_objective")
 id = &"cooling"
 text = "Keep the cooling pedal down"
 source = NodePath("CoolingPedal")
+hints = PackedStringArray("The pedal needs something heavy left on it. Not you. You have to leave.")
 
 [sub_resource type="Resource" id="leave"]
 script = ExtResource("2_objective")
 id = &"leave"
 text = "Leave through the door"
 source = NodePath("Exit")
+hints = PackedStringArray("The door is open. That means go home.")
 
 [resource]
 script = ExtResource("1_mission")

@@ -1,7 +1,8 @@
 class_name Title
 extends Control
-## The first screen: the logo and the choice between the two temps. The pick
-## is kept in `Session.build`, where every shift reads it.
+## The first screen: the logo and the choice between the two temps, with the
+## street outside the first workplace behind them. The pick is kept in
+## `Session.build`, where every shift reads it.
 
 const BUILDS: Array[String] = ["man", "woman"]
 const NAMES: Dictionary = {"man": "Him", "woman": "Her"}
@@ -11,20 +12,36 @@ const PHOTO: Vector2i = Vector2i(400, 520)
 const ARRIVAL: String = "res://levels/arrival.tscn"
 ## The music is used on terms that ask for this credit: see CREDITS.md.
 const MUSIC_CREDIT: String = "Music made with Suno"
+const STREET: PackedScene = preload("res://assets/models/env/street.glb")
+## The camera behind the menu drifts along the street between these two, to
+## and fro, looking at the same spot.
+const CAMERA_FROM: Vector3 = Vector3(-4.0, 3.4, 18.5)
+const CAMERA_TO: Vector3 = Vector3(4.0, 3.4, 18.5)
+const AIM: Vector3 = Vector3(0.0, 1.7, 0.0)
+## A pale wash over the street, so that the menu stands clear of it.
+const WASH: Color = Color(0.83, 0.92, 0.97, 0.3)
+const DRIFT_SECONDS: float = 26.0
+## How wide the model's road is, a little short so that copies overlap.
+const ROAD_WIDTH: float = 6.9
 
 var _cards: Dictionary = {}
 var _heroes: Dictionary = {}
 var _keys: KeyCaps
+var _camera: Camera3D
+## How far along its drift the camera is, from 0 to 1.
+var _drift: float = 0.0
 
 
 func _ready() -> void:
 	Controls.ensure()
 	_keys = KeyCaps.new()
 	add_child(_keys)
-	var sky: ColorRect = ColorRect.new()
-	sky.color = UiKit.SKY
-	sky.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(sky)
+	_backdrop()
+	var wash: ColorRect = ColorRect.new()
+	wash.color = WASH
+	wash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(wash)
 
 	var logo: TextureRect = TextureRect.new()
 	logo.texture = load("res://assets/sprites/logo.svg")
@@ -43,9 +60,13 @@ func _ready() -> void:
 	for build: String in BUILDS:
 		picks.add_child(_card(build))
 	var choose_keys: HBoxContainer = UiKit.row(8)
-	choose_keys.add_child(_keys.cap(&"move_left", 30.0))
-	choose_keys.add_child(_keys.cap(&"move_right", 30.0))
-	choose_keys.add_child(UiKit.label("Choose", 15))
+	var choosing: HBoxContainer = UiKit.row(8)
+	choosing.add_child(_keys.cap(&"move_left", 28.0))
+	choosing.add_child(_keys.cap(&"move_right", 28.0))
+	choosing.add_child(UiKit.label("Choose", 15))
+	var choose_pill: PanelContainer = UiKit.pill(choosing)
+	choose_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	choose_keys.add_child(choose_pill)
 	var gap: Control = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	choose_keys.add_child(gap)
@@ -54,7 +75,10 @@ func _ready() -> void:
 	go.pressed.connect(start)
 	choose_keys.add_child(go)
 	var right: VBoxContainer = UiKit.column(18)
-	right.add_child(UiKit.label("Pick your temp", 32, UiKit.display(700)))
+	var heading: PanelContainer = UiKit.pill(UiKit.label("Pick your temp", 30, UiKit.display(700)))
+	(heading.get_theme_stylebox("panel") as StyleBoxFlat).content_margin_left = 20.0
+	heading.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	right.add_child(heading)
 	right.add_child(picks)
 	right.add_child(choose_keys)
 	right.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -77,12 +101,53 @@ func _ready() -> void:
 	var foot: HBoxContainer = UiKit.row(8)
 	foot.add_child(corner)
 	foot.add_child(foot_gap)
-	foot.add_child(UiKit.label(MUSIC_CREDIT, 13))
+	var credit: PanelContainer = UiKit.pill(UiKit.label(MUSIC_CREDIT, 13))
+	(credit.get_theme_stylebox("panel") as StyleBoxFlat).content_margin_left = 20.0
+	foot.add_child(credit)
 	foot.size_flags_vertical = Control.SIZE_SHRINK_END
 	var frame: MarginContainer = UiKit.margin(foot, 22, 22, 22, 22)
 	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(frame)
 	choose(Session.build)
+
+
+func _process(_delta: float) -> void:
+	_camera.look_at_from_position(CAMERA_FROM.lerp(CAMERA_TO, _drift), AIM)
+
+
+## The street, seen from across the road, before the van has come.
+func _backdrop() -> void:
+	var world: Node3D = Node3D.new()
+	add_child(world)
+	var environment: WorldEnvironment = WorldEnvironment.new()
+	environment.environment = ToonLook.environment()
+	world.add_child(environment)
+	var sun: DirectionalLight3D = DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-55.0, -35.0, 0.0)
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 50.0
+	ToonLook.light(sun)
+	world.add_child(sun)
+	var street: Node3D = STREET.instantiate()
+	world.add_child(street)
+	ToonLook.apply(street, ToonLook.OUTLINE_PROP)
+	var van: Node3D = street.find_child("prop_van", true, false)
+	if van:
+		van.hide()
+	# The camera stands in the road and sees past its near edge: more road.
+	var road: Node3D = street.find_child("shell_road", true, false)
+	for lane: int in [1, 2] if road else []:
+		var more: Node3D = road.duplicate()
+		more.position.z += ROAD_WIDTH * lane
+		road.get_parent().add_child(more)
+	_camera = Camera3D.new()
+	_camera.fov = 36.0
+	world.add_child(_camera)
+	_camera.make_current()
+	var drift: Tween = create_tween().set_loops()
+	drift.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	drift.tween_property(self, "_drift", 1.0, DRIFT_SECONDS)
+	drift.tween_property(self, "_drift", 0.0, DRIFT_SECONDS)
 
 
 ## Picks "man" or "woman": marks the card and makes that hero wave.

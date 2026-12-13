@@ -8,24 +8,28 @@ script = ExtResource("2_objective")
 id = &"fuse"
 text = "Put a fuse in the dish"
 source = NodePath("DishFuseBox")
+hints = PackedStringArray("Once the crate is upstairs the lift can spare its fuse.")
 
 [sub_resource type="Resource" id="start"]
 script = ExtResource("2_objective")
 id = &"start"
 text = "Pull the start handle"
 source = NodePath("StartHandle")
+hints = PackedStringArray("The start handle is up on the deck, by the dish.")
 
 [sub_resource type="Resource" id="brake"]
 script = ExtResource("2_objective")
 id = &"brake"
 text = "Keep the brake pedal down"
 source = NodePath("BrakePedal")
+hints = PackedStringArray("The brake pedal upstairs wants the crate. The crate can't do stairs. The lift can.", "The lift only runs while the fuse is in its box downstairs. Crate first, fuse after.")
 
 [sub_resource type="Resource" id="leave"]
 script = ExtResource("2_objective")
 id = &"leave"
 text = "Leave through the door"
 source = NodePath("Exit")
+hints = PackedStringArray("The door downstairs is open now. Off you go.")
 
 [resource]
 script = ExtResource("1_mission")
@@ -35,4 +39,5 @@ title = "The dish"
 briefing = "Your job today is to \"point the dish at the sky\". The dish is upstairs. The goods lift runs off a fuse. There is one fuse."
 note = "It's easy. The fuse does both."
 note_from = "Pat"
+hint_order = Array[StringName]([&"brake", &"fuse", &"start", &"leave"])
 objectives = Array[ExtResource("2_objective")]([SubResource("fuse"), SubResource("start"), SubResource("brake"), SubResource("leave")])

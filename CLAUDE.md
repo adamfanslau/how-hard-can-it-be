@@ -69,8 +69,8 @@ Run from the repo root.
 | `make sprites` | Redraws every 2D sprite (icons, bubbles, particles, logo, app icon) into `game/assets/sprites/`, and a sheet of them into `build/concepts/ui/` |
 | `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
-| `make ui-shots` | Screenshots of the real screens: title, job sheet, play, end of shift |
-| `make slice-clips` | Gate 5: a clip of the arrival and of shift 1's scripted solution, and stills taken from them |
+| `make ui-shots` | Screenshots of the real screens: title, job sheet, play, end of shift, pause menu, a hint |
+| `make slice-clips` | Gate 5: a clip of the title screen, of the arrival and of shift 1's scripted solution, and stills taken from them |
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make env-shots` | The parts kit sheet (`dev/kit_sheet.tscn`), and for every room and the street: stills, a camera flight (`dev/tour.tscn`) and the solution clip |
 | `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter |
@@ -143,7 +143,8 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **The outdoor scene** is `art/blender/env/street.py`, shown by `game/levels/outside.tscn`. It is
   not a shift: no HUD and no mission. `game/levels/arrival.tscn` (`Arrival`) plays the opening on
   the same street: the agency's van drops the temp off, and the scene hands over to shift 1. The
-  title screen's Clock in leads there; any key skips it.
+  title screen's Clock in leads there; any key skips it. The title screen (`game/ui/title.gd`)
+  shows the same street behind its menu, without the van.
 - **The look is applied in Godot, in one place:** `game/look/toon_look.gd`. A level calls
   `ToonLook.environment()`, `ToonLook.light(sun)` and `ToonLook.apply(model, width)`; it does not
   set up its own materials. Change the look there and in the art bible together.
@@ -228,7 +229,10 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
 - Mission objectives are data (`Resource` files), not code in the level script: a `Mission` holds
   `Objective`s, each naming a level node to watch. `MissionTracker` reports progress and `Hud`
   shows it. The mission also holds what the job sheet says: shift number, workplace, briefing and
-  the note a member of staff left.
+  the note a member of staff left. An objective holds its `hints`: when nothing has been ticked
+  off for `Hud.HINT_AFTER` seconds of play, the HUD adds the next one to the staff note as a PS
+  (then a PPS), for the first job not done. `Mission.hint_order` changes which job comes first
+  where the checklist's order would mislead (the dish).
 - **The 2D look is in one place:** `game/ui/ui_kit.gd` (`UiKit`), the UI-B "Sticker" direction
   chosen at Gate 3: white panels with the navy line and a hard shadow, yellow for what can be
   pressed, staff notes as yellow sticky notes in handwriting. A screen is built in code from
@@ -249,6 +253,14 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   camera draws back and trembles (`FollowCamera.pull_back`, `shake`), the room flashes brighter and
   the temp is pleased. When a handle is pulled and the machine still lacks something, the machine
   coughs (`Machine.sputter`: a fizz, a puff of steam, the `sputtered` signal) and the temp shrugs.
+- **Every shift has the pause menu** (`game/ui/pause_menu.gd`, added by `Shift`): the `pause`
+  action stops the tree and puts it up. It changes settings itself and reports the rows that end
+  the shift with `chosen`, which `Shift` acts on. It lets the game go on only once the key that
+  pressed the row is up, or the temp would jump. Anything that must work while paused sets
+  `process_mode` to always.
+- **The two volumes** are `Sfx.level(bus)` and `Sfx.set_level(bus, steps)`, 0 to `Sfx.STEPS`,
+  kept in `user://settings.cfg`. A test, a screenshot or a recording neither reads nor writes
+  that file (`Sfx.settings_path` is empty), so clips are always at the mixed levels.
 - **What carries over between scenes** is in `Session` (static variables): the hero that was
   picked, and which shift has already shown its job sheet.
 - **The hero reacts with a bubble:** `Hero.bubble(kind)`, or an emote whose expression has one in
@@ -256,7 +268,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
 - **Every shift has a `SOLUTION`**: a constant list of `Autopilot` steps (`goto`, `use`, `wait` …)
   that solves it, and a test that plays it and checks its dead ends (the tests extend
   `game/tests/shift_test.gd`). Running the scene with `-- --demo` plays it on screen;
-  `-- --no-card` skips the job sheet and `-- --no-hud` hides the whole HUD, for screenshots;
+  `-- --no-card` skips the job sheet and `-- --no-hud` hides the whole HUD, for screenshots, as
+  do `-- --paused` (the pause menu up) and `-- --hint` (a hint on the note);
   `-- --tidy` leaves out the room's clutter.
 - **To run physics faster than real time,** in a test or tool, call `Autopilot.fast_forward(times)`.
   Never set `Engine.time_scale` alone: that lengthens the physics step, and a level can then pass
@@ -265,7 +278,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
 - The hero is `game/actors/hero.tscn` (`Hero`). It reads input through `Controls`, which registers
   the input actions in code, or from its `autopilot` callable, which is how tests and the demo
   clip steer it. Movement numbers are the constants at the top of `hero.gd`.
-- `make lint` and `make test` pass before every commit.
+- `make lint` and `make test` pass before every commit. After adding a script with a new
+  `class_name`, run `make import` first, or scripts that use it fail to load.
 - **The game starts in full screen;** Z or F11 switches to a window and back. That is done by
   `game/ui/window_keys.gd`, an autoload, and not by the project setting, because the engine's
   `--windowed` flag does not override that setting. It leaves the window alone for a tool script

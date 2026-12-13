@@ -17,7 +17,8 @@ levers. How hard can it be?
 room: a server room, a lab airlock and a space agency's dish room. `make outside` is a street to
 walk about on. The screen
 design (menus, icons, lettering) is in place. There are sound effects, made by script like the
-models, and music made with Suno.
+models, and music made with Suno. Escape opens a pause menu with the volumes, and a shift gives a
+hint when you are stuck.
 
 ## How it is made
 

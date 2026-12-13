@@ -51,12 +51,21 @@ const MUSIC_DB: float = -10.0
 const SETTLE: float = 0.4
 ## How many sounds can play at once before the oldest is cut off.
 const VOICES: int = 12
+## A volume setting goes from 0 (silent) to this many steps (as mixed).
+const STEPS: int = 10
+## Where the volume settings are kept between runs.
+const SETTINGS: String = "user://settings.cfg"
+
+## The file the volume settings are read from and saved to, or "" for
+## neither: a test, a screenshot or a recording keeps the levels as mixed.
+var settings_path: String = ""
 
 var _streams: Dictionary = {}
 var _voices: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
 var _scene: Node
 var _scene_age: float = 0.0
+var _levels: Dictionary = {BUS: STEPS, MUSIC_BUS: STEPS}
 
 
 func _ready() -> void:
@@ -67,6 +76,9 @@ func _ready() -> void:
 		voice.bus = BUS
 		add_child(voice)
 		_voices.append(voice)
+	if not silent_run() and not OS.has_feature("movie"):
+		settings_path = SETTINGS
+		load_levels()
 
 
 ## Counts how long the scene on screen has been there. It is counted here and
@@ -136,6 +148,49 @@ func ensure_buses() -> void:
 		AudioServer.set_bus_send(index, &"Master")
 		if bus == MUSIC_BUS:
 			AudioServer.set_bus_volume_db(index, MUSIC_DB)
+
+
+## The volume setting of a bus (`BUS` or `MUSIC_BUS`), from 0 to `STEPS`.
+func level(bus: StringName) -> int:
+	return _levels[bus]
+
+
+## Sets a bus's volume and remembers it for the next run.
+func set_level(bus: StringName, steps: int) -> void:
+	_levels[bus] = clampi(steps, 0, STEPS)
+	_apply(bus)
+	if settings_path == "":
+		return
+	var file: ConfigFile = ConfigFile.new()
+	for a_bus: StringName in _levels:
+		file.set_value("volume", String(a_bus).to_lower(), _levels[a_bus])
+	file.save(settings_path)
+
+
+## Reads the volume settings saved by an earlier run, if there are any.
+func load_levels() -> void:
+	var file: ConfigFile = ConfigFile.new()
+	if settings_path == "" or file.load(settings_path) != OK:
+		return
+	for bus: StringName in _levels:
+		var saved: Variant = file.get_value("volume", String(bus).to_lower(), STEPS)
+		_levels[bus] = clampi(int(saved), 0, STEPS) if saved is int or saved is float else STEPS
+		_apply(bus)
+
+
+## How much quieter than full a setting is, in decibels. Each step down sounds
+## like about the same amount less; step 0 is muted instead.
+static func level_db(steps: int) -> float:
+	return linear_to_db(pow(float(maxi(steps, 1)) / STEPS, 2.0))
+
+
+func _apply(bus: StringName) -> void:
+	var index: int = AudioServer.get_bus_index(bus)
+	if index < 0:
+		return
+	var mixed: float = MUSIC_DB if bus == MUSIC_BUS else 0.0
+	AudioServer.set_bus_volume_db(index, mixed + level_db(_levels[bus]))
+	AudioServer.set_bus_mute(index, _levels[bus] == 0)
 
 
 ## True when nobody is listening: no display, a tool script (screenshots),

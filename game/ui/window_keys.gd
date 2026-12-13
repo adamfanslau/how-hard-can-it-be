@@ -11,6 +11,8 @@ const SCRIPT_ARGS: Array[String] = ["-s", "--script"]
 
 
 func _ready() -> void:
+	# The key works in the pause menu too.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	Controls.ensure()
 	if not _wants_window():
 		get_window().mode = Window.MODE_FULLSCREEN

@@ -8,3 +8,6 @@ extends Resource
 ## A node in the level with `is_on()` and a `state_changed` signal, given as a
 ## path from the level's root node.
 @export var source: NodePath
+## What the member of staff adds to their note when the player has been stuck
+## on this for a while: one line at a time, each giving away a little more.
+@export var hints: PackedStringArray = []

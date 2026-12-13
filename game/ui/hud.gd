@@ -4,12 +4,24 @@ extends CanvasLayer
 ## checklist, the note a member of staff left, what the hero is carrying, the
 ## prompt for whatever the hero can use, and the banner at the end. Built from
 ## the pieces in UiKit.
+##
+## When the player has got nowhere for a while, the member of staff adds a PS
+## to their note: a hint for the next thing to do.
 
 const EDGE: int = 22
+## How long without ticking anything off before a hint is given, in seconds.
+const HINT_AFTER: float = 90.0
 const CONFETTI: Array[Color] = [UiKit.CORAL, UiKit.TEAL, UiKit.LILAC, UiKit.WHITE, UiKit.MINT]
 
 var _hero: Hero
 var _mission: Mission
+var _tracker: MissionTracker
+var _note: PanelContainer
+## How long since anything was ticked off, counted only while the player can play.
+var _stuck: float = 0.0
+## The objective the note's PS is about, or -1, and how many of its hints are out.
+var _hinted: int = -1
+var _hints_given: int = 0
 var _keys: KeyCaps
 var _boxes: Array[TickBox] = []
 var _prompt: PanelContainer
@@ -31,6 +43,7 @@ func bind(
 	hero: Hero, tracker: MissionTracker, has_next: bool = false, with_card: bool = true
 ) -> void:
 	_hero = hero
+	_tracker = tracker
 	_mission = tracker.mission
 	_keys = KeyCaps.new()
 	add_child(_keys)
@@ -38,9 +51,8 @@ func bind(
 	var side: VBoxContainer = UiKit.column(18)
 	side.add_child(_checklist())
 	if _mission.note != "":
-		side.add_child(
-			UiKit.tilted(UiKit.sticky(_mission.note, _mission.note_from, 190.0, 22), -3.0)
-		)
+		_note = UiKit.sticky(_mission.note, _mission.note_from, 190.0, 22)
+		side.add_child(UiKit.tilted(_note, -3.0))
 	_place(side, Control.SIZE_SHRINK_BEGIN, Control.SIZE_SHRINK_BEGIN)
 	_place(_held_chip(), Control.SIZE_SHRINK_END, Control.SIZE_SHRINK_BEGIN)
 	_place(_hints(), Control.SIZE_SHRINK_BEGIN, Control.SIZE_SHRINK_END)
@@ -90,9 +102,46 @@ func is_ticked(index: int) -> bool:
 	return _boxes[index].done
 
 
-func _process(_delta: float) -> void:
+## The PS on the note, or "" when there is none.
+func hint_text() -> String:
+	if _note == null or _hinted < 0:
+		return ""
+	return "P".repeat(_hints_given) + "S. " + _mission.objectives[_hinted].hints[_hints_given - 1]
+
+
+## Adds a PS to the note about the next thing to do, or the next and plainer
+## one if that thing already has a PS. Called when the player has been stuck
+## for `HINT_AFTER`. Returns false when there is nothing more to say.
+func give_hint() -> bool:
+	if _note == null:
+		return false
+	var index: int = _mission.to_hint(_tracker.done())
+	if index < 0:
+		return false
+	if index != _hinted:
+		_hinted = index
+		_hints_given = 0
+	if _hints_given >= _mission.objectives[index].hints.size():
+		return false
+	_hints_given += 1
+	UiKit.set_ps(_note, hint_text())
+	Sfx.play(&"card_in")
+	_hero.bubble(&"idea")
+	_note.pivot_offset = _note.size / 2.0
+	var pop: Tween = _note.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	pop.tween_property(_note, "scale", Vector2(1.12, 1.12), 0.12)
+	pop.tween_property(_note, "scale", Vector2.ONE, 0.3)
+	return true
+
+
+func _process(delta: float) -> void:
 	if _hero == null:
 		return
+	if not _card.visible and not _banner.visible:
+		_stuck += delta
+		if _stuck >= HINT_AFTER:
+			_stuck = 0.0
+			give_hint()
 	var words: String = ""
 	if not _card.visible and not _hero.is_busy():
 		if _hero.focus:
@@ -129,6 +178,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_objective_changed(index: int, done: bool) -> void:
 	if done and not _boxes[index].done:
 		Sfx.play(&"tick")
+		_stuck = 0.0
+		if index == _hinted:
+			# That is done: the PS about it goes.
+			_hinted = -1
+			_hints_given = 0
+			UiKit.set_ps(_note, "")
 	_boxes[index].done = done
 
 
@@ -157,21 +212,6 @@ func _place(
 	add_child(frame)
 
 
-## A coloured strip across the top of a panel, with the navy line under it.
-func _head(content: Control, colour: Color) -> PanelContainer:
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = colour
-	style.corner_radius_top_left = 14
-	style.corner_radius_top_right = 14
-	style.border_color = UiKit.NAVY
-	style.border_width_bottom = 4
-	style.content_margin_left = 16.0
-	style.content_margin_right = 16.0
-	style.content_margin_top = 8.0
-	style.content_margin_bottom = 12.0
-	return UiKit.panel(content, style)
-
-
 func _checklist() -> Control:
 	var names: VBoxContainer = UiKit.column(-2)
 	names.add_child(UiKit.label(_mission.heading(), 13, UiKit.text(700), UiKit.WHITE))
@@ -188,7 +228,7 @@ func _checklist() -> Control:
 		line.add_child(words)
 		tasks.add_child(line)
 	var body: VBoxContainer = UiKit.column(0)
-	body.add_child(_head(names, UiKit.TEAL))
+	body.add_child(UiKit.head(names, UiKit.TEAL))
 	body.add_child(UiKit.margin(tasks, 14, 11, 14, 12))
 	return UiKit.panel(body, UiKit.style())
 
@@ -207,7 +247,7 @@ func _held_chip() -> Control:
 func _hints() -> Control:
 	var line: HBoxContainer = UiKit.row(8)
 	var hints: Array[Array] = [
-		[&"briefing", "Job sheet"], [&"reset", "Start again"], [&"fullscreen", "Full screen"]
+		[&"briefing", "Job sheet"], [&"reset", "Start again"], [&"pause", "Pause"]
 	]
 	for hint: Array in hints:
 		line.add_child(_keys.cap(hint[0], 24.0))
@@ -325,7 +365,7 @@ func _job_card() -> Control:
 	body.add_child(foot)
 
 	var sheet: VBoxContainer = UiKit.column(0)
-	sheet.add_child(_head(top, UiKit.LILAC))
+	sheet.add_child(UiKit.head(top, UiKit.LILAC))
 	sheet.add_child(UiKit.margin(body, 22, 16, 22, 24))
 	var dim: ColorRect = ColorRect.new()
 	dim.color = Color(UiKit.NAVY, 0.5)

@@ -35,6 +35,11 @@ func is_complete() -> bool:
 	return _complete
 
 
+## Which objectives are ticked, in the order of the checklist.
+func done() -> Array[bool]:
+	return _done.duplicate()
+
+
 func _on_changed(on: bool, index: int) -> void:
 	if _done[index] == on:
 		return
