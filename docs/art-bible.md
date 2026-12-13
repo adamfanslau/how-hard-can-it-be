@@ -133,3 +133,18 @@ Three typefaces, all under the SIL Open Font Licence (see `CREDITS.md`):
 | Caveat, bold | Notes from staff only |
 
 Text on the screen is never smaller than 13 px on a 1280 x 720 screen.
+
+## Sound
+
+In review at Gate 5, step 1 (A-01 the music, A-02 the effects).
+
+- **The music leads; the effects answer it.** Two tracks play in turn, below the level of the
+  effects. Tuned effects use the notes of C, the key of both tracks, and keep to the fifth and the
+  octave, so that they fit whatever the music is doing.
+- **A sound says what happened, briefly.** Most effects are shorter than a third of a second.
+  Going up means on, taken, done; going down means off, put back.
+- **What goes on is quiet.** A crate scraping and a machine humming last as long as the thing
+  does, so they sit under the music. The machine starting is the loudest sound in the game.
+- **Nothing harsh or alarming.** No sirens, buzzers or alarms: a wrong move fizzes and sighs.
+- **Everything is made by the project's own script**, `art/audio/build_sounds.py`, where one
+  table sets every level.

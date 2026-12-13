@@ -12,6 +12,9 @@ const MODEL_SIZE: Vector3 = Vector3(0.8, 0.6, 0.8)
 @export var size: Vector3 = Vector3(0.8, 0.6, 0.8)
 
 var _start: Vector3
+var _scrape: AudioStreamPlayer
+## Counts down from the last push; the scraping sound stops when it runs out.
+var _pushed: float = 0.0
 
 
 func _ready() -> void:
@@ -22,15 +25,21 @@ func _ready() -> void:
 	add_child(model)
 	add_child(Greybox.collider(size, middle))
 	_start = global_position
+	_scrape = Sfx.loop(&"scrape", self)
 
 
 func _physics_process(delta: float) -> void:
+	_pushed -= delta
+	if _scrape.playing != (_pushed > 0.0):
+		_scrape.playing = _pushed > 0.0
 	velocity = Vector3(0.0, 0.0 if is_on_floor() else velocity.y - GRAVITY * delta, 0.0)
 	move_and_slide()
 
 
 ## Moves the crate by `motion`, as far as it can go.
 func push(motion: Vector3) -> void:
+	if motion.length() > 0.0001 and is_on_floor():
+		_pushed = 0.12
 	var hit: KinematicCollision3D = move_and_collide(motion)
 	if hit == null or absf(hit.get_normal().y) > 0.3:
 		return

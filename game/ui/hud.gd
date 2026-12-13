@@ -59,6 +59,7 @@ func bind(
 ## Puts the job sheet on screen. The hero does not move while it is up.
 func open_card() -> void:
 	_card.show()
+	Sfx.play(&"card_in")
 	_hero.input_locked = true
 
 
@@ -66,6 +67,7 @@ func close_card() -> void:
 	if not _card.visible:
 		return
 	_card.hide()
+	Sfx.play(&"card_out")
 	_card_button.text = "Back to work"
 	_hero.input_locked = false
 
@@ -125,12 +127,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_objective_changed(index: int, done: bool) -> void:
+	if done and not _boxes[index].done:
+		Sfx.play(&"tick")
 	_boxes[index].done = done
 
 
 func _on_completed() -> void:
 	close_card()
 	_banner.show()
+	Sfx.play(&"complete")
 	_confetti.position = Vector2(_banner.size.x / 2.0, 50.0)
 	_confetti.restart()
 

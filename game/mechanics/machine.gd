@@ -8,6 +8,8 @@ const WAITING: Color = Color("f7c948")
 const RUNNING: Color = Color("3fb96b")
 ## How fast a running machine's turning piece goes round, in radians a second.
 const SPIN: float = 0.9
+## How long the starting-up sound runs before the steady hum takes over, in seconds.
+const START_SECONDS: float = 2.2
 
 @export var size: Vector3 = Vector3(2.4, 2.0, 0.8)
 ## The model that stands for the machine: "rack" or "dish" (both drawn at the
@@ -20,9 +22,12 @@ var _spinner: Node3D
 
 var _lights: Array[StandardMaterial3D] = []
 var _blink: float = 0.0
+var _hum: AudioStreamPlayer
+var _hum_fade: Tween
 
 
 func _ready() -> void:
+	_hum = Sfx.loop(&"machine_hum", self)
 	if model != &"":
 		add_child(Kit.blocker(size, Vector3(0.0, size.y / 2.0, 0.0)))
 		_art = Kit.model(model)
@@ -58,6 +63,26 @@ func add_input(source: Node) -> void:
 func set_input(source: Node, on: bool) -> void:
 	super(source, on)
 	_show()
+
+
+func _power_changed(now_on: bool) -> void:
+	var was_on: bool = is_on()
+	super(now_on)
+	if is_on() == was_on:
+		return
+	if _hum_fade:
+		_hum_fade.kill()
+	if not is_on():
+		_hum.stop()
+		Sfx.play(&"machine_stop")
+		return
+	# The start-up sound first; the hum comes up underneath as it ends.
+	Sfx.play(&"machine_start")
+	_hum.volume_db = -40.0
+	_hum_fade = create_tween()
+	_hum_fade.tween_interval(START_SECONDS)
+	_hum_fade.tween_callback(_hum.play)
+	_hum_fade.tween_property(_hum, "volume_db", 0.0, 0.5)
 
 
 func _process(delta: float) -> void:

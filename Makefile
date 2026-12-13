@@ -8,7 +8,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots board run outside gym trace test lint format export-mac export-win clean
+.PHONY: help setup asset assets model-font renders sprites sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots board run outside gym trace test lint format export-mac export-win clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -33,6 +33,9 @@ renders: ## Turntable contact sheets into build/renders/
 sprites: ## Redraw every 2D sprite (icons, bubbles, logo, app icon) and the review sheet
 	@uv run --quiet --with fonttools python3 art/sprites/build_sprites.py
 	@tools/render_page.sh build/concepts/ui/sheet.html build/concepts/ui/sheet.png 1280 860
+
+sounds: ## Make every sound effect from art/audio/build_sounds.py into game/assets/audio/sfx/
+	@uv run --quiet --with numpy python3 art/audio/build_sounds.py
 
 import: ## Let Godot import new or changed assets
 	@$(GODOT) --headless --path game --import >/dev/null 2>&1 || true

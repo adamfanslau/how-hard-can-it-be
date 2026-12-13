@@ -125,6 +125,20 @@ section { padding: 34px 0; border-top: 1px solid var(--line); }
 .pill.proposed { background: var(--review-soft); color: var(--review); }
 .pill.approved { background: var(--accent-soft); color: var(--accent); }
 .pill.rework { background: var(--rework-soft); color: var(--rework); }
+.pill.declined { background: var(--paper); color: var(--muted); }
+.sound-rows { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.6fr); gap: 10px 16px; align-items: center; }
+@media (max-width: 720px) { .sound-rows { grid-template-columns: auto minmax(0, 1fr); } .sound-rows .like { grid-column: 1 / -1; } }
+.sound-rows .heard { font-weight: 600; }
+.sound-rows .heard small { display: block; font-weight: 400; color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
+.sound-rows .like { font-size: 15px; color: var(--muted); }
+.play {
+  font: inherit; font-weight: 700; font-size: 14px; min-width: 84px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer;
+}
+.play:hover { border-color: var(--accent); }
+.play.is-playing { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.play:disabled { opacity: 0.5; cursor: default; }
+.sound-group { font-size: 18px; margin: 18px 0 10px; }
 .pick { background: var(--accent); color: var(--accent-ink); }
 .item-id { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; font-weight: 600; color: var(--muted); }
 
@@ -242,7 +256,8 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#slice">Waiting for you: the plan for the vertical slice</a>
+      <a href="#sound">Waiting for you: the sound</a>
+      <a href="#slice">The plan for the slice</a>
       <a href="#env">The rooms and the street</a>
       <a href="#ui">The screens and icons</a>
       <a href="#room">The three shifts</a>
@@ -254,12 +269,48 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
 </header>
 
 <main>
+  <section id="sound">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Gate 5, step 1 of 4</p>
+        <h2>The sound</h2>
+        <p id="sound-note"></p>
+      </div>
+
+      <div class="option-note">
+        <p>To hear it where it belongs, run the game:</p>
+        <pre class="command"><code id="sound-run"></code></pre>
+      </div>
+
+      <div class="stack" style="gap:26px; margin-top:26px">
+        <article class="card" id="sound-music"></article>
+        <article class="card" id="sound-effects"></article>
+        <article class="card" id="sound-clips"></article>
+      </div>
+
+      <div class="notes-card" style="margin-top:26px">
+        <div>
+          <p class="label">What is not there yet, and what I have not checked</p>
+          <ul id="sound-caveats"></ul>
+        </div>
+      </div>
+
+      <div class="reply" style="margin-top:22px">
+        <h3>How to answer</h3>
+        <ul id="sound-questions"></ul>
+        <p>Reply in the chat, for example: <code id="sound-reply"></code></p>
+        <p id="sound-next"></p>
+      </div>
+    </div>
+  </section>
+
   <section id="slice">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate 5, before building</p>
+        <p class="kicker calm">Gate 5, the plan, agreed</p>
         <h2>The vertical slice: what goes into it</h2>
         <p id="slice-note"></p>
+        <p id="slice-decided"></p>
       </div>
 
       <article class="card" id="slice-scope">
@@ -276,20 +327,6 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
       </article>
 
       <div class="stack" id="slice-choices" style="gap:26px; margin-top:26px"></div>
-
-      <div class="notes-card" style="margin-top:26px">
-        <div>
-          <p class="label">What I cannot check myself</p>
-          <ul id="slice-caveats"></ul>
-        </div>
-      </div>
-
-      <div class="reply" style="margin-top:22px">
-        <h3>How to answer</h3>
-        <ul id="slice-questions"></ul>
-        <p>Reply in the chat, for example: <code id="slice-reply"></code>, or with what to change.</p>
-        <p id="slice-order"></p>
-      </div>
     </div>
   </section>
 
@@ -484,7 +521,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     if (text != null) node.textContent = text;
     return node;
   }
-  var STATUS_WORD = { proposed: "Proposed", approved: "Approved", rework: "Rework" };
+  var STATUS_WORD = { proposed: "Proposed", approved: "Approved", rework: "Rework", declined: "Not chosen" };
   function cardTop(item) {
     var top = el("div", "card-top");
     top.appendChild(el("span", "item-id", item.id));
@@ -681,7 +718,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     block.appendChild(el("h3", "choice-title", choice.title));
     var row = el("div", "frames");
     choice.options.forEach(function (option) {
-      var card = el("article", "card" + (option.recommended ? " is-pick" : ""));
+      var card = el("article", "card" + (option.status === "approved" ? " is-pick" : ""));
       card.appendChild(cardTop(option));
       card.appendChild(el("h3", null, option.title));
       card.appendChild(el("p", null, option.note));
@@ -690,10 +727,77 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     block.appendChild(row);
     sliceChoices.appendChild(block);
   });
-  list("slice-caveats", slice.caveats);
-  list("slice-questions", slice.questions);
-  document.getElementById("slice-reply").textContent = slice.reply;
-  document.getElementById("slice-order").textContent = slice.order;
+  document.getElementById("slice-decided").textContent = slice.decided_note;
+
+  // ---- the sound: in review
+  var sound = manifest.sound;
+  document.getElementById("sound-note").textContent = sound.note;
+  document.getElementById("sound-run").textContent = sound.run;
+  var musicCard = document.getElementById("sound-music");
+  musicCard.appendChild(cardTop(sound.music));
+  musicCard.appendChild(el("h3", null, sound.music.title));
+  musicCard.appendChild(el("p", "logline", sound.music.note));
+
+  var effectsCard = document.getElementById("sound-effects");
+  effectsCard.appendChild(cardTop(sound.effects));
+  effectsCard.appendChild(el("h3", null, sound.effects.title));
+  effectsCard.appendChild(el("p", "logline", sound.effects.note));
+  var playing = null;
+  function stopPlaying() {
+    if (!playing) return;
+    playing.audio.pause();
+    playing.button.classList.remove("is-playing");
+    playing.button.textContent = "\u25B6 Play";
+    playing = null;
+  }
+  function playSound(button, name, loops) {
+    var again = playing && playing.button === button;
+    stopPlaying();
+    if (again) return;
+    var audio = new Audio("sounds/" + name + ".wav");
+    audio.loop = loops;
+    playing = { audio: audio, button: button };
+    button.classList.add("is-playing");
+    button.textContent = "\u25A0 Stop";
+    audio.addEventListener("ended", stopPlaying);
+    audio.play().catch(function () { stopPlaying(); button.textContent = "No sound"; });
+    if (loops) setTimeout(function () { if (playing && playing.audio === audio) stopPlaying(); }, 5000);
+  }
+  sound.effects.groups.forEach(function (group) {
+    effectsCard.appendChild(el("h4", "sound-group", group.title));
+    var rows = el("div", "sound-rows");
+    group.rows.forEach(function (item) {
+      var button = el("button", "play", "\u25B6 Play");
+      button.type = "button";
+      button.setAttribute("aria-label", "Play the sound: " + item.heard);
+      button.addEventListener("click", function () { playSound(button, item.name, item.loops); });
+      rows.appendChild(button);
+      var heard = el("div", "heard", item.heard);
+      heard.appendChild(el("small", null, item.name + (item.loops ? " \u00B7 loops, plays five seconds" : "")));
+      rows.appendChild(heard);
+      rows.appendChild(el("div", "like", item.like));
+    });
+    effectsCard.appendChild(rows);
+  });
+
+  var clipsCard = document.getElementById("sound-clips");
+  clipsCard.appendChild(cardTop(sound.clips));
+  clipsCard.appendChild(el("h3", null, sound.clips.title));
+  clipsCard.appendChild(el("p", "logline", sound.clips.note));
+  var clipGrid = el("div", "ui-pair");
+  sound.clips.items.forEach(function (item) {
+    var figure = el("figure");
+    var video = film(item.clip, item.poster);
+    video.muted = false;
+    figure.appendChild(video);
+    figure.appendChild(el("figcaption", null, item.caption));
+    clipGrid.appendChild(figure);
+  });
+  clipsCard.appendChild(clipGrid);
+  list("sound-caveats", sound.caveats);
+  list("sound-questions", sound.questions);
+  document.getElementById("sound-reply").textContent = sound.reply;
+  document.getElementById("sound-next").textContent = "Next after this: " + sound.next;
 
   // ---- the three shifts (decided)
   var rooms = manifest.rooms;

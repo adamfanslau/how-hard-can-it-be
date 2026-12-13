@@ -19,6 +19,7 @@ const MODEL_DEPTH: float = 2.0
 var _body: AnimatableBody3D
 var _edge: StandardMaterial3D
 var _height: float = 0.0
+var _moving: bool = false
 
 
 func _ready() -> void:
@@ -36,8 +37,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var goal: float = rise if is_on() else 0.0
 	if _height != goal:
+		if not _moving:
+			Sfx.play(&"lift")
 		_height = move_toward(_height, goal, speed * delta)
 		_body.position.y = _height
+	_moving = _height != goal
 
 
 ## How far up it is now, in metres.

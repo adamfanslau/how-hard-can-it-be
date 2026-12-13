@@ -1,0 +1,66 @@
+extends GutTest
+## The sound effects and the music: every sound the game can ask for exists,
+## the looping ones loop, and the music's tracks take turns.
+
+const FOLDER: String = "res://assets/audio/sfx"
+
+
+func test_every_sound_has_its_file() -> void:
+	for sound: StringName in Sfx.SOUNDS:
+		var stream: AudioStream = Sfx.stream_for(sound)
+		assert_true(stream is AudioStreamWAV, "%s loads as a sound" % sound)
+		assert_gt(stream.get_length(), 0.03, "%s is not empty" % sound)
+
+
+func test_no_sound_file_is_left_over() -> void:
+	# A file here that Sfx does not list was dropped from one place and not the other.
+	for file: String in DirAccess.get_files_at(FOLDER):
+		if file.ends_with(".wav"):
+			assert_true(
+				Sfx.SOUNDS.has(StringName(file.get_basename())), "%s is listed in Sfx" % file
+			)
+
+
+func test_looping_sounds_loop_and_the_rest_do_not() -> void:
+	for sound: StringName in Sfx.SOUNDS:
+		var stream: AudioStreamWAV = Sfx.stream_for(sound)
+		var loops: bool = stream.loop_mode == AudioStreamWAV.LOOP_FORWARD
+		assert_eq(loops, Sfx.LOOPS.has(sound), "%s loops only if it is in LOOPS" % sound)
+		if loops:
+			assert_almost_eq(stream.loop_end / 44100.0, stream.get_length(), 0.01)
+
+
+func test_the_game_has_a_music_bus_under_the_effects() -> void:
+	var music: int = AudioServer.get_bus_index(Sfx.MUSIC_BUS)
+	assert_gt(music, 0, "there is a music bus")
+	assert_gt(AudioServer.get_bus_index(Sfx.BUS), 0, "there is an effects bus")
+	assert_lt(AudioServer.get_bus_volume_db(music), 0.0, "the music is turned down")
+
+
+func test_two_tracks_take_turns() -> void:
+	var both: Array[bool] = [true, true]
+	assert_eq(Music.following(-1, both), 0, "the first track starts")
+	assert_eq(Music.following(0, both), 1, "then the second")
+	assert_eq(Music.following(1, both), 0, "then the first again")
+
+
+func test_a_missing_track_is_skipped() -> void:
+	assert_eq(Music.following(0, [true, false] as Array[bool]), 0, "the only track repeats")
+	assert_eq(Music.following(-1, [false, true] as Array[bool]), 1)
+	assert_eq(Music.following(0, [false, false] as Array[bool]), -1, "no tracks, no music")
+
+
+func test_a_crate_scrapes_only_while_it_is_pushed() -> void:
+	var floor_body: StaticBody3D = Kit.blocker(Vector3(6, 0.2, 6), Vector3(0, -0.1, 0))
+	add_child_autofree(floor_body)
+	var crate: Crate = Crate.new()
+	add_child_autofree(crate)
+	await wait_physics_frames(10)
+	var scrape: AudioStreamPlayer = crate.get_child(crate.get_child_count() - 1)
+	assert_false(scrape.playing, "a crate at rest is quiet")
+	for frame: int in 5:
+		crate.push(Vector3(0.01, 0, 0))
+		await wait_physics_frames(1)
+	assert_true(scrape.playing, "a pushed crate scrapes")
+	await wait_physics_frames(20)
+	assert_false(scrape.playing, "and stops when the pushing stops")

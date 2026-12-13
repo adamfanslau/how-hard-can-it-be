@@ -15,7 +15,8 @@ levers. How hard can it be?
 [docs/gdd.md](docs/gdd.md)); the two heroes, their animation and the visual style (toon shading with outlines) are chosen.
 `make run` opens a title screen and three missions, each in its own room: a server room, a lab
 airlock and a space agency's dish room. `make outside` is a street to walk about on. The screen
-design (menus, icons, lettering) is in place. There is no sound yet.
+design (menus, icons, lettering) is in place. There are sound effects, made by script like the
+models; the music is not in the repository yet.
 
 ## How it is made
 

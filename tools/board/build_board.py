@@ -72,12 +72,24 @@ def main() -> None:
         for key in ("clip", "spoiler"):
             if key in item:
                 source = need(BUILD / "clips" / f"{item[key]}.mp4", "make env-shots")
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-an",
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source),
+                                "-c:a", "aac", "-b:a", "96k",
                                 "-vf", "scale=960:-2", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                                 "-crf", "27", "-preset", "slow", "-movflags", "+faststart",
                                 str(OUT / "clips" / source.name)], check=True)
     for name in sorted(wanted):
         shutil.copy(need(BUILD / "shots" / name, "make env-shots"), OUT / "shots")
+
+    # Gate 5: every sound effect as the game has it, and which of them loop.
+    (OUT / "sounds").mkdir(exist_ok=True)
+    made = {row["name"]: row for row in json.loads(
+        need(BUILD / "sounds" / "sounds.json", "make sounds").read_text())}
+    for group in manifest["sound"]["effects"]["groups"]:
+        for row in group["rows"]:
+            shutil.copy(need(ROOT / "game" / "assets" / "audio" / "sfx" / f"{row['name']}.wav",
+                             "make sounds"), OUT / "sounds")
+            if row["loops"] != made[row["name"]]["loops"]:
+                sys.exit(f"manifest.json and build_sounds.py disagree on whether {row['name']} loops")
 
     # Gate 3: the real screens, the sprite sheet, and the logo and app icon
     # candidates turned into PNG.

@@ -47,4 +47,5 @@ func _on_body_exited(body: Node3D) -> void:
 func _changed() -> void:
 	_material.albedo_color = DOWN_COLOUR if is_on() else UP_COLOUR
 	_pad.position.y = -0.023 if is_on() else 0.0
+	Sfx.play(&"pedal_down" if is_on() else &"pedal_up")
 	state_changed.emit(is_on())

@@ -32,6 +32,8 @@ const JUMP_BUFFER: float = 0.12
 ## Time in the air before the Fall clip starts, so small steps do not trigger it.
 const FALL_DELAY: float = 0.12
 const HARD_LANDING: float = 5.0
+## How far the hero goes between two footstep sounds, in metres.
+const STRIDE: float = 0.62
 ## Must match the capsule in hero.tscn.
 const RADIUS: float = 0.24
 ## Where a carried thing sits: in front of the belly.
@@ -70,6 +72,7 @@ var _coyote: float = 0.0
 var _buffer: float = 0.0
 var _air_time: float = 0.0
 var _fall_speed: float = 0.0
+var _stride: float = 0.0
 var _jump_held: bool = false
 var _use_held: bool = false
 var _hands: Node3D
@@ -146,6 +149,7 @@ func bubble(kind: StringName, seconds: float = 1.5) -> void:
 	if not ResourceLoader.exists(path):
 		return
 	_bubble.texture = load(path)
+	Sfx.play(&"bubble")
 	if _bubble_tween:
 		_bubble_tween.kill()
 	_bubble.scale = Vector3.ONE * 0.3
@@ -176,9 +180,12 @@ func look_towards(point: Vector3) -> void:
 		rotation.y = atan2(offset.x, offset.z)
 
 
-func pick_up(item: Carryable) -> void:
+## `quiet` leaves out the sound, for when what it is taken from makes its own.
+func pick_up(item: Carryable, quiet: bool = false) -> void:
 	if carrying:
 		return
+	if not quiet:
+		Sfx.play(&"pick_up")
 	carrying = item
 	item.enabled = false
 	item.reparent(_hands, false)
@@ -211,6 +218,7 @@ func put_down() -> void:
 	item.reparent(get_parent(), false)
 	item.global_transform = Transform3D(Basis.IDENTITY, hit.get("position", spot))
 	item.enabled = true
+	Sfx.play(&"put_down")
 
 
 ## Hands over the carried thing, for a socket to take. Null if there is none.
@@ -251,6 +259,7 @@ func _physics_process(delta: float) -> void:
 	_jump_held = input.jump
 	if _buffer > 0.0 and _coyote > 0.0 and not emoting:
 		velocity.y = JUMP_SPEED
+		Sfx.play(&"jump", 0.0, 0.04)
 		_buffer = 0.0
 		_coyote = 0.0
 		_busy = &""
@@ -263,6 +272,7 @@ func _physics_process(delta: float) -> void:
 	if not was_on_floor:
 		_fall_speed = maxf(_fall_speed, -velocity.y)
 	move_and_slide()
+	_footsteps(flat.length() * delta)
 	if not pushing:
 		_look_for_crate(direction)
 
@@ -279,6 +289,17 @@ func _physics_process(delta: float) -> void:
 			bubble(&"question", 0.8)
 	_use_held = use
 	_animate(delta, flat.length(), is_on_floor() and not was_on_floor, pushing)
+
+
+## A footstep sound for every stride walked on the floor.
+func _footsteps(walked: float) -> void:
+	if not is_on_floor():
+		_stride = STRIDE * 0.5
+		return
+	_stride += walked
+	if _stride >= STRIDE:
+		_stride = 0.0
+		Sfx.play(StringName("step_%d" % randi_range(1, 3)), 0.0, 0.06)
 
 
 ## Carries on pushing the crate the hero is leaning on, moving it ahead of the
@@ -334,6 +355,7 @@ func _nearest_usable() -> Interactable:
 func _animate(delta: float, speed: float, just_landed: bool, pushing: bool) -> void:
 	if just_landed:
 		landed.emit()
+		Sfx.play(&"land", 0.0 if _fall_speed > HARD_LANDING else -9.0, 0.05)
 		if _fall_speed > HARD_LANDING and speed <= WALK_SPEED * 1.25:
 			_busy = &"Land"
 			_player.play(&"Land", 0.05)

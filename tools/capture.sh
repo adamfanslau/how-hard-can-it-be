@@ -48,7 +48,7 @@ case "$mode" in
         --quit-after "$frames" "$scene" -- ${scene_args[@]+"${scene_args[@]}"} >"$log" 2>&1; then
       cat "$log" >&2; exit 1
     fi
-    ffmpeg -y -loglevel error -i "$raw" -an -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart "$out"
+    ffmpeg -y -loglevel error -i "$raw" -c:a aac -b:a 128k -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart "$out"
     rm -f "$raw"
     echo "[clip] $scene -> build/clips/$name.mp4"
     ;;

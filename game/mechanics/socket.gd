@@ -53,7 +53,8 @@ func interact(hero: Hero) -> void:
 	else:
 		var taken: Carryable = item
 		item = null
-		hero.pick_up(taken)
+		hero.pick_up(taken, true)
+	Sfx.play(&"fuse_in" if item else &"fuse_out")
 	_changed()
 
 

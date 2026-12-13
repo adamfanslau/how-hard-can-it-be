@@ -81,6 +81,8 @@ func _ready() -> void:
 func choose(build: String) -> void:
 	if not BUILDS.has(build):
 		return
+	if Session.build != build:
+		Sfx.play(&"ui_move")
 	Session.build = build
 	for other: String in BUILDS:
 		var colour: Color = UiKit.YELLOW if other == build else UiKit.WHITE
@@ -92,6 +94,7 @@ func choose(build: String) -> void:
 
 ## Goes on to the first shift with the hero that is picked.
 func start() -> void:
+	Sfx.play(&"ui_select")
 	get_tree().change_scene_to_file(FIRST_SHIFT)
 
 

@@ -65,6 +65,7 @@ Run from the repo root.
 | `make clip SCENE=…` | Short MP4 of a scene into `build/clips/` |
 | `make look-shots` | Shot and clips of the reference room `levels/look_room.tscn`, and a photo of every hero expression into `build/shots/faces/` |
 | `make move-clips` | Clips of every animation on both heroes (`dev/reel.tscn`), and a scripted run round the gym |
+| `make sounds` | Makes every sound effect (`art/audio/build_sounds.py`) into `game/assets/audio/sfx/`, and a table of their measurements into `build/sounds/` |
 | `make sprites` | Redraws every 2D sprite (icons, bubbles, particles, logo, app icon) into `game/assets/sprites/`, and a sheet of them into `build/concepts/ui/` |
 | `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
@@ -90,12 +91,14 @@ game/        Godot project
   mechanics/ reusable puzzle parts (button, lever, door, valve, fuse box …), one scene each
   missions/  mission and objective resources, and the tracker that watches them
   ui/        UiKit (the 2D look), HUD, title screen
+  audio/     Sfx and Music, the two autoloads that play sound
   dev/       capture and debug scripts, left out of exported builds
   assets/    models/ sprites/ fonts/ textures/ audio/   (models and sprites are build outputs, see below)
   tests/     GUT tests, left out of exported builds
 art/
   blender/   Python generators: lib/ shared helpers, characters/, props/, env/
   sprites/   build_sprites.py, which draws every 2D sprite as SVG
+  audio/     build_sounds.py, which makes every sound effect
   concepts/  mock-ups made to choose a direction
   third_party/  CC0 kits, each with its licence file
 tools/       asset build, render and capture scripts; board/ is the review page source
@@ -158,6 +161,16 @@ build/       gitignored: renders, shots, clips, exports, assembled board
   directly. Change the drawing there and run `make sprites`; never edit a generated `.svg`. Godot's
   SVG importer reads plain attributes only: no CSS, `<use>`, `<text>` or filters. Lettering in a
   sprite is turned into outlines by the script. An icon is drawn on a 48-unit grid.
+- **Sound effects are code too.** `art/audio/build_sounds.py` makes each one from arithmetic (no
+  recordings) as a WAV in `game/assets/audio/sfx/`; its `SOUNDS` table sets every sound's level, so
+  the balance is in one place. Tuned notes are in C, the key of the music. Change a sound there and
+  run `make sounds`. The list is in three places that must match: `SOUNDS` there, `SOUNDS` in
+  `game/audio/sfx.gd`, and the review board's manifest; a test checks the first two.
+- **Claude cannot hear.** A sound is checked by its numbers (`build/sounds/sounds.json`) and by a
+  spectrogram, and a clip by the loudness of its recording. Say so when presenting sound: Adam is
+  always the first to listen.
+- **The music** is two tracks Adam made, in `game/assets/audio/music/`. They are not in the
+  repository (see `.gitignore`) until he has said they may be published; the game runs without them.
 - **Mock-ups** for choosing a direction are an HTML page in `art/concepts/`, turned into PNG by
   `tools/render_page.sh` (headless Chrome). A mock-up may load web fonts; the game may not.
 - **Third-party assets:** CC0 only, with one exception Adam agreed to on 2026-12-13: fonts under
@@ -217,6 +230,13 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   the keyboard key or the gamepad button, whichever the player last touched.
 - **A container undoes the rotation of its children.** To tilt something inside one, wrap it with
   `UiKit.tilted`.
+- **A sound is asked for by name:** `Sfx.play(&"lever_on")`, from the part that makes it. `Sfx`
+  (`game/audio/sfx.gd`, an autoload) keeps a new scene silent for its first moments, while parts
+  settle into their starting states. A sound that lasts as long as something does (a crate being
+  pushed, a machine running) is a player from `Sfx.loop`, started and stopped by its owner.
+- **Music is the `Music` autoload:** its tracks take turns, each played to its end, and it is not
+  restarted by a change of scene. It mixes on its own bus, below the effects (`Sfx.MUSIC_DB`).
+  Nothing plays in a headless run, under a tool script, or with `-- --mute`.
 - **What carries over between scenes** is in `Session` (static variables): the hero that was
   picked, and which shift has already shown its job sheet.
 - **The hero reacts with a bubble:** `Hero.bubble(kind)`, or an emote whose expression has one in
@@ -239,6 +259,7 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   `--windowed` flag does not override that setting. It leaves the window alone for a tool script
   (`-s`), a recording (`--write-movie`) or `-- --windowed` after the scene, so anything that
   captures must use one of those, as `tools/capture.sh` does.
+- A recorded clip keeps the game's sound.
 - Capturing a screenshot or clip opens a Godot window for a few seconds. That is expected: Godot
   cannot render without one. The window must stay visible: while it is hidden or covered, game
   time crawls and a capture that waits for a moment in the game looks stuck.

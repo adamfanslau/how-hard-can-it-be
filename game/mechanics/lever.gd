@@ -49,6 +49,7 @@ func interact(hero: Hero) -> void:
 
 func set_on(value: bool) -> void:
 	on = value
+	Sfx.play(&"lever_on" if on else &"lever_off")
 	_show(true)
 	state_changed.emit(on)
 

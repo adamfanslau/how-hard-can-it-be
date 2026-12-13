@@ -20,6 +20,8 @@ config/features=PackedStringArray("4.7", "Mobile")
 [autoload]
 
 WindowKeys="*res://ui/window_keys.gd"
+Sfx="*res://audio/sfx.gd"
+Music="*res://audio/music.gd"
 
 [display]
 
