@@ -80,13 +80,14 @@ Approved at Gate 2 step 4 (CH-A1) on 2026-12-13.
 
 ## Rooms and parts
 
-Approved at Gate 4, step 1, on 2026-12-13 (parts E-01, the server room E-02, lived-in rooms E-A).
+Approved at Gate 4 on 2026-12-13: parts E-01, the server room E-02, lived-in rooms E-A, the
+airlock E-03, the dish room E-04 and the street E-05.
 
 - **A room is a cutaway box**: floor, four walls, no ceiling. A wall, and whatever hangs on it,
   disappears when the camera is behind it.
 - **One accent wall** in the workplace's colour; the others white with a thin stripe of the
-  accent. The floor is pale grey with tile lines. Teal for Clever Clogs AI; proposed at step 2:
-  lilac for Placebo Works and blue for Upwards Space Agency. An accent has to stay a clear colour
+  accent. The floor is pale grey with tile lines. Teal for Clever Clogs AI, lilac for
+  Placebo Works and blue for Upwards Space Agency. An accent has to stay a clear colour
   in shadow: orange was tried for the space agency and turned brown.
 - **Machines along the back wall, furniture along the sides, the middle of the floor clear.** What
   the player needs is never behind furniture.
@@ -99,7 +100,7 @@ Approved at Gate 4, step 1, on 2026-12-13 (parts E-01, the server room E-02, liv
   the way: against a wall or in a corner. A room can still be shown without it (`-- --tidy`).
 - **Everything is made by the project's own scripts.** No third-party kit is used as filler.
 - Lettering on walls and signs is short, in capitals, and in Fredoka, the typeface of the logo.
-- **Outdoors** (proposed at step 2): pastel buildings with darker blue windows, a pale pavement,
+- **Outdoors:** pastel buildings with darker blue windows, a pale pavement,
   a dark road. The agency's van is yellow, like everything on screen that can be pressed.
 
 ## The screen

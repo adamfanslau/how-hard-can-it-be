@@ -178,6 +178,10 @@ section { padding: 34px 0; border-top: 1px solid var(--line); }
 .option-note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 .option-note h3 { font-size: 20px; }
 .option-note .card-top { margin-bottom: 2px; }
+.scope-lists { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; }
+@media (max-width: 820px) { .scope-lists { grid-template-columns: minmax(0, 1fr); } }
+.scope-lists ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+.choice-title { font-size: 22px; margin-bottom: 12px; }
 
 .figure-grid { display: grid; gap: 16px; margin-top: 20px; }
 figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -238,7 +242,8 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#env">Waiting for you: two rooms, the dish and the street</a>
+      <a href="#slice">Waiting for you: the plan for the vertical slice</a>
+      <a href="#env">The rooms and the street</a>
       <a href="#ui">The screens and icons</a>
       <a href="#room">The three shifts</a>
       <a href="#characters">The heroes</a>
@@ -249,12 +254,52 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
 </header>
 
 <main>
+  <section id="slice">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Gate 5, before building</p>
+        <h2>The vertical slice: what goes into it</h2>
+        <p id="slice-note"></p>
+      </div>
+
+      <article class="card" id="slice-scope">
+        <div class="scope-lists">
+          <div>
+            <p class="label">In the slice</p>
+            <ul id="slice-in"></ul>
+          </div>
+          <div>
+            <p class="label">Left for later</p>
+            <ul id="slice-out"></ul>
+          </div>
+        </div>
+      </article>
+
+      <div class="stack" id="slice-choices" style="gap:26px; margin-top:26px"></div>
+
+      <div class="notes-card" style="margin-top:26px">
+        <div>
+          <p class="label">What I cannot check myself</p>
+          <ul id="slice-caveats"></ul>
+        </div>
+      </div>
+
+      <div class="reply" style="margin-top:22px">
+        <h3>How to answer</h3>
+        <ul id="slice-questions"></ul>
+        <p>Reply in the chat, for example: <code id="slice-reply"></code>, or with what to change.</p>
+        <p id="slice-order"></p>
+      </div>
+    </div>
+  </section>
+
   <section id="env">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate 4, step 2 of 2</p>
-        <h2>Two more rooms, the dish, and the street outside</h2>
+        <p class="kicker calm">Gate 4, approved</p>
+        <h2>The rooms, the parts and the street</h2>
         <p id="env-note"></p>
+        <p id="env-approved-note"></p>
       </div>
 
       <div class="option-note">
@@ -263,28 +308,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
         <ul id="env-try" class="plain"></ul>
       </div>
 
-      <div class="stack" id="env-items" style="gap:26px; margin-top:26px"></div>
-
-      <div class="notes-card">
-        <div>
-          <p class="label">What is not there yet, and what I have not checked</p>
-          <ul id="env-caveats"></ul>
-        </div>
-      </div>
-
-      <div class="reply" style="margin-top:22px">
-        <h3>How to answer</h3>
-        <ul id="env-questions"></ul>
-        <p>Reply in the chat, for example: <code id="env-reply"></code>, or with what to change.</p>
-        <p id="env-next"></p>
-      </div>
-
-      <div class="section-head" style="margin-top:38px">
-        <p class="kicker calm">Gate 4, step 1</p>
-        <h3>Approved: the parts and the server room</h3>
-        <p id="env-approved-note"></p>
-      </div>
-      <div class="stack" id="env-approved" style="gap:26px"></div>
+      <div class="stack" id="env-approved" style="gap:26px; margin-top:26px"></div>
     </div>
   </section>
 
@@ -639,15 +663,37 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     }
     return card;
   }
-  var envItems = document.getElementById("env-items");
-  env.items.forEach(function (item) { envItems.appendChild(envCard(item)); });
   document.getElementById("env-approved-note").textContent = env.approved_note;
   var envApproved = document.getElementById("env-approved");
   env.approved.forEach(function (item) { envApproved.appendChild(envCard(item)); });
-  list("env-caveats", env.caveats);
-  list("env-questions", env.questions);
-  document.getElementById("env-reply").textContent = env.reply;
-  document.getElementById("env-next").textContent = "Next after this: " + env.next;
+
+  // ---- the vertical slice: the plan in review
+  var slice = manifest.slice;
+  document.getElementById("slice-note").textContent = slice.note;
+  var scope = document.getElementById("slice-scope");
+  scope.insertBefore(el("h3", null, slice.scope.title), scope.firstChild);
+  scope.insertBefore(cardTop(slice.scope), scope.firstChild);
+  list("slice-in", slice.scope.in);
+  list("slice-out", slice.scope.out);
+  var sliceChoices = document.getElementById("slice-choices");
+  slice.choices.forEach(function (choice) {
+    var block = el("div");
+    block.appendChild(el("h3", "choice-title", choice.title));
+    var row = el("div", "frames");
+    choice.options.forEach(function (option) {
+      var card = el("article", "card" + (option.recommended ? " is-pick" : ""));
+      card.appendChild(cardTop(option));
+      card.appendChild(el("h3", null, option.title));
+      card.appendChild(el("p", null, option.note));
+      row.appendChild(card);
+    });
+    block.appendChild(row);
+    sliceChoices.appendChild(block);
+  });
+  list("slice-caveats", slice.caveats);
+  list("slice-questions", slice.questions);
+  document.getElementById("slice-reply").textContent = slice.reply;
+  document.getElementById("slice-order").textContent = slice.order;
 
   // ---- the three shifts (decided)
   var rooms = manifest.rooms;

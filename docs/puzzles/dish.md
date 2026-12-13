@@ -1,6 +1,6 @@
 # Shift 3: the dish
 
-Workplace: Upwards Space Agency (working name). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-04); the room's art is in review at Gate 4 (E-04).
+Workplace: Upwards Space Agency. Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-04); the room's art approved at Gate 4 on 2026-12-13 (E-04).
 Kind: machine start and escape combined.
 
 ## Briefing

@@ -24,8 +24,7 @@
   {
    "id": "4",
    "name": "Environment",
-   "status": "review",
-   "note": "Step 2 of 2 in review"
+   "status": "approved"
   },
   {
    "id": "M",
@@ -35,7 +34,8 @@
   {
    "id": "5",
    "name": "Vertical slice",
-   "status": "todo"
+   "status": "review",
+   "note": "Plan waiting for you"
   }
  ],
  "frame": {
@@ -451,7 +451,7 @@
   ]
  },
  "env": {
-  "note": "The other two shifts now have their rooms, the dish is a machine, and there is a street outside. Each room is built from the kit you approved, with its own accent colour: teal for the AI startup, lilac for the pharma lab, blue for the space agency.",
+  "note": "All three shifts have their rooms, every puzzle part is a model, and there is a street outside. Each room is built from one kit, with its own accent colour: teal for the AI startup, lilac for the pharma lab, blue for the space agency.",
   "run": "cd ~/dev/how-hard-can-it-be && make run",
   "try": [
    "Keys 2 and 3 jump straight to the airlock and the dish, or run make run SHIFT=2.",
@@ -459,10 +459,10 @@
    "Finish shift 3 and look up: the dish turns while it runs.",
    "The street has no puzzle in it. To walk about on it: make outside"
   ],
-  "items": [
+  "approved": [
    {
     "id": "E-03",
-    "status": "proposed",
+    "status": "approved",
     "title": "The airlock of Placebo Works",
     "note": "A pharma lab in lilac. The lab is on the left: a workbench with glassware, wall cupboards, the pill-coating drum and far too many bins. The airlock is on the right: air nozzles, a pressure gauge, lab coats and a sticky mat by the way out. The partition between them is glazed, and the two benches are where you swing over.",
     "shots": [
@@ -502,11 +502,12 @@
     "clip_note": "A flight round the room, 28 seconds.",
     "spoiler": "airlock_demo",
     "spoiler_poster": "env_airlock_play.png",
-    "spoiler_note": "Shift 2 played by script, 28 seconds. It gives the solution away."
+    "spoiler_note": "Shift 2 played by script, 28 seconds. It gives the solution away.",
+    "decided": "2026-12-13"
    },
    {
     "id": "E-04",
-    "status": "proposed",
+    "status": "approved",
     "title": "The dish room of Upwards Space Agency, and the dish",
     "note": "Mission control in blue. Consoles, three clocks and a snack machine downstairs, a big screen over the lift's fuse box, a steel deck with yellow edges, and on it the dish: a control cabinet with the same status lights as the server rack, and the dish itself on a mast that goes up through where the roof would be.",
     "shots": [
@@ -546,11 +547,12 @@
     "clip_note": "A flight round the room, 28 seconds.",
     "spoiler": "dish_demo",
     "spoiler_poster": "env_dish_play.png",
-    "spoiler_note": "Shift 3 played by script, 42 seconds. The dish starts up near the end and is in shot for a moment. It gives the solution away."
+    "spoiler_note": "Shift 3 played by script, 42 seconds. The dish starts up near the end and is in shot for a moment. It gives the solution away.",
+    "decided": "2026-12-13"
    },
    {
     "id": "E-05",
-    "status": "proposed",
+    "status": "approved",
     "title": "Outside: the street in front of Clever Clogs AI",
     "note": "The one outdoor scene the plan asked for: where a shift starts. The agency's van at the kerb, the office with its neighbours, trees, a bench, a bike, and a sign telling temps to use the back door. You can walk about on the pavement; there is nothing to do there yet.",
     "run": "cd ~/dev/how-hard-can-it-be && make outside",
@@ -578,26 +580,9 @@
     ],
     "clip": "env_outside_tour",
     "clip_poster": "env_outside_0.png",
-    "clip_note": "A flight along the street, 28 seconds."
-   }
-  ],
-  "caveats": [
-   "Nobody has played the two rooms by hand yet. The scripted solutions run through them and all 49 tests pass, which says the puzzles still work, not that they feel right.",
-   "The street is a scene on its own. Nothing leads from it into a shift, and the title screen does not use it yet: both belong to the vertical slice, once you have approved the street.",
-   "Since you approved the server room, its wall lettering has changed to Fredoka, the typeface of the logo. The words are the same.",
-   "A running dish turns, and that is all it does: no sound and no start-up sequence yet.",
-   "The rooms have no ceiling and no lamps: they are cutaways, lit like the reference room you approved.",
-   "The company names Placebo Works and Upwards Space Agency, and the staff names, are still my placeholders. They are now written on walls, which is easy to change but worth deciding."
-  ],
-  "questions": [
-   "Is the airlock right (E-03)? The glass in the partition is the thing to try.",
-   "Is the dish room right (E-04), and the dish itself?",
-   "Is the street right (E-05)?",
-   "Are the names Placebo Works and Upwards Space Agency fine, or would you like others?"
-  ],
-  "reply": "E-03 ok, E-04 ok, E-05 ok, names ok",
-  "next": "Gate 5, the vertical slice: one complete mission with its intro, sound, a title screen in front of the street, a pause menu, and a .dmg and .exe to hand to somebody. I will propose what goes into it before building.",
-  "approved": [
+    "clip_note": "A flight along the street, 28 seconds.",
+    "decided": "2026-12-13"
+   },
    {
     "id": "E-01",
     "status": "approved",
@@ -645,6 +630,114 @@
     "decided": "2026-12-13"
    }
   ],
-  "approved_note": "Approved on 13 December: the parts (E-01), the server room (E-02), rooms that look lived-in (E-A), and no third-party filler for now."
+  "approved_note": "Approved on 13 December: the parts (E-01), the server room (E-02), the airlock (E-03), the dish room and the dish (E-04), the street (E-05), rooms that look lived-in (E-A), no third-party filler for now, and the names Placebo Works and Upwards Space Agency."
+ },
+ "slice": {
+  "note": "Everything that had to be agreed before production is now agreed, except the last thing: one mission finished to the standard of the real game, as a build you can hand to somebody. Nothing of it is built yet. This is what I would put in it, and three choices that are yours.",
+  "scope": {
+   "id": "V-01",
+   "status": "proposed",
+   "title": "What goes into the slice",
+   "in": [
+    "A title screen with the street behind it.",
+    "An arrival before the first shift (choice 2 below).",
+    "One shift finished properly (choice 1 below). When the machine starts it really starts: lights come on in a row, fans spin up, the room brightens, the camera pulls back, the temp celebrates. A wrong move gets its joke: a fizz, a puff of steam, a shrug.",
+    "Sound (choice 3 below): footsteps, every puzzle part, the menus, the machine starting, and one piece of music. A volume setting.",
+    "A pause menu: carry on, start again, volume, back to the title, quit.",
+    "A hint when you have made no progress for a while: the member of staff adds a PS to their note.",
+    "The other shifts stay playable, with the shared sound and menus.",
+    "A .dmg and an .exe with the app icon and a version number. I launch the Mac one here before you see it."
+   ],
+   "out": [
+    "Saving progress between sessions.",
+    "More shifts or new puzzle parts.",
+    "Staff on screen. They stay people who leave notes; side characters would be their own review.",
+    "Settings beyond volume and full screen.",
+    "Signing the builds. Until then macOS warns the first time the game is opened, and so does Windows.",
+    "Automatic release builds on GitHub."
+   ]
+  },
+  "choices": [
+   {
+    "title": "1. Which shift is finished first",
+    "options": [
+     {
+      "id": "MI-1",
+      "status": "proposed",
+      "recommended": true,
+      "title": "Shift 1, the server room",
+      "note": "The first thing a new player sees, and the simplest puzzle, so the finish gets the attention. Shifts 2 and 3 stay as they are now, plus sound and menus. This is what the plan asked for: one complete mission."
+     },
+     {
+      "id": "MI-3",
+      "status": "proposed",
+      "title": "All three shifts",
+      "note": "Each shift gets its own start-up sequence and its own joke for a wrong move. A fuller thing to hand to somebody, for roughly three times the work on those sequences, so the go or no-go comes later."
+     }
+    ]
+   },
+   {
+    "title": "2. The arrival",
+    "options": [
+     {
+      "id": "IN-A",
+      "status": "proposed",
+      "recommended": true,
+      "title": "Dropped off",
+      "note": "About eight seconds on the street: the agency's van pulls up, the temp gets out with the job sheet, the van is gone before they have turned round, and in they go by the back door. Any key skips it. Uses the street you approved."
+     },
+     {
+      "id": "IN-B",
+      "status": "proposed",
+      "title": "Walk in yourself",
+      "note": "You start on the pavement and walk to the door. It teaches moving before the puzzle starts, but it stands between you and the puzzle every time you play."
+     },
+     {
+      "id": "IN-C",
+      "status": "proposed",
+      "title": "Straight into the room",
+      "note": "No street scene. The joke is in the room: the door locks behind you and the lights go off. The least work; the street would only be the title screen's backdrop."
+     }
+    ]
+   },
+   {
+    "title": "3. Where the sound comes from",
+    "options": [
+     {
+      "id": "SO-A",
+      "status": "proposed",
+      "recommended": true,
+      "title": "Made by script",
+      "note": "Every effect and the music generated by a script, like the models: clunks, hums, bleeps, the racks spinning up, and lift music for the office. All original, and in keeping with no third-party filler. The risk is quality, the music most of all."
+     },
+     {
+      "id": "SO-B",
+      "status": "proposed",
+      "title": "CC0 sound libraries",
+      "note": "Recorded effects and music from public-domain libraries. Likely to sound more finished sooner. It is third-party material, which you ruled out for the art for now."
+     },
+     {
+      "id": "SO-C",
+      "status": "proposed",
+      "title": "Both",
+      "note": "Effects by script, music from a public-domain library. Music is the part a script does worst."
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "I cannot hear. I can check a sound's length, loudness and pitch, not whether it is pleasant or funny. Whichever option you choose, you will be the first to listen, so the sounds come to this page for you to play before they go into the game.",
+   "I can build the Windows .exe on this Mac but not run it. It has never been started on Windows.",
+   "The builds will not be signed, so each shows a system warning the first time it is opened."
+  ],
+  "questions": [
+   "Is the list right (V-01)? Say what to add or drop.",
+   "Which shift is finished first: MI-1 or MI-3?",
+   "The arrival: IN-A, IN-B or IN-C?",
+   "The sound: SO-A, SO-B or SO-C?",
+   "Do you have a Windows PC to try the .exe on?"
+  ],
+  "reply": "V-01 ok, MI-1, IN-A, SO-A, Windows yes",
+  "order": "I would build in this order and show each on this page: the sounds to listen to, then the start-up sequence and the arrival as clips, then the pause menu and hint, then the two builds."
  }
 }

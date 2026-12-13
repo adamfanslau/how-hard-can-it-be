@@ -12,9 +12,9 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | 1 Style | approved 2026-12-11: S-B, toon with outlines. See [art-bible.md](art-bible.md) |
 | 2 Characters | approved: looks CH-M2 and CH-W2 and faces CH-F1 on 2026-12-11, the 14 animation clips (CH-A1) on 2026-12-13. Side characters not started |
 | 3 Sprites and UI | approved, closed 2026-12-13: direction UI-B "Sticker" with the sticky notes of UI-A, open-licence fonts allowed; the screens in the game (UI-01), the sprites (UI-02), the logo (UI-03), and the glasses as app icon (AI-1). See [art-bible.md](art-bible.md) |
-| 4 Environment | step 1 approved 2026-12-13: the puzzle parts as models (E-01), the server room dressed (E-02), rooms lived-in, with clutter (E-A), and no third-party filler for now. Step 2 in review since 2026-12-13: the airlock room (E-03), the dish room and the dish as a machine (E-04), the street outside Clever Clogs AI (E-05). See [art-bible.md](art-bible.md) |
+| 4 Environment | approved, closed 2026-12-13: the puzzle parts as models (E-01), the server room (E-02), the airlock room (E-03), the dish room and the dish as a machine (E-04), the street outside Clever Clogs AI (E-05); rooms lived-in, with clutter (E-A); no third-party filler for now; the company names Placebo Works and Upwards Space Agency. See [art-bible.md](art-bible.md) |
 | M Mechanics | approved, closed 2026-12-13: movement, jump and camera (M-01); the parts kit and three greybox rooms: a machine start, [the server room](puzzles/server-room.md) (M-02); an escape, [the airlock](puzzles/airlock.md) (M-03); and both together with a goods lift, [the dish](puzzles/dish.md) (M-04) |
-| 5 Vertical slice | not started |
+| 5 Vertical slice | plan in review since 2026-12-13, nothing built: what goes in (V-01), which shift is finished first (MI-1 or MI-3), the arrival (IN-A, IN-B or IN-C), where the sound comes from (SO-A, SO-B or SO-C) |
 
 The review board is a private page; its address is kept in the local file `.board.json`.
 

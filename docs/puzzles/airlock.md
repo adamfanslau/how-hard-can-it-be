@@ -1,6 +1,6 @@
 # Shift 2: the airlock
 
-Workplace: Placebo Works (pharma lab; working name). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-03); the room's art is in review at Gate 4 (E-03).
+Workplace: Placebo Works (pharma lab). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-03); the room's art approved at Gate 4 on 2026-12-13 (E-03).
 Kind: escape.
 
 ## Briefing
