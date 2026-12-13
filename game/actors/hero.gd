@@ -36,12 +36,26 @@ const HARD_LANDING: float = 5.0
 const RADIUS: float = 0.24
 ## Where a carried thing sits: in front of the belly.
 const HANDS: Vector3 = Vector3(0.0, 0.4, 0.36)
+## The reaction bubble that goes with an expression, when an emote shows one.
+const BUBBLES: Dictionary = {
+	&"Puzzled": &"question",
+	&"Surprised": &"exclaim",
+	&"Oops": &"oops",
+	&"Happy": &"ha",
+}
+const BUBBLE_SPRITES: String = "res://assets/sprites/bubbles/%s.svg"
+const STILL: Dictionary = {"move": Vector2.ZERO, "jump": false, "walk": false, "interact": false}
 
 @export_enum("man", "woman") var build: String = "man"
 
 ## When set, the hero is steered by this instead of the player: used for demos
 ## and tests. It returns {"move": Vector2, "jump": bool, "walk": bool, "interact": bool}.
 var autopilot: Callable
+
+## While set, the player's keys do nothing, because a card is on screen.
+## Keys still held when it is cleared do not count as fresh presses.
+var input_locked: bool = false:
+	set = set_input_locked
 
 var face: HeroFace
 ## What the hero is holding, if anything.
@@ -61,6 +75,8 @@ var _use_held: bool = false
 var _hands: Node3D
 var _push_crate: Crate
 var _push_direction: Vector3 = Vector3.ZERO
+var _bubble: Sprite3D
+var _bubble_tween: Tween
 
 
 func _ready() -> void:
@@ -69,7 +85,24 @@ func _ready() -> void:
 	_hands = Node3D.new()
 	_hands.position = HANDS
 	add_child(_hands)
+	_bubble = Sprite3D.new()
+	_bubble.position = Vector3(0.0, 1.25, 0.0)
+	_bubble.offset = Vector2(108.0, 52.0)  # in the sprite's pixels: right of the head and up
+	_bubble.pixel_size = 0.0036
+	_bubble.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_bubble.shaded = false
+	_bubble.no_depth_test = true
+	_bubble.render_priority = 10
+	_bubble.hide()
+	add_child(_bubble)
 	set_build(build)
+
+
+func set_input_locked(value: bool) -> void:
+	input_locked = value
+	if not value:
+		_use_held = true
+		_jump_held = true
 
 
 ## Swaps the model: "man" or "woman".
@@ -101,7 +134,35 @@ func emote(clip: StringName, expression: StringName = HeroFace.NEUTRAL) -> bool:
 	_busy = clip
 	_player.play(clip, 0.15)
 	face.show_expression(expression)
+	if BUBBLES.has(expression):
+		bubble(BUBBLES[expression])
 	return true
+
+
+## Pops a reaction bubble beside the head for a moment: question, exclaim,
+## ha, dots, idea or oops (the sprites in assets/sprites/bubbles).
+func bubble(kind: StringName, seconds: float = 1.5) -> void:
+	var path: String = BUBBLE_SPRITES % kind
+	if not ResourceLoader.exists(path):
+		return
+	_bubble.texture = load(path)
+	if _bubble_tween:
+		_bubble_tween.kill()
+	_bubble.scale = Vector3.ONE * 0.3
+	_bubble.show()
+	_bubble_tween = create_tween()
+	var pop: PropertyTweener = _bubble_tween.tween_property(_bubble, "scale", Vector3.ONE, 0.2)
+	pop.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_bubble_tween.tween_interval(seconds)
+	_bubble_tween.tween_property(_bubble, "scale", Vector3.ONE * 0.05, 0.1)
+	_bubble_tween.tween_callback(_bubble.hide)
+
+
+## The bubble on show, or &"" when there is none.
+func bubble_shown() -> StringName:
+	if not _bubble.visible or _bubble.texture == null:
+		return &""
+	return StringName(_bubble.texture.resource_path.get_file().get_basename())
 
 
 func is_busy() -> bool:
@@ -214,6 +275,8 @@ func _physics_process(delta: float) -> void:
 			focus.interact(self)
 		elif carrying and is_on_floor():
 			put_down()
+		elif not carrying:
+			bubble(&"question", 0.8)
 	_use_held = use
 	_animate(delta, flat.length(), is_on_floor() and not was_on_floor, pushing)
 
@@ -327,6 +390,8 @@ func _on_clip_finished(clip: StringName) -> void:
 func _read_input() -> Dictionary:
 	if autopilot.is_valid():
 		return autopilot.call()
+	if input_locked:
+		return STILL
 	return {
 		"move": Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back"),
 		"jump": Input.is_action_pressed(&"jump"),

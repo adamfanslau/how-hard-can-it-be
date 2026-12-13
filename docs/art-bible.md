@@ -78,7 +78,33 @@ Approved at Gate 2 step 4 (CH-A1) on 2026-12-13.
 - Failure is slapstick: a startled hop, a slump, a shake of the head. Never pain.
 - Each clip is paired with an expression by the game, not baked into the clip.
 
+## The screen
+
+Chosen at Gate 3 on 2026-12-13: direction UI-B "Sticker", with the sticky notes of UI-A. The rules
+are implemented in `game/ui/ui_kit.gd`; the sprites are drawn by `art/sprites/build_sprites.py`.
+
+- **Panels** are the 3D look flattened: a flat fill, the same navy line the models have (4 px on a
+  1280 x 720 screen), round corners and a hard navy shadow down and to the right. No gradients, no
+  blur, no transparency.
+- **Yellow means you can press it:** key caps and anything picked. Green is done or go. Teal and
+  lilac are for the strips that head a panel.
+- **Notes from staff are yellow sticky notes** in handwriting, a little crooked. Nothing else on
+  the screen is handwritten or tilted, except the end-of-shift sign.
+- **Where things sit:** the checklist top left with the staff note under it, what the hero carries
+  top right, the prompt bottom centre, reminders of keys bottom left. The middle of the screen
+  belongs to the room.
+- **Icons** are drawn on a 48-unit grid with a 3.6-unit navy line, round ends, and at most three
+  fills: white, yellow for the part you use, sky for housings.
+- **The hero reacts in bubbles** beside the head: a question mark, an exclamation mark, "ha!".
+
 ## Lettering
 
-Proposed, not yet reviewed: a rounded typeface (Fredoka) for menus and mission cards. It is reviewed
-with the icons at Gate 3.
+Three typefaces, all under the SIL Open Font Licence (see `CREDITS.md`):
+
+| Typeface | Used for |
+|---|---|
+| Fredoka, semibold and bold | Headings, buttons, key caps, the logo |
+| Figtree, semibold | Anything to read: the checklist, briefings |
+| Caveat, bold | Notes from staff only |
+
+Text on the screen is never smaller than 13 px on a 1280 x 720 screen.

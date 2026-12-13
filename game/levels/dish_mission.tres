@@ -29,7 +29,10 @@ source = NodePath("Exit")
 
 [resource]
 script = ExtResource("1_mission")
-workplace = "Shift 3 · Upwards Space Agency"
+number = 3
+workplace = "Upwards Space Agency"
 title = "The dish"
-briefing = "Your job today is to \"point the dish at the sky\". The dish is upstairs. The goods lift runs off a fuse. There is one fuse. Pat's note says: \"It's easy. The fuse does both.\""
+briefing = "Your job today is to \"point the dish at the sky\". The dish is upstairs. The goods lift runs off a fuse. There is one fuse."
+note = "It's easy. The fuse does both."
+note_from = "Pat"
 objectives = Array[ExtResource("2_objective")]([SubResource("fuse"), SubResource("start"), SubResource("brake"), SubResource("leave")])

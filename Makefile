@@ -8,7 +8,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets renders import shot clip look-shots move-clips shift-clips ui-concepts board run gym trace test lint format export-mac export-win clean
+.PHONY: help setup asset assets renders sprites import shot clip look-shots move-clips shift-clips ui-concepts ui-shots board run gym trace test lint format export-mac export-win clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -25,6 +25,10 @@ assets: ## Rebuild every generated model
 
 renders: ## Turntable contact sheets into build/renders/
 	@for n in $(NAMES); do tools/render_asset.sh $$n || exit 1; done
+
+sprites: ## Redraw every 2D sprite (icons, bubbles, logo, app icon) and the review sheet
+	@uv run --quiet --with fonttools python3 art/sprites/build_sprites.py
+	@tools/render_page.sh build/concepts/ui/sheet.html build/concepts/ui/sheet.png 1280 860
 
 import: ## Let Godot import new or changed assets
 	@$(GODOT) --headless --path game --import >/dev/null 2>&1 || true
@@ -47,12 +51,12 @@ move-clips: import ## Every animation clip on both heroes, and a scripted run ro
 	@NAME=gym_demo SCENE_ARGS="--demo" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
 
 shift-clips: import ## A screenshot of every shift, and a clip of its scripted solution
-	@NAME=server_room SECONDS_ARG=1.0 tools/capture.sh shot res://levels/server_room.tscn
-	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=38 tools/capture.sh clip res://levels/server_room.tscn
-	@NAME=airlock SECONDS_ARG=1.0 tools/capture.sh shot res://levels/airlock.tscn
-	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=24 tools/capture.sh clip res://levels/airlock.tscn
-	@NAME=dish SECONDS_ARG=1.0 tools/capture.sh shot res://levels/dish.tscn
-	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=38 tools/capture.sh clip res://levels/dish.tscn
+	@NAME=server_room SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/server_room.tscn
+	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=airlock SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/airlock.tscn
+	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=28 tools/capture.sh clip res://levels/airlock.tscn
+	@NAME=dish SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/dish.tscn
+	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=42 tools/capture.sh clip res://levels/dish.tscn
 
 ui-concepts: import ## The UI directions of Gate 3, each over a game screenshot and as a sheet of parts
 	@NAME=ui_base SECONDS_ARG=16 SCENE_ARGS="--demo --no-hud" tools/capture.sh shot res://levels/server_room.tscn
@@ -60,12 +64,20 @@ ui-concepts: import ## The UI directions of Gate 3, each over a game screenshot 
 		tools/render_page.sh "art/concepts/ui/directions.html?d=$$d&v=$$v" build/concepts/ui/ui_$${d}_$$v.png || exit 1; \
 	done; done
 
+ui-shots: import ## The screens of Gate 3 as they are in the game: title, job sheet, play, end of shift
+	@NAME=ui_title SECONDS_ARG=2.2 tools/capture.sh shot res://ui/title.tscn
+	@NAME=ui_card SECONDS_ARG=1.2 tools/capture.sh shot res://levels/server_room.tscn
+	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@ffmpeg -y -loglevel error -ss 19.2 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/ui_play.png
+	@ffmpeg -y -loglevel error -ss 39.5 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/ui_done.png
+	@echo "[shot] frames of the demo -> build/shots/ui_play.png, ui_done.png"
+
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
 SHIFTS := server_room airlock dish
 
-run: import ## Run the game from the first shift, or from another: make run SHIFT=2
+run: import ## Run the game from the title screen, or straight into a shift: make run SHIFT=2
 	@$(GODOT) --path game $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn)
 
 gym: import ## Run the plain test room for trying movement

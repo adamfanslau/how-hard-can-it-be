@@ -65,10 +65,12 @@ Run from the repo root.
 | `make clip SCENE=…` | Short MP4 of a scene into `build/clips/` |
 | `make look-shots` | Shot and clips of the reference room `levels/look_room.tscn`, and a photo of every hero expression into `build/shots/faces/` |
 | `make move-clips` | Clips of every animation on both heroes (`dev/reel.tscn`), and a scripted run round the gym |
+| `make sprites` | Redraws every 2D sprite (icons, bubbles, particles, logo, app icon) into `game/assets/sprites/`, and a sheet of them into `build/concepts/ui/` |
 | `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
+| `make ui-shots` | Screenshots of the real screens: title, job sheet, play, end of shift |
 | `make board` | Assembles the review board into `build/board/` for publishing |
-| `make run` | Runs the game from the first shift; `make run SHIFT=2` starts at another. The shifts are greyboxes for now |
+| `make run` | Runs the game from the title screen; `make run SHIFT=2` goes straight into a shift. The shifts are greyboxes for now |
 | `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement |
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless |
@@ -85,13 +87,14 @@ game/        Godot project
   levels/    one scene per mission, plus test rooms
   mechanics/ reusable puzzle parts (button, lever, door, valve, fuse box …), one scene each
   missions/  mission and objective resources, and the tracker that watches them
-  ui/        HUD, menus, mission cards
+  ui/        UiKit (the 2D look), HUD, title screen
   dev/       capture and debug scripts, left out of exported builds
-  assets/    models/ textures/ sprites/ audio/   (models here are build outputs, see below)
+  assets/    models/ sprites/ fonts/ textures/ audio/   (models and sprites are build outputs, see below)
   tests/     GUT tests, left out of exported builds
 art/
   blender/   Python generators: lib/ shared helpers, characters/, props/, env/
-  concepts/  SVG concept sheets and sprite sources
+  sprites/   build_sprites.py, which draws every 2D sprite as SVG
+  concepts/  mock-ups made to choose a direction
   third_party/  CC0 kits, each with its licence file
 tools/       asset build, render and capture scripts; board/ is the review page source
 build/       gitignored: renders, shots, clips, exports, assembled board
@@ -134,12 +137,18 @@ build/       gitignored: renders, shots, clips, exports, assembled board
   `game/dev/face_shots.gd` every expression.
 - **Material flags** go after the colour name in a generator: `"steel|metal"`, `|gloss`, `|emit`
   (glows), `|lit` (glows faintly). The flag ends up in the material's name, where Godot can read it.
-- **Sprites and UI** are authored as SVG in `art/concepts/` and imported by Godot directly.
-  Mock-ups for choosing a direction are an HTML page there, turned into PNG by
-  `tools/render_page.sh` (headless Chrome). A mock-up may load web fonts; the game may not, and no
-  font file goes into the repo before its licence is checked and Adam has agreed to it.
-- **Third-party assets:** CC0 only. Keep the kit's licence file beside it in `art/third_party/` and
-  add a line to `CREDITS.md` in the same commit. Nothing with unclear terms goes in a public repo.
+- **Sprites are code too.** `art/sprites/build_sprites.py` draws every icon, reaction bubble,
+  particle, the logo and the app icon as SVG into `game/assets/sprites/`, which Godot imports
+  directly. Change the drawing there and run `make sprites`; never edit a generated `.svg`. Godot's
+  SVG importer reads plain attributes only: no CSS, `<use>`, `<text>` or filters. Lettering in a
+  sprite is turned into outlines by the script. An icon is drawn on a 48-unit grid.
+- **Mock-ups** for choosing a direction are an HTML page in `art/concepts/`, turned into PNG by
+  `tools/render_page.sh` (headless Chrome). A mock-up may load web fonts; the game may not.
+- **Third-party assets:** CC0 only, with one exception Adam agreed to on 2026-12-13: fonts under
+  the SIL Open Font Licence. A font goes in `game/assets/fonts/` with its licence file beside it as
+  `<name>-OFL.txt` (a test checks this), and exports include those files. Anything else: keep the
+  kit's licence file beside it in `art/third_party/`. Either way, add a line to `CREDITS.md` in
+  the same commit. Nothing with unclear terms goes in a public repo.
 
 ## Review gates
 
@@ -180,11 +189,24 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   look, HUD and mission, and handles restart and moving on. The order of play is `Shift.ORDER`.
 - Mission objectives are data (`Resource` files), not code in the level script: a `Mission` holds
   `Objective`s, each naming a level node to watch. `MissionTracker` reports progress and `Hud`
-  shows it.
+  shows it. The mission also holds what the job sheet says: shift number, workplace, briefing and
+  the note a member of staff left.
+- **The 2D look is in one place:** `game/ui/ui_kit.gd` (`UiKit`), the UI-B "Sticker" direction
+  chosen at Gate 3: white panels with the navy line and a hard shadow, yellow for what can be
+  pressed, staff notes as yellow sticky notes in handwriting. A screen is built in code from
+  UiKit's pieces and sets no colours or fonts itself. Its colours match `build_sprites.py`.
+- **Key caps come from `KeyCaps.cap(action)`,** never from a letter typed into a label: they show
+  the keyboard key or the gamepad button, whichever the player last touched.
+- **A container undoes the rotation of its children.** To tilt something inside one, wrap it with
+  `UiKit.tilted`.
+- **What carries over between scenes** is in `Session` (static variables): the hero that was
+  picked, and which shift has already shown its job sheet.
+- **The hero reacts with a bubble:** `Hero.bubble(kind)`, or an emote whose expression has one in
+  `Hero.BUBBLES`. While a card is on screen the HUD sets `Hero.input_locked`.
 - **Every shift has a `SOLUTION`**: a constant list of `Autopilot` steps (`goto`, `use`, `wait` …)
   that solves it, and a test that plays it and checks its dead ends (the tests extend
-  `game/tests/shift_test.gd`). Running the scene with `-- --demo` plays it on screen, and
-  `-- --no-hud` hides the HUD, for a screenshot to draw UI over.
+  `game/tests/shift_test.gd`). Running the scene with `-- --demo` plays it on screen;
+  `-- --no-card` skips the job sheet and `-- --no-hud` hides the whole HUD, for screenshots.
 - **To run physics faster than real time,** in a test or tool, call `Autopilot.fast_forward(times)`.
   Never set `Engine.time_scale` alone: that lengthens the physics step, and a level can then pass
   in the test and fail on screen.

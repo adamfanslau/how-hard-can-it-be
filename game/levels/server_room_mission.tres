@@ -29,7 +29,10 @@ source = NodePath("Exit")
 
 [resource]
 script = ExtResource("1_mission")
-workplace = "Shift 1 · Clever Clogs AI"
+number = 1
+workplace = "Clever Clogs AI"
 title = "The server room"
-briefing = "Your job today is to \"keep an eye on the servers\". The servers are off. Gary has left a note: \"It's easy, just turn it back on.\""
+briefing = "Your job today is to \"keep an eye on the servers\". The servers are off."
+note = "It's easy, just turn it back on."
+note_from = "Gary"
 objectives = Array[ExtResource("2_objective")]([SubResource("fuse"), SubResource("breaker"), SubResource("cooling"), SubResource("leave")])

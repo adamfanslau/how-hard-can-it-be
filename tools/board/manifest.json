@@ -20,7 +20,7 @@
       "id": "3",
       "name": "Sprites and UI",
       "status": "review",
-      "note": "Step 1 of 2: direction"
+      "note": "Step 2 of 2: icons and screens"
     },
     {
       "id": "4",
@@ -356,50 +356,110 @@
     ]
   },
   "ui": {
-    "note": "Everything flat that sits on top of the 3D game: the checklist, prompts, notes, icons, the logo. Three directions, each shown over the same moment in the server room and as a sheet of parts. This step only picks the direction; the full icon set and the real screens come next.",
-    "options": [
+    "direction": {
+      "id": "UI-B",
+      "status": "approved",
+      "decided": "2026-12-13",
+      "title": "The screen: sticker, with sticky notes",
+      "note": "White panels with the navy line and a hard shadow, yellow for what you can press. Notes from staff are yellow sticky notes in handwriting, taken from UI-A. Lettering in Fredoka, Figtree and Caveat, which you allowed as open-licence fonts."
+    },
+    "note": "The direction you chose, built: every screen below is the game itself, and every sprite is the file the game loads. Play it rather than judge it from pictures.",
+    "run": "cd ~/dev/how-hard-can-it-be && make run",
+    "try": [
+      "On the title screen, pick with A and D (or click a card) and clock in with F.",
+      "Each shift opens with its job sheet. F starts the shift; B brings the sheet back; starting again with R skips it.",
+      "Press F where there is nothing to use: the hero asks a question.",
+      "Pick up the fuse and watch the top right corner and the prompt.",
+      "Finish a shift for the sign, the confetti and the \"ha!\".",
+      "With a gamepad the key caps should turn into its buttons. I have no gamepad here, so that is untested."
+    ],
+    "items": [
       {
-        "id": "UI-A",
-        "key": "a",
-        "title": "Job sheet",
+        "id": "UI-01",
         "status": "proposed",
-        "idea": "Everything is paperwork: the agency's job sheet on a clipboard, staff notes on yellow stickies, rubber stamps for results.",
-        "good": "The funniest of the three, and it tells the story by itself: you are a temp with a form to fill in.",
-        "weak": "Paper panels are pale, like most of the walls, so they stand out least. Typewriter and handwriting are slower to read, and handwriting is hard to keep legible at small sizes."
+        "title": "The screens, in the game",
+        "note": "Title and pick-your-temp, the job sheet, the screen during a shift, and the end of a shift.",
+        "shots": [
+          {
+            "file": "ui_title.png",
+            "caption": "Title: both temps are live models; the one you pick waves.",
+            "alt": "Title screen: the logo How hard can it be? on the left with a sticky note from the Agency, and two cards on the right, Him picked in yellow and waving, Her in white."
+          },
+          {
+            "file": "ui_card.png",
+            "caption": "The job sheet that opens a shift, with Gary's note.",
+            "alt": "A white card over the dimmed server room: shift 1, Clever Clogs AI, The server room, the briefing, a yellow sticky note signed Gary and a green Start shift button."
+          },
+          {
+            "file": "ui_play.png",
+            "caption": "During a shift: checklist, the note, what you carry, the prompt.",
+            "alt": "The server room in play: the checklist top left with a sticky note under it, a chip top right that says Carrying: fuse, and a prompt at the bottom, F Put the fuse in."
+          },
+          {
+            "file": "ui_done.png",
+            "caption": "End of a shift.",
+            "alt": "A tilted yellow sign that says Shift complete! How hard was that?, confetti, the hero cheering with a ha! bubble, and keys for Next shift and Do it again."
+          }
+        ],
+        "clip": "server_room_demo",
+        "clip_note": "The whole of shift 1 played by script, 45 seconds. It gives the solution away."
       },
       {
-        "id": "UI-B",
-        "key": "b",
-        "title": "Sticker",
+        "id": "UI-02",
         "status": "proposed",
-        "recommended": true,
-        "idea": "The 3D look, flattened: white panels with the same navy line the models have, a hard shadow, and the brightest palette colours for anything you can press.",
-        "good": "Reads best over the game, at any size. It matches the look you chose at Gate 1, and plain lettering is the easiest to translate later.",
-        "weak": "The safest of the three: friendly, but it says the least about temps, agencies or machines."
+        "title": "The sprites",
+        "note": "39 icons, 6 reaction bubbles, key caps and gamepad buttons, 4 particles. All drawn by one script, so a change of line weight or colour is one edit.",
+        "image": "concepts/sheet.png",
+        "alt": "A sheet of 39 icons in navy line with yellow, sky and coral fills (fuse, fuse box, lever, button, pedal, crate, door and so on), the logo, six reaction bubbles, key caps, four particles and three app icon candidates."
       },
       {
-        "id": "UI-C",
-        "key": "c",
-        "title": "Label maker",
+        "id": "UI-03",
         "status": "proposed",
-        "idea": "The screen is one more machine: dark control plates with screws, lamps for what is done, and everything named with a label maker.",
-        "good": "Fits the machines, and the lamps make progress very clear. Label tape is a good joke for a lab.",
-        "weak": "Heavy and dark against bright rooms, and it covers more of the picture. All-capitals label tape is the slowest to read."
+        "title": "The logo",
+        "note": "Three crooked lines in Fredoka with the navy line and shadow. The question mark is the only coral thing on the title screen.",
+        "image": "concepts/logo.png",
+        "alt": "The logo: How hard in white, can it in yellow, be in mint and a coral question mark, each with a thick navy outline."
       }
     ],
-    "pick": "I would take UI-B, and borrow one thing from UI-A: staff notes such as Gary's as yellow sticky notes in handwriting. That keeps the screen easy to read and puts the joke where the jokes are.",
-    "same": "The same in all three: what is on screen and where (checklist top left, what you carry top right, the prompt at the bottom, a reaction bubble over the hero), the six icon drawings, and the wording.",
+    "app_icons": {
+      "note": "You did not say which, so here are three on the same tile. The glasses are in place for now.",
+      "options": [
+        {
+          "id": "AI-1",
+          "key": "glasses",
+          "status": "proposed",
+          "recommended": true,
+          "title": "The glasses",
+          "note": "The square glasses both heroes wear, with one raised eyebrow. The only one with a character in it, and it still reads at 16 pixels."
+        },
+        {
+          "id": "AI-2",
+          "key": "question",
+          "status": "proposed",
+          "title": "The question mark",
+          "note": "The logo's question mark. Ties to the title, but a question mark on a yellow tile looks like a help button."
+        },
+        {
+          "id": "AI-3",
+          "key": "lever",
+          "status": "proposed",
+          "title": "The lever",
+          "note": "The thing you pull. Says machine, but says nothing about who is pulling it."
+        }
+      ]
+    },
     "caveats": [
-      "These are mock-ups drawn over a screenshot. Nothing here runs in the game yet, which still shows the plain panels you played with.",
-      "Six icons only, the same drawings recoloured for each direction. The full set comes at the next step.",
-      "The logo and app icon are first sketches inside each direction, not finished marks. The app icon is the square glasses both heroes wear.",
-      "Details such as \"Shift 1 of 12\" and \"Find the fuse\" are there to fill the layout, not decisions.",
-      "The lettering uses free fonts under open licences (SIL Open Font Licence or Apache 2.0, as far as I know; I will check each before any font file goes into the repository). The project rule says third-party assets must be CC0, and fonts are almost never CC0, so adopting any of them needs your yes."
+      "Most sprites are drawn ahead of need. In the game today: the fuse icon, the question and ha! bubbles, and the confetti. The rest wait for menus, hints and later rooms.",
+      "There is no pause or settings menu and no sound yet. Those come with the vertical slice.",
+      "The title screen is the logo on a plain sky. A proper backdrop needs the environment gate.",
+      "\"Him\" and \"Her\" on the cards are placeholders, as are the staff names.",
+      "The app icon is set for the project, but the exports were not rebuilt, and a Windows .exe needs one more tool to carry an icon.",
+      "The three fonts are under the SIL Open Font Licence 1.1, which I confirmed from the licence files that came with them. Each licence is kept beside its font and listed in the credits."
     ],
     "questions": [
-      "Which direction: UI-A, UI-B or UI-C? Mixing is fine: say what to take from where.",
-      "Are open-licence fonts acceptable, as an exception to the CC0-only rule?",
-      "Is the square-glasses face right for the app icon, or should it be something else (a lever, the badge, the question mark)?"
+      "Are the screens right (UI-01)? Say what feels off when you play: size, position, wording, too much on screen.",
+      "Is the icon set right (UI-02), and the logo (UI-03)? Name any drawing that does not read.",
+      "Which app icon: AI-1, AI-2 or AI-3?"
     ]
   }
 }

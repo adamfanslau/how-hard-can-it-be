@@ -1,131 +1,330 @@
 class_name Hud
 extends CanvasLayer
-## What is on screen during a shift: the briefing, the checklist, the prompt for
-## whatever the hero can use, and the banner at the end.
+## What is on screen during a shift: the job sheet card at the start, the
+## checklist, the note a member of staff left, what the hero is carrying, the
+## prompt for whatever the hero can use, and the banner at the end. Built from
+## the pieces in UiKit.
 
-const INK: Color = Color("1b2440")
-const TICK: Color = Color("3fb96b")
-const EMPTY: Color = Color("9aa1ab")
-const BRIEFING_SECONDS: float = 10.0
+const EDGE: int = 22
+const CONFETTI: Array[Color] = [UiKit.CORAL, UiKit.TEAL, UiKit.LILAC, UiKit.WHITE, UiKit.MINT]
 
 var _hero: Hero
-var _tracker: MissionTracker
-var _boxes: Array[ColorRect] = []
-var _prompt: Label
-var _prompt_panel: PanelContainer
-var _briefing: PanelContainer
-var _briefing_left: float = BRIEFING_SECONDS
-var _banner: PanelContainer
+var _mission: Mission
+var _keys: KeyCaps
+var _boxes: Array[TickBox] = []
+var _prompt: PanelContainer
+var _prompt_words: Label
+var _held: PanelContainer
+var _held_words: Label
+var _held_icon: TextureRect
+var _held_item: Carryable
+var _card: Control
+var _card_button: Button
+var _banner: Control
+var _confetti: CPUParticles2D
 
 
 ## Call once from the level, after its nodes are ready. `has_next` says
-## whether another shift follows this one.
-func bind(hero: Hero, tracker: MissionTracker, has_next: bool = false) -> void:
+## whether another shift follows this one; `with_card` whether the shift
+## starts with its job sheet on screen.
+func bind(
+	hero: Hero, tracker: MissionTracker, has_next: bool = false, with_card: bool = true
+) -> void:
 	_hero = hero
-	_tracker = tracker
-	var mission: Mission = tracker.mission
+	_mission = tracker.mission
+	_keys = KeyCaps.new()
+	add_child(_keys)
 
-	var list: VBoxContainer = VBoxContainer.new()
-	list.add_child(_label(mission.workplace, 15))
-	list.add_child(_label(mission.title, 24))
-	for index: int in mission.objectives.size():
-		var row: HBoxContainer = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		var box: ColorRect = ColorRect.new()
-		box.custom_minimum_size = Vector2(16.0, 16.0)
-		box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		box.color = EMPTY
-		_boxes.append(box)
-		row.add_child(box)
-		row.add_child(_label(mission.objectives[index].text, 17))
-		list.add_child(row)
-	var keys: Label = _label("B: job sheet    R: start again", 13)
-	keys.modulate.a = 0.7
-	list.add_child(keys)
-	var checklist: PanelContainer = _panel(list)
-	checklist.position = Vector2(16.0, 16.0)
-	add_child(checklist)
+	var side: VBoxContainer = UiKit.column(18)
+	side.add_child(_checklist())
+	if _mission.note != "":
+		side.add_child(
+			UiKit.tilted(UiKit.sticky(_mission.note, _mission.note_from, 190.0, 22), -3.0)
+		)
+	_place(side, Control.SIZE_SHRINK_BEGIN, Control.SIZE_SHRINK_BEGIN)
+	_place(_held_chip(), Control.SIZE_SHRINK_END, Control.SIZE_SHRINK_BEGIN)
+	_place(_hints(), Control.SIZE_SHRINK_BEGIN, Control.SIZE_SHRINK_END)
+	_place(_prompt_pill(), Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, 0, 18)
+	_banner = _end_banner(has_next)
+	_place(_banner, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_BEGIN, 70)
+	_card = _job_card()
+	add_child(_card)
+
 	tracker.objective_changed.connect(_on_objective_changed)
 	tracker.completed.connect(_on_completed)
-
-	var words: Label = _label(mission.briefing, 18)
-	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	words.custom_minimum_size = Vector2(520.0, 0.0)
-	_briefing = _panel(words)
-	_place(_briefing, Control.PRESET_CENTER_TOP, Vector2(0.0, 24.0))
-
-	_prompt = _label("", 20)
-	_prompt_panel = _panel(_prompt)
-	_place(_prompt_panel, Control.PRESET_CENTER_BOTTOM, Vector2(0.0, -40.0))
-	_prompt_panel.hide()
-
-	var done: VBoxContainer = VBoxContainer.new()
-	var headline: Label = _label("Shift complete!", 44)
-	headline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	done.add_child(headline)
-	var after: String = "N: next shift" if has_next else "That was the last shift for now."
-	var sub: Label = _label("%s    R: do it again" % after, 18)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	done.add_child(sub)
-	_banner = _panel(done)
-	_place(_banner, Control.PRESET_CENTER_TOP, Vector2(0.0, 110.0))
-	_banner.hide()
+	if with_card:
+		open_card()
 
 
-func _process(delta: float) -> void:
+## Puts the job sheet on screen. The hero does not move while it is up.
+func open_card() -> void:
+	_card.show()
+	_hero.input_locked = true
+
+
+func close_card() -> void:
+	if not _card.visible:
+		return
+	_card.hide()
+	_card_button.text = "Back to work"
+	_hero.input_locked = false
+
+
+func is_card_open() -> bool:
+	return _card.visible
+
+
+## The words on the prompt at the bottom, or "" when there is none.
+func prompt_text() -> String:
+	return _prompt_words.text if _prompt.visible else ""
+
+
+## The words on the chip that names what the hero carries, or "".
+func held_text() -> String:
+	return _held_words.text if _held.visible else ""
+
+
+func is_ticked(index: int) -> bool:
+	return _boxes[index].done
+
+
+func _process(_delta: float) -> void:
 	if _hero == null:
 		return
-	_briefing_left -= delta
-	if _briefing_left <= 0.0:
-		_briefing.hide()
-	var text: String = ""
-	if _hero.focus:
-		text = _hero.focus.prompt_for(_hero)
-	elif _hero.carrying:
-		text = "Put it down"
-	_prompt.text = "F    %s" % text
-	_prompt_panel.visible = text != "" and not _hero.is_busy()
+	var words: String = ""
+	if not _card.visible and not _hero.is_busy():
+		if _hero.focus:
+			words = _hero.focus.prompt_for(_hero)
+		elif _hero.carrying:
+			words = "Put the %s down" % _hero.carrying.kind
+	_prompt_words.text = words
+	_prompt.visible = words != ""
+
+	if _hero.carrying != _held_item:
+		_held_item = _hero.carrying
+		_held.visible = _held_item != null
+		if _held_item:
+			var kind: String = _held_item.kind
+			_held_words.text = "Carrying: %s" % kind
+			_held_icon.texture = load(
+				UiKit.SPRITES % ["icons", kind if UiKit.has_icon(kind) else "carry"]
+			)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _card == null:
+		return
+	if _card.visible:
+		for action: StringName in [&"interact", &"jump", &"briefing"]:
+			if event.is_action_pressed(action):
+				close_card()
+				get_viewport().set_input_as_handled()
+				return
+	elif event.is_action_pressed(&"briefing") and not _banner.visible:
+		open_card()
 
 
 func _on_objective_changed(index: int, done: bool) -> void:
-	_boxes[index].color = TICK if done else EMPTY
+	_boxes[index].done = done
 
 
 func _on_completed() -> void:
-	_briefing_left = 0.0
+	close_card()
 	_banner.show()
+	_confetti.position = Vector2(_banner.size.x / 2.0, 50.0)
+	_confetti.restart()
 
 
-## B shows the job sheet again, or puts it away.
-func _unhandled_input(event: InputEvent) -> void:
-	if _briefing and event.is_action_pressed(&"briefing") and not _banner.visible:
-		_briefing_left = 0.0 if _briefing.visible else BRIEFING_SECONDS
-		_briefing.visible = not _briefing.visible
+## Adds `control` to the screen, pushed to a side or corner by its size flags.
+func _place(
+	control: Control,
+	across: Control.SizeFlags,
+	down: Control.SizeFlags,
+	extra_top: int = 0,
+	extra_bottom: int = 0
+) -> void:
+	control.size_flags_horizontal = across
+	control.size_flags_vertical = down
+	var frame: MarginContainer = UiKit.margin(
+		control, EDGE, EDGE + extra_top, EDGE, EDGE + extra_bottom
+	)
+	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(frame)
 
 
-func _label(text: String, font_size: int) -> Label:
-	var result: Label = Label.new()
-	result.text = text
-	result.add_theme_font_size_override("font_size", font_size)
-	result.add_theme_color_override("font_color", INK)
-	return result
-
-
-func _panel(content: Control) -> PanelContainer:
+## A coloured strip across the top of a panel, with the navy line under it.
+func _head(content: Control, colour: Color) -> PanelContainer:
 	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(1.0, 1.0, 1.0, 0.9)
-	style.set_corner_radius_all(12)
-	style.set_content_margin_all(14.0)
-	var result: PanelContainer = PanelContainer.new()
-	result.add_theme_stylebox_override("panel", style)
-	result.add_child(content)
-	return result
+	style.bg_color = colour
+	style.corner_radius_top_left = 14
+	style.corner_radius_top_right = 14
+	style.border_color = UiKit.NAVY
+	style.border_width_bottom = 4
+	style.content_margin_left = 16.0
+	style.content_margin_right = 16.0
+	style.content_margin_top = 8.0
+	style.content_margin_bottom = 12.0
+	return UiKit.panel(content, style)
 
 
-func _place(panel: Control, preset: Control.LayoutPreset, offset: Vector2) -> void:
-	add_child(panel)
-	panel.set_anchors_and_offsets_preset(preset, Control.PRESET_MODE_MINSIZE)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	if preset == Control.PRESET_CENTER_BOTTOM:
-		panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	panel.position += offset
+func _checklist() -> Control:
+	var names: VBoxContainer = UiKit.column(-2)
+	names.add_child(UiKit.label(_mission.heading(), 13, UiKit.text(700), UiKit.WHITE))
+	names.add_child(UiKit.label(_mission.title, 24, UiKit.display(), UiKit.WHITE))
+	var tasks: VBoxContainer = UiKit.column(8)
+	for objective: Objective in _mission.objectives:
+		var line: HBoxContainer = UiKit.row(10)
+		var box: TickBox = TickBox.new()
+		_boxes.append(box)
+		line.add_child(box)
+		var words: Label = UiKit.label(objective.text, 16)
+		words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		words.custom_minimum_size = Vector2(244.0, 0.0)
+		line.add_child(words)
+		tasks.add_child(line)
+	var body: VBoxContainer = UiKit.column(0)
+	body.add_child(_head(names, UiKit.TEAL))
+	body.add_child(UiKit.margin(tasks, 14, 11, 14, 12))
+	return UiKit.panel(body, UiKit.style())
+
+
+func _held_chip() -> Control:
+	_held_icon = UiKit.icon("carry", 30.0)
+	_held_words = UiKit.label("", 15)
+	var line: HBoxContainer = UiKit.row(8)
+	line.add_child(_held_icon)
+	line.add_child(_held_words)
+	_held = UiKit.pill(line)
+	_held.hide()
+	return _held
+
+
+func _hints() -> Control:
+	var line: HBoxContainer = UiKit.row(8)
+	for hint: Array in [[&"briefing", "Job sheet"], [&"reset", "Start again"]]:
+		line.add_child(_keys.cap(hint[0], 24.0))
+		line.add_child(UiKit.label(hint[1], 13))
+	return UiKit.pill(line)
+
+
+func _prompt_pill() -> Control:
+	_prompt_words = UiKit.label("", 20, UiKit.display())
+	var line: HBoxContainer = UiKit.row(12)
+	line.add_child(_keys.cap(&"interact", 38.0))
+	line.add_child(_prompt_words)
+	_prompt = UiKit.pill(line)
+	_prompt.hide()
+	return _prompt
+
+
+func _end_banner(has_next: bool) -> Control:
+	var headline: Label = UiKit.label("Shift complete!", 46, UiKit.display(700))
+	headline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var sub: Label = UiKit.label("How hard was that?", 17)
+	var words: VBoxContainer = UiKit.column(-4)
+	words.add_child(headline)
+	words.add_child(sub)
+	var burst: StyleBoxFlat = UiKit.style(UiKit.YELLOW, 22, 5, Vector2(6.0, 8.0))
+	burst.content_margin_left = 30.0
+	burst.content_margin_right = 30.0
+	burst.content_margin_top = 10.0
+	burst.content_margin_bottom = 16.0
+
+	var after: HBoxContainer = UiKit.row(8)
+	if has_next:
+		after.add_child(_keys.cap(&"next_shift", 28.0))
+		after.add_child(UiKit.label("Next shift", 15))
+	else:
+		after.add_child(UiKit.label("  That was the last shift for now.", 15))
+	var gap: Control = Control.new()
+	gap.custom_minimum_size = Vector2(10.0, 0.0)
+	after.add_child(gap)
+	after.add_child(_keys.cap(&"reset", 28.0))
+	after.add_child(UiKit.label("Do it again", 15))
+	var choices: PanelContainer = UiKit.pill(after)
+	choices.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+	var stack: VBoxContainer = UiKit.column(24)
+	var sign: Control = UiKit.tilted(UiKit.panel(words, burst), -2.0)
+	sign.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	stack.add_child(sign)
+	stack.add_child(choices)
+	stack.hide()
+
+	_confetti = CPUParticles2D.new()
+	_confetti.texture = load(UiKit.SPRITES % ["particles", "confetti"])
+	_confetti.emitting = false
+	_confetti.one_shot = true
+	_confetti.amount = 56
+	_confetti.lifetime = 2.2
+	_confetti.explosiveness = 0.94
+	_confetti.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	_confetti.emission_rect_extents = Vector2(210.0, 12.0)
+	_confetti.direction = Vector2.UP
+	_confetti.spread = 75.0
+	_confetti.gravity = Vector2(0.0, 620.0)
+	_confetti.initial_velocity_min = 240.0
+	_confetti.initial_velocity_max = 520.0
+	_confetti.angular_velocity_min = -300.0
+	_confetti.angular_velocity_max = 300.0
+	_confetti.scale_amount_min = 0.26
+	_confetti.scale_amount_max = 0.46
+	var colours: Gradient = Gradient.new()
+	colours.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	var stops: PackedFloat32Array = []
+	for index: int in CONFETTI.size():
+		stops.append(float(index) / CONFETTI.size())
+	colours.offsets = stops
+	colours.colors = PackedColorArray(CONFETTI)
+	_confetti.color_initial_ramp = colours
+	stack.add_child(_confetti)
+	return stack
+
+
+## The job sheet: where the shift is, what the agency said, and the note.
+func _job_card() -> Control:
+	var number: Label = UiKit.label(str(_mission.number), 28, UiKit.display(700))
+	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var badge: PanelContainer = UiKit.panel(number, UiKit.style(UiKit.WHITE, 27, 4, Vector2.ZERO))
+	badge.custom_minimum_size = Vector2(54.0, 54.0)
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var names: VBoxContainer = UiKit.column(-4)
+	names.add_child(UiKit.label(_mission.workplace.to_upper(), 13, UiKit.text(700)))
+	names.add_child(UiKit.label(_mission.title, 30, UiKit.display(700)))
+	var top: HBoxContainer = UiKit.row(14)
+	top.add_child(badge)
+	top.add_child(names)
+
+	var words: Label = UiKit.label(_mission.briefing, 18)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.custom_minimum_size = Vector2(540.0, 0.0)
+	var foot: HBoxContainer = UiKit.row(20)
+	if _mission.note != "":
+		foot.add_child(UiKit.tilted(UiKit.sticky(_mission.note, _mission.note_from, 240.0), -2.5))
+	var gap: Control = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	foot.add_child(gap)
+	_card_button = UiKit.button("Start shift")
+	_card_button.pressed.connect(close_card)
+	var go: HBoxContainer = UiKit.row(10)
+	go.add_child(_keys.cap(&"interact", 38.0))
+	go.add_child(_card_button)
+	go.size_flags_vertical = Control.SIZE_SHRINK_END
+	foot.add_child(go)
+	var body: VBoxContainer = UiKit.column(20)
+	body.add_child(words)
+	body.add_child(foot)
+
+	var sheet: VBoxContainer = UiKit.column(0)
+	sheet.add_child(_head(top, UiKit.LILAC))
+	sheet.add_child(UiKit.margin(body, 22, 16, 22, 24))
+	var dim: ColorRect = ColorRect.new()
+	dim.color = Color(UiKit.NAVY, 0.5)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var centre: CenterContainer = CenterContainer.new()
+	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	centre.add_child(UiKit.panel(sheet, UiKit.style(UiKit.WHITE, 18, 4, Vector2(7.0, 9.0))))
+	dim.add_child(centre)
+	dim.hide()
+	return dim

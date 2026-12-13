@@ -33,7 +33,18 @@ const BUTTONS: Dictionary = {
 	&"interact": JOY_BUTTON_X,
 	&"swap_hero": JOY_BUTTON_Y,
 	&"reset": JOY_BUTTON_BACK,
+	&"briefing": JOY_BUTTON_LEFT_SHOULDER,
 	&"next_shift": JOY_BUTTON_START,
+}
+## What is printed on a gamepad button, for prompts on screen.
+const BUTTON_NAMES: Dictionary = {
+	JOY_BUTTON_A: "A",
+	JOY_BUTTON_B: "B",
+	JOY_BUTTON_X: "X",
+	JOY_BUTTON_Y: "Y",
+	JOY_BUTTON_BACK: "Back",
+	JOY_BUTTON_START: "Start",
+	JOY_BUTTON_LEFT_SHOULDER: "LB",
 }
 
 
@@ -55,3 +66,13 @@ static func ensure() -> void:
 			var button: InputEventJoypadButton = InputEventJoypadButton.new()
 			button.button_index = BUTTONS[action]
 			InputMap.action_add_event(action, button)
+
+
+## What to print on a key cap for `action`: the key, or the gamepad button
+## when `pad` is set and the action has one.
+static func glyph(action: StringName, pad: bool = false) -> String:
+	if pad and BUTTONS.has(action):
+		return BUTTON_NAMES.get(BUTTONS[action], "?")
+	if not KEYS.has(action):
+		return "?"
+	return OS.get_keycode_string(KEYS[action][0])

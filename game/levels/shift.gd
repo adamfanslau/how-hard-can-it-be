@@ -6,8 +6,12 @@ extends Node3D
 ## its SOLUTION: the Autopilot steps that solve it, which its test plays.
 ##
 ## A shift scene needs these nodes: WorldEnvironment, Sun, Hero, Tracker, Hud.
-## `-- --demo` plays the solution instead of reading the keyboard, and
-## `-- --no-hud` hides the HUD, for screenshots that UI mock-ups are drawn over.
+## `-- --demo` plays the solution instead of reading the keyboard,
+## `-- --no-card` starts without the job sheet, and `-- --no-hud` hides the
+## whole HUD: both for screenshots.
+##
+## The first time a shift is entered it opens with its job sheet; starting it
+## again with R goes straight to work.
 
 ## The shifts in the order they are played. Keys 1, 2, 3 jump straight to one.
 const ORDER: Array[String] = [
@@ -15,6 +19,8 @@ const ORDER: Array[String] = [
 	"res://levels/airlock.tscn",
 	"res://levels/dish.tscn",
 ]
+## How long the job sheet stays up in a demo before the solution starts.
+const DEMO_CARD_SECONDS: float = 3.0
 
 var _done: bool = false
 
@@ -26,13 +32,23 @@ func _ready() -> void:
 	Controls.ensure()
 	$WorldEnvironment.environment = ToonLook.environment()
 	ToonLook.light($Sun)
-	$Hud.bind(_hero, $Tracker, _next() != "")
+	if _hero.build != Session.build:
+		_hero.set_build(Session.build)
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var with_card: bool = Session.briefed != scene_file_path
+	if args.has("--no-hud") or args.has("--no-card"):
+		with_card = false
+	Session.briefed = scene_file_path
+	$Hud.bind(_hero, $Tracker, _next() != "", with_card)
 	$Tracker.completed.connect(_on_completed)
-	if OS.get_cmdline_user_args().has("--no-hud"):
+	if args.has("--no-hud"):
 		$Hud.hide()
-	if OS.get_cmdline_user_args().has("--demo"):
+	if args.has("--demo"):
 		var steps: Array[Array] = []
 		steps.assign(get("SOLUTION"))
+		if with_card:
+			steps.push_front(["wait", DEMO_CARD_SECONDS])
+			get_tree().create_timer(DEMO_CARD_SECONDS).timeout.connect($Hud.close_card)
 		Autopilot.steer(_hero, steps)
 
 
@@ -46,7 +62,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"reset"):
 		get_tree().reload_current_scene()
 	elif event.is_action_pressed(&"swap_hero"):
-		_hero.set_build("woman" if _hero.build == "man" else "man")
+		Session.build = "woman" if _hero.build == "man" else "man"
+		_hero.set_build(Session.build)
 	elif event.is_action_pressed(&"next_shift") and _done and _next() != "":
 		get_tree().change_scene_to_file(_next())
 	elif event is InputEventKey and event.pressed and not event.echo:

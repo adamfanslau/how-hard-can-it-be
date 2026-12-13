@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Hard Can It Be? review board</title>
-<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Presents three directions for the game's 2D screen design (job sheet, sticker, label maker), each as a mock-up over a game screenshot and as a sheet of parts, with a recommendation. Also lists the three approved greybox puzzle rooms and how to run them. Also shows the two hero characters in an interactive 3D viewer with their animations and expressions, the toon art style, the palette and the decisions made so far. A game art and design review page, light and dark themes, colourful and friendly.">
+<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Presents the game's 2D screens built in the chosen sticker style (title and character select, job sheet, in-play HUD, end of shift) as screenshots and a clip, the full sprite sheet of icons and reaction bubbles, the logo, and three app icon candidates. Also lists the three approved greybox puzzle rooms and how to run them. Also shows the two hero characters in an interactive 3D viewer with their animations and expressions, the toon art style, the palette and the decisions made so far. A game art and design review page, light and dark themes, colourful and friendly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
@@ -216,8 +216,12 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
 .reply ul, .notes-card ul:not(.swatches) { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 .command { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--stage); border: 1px solid var(--line); overflow-x: auto; }
 .command code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; white-space: pre; }
-.ui-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-.ui-pair a { display: block; }
+.ui-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
+.ui-pair a, .ui-wide a { display: block; }
+.ui-pair img, .ui-wide img { border-radius: 10px; border: 1px solid var(--line); }
+.ui-wide.narrow { max-width: 420px; background: #A9D4F5; border-radius: 10px; }
+.app-icon { width: 128px; height: 128px; align-self: flex-start; }
+ul.plain { margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 .spoiler { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .spoiler summary { padding: 14px 16px; font-weight: 600; cursor: pointer; }
 .spoiler summary:hover { color: var(--accent); }
@@ -234,7 +238,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#ui">Waiting for you: pick a screen direction</a>
+      <a href="#ui">Waiting for you: the screens and icons</a>
       <a href="#room">The three shifts</a>
       <a href="#characters">The heroes</a>
       <a href="#look">The look</a>
@@ -247,21 +251,28 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   <section id="ui">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate 3, step 1 of 2</p>
-        <h2>Pick a direction for the screen</h2>
+        <p class="kicker">Gate 3, step 2 of 2</p>
+        <h2>Play it: the screens and the icon set</h2>
         <p id="ui-note"></p>
       </div>
 
-      <div class="stack" id="ui-options" style="gap:26px"></div>
+      <div class="option-note">
+        <p>Run this in a terminal. It now starts at the title screen:</p>
+        <pre class="command"><code id="ui-run"></code></pre>
+        <ul id="ui-try" class="plain"></ul>
+      </div>
+
+      <div class="stack" id="ui-items" style="gap:26px; margin-top:26px"></div>
+
+      <div class="section-head" style="margin-top:34px">
+        <h3>The app icon</h3>
+        <p id="ui-icons-note"></p>
+      </div>
+      <div class="frames" id="ui-icons"></div>
 
       <div class="notes-card">
         <div>
-          <p class="label">Claude's pick</p>
-          <p id="ui-pick"></p>
-        </div>
-        <p class="why" id="ui-same"></p>
-        <div>
-          <p class="label">What these are not</p>
+          <p class="label">What is not there yet</p>
           <ul id="ui-caveats"></ul>
         </div>
       </div>
@@ -269,8 +280,8 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
       <div class="reply" style="margin-top:22px">
         <h3>How to answer</h3>
         <ul id="ui-questions"></ul>
-        <p>Reply in the chat, for example: <code>UI-B, sticky notes from A, fonts ok</code>.</p>
-        <p>Next after this: the full icon set, and the checklist, prompts, mission card and character select built into the game in the chosen direction.</p>
+        <p>Reply in the chat, for example: <code>UI-01 ok, UI-02 ok, UI-03 ok, AI-1</code>, or with what to change.</p>
+        <p>Next after this: Gate 4, the environment. A kit of walls, floors, furniture and machine parts, and the server room rebuilt with it.</p>
       </div>
     </div>
   </section>
@@ -395,9 +406,9 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   <section id="decided">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker calm">Gates 0, 2 and M</p>
+        <p class="kicker calm">Gates 0, 2, 3 and M</p>
         <h2>Decided so far</h2>
-        <p>The story frame, the head size, the two heroes, their faces and animation, and how the hero moves.</p>
+        <p>The story frame, the head size, the two heroes, their faces and animation, how the hero moves, and the direction of the screen.</p>
       </div>
       <div class="frames" id="decisions"></div>
     </div>
@@ -484,41 +495,69 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     clipRow.appendChild(button);
   });
 
-  // ---- UI directions
+  // ---- UI: the screens and sprites in review
   var ui = manifest.ui;
   document.getElementById("ui-note").textContent = ui.note;
-  var uiOptions = document.getElementById("ui-options");
-  ui.options.forEach(function (option) {
+  document.getElementById("ui-run").textContent = ui.run;
+  list("ui-try", ui.try);
+  function picture(src, alt, width, height) {
+    var link = document.createElement("a");
+    link.href = src; link.target = "_blank"; link.rel = "noopener";
+    var img = document.createElement("img");
+    img.src = src; img.alt = alt; img.width = width; img.height = height; img.loading = "lazy";
+    link.appendChild(img);
+    return link;
+  }
+  var uiItems = document.getElementById("ui-items");
+  ui.items.forEach(function (item) {
+    var card = el("article", "card");
+    card.appendChild(cardTop(item));
+    card.appendChild(el("h3", null, item.title));
+    card.appendChild(el("p", "logline", item.note));
+    if (item.shots) {
+      var grid = el("div", "ui-pair");
+      item.shots.forEach(function (shot) {
+        var figure = el("figure");
+        figure.appendChild(picture("shots/" + shot.file, shot.alt, 1280, 720));
+        figure.appendChild(el("figcaption", null, shot.caption));
+        grid.appendChild(figure);
+      });
+      card.appendChild(grid);
+    }
+    if (item.image) {
+      var wide = el("div", "ui-wide" + (item.id === "UI-03" ? " narrow" : ""));
+      wide.appendChild(picture(item.image, item.alt, 1280, 860));
+      card.appendChild(wide);
+    }
+    if (item.clip) {
+      var spoiler = el("details", "spoiler");
+      spoiler.appendChild(el("summary", null, "Watch it played: " + item.clip_note));
+      var figure = el("figure");
+      var video = document.createElement("video");
+      video.className = "media-main"; video.controls = true; video.muted = true;
+      video.playsInline = true; video.preload = "none";
+      video.poster = "shots/ui_play.png"; video.src = "clips/" + item.clip + ".mp4";
+      figure.appendChild(video);
+      spoiler.appendChild(figure);
+      card.appendChild(spoiler);
+    }
+    uiItems.appendChild(card);
+  });
+  document.getElementById("ui-icons-note").textContent = ui.app_icons.note;
+  var uiIcons = document.getElementById("ui-icons");
+  ui.app_icons.options.forEach(function (option) {
     var card = el("article", "card" + (option.recommended ? " is-pick" : ""));
+    var img = document.createElement("img");
+    img.className = "app-icon";
+    img.src = "concepts/app_icon_" + option.key + ".png";
+    img.alt = "App icon candidate: " + option.title.toLowerCase() + ".";
+    img.width = 256; img.height = 256; img.loading = "lazy";
+    card.appendChild(img);
     card.appendChild(cardTop(option));
     card.appendChild(el("h3", null, option.title));
-    card.appendChild(el("p", "logline", option.idea));
-    var pair = el("div", "ui-pair");
-    [["game", "in the game"], ["sheet", "the parts"]].forEach(function (view) {
-      var figure = el("figure");
-      var link = document.createElement("a");
-      link.href = "concepts/ui_" + option.key + "_" + view[0] + ".png";
-      link.target = "_blank"; link.rel = "noopener";
-      var img = document.createElement("img");
-      img.src = link.href;
-      img.alt = option.id + " " + option.title + ", " + view[1] + (view[0] === "game"
-        ? ": the checklist, a note, a prompt and a reaction bubble drawn over a screenshot of the server room."
-        : ": logo, mission card, icons, key caps, reaction bubbles, app icon, end-of-shift banner and character select.");
-      img.width = 2560; img.height = 1440; img.loading = "lazy";
-      link.appendChild(img);
-      figure.appendChild(link);
-      figure.appendChild(el("figcaption", null, option.id + ", " + view[1] + ". Click to open at full size."));
-      pair.appendChild(figure);
-    });
-    card.appendChild(pair);
-    var notes = el("dl", "uses");
-    notes.appendChild(el("dt", null, "Good")); notes.appendChild(el("dd", null, option.good));
-    notes.appendChild(el("dt", null, "Weak")); notes.appendChild(el("dd", null, option.weak));
-    card.appendChild(notes);
-    uiOptions.appendChild(card);
+    card.appendChild(el("p", null, option.note));
+    uiIcons.appendChild(card);
   });
-  document.getElementById("ui-pick").textContent = ui.pick;
-  document.getElementById("ui-same").textContent = ui.same;
   list("ui-caveats", ui.caveats);
   list("ui-questions", ui.questions);
 
@@ -615,7 +654,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   propCard.appendChild(el("p", "logline", prop.note));
   decisions.appendChild(propCard);
 
-  manifest.heroes.concat([faces, moves, manifest.movement]).forEach(function (item) {
+  manifest.heroes.concat([faces, moves, manifest.movement, ui.direction]).forEach(function (item) {
     var card = el("article", "card");
     card.appendChild(cardTop(item));
     card.appendChild(el("h3", null, item.title));

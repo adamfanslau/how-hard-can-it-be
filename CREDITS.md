@@ -6,7 +6,22 @@
 - [GUT](https://github.com/bitwes/Gut) (Godot Unit Test), MIT licence, vendored in `game/addons/gut`.
 - [Blender](https://www.blender.org/), used to generate the models. Not distributed with the game.
 
-## Third-party assets
+## Fonts
+
+The game's lettering uses three fonts under the SIL Open Font Licence 1.1. They are in
+`game/assets/fonts/`, unmodified apart from the file name, each with its licence file beside it. The
+licence files are included in exported builds.
+
+| Font | Copyright | Used for |
+|---|---|---|
+| [Fredoka](https://github.com/hafontia/Fredoka-One) | The Fredoka Project Authors | Headings, buttons, key caps, the logo |
+| [Figtree](https://github.com/erikdkennedy/figtree) | The Figtree Project Authors | Text |
+| [Caveat](https://github.com/googlefonts/caveat) | The Caveat Project Authors | Handwritten notes from staff |
+
+The logo and the reaction bubbles contain letter shapes from Fredoka, turned into outlines by
+`art/sprites/build_sprites.py`.
+
+## Other third-party assets
 
 Only CC0 assets are used. Each kit is kept in `art/third_party/` with its licence file.
 

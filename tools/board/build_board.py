@@ -3,7 +3,7 @@
 
 Takes the page (tools/board/index.html), the decisions and content
 (tools/board/manifest.json) and the current build outputs: models, renders,
-shots and clips. Run `make assets renders look-shots move-clips shift-clips ui-concepts` first.
+shots and clips. Run `make assets renders look-shots move-clips shift-clips sprites ui-shots` first.
 """
 
 from __future__ import annotations
@@ -61,11 +61,22 @@ def main() -> None:
         hint = "make look-shots" if name == "look_room" else "make shift-clips"
         shutil.copy(need(BUILD / "shots" / f"{name}.png", hint), OUT / "shots")
 
-    # The UI directions in review: each over a game screenshot and as a sheet.
-    for option in manifest["ui"]["options"]:
-        for view in ("game", "sheet"):
-            name = f"ui_{option['key']}_{view}.png"
-            shutil.copy(need(BUILD / "concepts" / "ui" / name, "make ui-concepts"), OUT / "concepts")
+    # Gate 3: the real screens, the sprite sheet, and the logo and app icon
+    # candidates turned into PNG.
+    ui = manifest["ui"]
+    for item in ui["items"]:
+        for shot in item.get("shots", []):
+            shutil.copy(need(BUILD / "shots" / shot["file"], "make ui-shots"), OUT / "shots")
+        if "clip" in item:
+            shutil.copy(need(BUILD / "clips" / f"{item['clip']}.mp4", "make ui-shots"), OUT / "clips")
+    shutil.copy(need(BUILD / "concepts" / "ui" / "sheet.png", "make sprites"), OUT / "concepts")
+    sprites = ROOT / "game" / "assets" / "sprites"
+    pictures = [(sprites / "logo.svg", "logo.png", "900")]
+    pictures += [(sprites / "app_icons" / f"{option['key']}.svg", f"app_icon_{option['key']}.png", "256")
+                 for option in ui["app_icons"]["options"]]
+    for source, name, width in pictures:
+        subprocess.run(["rsvg-convert", "-w", width, str(need(source, "make sprites")),
+                        "-o", str(OUT / "concepts" / name)], check=True)
 
     # One still per hero per expression.
     for hero in manifest["heroes"]:
