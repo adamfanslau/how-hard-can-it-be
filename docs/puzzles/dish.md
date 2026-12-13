@@ -1,6 +1,6 @@
 # Shift 3: the dish
 
-Workplace: Upwards Space Agency (working name). Status: greybox, in review at Gate M (M-04).
+Workplace: Upwards Space Agency (working name). Status: greybox, approved at Gate M on 2026-12-13 (M-04).
 Kind: machine start and escape combined.
 
 ## Briefing

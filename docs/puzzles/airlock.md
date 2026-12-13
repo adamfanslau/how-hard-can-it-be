@@ -1,6 +1,6 @@
 # Shift 2: the airlock
 
-Workplace: Placebo Works (pharma lab; working name). Status: greybox, in review at Gate M (M-03).
+Workplace: Placebo Works (pharma lab; working name). Status: greybox, approved at Gate M on 2026-12-13 (M-03).
 Kind: escape.
 
 ## Briefing

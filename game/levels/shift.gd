@@ -6,7 +6,8 @@ extends Node3D
 ## its SOLUTION: the Autopilot steps that solve it, which its test plays.
 ##
 ## A shift scene needs these nodes: WorldEnvironment, Sun, Hero, Tracker, Hud.
-## `-- --demo` plays the solution instead of reading the keyboard.
+## `-- --demo` plays the solution instead of reading the keyboard, and
+## `-- --no-hud` hides the HUD, for screenshots that UI mock-ups are drawn over.
 
 ## The shifts in the order they are played. Keys 1, 2, 3 jump straight to one.
 const ORDER: Array[String] = [
@@ -27,6 +28,8 @@ func _ready() -> void:
 	ToonLook.light($Sun)
 	$Hud.bind(_hero, $Tracker, _next() != "")
 	$Tracker.completed.connect(_on_completed)
+	if OS.get_cmdline_user_args().has("--no-hud"):
+		$Hud.hide()
 	if OS.get_cmdline_user_args().has("--demo"):
 		var steps: Array[Array] = []
 		steps.assign(get("SOLUTION"))

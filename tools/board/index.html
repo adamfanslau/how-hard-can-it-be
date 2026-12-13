@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Hard Can It Be? review board</title>
-<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Presents two new playable greybox puzzle rooms, an airlock escape and a dish room with a goods lift, with how to run them, the controls, what is new and hidden solution clips. Also shows the two hero characters in an interactive 3D viewer with their animations and expressions, the toon art style, the palette and the decisions made so far. A game art and design review page, light and dark themes, colourful and friendly.">
+<meta name="claude:search" content="Review board for the 3D puzzle-platformer How Hard Can It Be?. Presents three directions for the game's 2D screen design (job sheet, sticker, label maker), each as a mock-up over a game screenshot and as a sheet of parts, with a recommendation. Also lists the three approved greybox puzzle rooms and how to run them. Also shows the two hero characters in an interactive 3D viewer with their animations and expressions, the toon art style, the palette and the decisions made so far. A game art and design review page, light and dark themes, colourful and friendly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
@@ -216,6 +216,8 @@ footer { padding: 26px 0 44px; color: var(--muted); font-size: 14px; border-top:
 .reply ul, .notes-card ul:not(.swatches) { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 .command { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--stage); border: 1px solid var(--line); overflow-x: auto; }
 .command code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; white-space: pre; }
+.ui-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.ui-pair a { display: block; }
 .spoiler { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .spoiler summary { padding: 14px 16px; font-weight: 600; cursor: pointer; }
 .spoiler summary:hover { color: var(--accent); }
@@ -232,7 +234,8 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#room">Waiting for you: play two more rooms</a>
+      <a href="#ui">Waiting for you: pick a screen direction</a>
+      <a href="#room">The three shifts</a>
       <a href="#characters">The heroes</a>
       <a href="#look">The look</a>
       <a href="#decided">Decided so far</a>
@@ -241,45 +244,50 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
 </header>
 
 <main>
+  <section id="ui">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Gate 3, step 1 of 2</p>
+        <h2>Pick a direction for the screen</h2>
+        <p id="ui-note"></p>
+      </div>
+
+      <div class="stack" id="ui-options" style="gap:26px"></div>
+
+      <div class="notes-card">
+        <div>
+          <p class="label">Claude's pick</p>
+          <p id="ui-pick"></p>
+        </div>
+        <p class="why" id="ui-same"></p>
+        <div>
+          <p class="label">What these are not</p>
+          <ul id="ui-caveats"></ul>
+        </div>
+      </div>
+
+      <div class="reply" style="margin-top:22px">
+        <h3>How to answer</h3>
+        <ul id="ui-questions"></ul>
+        <p>Reply in the chat, for example: <code>UI-B, sticky notes from A, fonts ok</code>.</p>
+        <p>Next after this: the full icon set, and the checklist, prompts, mission card and character select built into the game in the chosen direction.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="room">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Gate M, step 3</p>
-        <h2>Play them: two more puzzle rooms</h2>
+        <p class="kicker calm">Gate M, closed</p>
+        <h2>The three shifts</h2>
         <p id="rooms-note"></p>
       </div>
-
       <div class="option-note">
         <p>To play, run this in a terminal:</p>
         <pre class="command"><code id="rooms-run"></code></pre>
         <p class="why" id="rooms-run-note"></p>
       </div>
-
       <div class="frames" id="rooms" style="margin-top:20px"></div>
-
-      <div class="notes-card">
-        <div>
-          <p class="label">Controls</p>
-          <dl class="uses" id="rooms-controls"></dl>
-        </div>
-        <div>
-          <p class="label">What is new since the server room</p>
-          <ul id="rooms-new"></ul>
-        </div>
-        <div>
-          <p class="label">What is weak or missing</p>
-          <ul id="rooms-caveats"></ul>
-        </div>
-      </div>
-
-      <div id="rooms-spoilers"></div>
-
-      <div class="reply" style="margin-top:22px">
-        <h3>How to answer</h3>
-        <ul id="rooms-questions"></ul>
-        <p>Reply in the chat: <code>M-03 ok, M-04 ok</code>, or say what to change in either.</p>
-        <p>Next after this: if the three rooms are enough, Gate M closes and the art gates follow: icons and screens (Gate 3), then rooms and machines (Gate 4).</p>
-      </div>
     </div>
   </section>
 
@@ -387,9 +395,9 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   <section id="decided">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker calm">Gates 0, 1, 2 and M</p>
+        <p class="kicker calm">Gates 0, 2 and M</p>
         <h2>Decided so far</h2>
-        <p>The story frame, the head size, the two heroes, their faces and animation, how the hero moves, and the first puzzle room.</p>
+        <p>The story frame, the head size, the two heroes, their faces and animation, and how the hero moves.</p>
       </div>
       <div class="frames" id="decisions"></div>
     </div>
@@ -476,48 +484,64 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     clipRow.appendChild(button);
   });
 
-  // ---- the puzzle rooms in review
+  // ---- UI directions
+  var ui = manifest.ui;
+  document.getElementById("ui-note").textContent = ui.note;
+  var uiOptions = document.getElementById("ui-options");
+  ui.options.forEach(function (option) {
+    var card = el("article", "card" + (option.recommended ? " is-pick" : ""));
+    card.appendChild(cardTop(option));
+    card.appendChild(el("h3", null, option.title));
+    card.appendChild(el("p", "logline", option.idea));
+    var pair = el("div", "ui-pair");
+    [["game", "in the game"], ["sheet", "the parts"]].forEach(function (view) {
+      var figure = el("figure");
+      var link = document.createElement("a");
+      link.href = "concepts/ui_" + option.key + "_" + view[0] + ".png";
+      link.target = "_blank"; link.rel = "noopener";
+      var img = document.createElement("img");
+      img.src = link.href;
+      img.alt = option.id + " " + option.title + ", " + view[1] + (view[0] === "game"
+        ? ": the checklist, a note, a prompt and a reaction bubble drawn over a screenshot of the server room."
+        : ": logo, mission card, icons, key caps, reaction bubbles, app icon, end-of-shift banner and character select.");
+      img.width = 2560; img.height = 1440; img.loading = "lazy";
+      link.appendChild(img);
+      figure.appendChild(link);
+      figure.appendChild(el("figcaption", null, option.id + ", " + view[1] + ". Click to open at full size."));
+      pair.appendChild(figure);
+    });
+    card.appendChild(pair);
+    var notes = el("dl", "uses");
+    notes.appendChild(el("dt", null, "Good")); notes.appendChild(el("dd", null, option.good));
+    notes.appendChild(el("dt", null, "Weak")); notes.appendChild(el("dd", null, option.weak));
+    card.appendChild(notes);
+    uiOptions.appendChild(card);
+  });
+  document.getElementById("ui-pick").textContent = ui.pick;
+  document.getElementById("ui-same").textContent = ui.same;
+  list("ui-caveats", ui.caveats);
+  list("ui-questions", ui.questions);
+
+  // ---- the three shifts (decided)
   var rooms = manifest.rooms;
   document.getElementById("rooms-note").textContent = rooms.note;
   document.getElementById("rooms-run").textContent = rooms.run;
   document.getElementById("rooms-run-note").textContent = rooms.run_note;
   var roomCards = document.getElementById("rooms");
-  var spoilers = document.getElementById("rooms-spoilers");
   rooms.items.forEach(function (room) {
     var card = el("article", "card");
     var still = document.createElement("img");
     still.className = "media-main";
     still.src = "shots/" + room.name + ".png";
     still.alt = room.alt;
-    still.width = 1280; still.height = 720;
+    still.width = 1280; still.height = 720; still.loading = "lazy";
     card.appendChild(still);
     card.appendChild(cardTop(room));
     card.appendChild(el("h3", null, room.title));
     card.appendChild(el("p", "why", room.kind + " · " + room.workplace));
-    card.appendChild(el("blockquote", "briefing", room.briefing));
     card.appendChild(el("p", null, room.goal));
     roomCards.appendChild(card);
-
-    var details = el("details", "spoiler");
-    details.appendChild(el("summary", null, room.title + ": stuck, or finished? Watch the solution (spoiler)"));
-    var figure = el("figure");
-    var video = document.createElement("video");
-    video.className = "media-main";
-    video.controls = true; video.muted = true; video.playsInline = true; video.preload = "none";
-    video.src = "clips/" + room.name + "_demo.mp4";
-    figure.appendChild(video);
-    var caption = el("figcaption", null, "A scripted run of the whole shift, " + room.seconds +
-      " seconds, recorded from the game. The design page is ");
-    caption.appendChild(el("code", null, room.design));
-    caption.appendChild(document.createTextNode(" in the repository."));
-    figure.appendChild(caption);
-    details.appendChild(figure);
-    spoilers.appendChild(details);
   });
-  pairs("rooms-controls", rooms.controls, "keys", "does");
-  list("rooms-new", rooms["new"]);
-  list("rooms-caveats", rooms.caveats);
-  list("rooms-questions", rooms.questions);
 
   // ---- faces (decided)
   var faces = manifest.faces;
@@ -591,7 +615,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
   propCard.appendChild(el("p", "logline", prop.note));
   decisions.appendChild(propCard);
 
-  manifest.heroes.concat([faces, moves, manifest.movement, manifest.room]).forEach(function (item) {
+  manifest.heroes.concat([faces, moves, manifest.movement]).forEach(function (item) {
     var card = el("article", "card");
     card.appendChild(cardTop(item));
     card.appendChild(el("h3", null, item.title));

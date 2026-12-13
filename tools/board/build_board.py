@@ -3,7 +3,7 @@
 
 Takes the page (tools/board/index.html), the decisions and content
 (tools/board/manifest.json) and the current build outputs: models, renders,
-shots and clips. Run `make assets renders look-shots move-clips shift-clips` first.
+shots and clips. Run `make assets renders look-shots move-clips shift-clips ui-concepts` first.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ def main() -> None:
 
     if OUT.exists():
         shutil.rmtree(OUT)
-    for folder in ("models", "renders", "shots", "clips"):
+    for folder in ("models", "renders", "shots", "clips", "concepts"):
         (OUT / folder).mkdir(parents=True)
 
     # Page, with the manifest inlined so it renders without a second request.
@@ -51,7 +51,6 @@ def main() -> None:
     (OUT / "shots" / "faces").mkdir()
     rooms = [room["name"] for room in manifest["rooms"]["items"]]
     clips = [("moves_reel", "make move-clips", "3.4"), ("look_room", "make look-shots", None)]
-    clips += [(f"{room}_demo", "make shift-clips", None) for room in rooms]
     for name, hint, poster_at in clips:
         shutil.copy(need(BUILD / "clips" / f"{name}.mp4", hint), OUT / "clips")
         if poster_at:
@@ -61,6 +60,12 @@ def main() -> None:
     for name in ["look_room", *rooms]:
         hint = "make look-shots" if name == "look_room" else "make shift-clips"
         shutil.copy(need(BUILD / "shots" / f"{name}.png", hint), OUT / "shots")
+
+    # The UI directions in review: each over a game screenshot and as a sheet.
+    for option in manifest["ui"]["options"]:
+        for view in ("game", "sheet"):
+            name = f"ui_{option['key']}_{view}.png"
+            shutil.copy(need(BUILD / "concepts" / "ui" / name, "make ui-concepts"), OUT / "concepts")
 
     # One still per hero per expression.
     for hero in manifest["heroes"]:

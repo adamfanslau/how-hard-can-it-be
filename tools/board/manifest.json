@@ -19,7 +19,8 @@
     {
       "id": "3",
       "name": "Sprites and UI",
-      "status": "todo"
+      "status": "review",
+      "note": "Step 1 of 2: direction"
     },
     {
       "id": "4",
@@ -29,8 +30,7 @@
     {
       "id": "M",
       "name": "Mechanics",
-      "status": "review",
-      "note": "Step 3: two more puzzle rooms"
+      "status": "approved"
     },
     {
       "id": "5",
@@ -307,101 +307,99 @@
     "numbers": "Run 2.6 m/s, walk 1.0 m/s. A full jump is about 0.75 m high: enough for the 0.6 m block, not the 0.9 m one. A jump still works a tenth of a second after stepping off an edge, and if pressed just before landing.",
     "decided": "2026-12-13"
   },
-  "room": {
-    "id": "M-02",
-    "title": "Shift 1: the server room",
-    "status": "approved",
-    "decided": "2026-12-13",
-    "note": "The first puzzle room and the parts it is built from: pushing, carrying, using, wired machines, the checklist. Approved as played."
-  },
   "rooms": {
-    "note": "The other two rooms planned for this gate. Like the first, they are plain blocks with no art or sound, and they are for playing, not watching. Each should take a few minutes.",
-    "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=2",
-    "run_note": "A window opens with shift 2. When a shift is complete, N goes on to the next. Keys 1, 2 and 3 jump straight to a shift.",
+    "note": "Three playable rooms in plain blocks: a machine to start, a room to escape, and one that is both. You approved all three, which closes the mechanics gate. They stay as they are until the art gates give them real rooms and machines.",
+    "run": "cd ~/dev/how-hard-can-it-be && make run",
+    "run_note": "N goes on to the next shift once one is complete. Keys 1, 2 and 3 jump straight to a shift.",
     "items": [
+      {
+        "id": "M-02",
+        "name": "server_room",
+        "title": "Shift 1: the server room",
+        "status": "approved",
+        "decided": "2026-12-13",
+        "kind": "Machine start",
+        "workplace": "Clever Clogs AI, an AI startup",
+        "briefing": "Your job today is to \"keep an eye on the servers\". The servers are off. Gary has left a note: \"It's easy, just turn it back on.\"",
+        "goal": "Get the server rack running, then leave through the door.",
+        "alt": "The server room at the start of the shift: the hero, a crate, a tall dark server rack, a lilac storage platform, a red floor pedal and a teal door, with grey cables on the floor joining them.",
+        "design": "docs/puzzles/server-room.md"
+      },
       {
         "id": "M-03",
         "name": "airlock",
         "title": "Shift 2: the airlock",
-        "status": "proposed",
+        "status": "approved",
         "kind": "Escape",
         "workplace": "Placebo Works, a pharma lab",
         "briefing": "You only came in to empty the bins. Now you are on the wrong side of the airlock, and it has one rule: its two doors are never open at the same time. Brenda's note says: \"It's easy, just walk through.\"",
         "goal": "Get out through the outer door.",
         "alt": "The airlock room at the start of the shift: the hero and a crate in the lab half, a handle on the far wall, and a low glass wall with a bench dividing the lab from the airlock.",
         "seconds": 21,
-        "design": "docs/puzzles/airlock.md"
+        "design": "docs/puzzles/airlock.md",
+        "decided": "2026-12-13"
       },
       {
         "id": "M-04",
         "name": "dish",
         "title": "Shift 3: the dish",
-        "status": "proposed",
+        "status": "approved",
         "kind": "Machine and escape together",
         "workplace": "Upwards Space Agency",
         "briefing": "Your job today is to \"point the dish at the sky\". The dish is upstairs. The goods lift runs off a fuse. There is one fuse. Pat's note says: \"It's easy. The fuse does both.\"",
         "goal": "Get the dish running, then leave through the door.",
         "alt": "The dish room at the start of the shift: the hero and a crate on the ground floor, a fuse box and a handle on the far wall, a goods lift set into the floor, and a raised deck with a red pedal on it.",
         "seconds": 36,
-        "design": "docs/puzzles/dish.md"
+        "design": "docs/puzzles/dish.md",
+        "decided": "2026-12-13"
+      }
+    ]
+  },
+  "ui": {
+    "note": "Everything flat that sits on top of the 3D game: the checklist, prompts, notes, icons, the logo. Three directions, each shown over the same moment in the server room and as a sheet of parts. This step only picks the direction; the full icon set and the real screens come next.",
+    "options": [
+      {
+        "id": "UI-A",
+        "key": "a",
+        "title": "Job sheet",
+        "status": "proposed",
+        "idea": "Everything is paperwork: the agency's job sheet on a clipboard, staff notes on yellow stickies, rubber stamps for results.",
+        "good": "The funniest of the three, and it tells the story by itself: you are a temp with a form to fill in.",
+        "weak": "Paper panels are pale, like most of the walls, so they stand out least. Typewriter and handwriting are slower to read, and handwriting is hard to keep legible at small sizes."
+      },
+      {
+        "id": "UI-B",
+        "key": "b",
+        "title": "Sticker",
+        "status": "proposed",
+        "recommended": true,
+        "idea": "The 3D look, flattened: white panels with the same navy line the models have, a hard shadow, and the brightest palette colours for anything you can press.",
+        "good": "Reads best over the game, at any size. It matches the look you chose at Gate 1, and plain lettering is the easiest to translate later.",
+        "weak": "The safest of the three: friendly, but it says the least about temps, agencies or machines."
+      },
+      {
+        "id": "UI-C",
+        "key": "c",
+        "title": "Label maker",
+        "status": "proposed",
+        "idea": "The screen is one more machine: dark control plates with screws, lamps for what is done, and everything named with a label maker.",
+        "good": "Fits the machines, and the lamps make progress very clear. Label tape is a good joke for a lab.",
+        "weak": "Heavy and dark against bright rooms, and it covers more of the picture. All-capitals label tape is the slowest to read."
       }
     ],
-    "controls": [
-      {
-        "keys": "W A S D or arrows",
-        "does": "Move. Walk into the crate to push it"
-      },
-      {
-        "keys": "Space",
-        "does": "Jump: tap for a hop, hold for a full jump"
-      },
-      {
-        "keys": "F or Enter",
-        "does": "Use the thing in front of you, pick up, put down. A prompt at the bottom of the screen says what it will do"
-      },
-      {
-        "keys": "Q and E, or drag with the right mouse button",
-        "does": "Swing the camera"
-      },
-      {
-        "keys": "R",
-        "does": "Start the shift again"
-      },
-      {
-        "keys": "B",
-        "does": "Read the job sheet again"
-      },
-      {
-        "keys": "N",
-        "does": "Next shift, once this one is complete"
-      },
-      {
-        "keys": "1, 2, 3",
-        "does": "Jump straight to a shift"
-      }
-    ],
-    "new": [
-      "A goods lift: a block that rises out of the floor while it has power and its handle is pulled. It carries the hero and the crate.",
-      "Interlocks: a cable can carry its signal while the thing it comes from is off. That is how the airlock keeps its two doors from opening together.",
-      "Doors never shut on the hero or the crate: they wait until the doorway is clear.",
-      "A fuse box can start with its fuse in, and cables can run across an upper floor and down its side.",
-      "Shifts follow one another, and the job sheet can be read again with B.",
-      "Small fixes: a carried thing is no longer put down inside a machine or on top of a crate."
-    ],
+    "pick": "I would take UI-B, and borrow one thing from UI-A: staff notes such as Gary's as yellow sticky notes in handwriting. That keeps the screen easy to read and puts the joke where the jokes are.",
+    "same": "The same in all three: what is on screen and where (checklist top left, what you carry top right, the prompt at the bottom, a reaction bubble over the hero), the six icon drawings, and the wording.",
     "caveats": [
-      "Nobody has played these two by hand. A scripted run solves each one, and the tests replay those runs and check the dead ends, which shows they can be solved, not that they are fun or fair.",
-      "The interlock is the thing I am least sure reads well: the only signs are the job sheet, a cable that goes dark and the lamp over the door. Tell me if you had to guess.",
-      "The dish is a dark box with lights, not a dish, and the stairs are two green blocks. Art is Gate 4.",
-      "The workplace names (Placebo Works, Upwards Space Agency) and the note-writers (Brenda, Pat) are placeholders of mine.",
-      "Still no hints, no sound, and nothing reacts when you get something wrong.",
-      "A gamepad is mapped but I could not test it."
+      "These are mock-ups drawn over a screenshot. Nothing here runs in the game yet, which still shows the plain panels you played with.",
+      "Six icons only, the same drawings recoloured for each direction. The full set comes at the next step.",
+      "The logo and app icon are first sketches inside each direction, not finished marks. The app icon is the square glasses both heroes wear.",
+      "Details such as \"Shift 1 of 12\" and \"Find the fuse\" are there to fill the layout, not decisions.",
+      "The lettering uses free fonts under open licences (SIL Open Font Licence or Apache 2.0, as far as I know; I will check each before any font file goes into the repository). The project rule says third-party assets must be CC0, and fonts are almost never CC0, so adopting any of them needs your yes."
     ],
     "questions": [
-      "Airlock: did the two-door rule make sense once you saw it? Was closing the door behind the crate a good moment, or just fiddly?",
-      "Dish: did you take the fuse upstairs first and get caught out? Was that funny or annoying?",
-      "Does the lift feel right: speed, riding it, pushing the crate on and off?",
-      "Are three rooms like these enough to say the mechanics work, so Gate M can close?",
-      "Did you get stuck anywhere, or find a way to break either room?"
+      "Which direction: UI-A, UI-B or UI-C? Mixing is fine: say what to take from where.",
+      "Are open-licence fonts acceptable, as an exception to the CC0-only rule?",
+      "Is the square-glasses face right for the app icon, or should it be something else (a lever, the badge, the question mark)?"
     ]
   }
 }

@@ -8,7 +8,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets renders import shot clip look-shots move-clips shift-clips board run gym trace test lint format export-mac export-win clean
+.PHONY: help setup asset assets renders import shot clip look-shots move-clips shift-clips ui-concepts board run gym trace test lint format export-mac export-win clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -53,6 +53,12 @@ shift-clips: import ## A screenshot of every shift, and a clip of its scripted s
 	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=24 tools/capture.sh clip res://levels/airlock.tscn
 	@NAME=dish SECONDS_ARG=1.0 tools/capture.sh shot res://levels/dish.tscn
 	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=38 tools/capture.sh clip res://levels/dish.tscn
+
+ui-concepts: import ## The UI directions of Gate 3, each over a game screenshot and as a sheet of parts
+	@NAME=ui_base SECONDS_ARG=16 SCENE_ARGS="--demo --no-hud" tools/capture.sh shot res://levels/server_room.tscn
+	@for d in a b c; do for v in game sheet; do \
+		tools/render_page.sh "art/concepts/ui/directions.html?d=$$d&v=$$v" build/concepts/ui/ui_$${d}_$$v.png || exit 1; \
+	done; done
 
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py

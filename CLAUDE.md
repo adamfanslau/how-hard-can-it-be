@@ -66,6 +66,7 @@ Run from the repo root.
 | `make look-shots` | Shot and clips of the reference room `levels/look_room.tscn`, and a photo of every hero expression into `build/shots/faces/` |
 | `make move-clips` | Clips of every animation on both heroes (`dev/reel.tscn`), and a scripted run round the gym |
 | `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
+| `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make run` | Runs the game from the first shift; `make run SHIFT=2` starts at another. The shifts are greyboxes for now |
 | `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement |
@@ -134,6 +135,9 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **Material flags** go after the colour name in a generator: `"steel|metal"`, `|gloss`, `|emit`
   (glows), `|lit` (glows faintly). The flag ends up in the material's name, where Godot can read it.
 - **Sprites and UI** are authored as SVG in `art/concepts/` and imported by Godot directly.
+  Mock-ups for choosing a direction are an HTML page there, turned into PNG by
+  `tools/render_page.sh` (headless Chrome). A mock-up may load web fonts; the game may not, and no
+  font file goes into the repo before its licence is checked and Adam has agreed to it.
 - **Third-party assets:** CC0 only. Keep the kit's licence file beside it in `art/third_party/` and
   add a line to `CREDITS.md` in the same commit. Nothing with unclear terms goes in a public repo.
 
@@ -179,7 +183,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   shows it.
 - **Every shift has a `SOLUTION`**: a constant list of `Autopilot` steps (`goto`, `use`, `wait` …)
   that solves it, and a test that plays it and checks its dead ends (the tests extend
-  `game/tests/shift_test.gd`). Running the scene with `-- --demo` plays it on screen.
+  `game/tests/shift_test.gd`). Running the scene with `-- --demo` plays it on screen, and
+  `-- --no-hud` hides the HUD, for a screenshot to draw UI over.
 - **To run physics faster than real time,** in a test or tool, call `Autopilot.fast_forward(times)`.
   Never set `Engine.time_scale` alone: that lengthens the physics step, and a level can then pass
   in the test and fail on screen.
@@ -189,7 +194,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   clip steer it. Movement numbers are the constants at the top of `hero.gd`.
 - `make lint` and `make test` pass before every commit.
 - Capturing a screenshot or clip opens a Godot window for a few seconds. That is expected: Godot
-  cannot render without one.
+  cannot render without one. The window must stay visible: while it is hidden or covered, game
+  time crawls and a capture that waits for a moment in the game looks stuck.
 
 ## Puzzle design
 

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UI directions: How Hard Can It Be?</title>
+<!-- Gate 3 step 1: three directions for the game's 2D look, each shown twice:
+     over a screenshot of the game (v=game) and as a sheet of parts (v=sheet).
+     Open with ?d=a|b|c&v=game|sheet. `make ui-concepts` renders all six to
+     build/concepts/ui/. The screenshot and hero portraits are build outputs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Permanent+Marker&family=Space+Mono:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B2440; --teal: #1F9A8E; --mint: #7FD1C4; --coral: #F2705C; --lilac: #B7ACEB;
+  --yellow: #F7C948; --sky: #A9D4F5; --wood: #E2B987; --green: #3FB96B; --red: #E4572E;
+  --paper: #FFFDF5; --wall: #F4F1EA;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; }
+body { font-family: "Figtree", sans-serif; color: var(--navy); }
+.view { position: absolute; inset: 0; }
+.view:not(.show) { display: none; }
+.game { background: url("../../../build/shots/ui_base.png") center / cover; }
+.icon { width: 44px; height: 44px; fill: none; stroke: var(--i-ink, var(--navy)); stroke-width: var(--i-w, 3);
+  stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.g { fill: var(--g, none); }
+.icon .a { fill: var(--i-a, #fff); } .icon .b { fill: var(--i-b, var(--yellow)); } .icon .c { fill: var(--i-c, #D9DCE1); }
+.row { display: flex; align-items: center; }
+.tag { position: absolute; left: 16px; bottom: 12px; font: 600 13px "Figtree", sans-serif; letter-spacing: .08em;
+  text-transform: uppercase; opacity: .6; }
+.sheet { padding: 34px 40px; display: grid; grid-template-columns: 560px 1fr; grid-template-rows: 250px 1fr; gap: 24px 36px; }
+.cell { position: relative; min-width: 0; }
+.cap { font: 700 11px "Figtree", sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .55; margin-bottom: 8px; }
+.portrait { width: 96px; height: 96px; border-radius: 14px; object-fit: cover; display: block; }
+
+/* ============================================================ A: job sheet */
+.A { --i-w: 2.6; --i-ink: #26304F; --i-a: #FFFDF5; --i-b: #FFD95A; --i-c: #E9E4D4; }
+.A.sheet { background: #E9DFC8; }
+.A .paper { background: var(--paper); box-shadow: 0 2px 0 rgba(27,36,64,.12), 0 8px 18px rgba(27,36,64,.22);
+  font-family: "Special Elite", monospace; color: #26304F; }
+.A .clipboard { position: absolute; left: 22px; top: 26px; width: 318px; padding: 30px 20px 16px; transform: rotate(-1.6deg);
+  background-image: repeating-linear-gradient(transparent 0 27px, rgba(63,143,214,.22) 27px 28px); background-position: 0 62px; }
+.A .clip { position: absolute; left: 50%; top: -14px; width: 104px; height: 30px; margin-left: -52px; border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(#C9CED8, #8F97A8); box-shadow: 0 2px 3px rgba(0,0,0,.3); }
+.A .clip::after { content: ""; position: absolute; left: 38px; top: 6px; width: 28px; height: 10px; border-radius: 6px; background: #5B6478; }
+.A .form-head { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.A .form-title { font-size: 25px; margin: 4px 0 9px; }
+.A .task { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; line-height: 28px; }
+.A .box { position: relative; width: 17px; height: 17px; border: 2px solid #26304F; margin-top: 4px; flex: none; }
+.A .box.done::after { content: ""; position: absolute; left: -2px; top: -11px; width: 26px; height: 26px;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M4 15c3 2 4 4 6 7 3-8 7-13 13-18' fill='none' stroke='%23E4572E' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.A .task.done span { opacity: .55; }
+.A .sticky { position: absolute; background: #FFE36E; font: 700 25px/1.12 "Caveat", cursive; color: #26304F; padding: 16px 16px 14px;
+  box-shadow: 0 10px 14px -6px rgba(27,36,64,.4); }
+.A .sticky::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: rgba(0,0,0,.05); }
+.A .sticky small { display: block; text-align: right; font-size: 21px; margin-top: 4px; }
+.A .prompt { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%) rotate(.6deg); padding: 9px 20px 7px 10px;
+  gap: 12px; font-size: 19px; }
+.A .key { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #26304F; color: var(--paper);
+  font: 400 19px "Special Elite", monospace; box-shadow: inset 0 0 0 3px #26304F, inset 0 0 0 5px #C9CED8; padding-top: 3px; }
+.A .key.wide { width: auto; border-radius: 20px; padding: 3px 16px 0; }
+.A .bubble { position: absolute; width: 62px; height: 58px; background: var(--paper); border-radius: 50%; display: grid; place-items: center;
+  font: 700 46px "Caveat", cursive; color: var(--red); box-shadow: 0 4px 8px rgba(27,36,64,.25); }
+.A .bubble::after { content: ""; position: absolute; left: 8px; bottom: -8px; border: 9px solid transparent; border-top-color: var(--paper);
+  border-right-color: var(--paper); border-bottom: 0; transform: skewX(18deg); }
+.A .held { position: absolute; right: 24px; top: 24px; padding: 8px 14px 6px 8px; gap: 8px; font-size: 14px; transform: rotate(1.2deg); }
+.A .stamp { display: inline-block; padding: 10px 22px 6px; border: 5px double var(--red); border-radius: 10px; color: var(--red);
+  font: 400 40px/1 "Special Elite", monospace; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-5deg);
+  opacity: .88; mix-blend-mode: multiply; }
+.A .stamp small { display: block; font-size: 13px; letter-spacing: .2em; margin-top: 5px; text-align: center; }
+.A .logo { padding: 26px 30px; height: 100%; }
+.A .logo .typed { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+.A .logo .hand { font: 700 86px/.86 "Caveat", cursive; margin-top: 12px; transform: rotate(-3deg); transform-origin: left; }
+.A .logo .hand u { text-decoration: none; background: linear-gradient(transparent 80%, var(--coral) 80% 90%, transparent 90%); }
+.A .logo .hand b { color: var(--red); font-size: 112px; line-height: 0; }
+.A .card { padding: 22px 26px; height: 100%; font-size: 16px; }
+.A .field { display: flex; gap: 10px; border-bottom: 1.5px dotted rgba(38,48,79,.5); padding: 9px 0 3px; }
+.A .field i { font-style: normal; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .65; width: 96px; padding-top: 4px; flex: none; }
+.A .field span { font: 700 25px/1 "Caveat", cursive; }
+.A .go { position: absolute; right: 26px; bottom: 22px; }
+.A .go .stamp { font-size: 26px; transform: rotate(4deg); border-color: var(--teal); color: var(--teal); }
+.A .appicon { width: 112px; height: 112px; border-radius: 26px; background: var(--paper); display: grid; place-items: center;
+  box-shadow: 0 6px 14px rgba(27,36,64,.25); background-image: repeating-linear-gradient(transparent 0 21px, rgba(63,143,214,.25) 21px 22px); }
+.A .pick { padding: 10px 12px 8px; text-align: center; font-size: 13px; }
+.A .pick img { border-radius: 2px; margin-bottom: 6px; filter: saturate(.92); }
+
+/* ============================================================ B: sticker */
+.B { --i-w: 3.6; --i-ink: var(--navy); --i-a: #fff; --i-b: var(--yellow); --i-c: var(--sky); font-family: "Fredoka", sans-serif; }
+.B.sheet { background: var(--sky); }
+.B .panel { background: #fff; border: 4px solid var(--navy); border-radius: 18px; box-shadow: 5px 6px 0 var(--navy); }
+.B .list { position: absolute; left: 22px; top: 22px; width: 318px; overflow: hidden; }
+.B .list-head { background: var(--teal); color: #fff; padding: 9px 16px 10px; border-bottom: 4px solid var(--navy); }
+.B .list-head small { display: block; font: 600 13px "Figtree", sans-serif; letter-spacing: .04em; opacity: .92; }
+.B .list-head b { font-weight: 600; font-size: 24px; line-height: 1.1; }
+.B .tasks { padding: 11px 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+.B .task { display: flex; gap: 10px; align-items: center; font: 600 16px/1.2 "Figtree", sans-serif; }
+.B .box { width: 22px; height: 22px; border: 3px solid var(--navy); border-radius: 7px; flex: none; background: #fff; display: grid; place-items: center; }
+.B .box.done { background: var(--green); }
+.B .box.done::after { content: ""; width: 10px; height: 5px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+.B .note { position: absolute; background: var(--yellow); padding: 12px 18px 13px; font: 600 17px/1.35 "Figtree", sans-serif; border-radius: 18px 18px 18px 4px; }
+.B .note b { font: 600 14px "Fredoka", sans-serif; display: block; text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+.B .prompt { position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%); padding: 7px 22px 7px 8px; gap: 12px;
+  font-weight: 600; font-size: 21px; border-radius: 999px; }
+.B .key { display: grid; place-items: center; min-width: 42px; height: 42px; padding: 0 12px; border-radius: 12px; background: var(--yellow);
+  border: 3.5px solid var(--navy); box-shadow: 0 4px 0 var(--navy); font-weight: 700; font-size: 20px; margin-bottom: 4px; }
+.B .prompt .key { border-radius: 50%; }
+.B .bubble { position: absolute; width: 60px; height: 56px; background: #fff; border: 4px solid var(--navy); border-radius: 50% 50% 50% 12%;
+  display: grid; place-items: center; font-weight: 700; font-size: 38px; color: var(--coral); box-shadow: 3px 4px 0 var(--navy); }
+.B .held { position: absolute; right: 22px; top: 22px; padding: 6px 16px 6px 8px; gap: 8px; font: 600 15px "Figtree", sans-serif; border-radius: 999px; }
+.B .burst { position: relative; display: inline-block; padding: 16px 30px 18px; background: var(--yellow); border: 5px solid var(--navy);
+  border-radius: 22px; box-shadow: 6px 7px 0 var(--navy); transform: rotate(-3deg); font-weight: 700; font-size: 40px; line-height: 1; }
+.B .burst small { display: block; font: 600 15px "Figtree", sans-serif; margin-top: 8px; }
+.B .burst i { position: absolute; width: 16px; height: 16px; border: 3px solid var(--navy); border-radius: 4px; }
+.B .logo { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 0; padding-left: 8px; }
+.B .logo span { display: inline-block; font-weight: 700; font-size: 74px; line-height: .98; -webkit-text-stroke: 12px var(--navy);
+  paint-order: stroke fill; text-shadow: 5px 6px 0 var(--navy); letter-spacing: .01em; }
+.B .logo .l1 { color: #fff; transform: rotate(-3deg); }
+.B .logo .l2 { color: var(--yellow); transform: rotate(2deg) translateX(34px); }
+.B .logo .l3 { color: var(--mint); transform: rotate(-2deg) translateX(8px); }
+.B .logo .l3 b { color: var(--coral); font-size: 96px; line-height: 0; }
+.B .card { height: 100%; overflow: hidden; }
+.B .card-head { background: var(--lilac); border-bottom: 4px solid var(--navy); padding: 12px 20px; display: flex; align-items: center; gap: 14px; }
+.B .card-head b { font-weight: 700; font-size: 30px; line-height: 1; }
+.B .card-head small { display: block; font: 700 13px "Figtree", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.B .num { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #fff; border: 4px solid var(--navy);
+  font-weight: 700; font-size: 30px; flex: none; }
+.B .card-body { padding: 14px 20px; font: 600 17px/1.4 "Figtree", sans-serif; }
+.B .btn { display: inline-block; background: var(--green); color: #fff; border: 4px solid var(--navy); border-radius: 16px; box-shadow: 0 6px 0 var(--navy);
+  font-weight: 700; font-size: 24px; padding: 7px 28px 9px; -webkit-text-stroke: 0; }
+.B .appicon { width: 112px; height: 112px; border-radius: 28px; background: var(--teal); border: 5px solid var(--navy); display: grid; place-items: center;
+  box-shadow: 5px 6px 0 var(--navy); }
+.B .pick { padding: 8px 8px 6px; text-align: center; font-weight: 600; font-size: 16px; border-radius: 20px; }
+.B .pick.on { background: var(--yellow); }
+.B .pick img { border: 3px solid var(--navy); margin-bottom: 4px; }
+
+/* ============================================================ C: label maker */
+.C { --i-w: 2.8; --i-ink: #E8ECF6; --i-a: #3A4566; --i-b: var(--yellow); --i-c: #5B6478; color: #E8ECF6; font-family: "Space Mono", monospace; }
+.C.sheet { background: #8FA3BF; }
+.C .plate { background: linear-gradient(#2F3857, #252C47); border-radius: 12px; border: 2px solid #151B30;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 14px rgba(15,20,38,.45); }
+.C .plate::before, .C .plate::after { content: ""; position: absolute; top: 8px; width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #C9CED8, #6B7388); box-shadow: 0 1px 1px rgba(0,0,0,.5); }
+.C .plate::before { left: 8px; } .C .plate::after { right: 8px; }
+.C .tape { display: inline-block; padding: 3px 9px 2px; border-radius: 2px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #fff;
+  background: #1A1F33; text-shadow: 0 1px 0 rgba(0,0,0,.45), 0 -1px 0 rgba(255,255,255,.35); box-shadow: 0 1px 2px rgba(0,0,0,.45); white-space: nowrap; }
+.C .tape.red { background: #C9412A; } .C .tape.blue { background: #2F6FB8; } .C .tape.green { background: #238A55; } .C .tape.teal { background: #167A70; }
+.C .tape.big { font-size: 22px; padding: 5px 12px 3px; }
+.C .list { position: absolute; left: 22px; top: 22px; width: 330px; padding: 24px 18px 16px; }
+.C .tasks { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+.C .task { display: flex; gap: 11px; align-items: center; }
+.C .lamp { width: 18px; height: 18px; border-radius: 50%; flex: none; background: #151B30; box-shadow: inset 0 2px 3px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.15); }
+.C .lamp.on { background: radial-gradient(circle at 40% 35%, #C8FFD9, #3FB96B 55%, #238A55); box-shadow: 0 0 10px 3px rgba(63,185,107,.75); }
+.C .lamp.amber { background: radial-gradient(circle at 40% 35%, #FFF3C4, #F7C948 55%, #C99A16); box-shadow: 0 0 10px 3px rgba(247,201,72,.7); }
+.C .task .tape { font-size: 12.5px; letter-spacing: .06em; }
+.C .masking { position: absolute; background: #F3E7C6; color: #26304F; font: 400 19px/1.25 "Permanent Marker", cursive; padding: 10px 18px 9px;
+  box-shadow: 0 3px 6px rgba(15,20,38,.35); clip-path: polygon(0 4%, 3% 0, 97% 2%, 100% 8%, 99% 94%, 96% 100%, 2% 98%, 0 92%); }
+.C .prompt { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); padding: 12px 22px 12px 14px; gap: 14px; }
+.C .key { display: grid; place-items: center; min-width: 42px; height: 42px; padding: 0 12px; border-radius: 7px; font-size: 19px; color: #151B30;
+  background: linear-gradient(#F5F7FB, #C9CED8); box-shadow: 0 4px 0 #6B7388, 0 5px 6px rgba(0,0,0,.5); margin-bottom: 4px; }
+.C .bubble { position: absolute; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; color: #26304F;
+  background: radial-gradient(circle at 40% 30%, #FFF8D6, #F7C948 60%, #C99A16); box-shadow: 0 0 0 4px #252C47, 0 0 18px 6px rgba(247,201,72,.6); }
+.C .held { position: absolute; right: 22px; top: 22px; padding: 12px 18px 10px 14px; gap: 10px; }
+.C .sign { position: relative; display: inline-grid; grid-template-columns: auto auto; align-items: center; gap: 6px 18px; padding: 24px 26px 18px; }
+.C .sign .big-lamp { grid-row: span 2; }
+.C .sign .big-lamp { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #D8FFE5, #3FB96B 55%, #1E7A49);
+  box-shadow: 0 0 0 5px #151B30, 0 0 26px 10px rgba(63,185,107,.7); }
+.C .logo { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; padding: 0 34px; }
+.C .logo .tape { font-size: 44px; line-height: 1; padding: 9px 16px 4px; letter-spacing: .08em; border-radius: 3px; }
+.C .card { height: 100%; padding: 28px 24px 18px; }
+.C .card p { font: 600 15px/1.4 "Figtree", sans-serif; color: #D5DBEA; margin: 8px 0 0; max-width: 520px; }
+.C .switch { position: absolute; right: 26px; bottom: 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.C .toggle { width: 74px; height: 38px; border-radius: 19px; background: #151B30; box-shadow: inset 0 2px 4px rgba(0,0,0,.7); position: relative; }
+.C .toggle::after { content: ""; position: absolute; right: 4px; top: 4px; width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #D8FFE5, #3FB96B 60%, #1E7A49); box-shadow: 0 0 12px 3px rgba(63,185,107,.6); }
+.C .appicon { width: 112px; height: 112px; border-radius: 26px; display: grid; place-items: center; position: relative; }
+.C .pick { padding: 22px 12px 10px; text-align: center; position: relative; }
+.C .pick img { border-radius: 6px; margin-bottom: 8px; border: 2px solid #151B30; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-fuse" viewBox="0 0 48 48"><rect class="c" x="17" y="5" width="14" height="9" rx="2"/><rect class="c" x="17" y="34" width="14" height="9" rx="2"/><rect class="b" x="13" y="12" width="22" height="24" rx="4"/><path d="M26 17l-5 7h6l-5 7"/></symbol>
+  <symbol id="i-lever" viewBox="0 0 48 48"><path d="M24 35L34 14"/><rect class="c" x="9" y="33" width="30" height="10" rx="3"/><circle class="b" cx="35" cy="12" r="6.5"/></symbol>
+  <symbol id="i-crate" viewBox="0 0 48 48"><rect class="b" x="7" y="9" width="34" height="32" rx="3" style="fill:var(--i-crate,#E2B987)"/><path d="M7 20h34M7 30h34M17 20l14 10"/></symbol>
+  <symbol id="i-pedal" viewBox="0 0 48 48"><path d="M24 5v17M16 15l8 8 8-8"/><rect class="b" x="6" y="30" width="36" height="9" rx="3" style="fill:var(--i-pedal,#F2705C)"/><path d="M4 43h40"/></symbol>
+  <symbol id="i-door" viewBox="0 0 48 48"><rect class="a" x="12" y="5" width="24" height="38" rx="2" style="fill:var(--i-door,#1F9A8E)"/><circle class="b" cx="30" cy="25" r="2.4"/><path d="M5 43h38"/></symbol>
+  <symbol id="i-lift" viewBox="0 0 48 48"><path d="M24 27V6M16 14l8-8 8 8"/><rect class="c" x="7" y="31" width="34" height="10" rx="2"/><path d="M12 31v10M36 31v10"/></symbol>
+  <symbol id="glasses" viewBox="0 0 100 100"><path d="M15 31h27M57 27q14-9 28 0" stroke-width="7"/><rect class="g" x="11" y="42" width="33" height="27" rx="8" stroke-width="7"/><rect class="g" x="56" y="42" width="33" height="27" rx="8" stroke-width="7"/><path d="M44 53q6-5 12 0M11 50l-6-4M89 50l6-4" stroke-width="6"/><path d="M40 84q11 6 21-3" stroke-width="6"/></symbol>
+</svg>
+
+<!-- ================================================================== A -->
+<div class="view game A" data-d="a" data-v="game">
+  <div class="paper clipboard"><div class="clip"></div>
+    <div class="form-head">Job sheet · Shift 1 · Clever Clogs AI</div>
+    <div class="form-title">The server room</div>
+    <div class="task done"><div class="box done"></div><span>Find the fuse</span></div>
+    <div class="task"><div class="box"></div><span>Put it back in the fuse box</span></div>
+    <div class="task"><div class="box"></div><span>Switch on the breaker</span></div>
+    <div class="task"><div class="box"></div><span>Keep the cooling pedal down</span></div>
+    <div class="task"><div class="box"></div><span>Leave through the door</span></div>
+  </div>
+  <div class="sticky" style="left: 880px; top: 470px; width: 230px; transform: rotate(3deg)">It's easy, just turn it back on.<small>— Gary</small></div>
+  <div class="bubble" style="left: 700px; top: 236px">?</div>
+  <div class="paper held row"><svg class="icon"><use href="#i-fuse"/></svg>Carrying: fuse</div>
+  <div class="paper prompt row"><span class="key">F</span>Put the fuse in</div>
+</div>
+<div class="view sheet A" data-d="a" data-v="sheet">
+  <div class="cell paper logo"><div class="typed">Job sheet no. 0001 · temp to supply own lunch</div>
+    <div class="hand"><u>How hard</u><br>can it be<b>?</b></div></div>
+  <div class="cell paper card">
+    <div class="form-head">Shift 1 of 12 · job sheet</div>
+    <div class="field"><i>Workplace</i><span>Clever Clogs AI</span></div>
+    <div class="field"><i>Your job</i><span>"Keep an eye on the servers"</span></div>
+    <div class="field"><i>Who to ask</i><span>Nobody. They are at an offsite.</span></div>
+    <div class="field"><i>Notes</i><span>The servers are off.</span></div>
+    <div class="go"><span class="stamp">Clock in<small>press F</small></span></div>
+    <div class="sticky" style="right: -14px; top: -16px; width: 150px; font-size: 21px; padding: 14px 12px 10px; transform: rotate(5deg)">It's easy!<small>— Gary</small></div>
+  </div>
+  <div class="cell">
+    <div class="cap">Icons, keys and reactions</div>
+    <div class="row" style="gap: 14px">
+      <svg class="icon"><use href="#i-fuse"/></svg><svg class="icon"><use href="#i-lever"/></svg><svg class="icon"><use href="#i-crate"/></svg>
+      <svg class="icon"><use href="#i-pedal"/></svg><svg class="icon"><use href="#i-door"/></svg><svg class="icon"><use href="#i-lift"/></svg>
+    </div>
+    <div class="row" style="gap: 12px; margin-top: 18px; font-family: 'Special Elite', monospace">
+      <span class="key">F</span><span class="key wide">Space</span><span class="key">R</span>
+      <div style="position: relative; width: 62px; height: 64px; margin-left: 18px"><div class="bubble" style="left:0;top:0">?</div></div>
+      <div style="position: relative; width: 62px; height: 64px"><div class="bubble" style="left:0;top:0">!</div></div>
+      <div style="position: relative; width: 62px; height: 64px"><div class="bubble" style="left:0;top:0;color:#1F9A8E;font-size:38px">ha!</div></div>
+    </div>
+    <div class="row" style="gap: 26px; margin-top: 24px; align-items: flex-end">
+      <div><div class="cap">App icon</div><div class="appicon"><svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#26304F" stroke-linecap="round" stroke-linejoin="round"><use href="#glasses"/></svg></div></div>
+      <div><div class="cap">End of shift</div><span class="stamp" style="font-size: 30px">Shift complete<small>how hard was that?</small></span></div>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="cap">Pick your temp</div>
+    <div class="row" style="gap: 22px; align-items: flex-start">
+      <div class="paper pick" style="transform: rotate(-2deg)"><img class="portrait" src="../../../build/shots/faces/man_Happy.png" alt="">Temp no. 1</div>
+      <div class="paper pick" style="transform: rotate(1.5deg)"><img class="portrait" src="../../../build/shots/faces/woman_Happy.png" alt="">Temp no. 2</div>
+      <div class="sticky" style="position: relative; width: 190px; transform: rotate(-2deg); font-size: 23px">Either will do. Neither has done this before.<small>— the Agency</small></div>
+    </div>
+    <p style="margin-top: 22px; font: 600 15px/1.45 'Figtree', sans-serif; max-width: 560px; opacity: .8">Everything is paperwork: the agency's job sheet on a clipboard, staff notes on yellow stickies, rubber stamps for results. Typewriter for forms, handwriting for people.</p>
+  </div>
+  <div class="tag">UI-A · Job sheet</div>
+</div>
+
+<!-- ================================================================== B -->
+<div class="view game B" data-d="b" data-v="game">
+  <div class="panel list">
+    <div class="list-head"><small>Shift 1 · Clever Clogs AI</small><b>The server room</b></div>
+    <div class="tasks">
+      <div class="task"><div class="box done"></div>Find the fuse</div>
+      <div class="task"><div class="box"></div>Put it back in the fuse box</div>
+      <div class="task"><div class="box"></div>Switch on the breaker</div>
+      <div class="task"><div class="box"></div>Keep the cooling pedal down</div>
+      <div class="task"><div class="box"></div>Leave through the door</div>
+    </div>
+  </div>
+  <div class="panel note" style="left: 868px; top: 478px; width: 262px"><b>Gary's note</b>It's easy, just turn it back on.</div>
+  <div class="bubble" style="left: 700px; top: 238px">?</div>
+  <div class="panel held row"><svg class="icon" style="width:36px;height:36px"><use href="#i-fuse"/></svg>Carrying: fuse</div>
+  <div class="panel prompt row"><span class="key">F</span>Put the fuse in</div>
+</div>
+<div class="view sheet B" data-d="b" data-v="sheet">
+  <div class="cell logo"><span class="l1">How hard</span><span class="l2">can it</span><span class="l3">be<b>?</b></span></div>
+  <div class="cell panel card">
+    <div class="card-head"><div class="num">1</div><div><small>Clever Clogs AI</small><b>The server room</b></div></div>
+    <div class="card-body">
+      Your job today is to "keep an eye on the servers". The servers are off.
+      <div class="row" style="gap: 14px; margin-top: 14px; align-items: flex-end">
+        <div class="panel note" style="position: relative; box-shadow: 3px 4px 0 var(--navy); border-width: 3px; flex: 1"><b>Gary's note</b>It's easy, just turn it back on.</div>
+        <span class="btn">Start shift</span>
+      </div>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="cap">Icons, keys and reactions</div>
+    <div class="row" style="gap: 12px">
+      <svg class="icon"><use href="#i-fuse"/></svg><svg class="icon"><use href="#i-lever"/></svg><svg class="icon"><use href="#i-crate"/></svg>
+      <svg class="icon"><use href="#i-pedal"/></svg><svg class="icon"><use href="#i-door"/></svg><svg class="icon"><use href="#i-lift"/></svg>
+    </div>
+    <div class="row" style="gap: 12px; margin-top: 18px">
+      <span class="key">F</span><span class="key">Space</span><span class="key">R</span>
+      <div style="position: relative; width: 64px; height: 62px; margin-left: 16px"><div class="bubble" style="left:0;top:0">?</div></div>
+      <div style="position: relative; width: 64px; height: 62px"><div class="bubble" style="left:0;top:0;color:#E4572E">!</div></div>
+      <div style="position: relative; width: 64px; height: 62px"><div class="bubble" style="left:0;top:0;color:#1F9A8E;font-size:24px">ha!</div></div>
+    </div>
+    <div class="row" style="gap: 30px; margin-top: 24px; align-items: flex-end">
+      <div><div class="cap">App icon</div><div class="appicon"><svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#1B2440" stroke-linecap="round" stroke-linejoin="round" style="--g:#fff"><use href="#glasses"/></svg></div></div>
+      <div><div class="cap">End of shift</div><div class="burst">Shift complete!<small>How hard was that?</small>
+        <i style="left:-16px;top:-14px;background:#F2705C;transform:rotate(20deg)"></i><i style="right:-12px;top:10px;background:#7FD1C4;border-radius:50%"></i><i style="right:40px;bottom:-14px;background:#B7ACEB;transform:rotate(-15deg)"></i></div></div>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="cap">Pick your temp</div>
+    <div class="row" style="gap: 20px; align-items: flex-start">
+      <div class="panel pick on"><img class="portrait" src="../../../build/shots/faces/man_Happy.png" alt="">Him</div>
+      <div class="panel pick"><img class="portrait" src="../../../build/shots/faces/woman_Happy.png" alt="">Her</div>
+      <div class="panel note" style="position: relative; width: 210px">Either will do. Neither has done this before.</div>
+    </div>
+    <p style="margin-top: 22px; font: 600 15px/1.45 'Figtree', sans-serif; max-width: 560px; opacity: .85">The 3D look, flattened: white panels with the same navy line the models have, a hard shadow, the palette's brightest colours for anything you can press.</p>
+  </div>
+  <div class="tag">UI-B · Sticker</div>
+</div>
+
+<!-- ================================================================== C -->
+<div class="view game C" data-d="c" data-v="game">
+  <div class="plate list">
+    <span class="tape teal">Shift 1 · Clever Clogs AI</span><br><span class="tape big" style="margin-top: 6px">The server room</span>
+    <div class="tasks">
+      <div class="task"><div class="lamp on"></div><span class="tape green">Find the fuse</span></div>
+      <div class="task"><div class="lamp amber"></div><span class="tape">Put it in the fuse box</span></div>
+      <div class="task"><div class="lamp"></div><span class="tape">Switch on the breaker</span></div>
+      <div class="task"><div class="lamp"></div><span class="tape">Keep cooling pedal down</span></div>
+      <div class="task"><div class="lamp"></div><span class="tape">Leave through the door</span></div>
+    </div>
+  </div>
+  <div class="masking" style="left: 872px; top: 486px; width: 268px; transform: rotate(-2deg)">It's easy, just turn it back on. — Gary</div>
+  <div class="bubble" style="left: 702px; top: 236px">?</div>
+  <div class="plate held row"><svg class="icon" style="width:36px;height:36px"><use href="#i-fuse"/></svg><span class="tape blue">Carrying: fuse</span></div>
+  <div class="plate prompt row"><span class="key">F</span><span class="tape red" style="font-size: 17px">Put the fuse in</span></div>
+</div>
+<div class="view sheet C" data-d="c" data-v="sheet">
+  <div class="cell plate logo"><span class="tape red" style="transform: rotate(-1.5deg)">How hard</span><span class="tape blue" style="transform: rotate(1deg) translateX(40px)">can it</span><span class="tape" style="transform: rotate(-.6deg) translateX(12px)">be?</span></div>
+  <div class="cell plate card">
+    <span class="tape teal">Shift 1 · Clever Clogs AI</span><br><span class="tape big" style="margin-top: 8px">The server room</span>
+    <p>Your job today is to "keep an eye on the servers". The servers are off.</p>
+    <div class="masking" style="left: 24px; bottom: 16px; width: 300px; transform: rotate(-1.5deg)">It's easy, just turn it back on. — Gary</div>
+    <div class="switch"><div class="toggle"></div><span class="tape green">Start shift</span></div>
+  </div>
+  <div class="cell" style="color: #1B2440">
+    <div class="cap">Icons, keys and reactions</div>
+    <div class="plate row" style="gap: 12px; padding: 16px 22px; display: inline-flex; position: relative">
+      <svg class="icon"><use href="#i-fuse"/></svg><svg class="icon"><use href="#i-lever"/></svg><svg class="icon"><use href="#i-crate"/></svg>
+      <svg class="icon"><use href="#i-pedal"/></svg><svg class="icon"><use href="#i-door"/></svg><svg class="icon"><use href="#i-lift"/></svg>
+    </div>
+    <div class="row" style="gap: 12px; margin-top: 16px">
+      <span class="key">F</span><span class="key">Space</span><span class="key">R</span>
+      <div style="position: relative; width: 66px; height: 62px; margin-left: 18px"><div class="bubble" style="left:4px;top:2px">?</div></div>
+      <div style="position: relative; width: 66px; height: 62px"><div class="bubble" style="left:4px;top:2px;background:radial-gradient(circle at 40% 30%,#FFE1DA,#F2705C 60%,#B53A2B);box-shadow:0 0 0 4px #252C47,0 0 18px 6px rgba(242,112,92,.6)">!</div></div>
+      <div style="position: relative; width: 66px; height: 62px"><div class="bubble" style="left:4px;top:2px;font-size:19px;background:radial-gradient(circle at 40% 30%,#D8FFE5,#3FB96B 60%,#1E7A49);box-shadow:0 0 0 4px #252C47,0 0 18px 6px rgba(63,185,107,.6)">ha!</div></div>
+    </div>
+    <div class="row" style="gap: 30px; margin-top: 20px; align-items: flex-end">
+      <div><div class="cap">App icon</div><div class="plate appicon"><svg viewBox="0 0 100 100" width="80" height="80" fill="none" stroke="#7FD1C4" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 5px rgba(127,209,196,.8))"><use href="#glasses"/></svg></div></div>
+      <div><div class="cap">End of shift</div><div class="plate sign"><div class="big-lamp"></div><span class="tape green big">Shift complete</span><span class="tape">How hard was that?</span></div></div>
+    </div>
+  </div>
+  <div class="cell" style="color: #1B2440">
+    <div class="cap">Pick your temp</div>
+    <div class="row" style="gap: 20px; align-items: flex-start">
+      <div class="plate pick"><img class="portrait" src="../../../build/shots/faces/man_Happy.png" alt=""><span class="tape blue">Temp 1</span></div>
+      <div class="plate pick"><img class="portrait" src="../../../build/shots/faces/woman_Happy.png" alt=""><span class="tape red">Temp 2</span></div>
+      <div class="masking" style="position: relative; width: 210px; transform: rotate(2deg)">Either will do. Neither has done this before.</div>
+    </div>
+    <p style="margin-top: 22px; font: 600 15px/1.45 'Figtree', sans-serif; max-width: 560px; opacity: .85">The screen is one more machine: dark control plates with screws, lamps for what is done, and everything named with a label maker, the way real labs do it.</p>
+  </div>
+  <div class="tag" style="color: #1B2440">UI-C · Label maker</div>
+</div>
+
+<script>
+var q = new URLSearchParams(location.search);
+var d = q.get("d") || "b", v = q.get("v") || "game";
+document.querySelectorAll(".view").forEach(function (view) {
+  view.classList.toggle("show", view.dataset.d === d && view.dataset.v === v);
+});
+</script>
+</body>
+</html>

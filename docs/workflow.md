@@ -11,9 +11,9 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | 0 Frame | approved 2026-12-11: F-01 The Temp, changed to tech workplaces; head size P-A (42%). See [gdd.md](gdd.md) |
 | 1 Style | approved 2026-12-11: S-B, toon with outlines. See [art-bible.md](art-bible.md) |
 | 2 Characters | approved: looks CH-M2 and CH-W2 and faces CH-F1 on 2026-12-11, the 14 animation clips (CH-A1) on 2026-12-13. Side characters not started |
-| 3 Sprites and UI | not started |
+| 3 Sprites and UI | step 1 in review since 2026-12-13: the UI direction, three mock-ups (UI-A job sheet, UI-B sticker, UI-C label maker) in [art/concepts/ui/](../art/concepts/ui/). Step 2, after the choice: the full icon set and the screens in the game |
 | 4 Environment | not started |
-| M Mechanics | steps 1 and 2 approved 2026-12-13: movement, jump and camera (M-01); the parts kit and the first puzzle room, [the server room](puzzles/server-room.md) (M-02). Step 3 in review since 2026-12-13: an escape room, [the airlock](puzzles/airlock.md) (M-03), and a combined room with a goods lift, [the dish](puzzles/dish.md) (M-04) |
+| M Mechanics | approved, closed 2026-12-13: movement, jump and camera (M-01); the parts kit and three greybox rooms: a machine start, [the server room](puzzles/server-room.md) (M-02); an escape, [the airlock](puzzles/airlock.md) (M-03); and both together with a goods lift, [the dish](puzzles/dish.md) (M-04) |
 | 5 Vertical slice | not started |
 
 The review board is a private page; its address is kept in the local file `.board.json`.
@@ -106,6 +106,10 @@ Recurring side characters go through a shorter version.
 the logo, the app icon and the character-select screen. All authored as SVG.
 
 **Decided:** the icon set and the UI direction.
+
+In two steps. First the direction: two or three mock-ups of the same screen and the same sheet of
+parts, drawn as one HTML page in `art/concepts/ui/` and rendered by `make ui-concepts`. Then the full
+set in the chosen direction, as SVG, and the screens built in the game.
 
 ### Gate 4: Environment
 
