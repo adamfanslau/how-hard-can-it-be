@@ -1162,7 +1162,7 @@
   "run_note": "The Mac build. Run this in a terminal, then double-click the app in the window that opens:",
   "run": "open ~/dev/how-hard-can-it-be/build/export/mac/HowHardCanItBe-0.1.0.dmg",
   "try": [
-   "On this Mac it opens straight away, because it was built here. On another Mac, macOS refuses it the first time: right-click the app and choose Open, or allow it under System Settings, Privacy and Security.",
+   "On this Mac the copy built here opens straight away. A copy downloaded from GitHub does not: macOS says it could not verify the app. Double-click it once, then go to System Settings, Privacy & Security, scroll down and choose Open Anyway beside its name. I had written that a right-click and Open would do; on macOS 15 it no longer does.",
    "The Windows build is one file: ~/dev/how-hard-can-it-be/build/export/win/HowHardCanItBe-0.1.0.exe. Copy it to your PC and double-click it. Windows will warn that it does not know the publisher: choose More info, then Run anyway. Nothing is installed.",
    "In either, play shift 1 from the title screen to the end: the arrival, the job sheet, the puzzle, the racks starting, the pause menu, the volumes.",
    "To make them again: make export-mac export-win check-builds"
@@ -1203,6 +1203,7 @@
   ],
   "caveats": [
    "The files in the release were built again after you tried yours, because of the Quit on the title screen. The Mac one was launched again by the build check; the new .exe has not been run.",
+   "Opening without that detour needs the app signed with a Developer ID certificate and checked by Apple, which needs Apple's paid developer programme. This Mac has a development certificate only, which does not count.",
    "In the Mac app I have not checked full screen, the sound, or real keys: it was run in a window, muted, and played by script. Sound and keys are the same code that runs with make run.",
    "Neither build is signed, as agreed. Hence the warnings on first opening.",
    "The version number 0.1.0 is my choice. It is set in one place, the project file.",

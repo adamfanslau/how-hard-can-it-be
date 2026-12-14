@@ -25,8 +25,9 @@ Download the build for your computer from the
 - **macOS:** the `.dmg`, for Apple and Intel processors. Open it and double-click the app.
 - **Windows:** the `.exe`. It is one file and installs nothing.
 
-The builds are not signed yet, so both systems warn the first time. On a Mac, right-click the app
-and choose Open, or allow it under System Settings, Privacy and Security. On Windows, choose More
+The builds are not signed yet, so both systems warn the first time. On a Mac, double-click the
+app once and let macOS refuse it, then go to System Settings, Privacy & Security, and choose Open
+Anyway beside its name (on macOS 14 and earlier, right-click the app and choose Open). On Windows, choose More
 info, then Run anyway.
 
 Move with WASD or the arrow keys, jump with Space, use things with F. Escape pauses.

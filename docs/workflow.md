@@ -163,7 +163,8 @@ After the vertical slice, each mission follows the same loop:
 A release is made by hand, when Adam asks for one: set the version in `game/project.godot`, run
 `make export-mac export-win check-builds`, then `gh release create v<version>` with the two files.
 The first, v0.1.0, was made that way on 2026-12-13, after Adam had run the `.exe` on his PC.
-Building on GitHub Actions when a version tag is pushed is still to come. To open without a Gatekeeper
+Building on GitHub Actions when a version tag is pushed is still to come. From macOS 15 an unsigned app can only be opened through System Settings, Privacy & Security,
+Open Anyway; a right-click no longer does it. To open without a Gatekeeper
 warning, the `.dmg` needs Developer ID signing and notarisation. The `.exe` shows a SmartScreen
 warning unless it is signed. Both are dealt with after Gate 5. The Windows build has to be tested on
 a real Windows PC before any release.
