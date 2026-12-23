@@ -181,3 +181,31 @@ func test_the_looks_setting_switches_between_bold_and_simple() -> void:
 	var ids: Array = PauseMenu.ROWS.map(func(row: Dictionary) -> StringName: return row["id"])
 	assert_has(ids, &"looks")
 	assert_has(PauseMenu.ENDS, &"looks", "the shift starts again to show the other look")
+
+
+func test_effects_play_once_and_clear_themselves_away() -> void:
+	var host: Node3D = Node3D.new()
+	add_child_autofree(host)
+	var sparks: CPUParticles3D = Fx.sparks(host, Vector3(0.0, 1.0, 0.0), Color.WHITE, 6)
+	assert_eq(sparks.get_parent(), host, "an effect is added to what set it off")
+	assert_true(sparks.one_shot and sparks.emitting, "sparks go off once")
+	assert_eq(sparks.amount, 6)
+	assert_true(Fx.steam(host, Vector3.ZERO).one_shot, "so does steam")
+	assert_true(Fx.dust(host, Vector3.ZERO).one_shot, "and dust")
+	var ring: MeshInstance3D = Fx.ring(host, Vector3.ZERO, Color("3fb96b"), 0.8)
+	assert_lt(ring.scale.x, 0.8, "a ring starts small")
+	await wait_seconds(0.7)
+	assert_false(is_instance_valid(ring), "and is gone when it has spread")
+
+
+func test_sparks_and_rings_glow_only_in_the_bold_look() -> void:
+	var host: Node3D = Node3D.new()
+	add_child_autofree(host)
+	var green: Color = Color("3fb96b")
+	var plain: MeshInstance3D = Fx.ring(host, Vector3.ZERO, green)
+	var plain_paint: StandardMaterial3D = (plain.mesh as TorusMesh).material
+	assert_almost_eq(plain_paint.albedo_color.g, green.g, 0.01, "its own colour in the plain look")
+	ToonLook.level = ToonLook.Level.BOLD
+	var bold: MeshInstance3D = Fx.ring(host, Vector3.ZERO, green)
+	var bold_paint: StandardMaterial3D = (bold.mesh as TorusMesh).material
+	assert_gt(bold_paint.albedo_color.g, 1.0, "brighter than white in the bold look")

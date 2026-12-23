@@ -16,7 +16,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
+.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -179,6 +179,13 @@ handling-clips: import ## Gate H: the gym run that shows taking hold of a crate,
 	@cd build/shots/moves_b && for c in Hold_b Pull_b Climb; do \
 		magick $${c}_0.png $${c}_1.png $${c}_2.png $${c}_3.png $${c}_4.png +append row_$$c.png; done \
 		&& magick row_Hold_b.png row_Pull_b.png row_Climb.png -append ../moves_sheet_4.png
+
+effect-shots: import ## Gate L, step 3: shift 1 solved by script, and stills of its effects (sparks, ring, steam, ticks, the end)
+	@NAME=bold_demo SCENE_ARGS="--demo --no-card" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@ffmpeg -y -loglevel error -ss 16.5 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_fuse.png
+	@ffmpeg -y -loglevel error -ss 35.1 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_start.png
+	@ffmpeg -y -loglevel error -ss 35.4 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_steam.png
+	@ffmpeg -y -loglevel error -ss 38.0 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_done.png
 
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py

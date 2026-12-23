@@ -137,3 +137,17 @@ func test_every_font_has_its_licence_beside_it() -> void:
 		var licence: String = "res://assets/fonts/%s-OFL.txt" % file.get_basename()
 		assert_true(FileAccess.file_exists(licence), "%s has its licence file" % file)
 	assert_gt(fonts, 0, "the fonts are there")
+
+
+func test_a_box_pops_when_it_is_ticked_and_not_when_it_starts_ticked() -> void:
+	var early: TickBox = TickBox.new()
+	early.done = true
+	add_child_autofree(early)
+	assert_false(early.is_popping(), "a box that starts ticked just is ticked")
+	var box: TickBox = TickBox.new()
+	add_child_autofree(box)
+	box.done = true
+	assert_true(box.is_popping(), "ticking a box on screen makes it pop")
+	await wait_seconds(TickBox.POP_SECONDS + 0.2)
+	assert_false(box.is_popping(), "for a moment")
+	assert_true(box.done)

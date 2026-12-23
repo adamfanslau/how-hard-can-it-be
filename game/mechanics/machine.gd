@@ -19,9 +19,10 @@ const SPIN_UP: float = 1.2
 ## When, after starting, each light in turn goes green: on the beeps of the
 ## starting-up sound (art/audio/build_sounds.py).
 const LIGHT_UP: Array[float] = [0.25, 0.55, 0.85]
-const PUFF: Texture2D = preload("res://assets/sprites/particles/puff.svg")
 ## How long the starting-up sound runs before the steady hum takes over, in seconds.
 const START_SECONDS: float = 2.2
+## The colour of the sparks a machine throws when it starts.
+const START_SPARKS: Color = Color(0.7, 1.0, 0.85)
 
 @export var size: Vector3 = Vector3(2.4, 2.0, 0.8)
 ## The model that stands for the machine: "rack" or "dish" (both drawn at the
@@ -104,6 +105,10 @@ func _power_changed(now_on: bool) -> void:
 	_running = 0.0
 	# The start-up sound first; the hum comes up underneath as it ends.
 	Sfx.play(&"machine_start")
+	if Sfx.settled():
+		var top: Vector3 = Vector3(0.0, size.y + 0.05, 0.0)
+		Fx.sparks(self, top, START_SPARKS, 18, 1.4)
+		Fx.steam(self, top, 6, 0.4)
 	_hum.volume_db = -40.0
 	_hum_fade = create_tween()
 	_hum_fade.tween_interval(START_SECONDS)
@@ -114,35 +119,7 @@ func _power_changed(now_on: bool) -> void:
 ## A cough and a puff of steam: the machine cannot start yet.
 func sputter() -> void:
 	Sfx.play(&"fizz")
-	var steam: CPUParticles3D = CPUParticles3D.new()
-	steam.one_shot = true
-	steam.amount = 9
-	steam.lifetime = 1.1
-	steam.explosiveness = 0.7
-	steam.direction = Vector3.UP
-	steam.spread = 28.0
-	steam.gravity = Vector3(0.0, 0.5, 0.0)
-	steam.initial_velocity_min = 0.5
-	steam.initial_velocity_max = 1.1
-	steam.scale_amount_min = 0.5
-	steam.scale_amount_max = 0.9
-	var quad: QuadMesh = QuadMesh.new()
-	quad.size = Vector2(0.5, 0.5)
-	var look: StandardMaterial3D = StandardMaterial3D.new()
-	look.albedo_texture = PUFF
-	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	look.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	quad.material = look
-	steam.mesh = quad
-	var fade: Gradient = Gradient.new()
-	fade.set_color(0, Color(1, 1, 1, 0.95))
-	fade.set_color(1, Color(1, 1, 1, 0.0))
-	steam.color_ramp = fade
-	steam.position = Vector3(0.0, size.y + 0.1, 0.0)
-	add_child(steam)
-	steam.emitting = true
-	steam.finished.connect(steam.queue_free)
+	Fx.steam(self, Vector3(0.0, size.y + 0.1, 0.0))
 	sputtered.emit()
 
 

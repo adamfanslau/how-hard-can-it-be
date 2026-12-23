@@ -61,6 +61,8 @@ func _someone_in_the_way() -> bool:
 func _move(open: bool) -> void:
 	_set_on(open)
 	Sfx.play(&"door_open" if open else &"door_close")
+	if Sfx.settled():
+		Fx.dust(self, Vector3(0.0, 0.05, 0.0), 5, size.x * 0.4)
 	Kit.shine(_lamp, OPEN_COLOUR if open else SHUT_COLOUR)
 	_collider.set_deferred(&"disabled", open)
 	var height: float = -size.y / 2.0 + 0.04 if open else size.y / 2.0

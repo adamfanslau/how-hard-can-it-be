@@ -144,3 +144,4 @@ func _on_completed() -> void:
 	_done = true
 	await get_tree().create_timer(0.4).timeout
 	_hero.emote(&"Celebrate", &"Happy")
+	Fx.sparks(_hero, Vector3(0.0, 1.5, 0.0), Color.WHITE, 16, 1.3)

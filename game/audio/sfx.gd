@@ -235,6 +235,13 @@ func silent_run() -> bool:
 	return false
 
 
+## True once the scene on screen has put its parts in their starting states:
+## from then on a change is something that happened, worth a sound or an
+## effect.
+func settled() -> bool:
+	return not _settling()
+
+
 func _settling() -> bool:
 	var scene: Node = get_tree().current_scene
 	return scene == null or scene != _scene or _scene_age < SETTLE

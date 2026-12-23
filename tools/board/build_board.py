@@ -66,7 +66,7 @@ def main() -> None:
     # street. The clips are made smaller: they are a third of the page's weight.
     env = manifest["env"]
     wanted = {"env_kit.png"}
-    for item in env["approved"] + sum((manifest[step]["items"] for step in ("step2", "step3", "step4", "lookgate", "movegate", "lookrooms", "handgate")), []):
+    for item in env["approved"] + sum((manifest[step]["items"] for step in ("step2", "step3", "step4", "lookgate", "movegate", "lookrooms", "handgate", "lookfx")), []):
         wanted |= {shot["file"] for shot in item.get("shots", [])}
         wanted |= {item[key] for key in ("clip_poster", "spoiler_poster") if key in item}
         for key in ("clip", "spoiler"):

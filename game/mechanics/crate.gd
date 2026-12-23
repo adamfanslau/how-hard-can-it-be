@@ -8,6 +8,8 @@ const GRAVITY: float = 22.0
 const LIP: float = 0.03
 ## The size the crate model is drawn at.
 const MODEL_SIZE: Vector3 = Vector3(0.8, 0.6, 0.8)
+## How far a crate is dragged between two puffs of dust, in metres.
+const DUST_EVERY: float = 0.35
 
 @export var size: Vector3 = Vector3(0.8, 0.6, 0.8)
 
@@ -18,6 +20,8 @@ var _start: Vector3
 var _scrape: AudioStreamPlayer
 ## Counts down from the last push; the scraping sound stops when it runs out.
 var _pushed: float = 0.0
+## How far it has been dragged since it last raised dust.
+var _dragged: float = 0.0
 
 
 func _ready() -> void:
@@ -46,6 +50,11 @@ func _physics_process(delta: float) -> void:
 func push(motion: Vector3) -> void:
 	if motion.length() > 0.0001 and is_on_floor():
 		_pushed = 0.12
+		_dragged += motion.length()
+		if _dragged > DUST_EVERY:
+			_dragged = 0.0
+			if Sfx.settled():
+				Fx.dust(self, Vector3(0.0, 0.04, 0.0), 3, size.x * 0.45)
 	var hit: KinematicCollision3D = move_and_collide(motion)
 	if hit == null or absf(hit.get_normal().y) > 0.3:
 		return

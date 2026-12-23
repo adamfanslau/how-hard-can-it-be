@@ -26,6 +26,8 @@ func interact(hero: Hero) -> void:
 	hero.look_towards(global_position)
 	await get_tree().create_timer(PRESS_MOMENT).timeout
 	Sfx.play(&"button")
+	if Sfx.settled():
+		Fx.ring(self, Vector3(0.0, 0.05, 0.0), Color("f7c948"), 0.55)
 	var dip: Tween = create_tween()
 	dip.tween_property(_cap, "position:y", -0.045, 0.06)
 	dip.tween_property(_cap, "position:y", 0.0, 0.2)

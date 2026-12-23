@@ -71,6 +71,8 @@ func bind(
 ## Puts the job sheet on screen. The hero does not move while it is up.
 func open_card() -> void:
 	_card.show()
+	_card.modulate.a = 0.0
+	_card.create_tween().tween_property(_card, "modulate:a", 1.0, 0.16)
 	Sfx.play(&"card_in")
 	_hero.input_locked = true
 

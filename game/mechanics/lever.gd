@@ -50,6 +50,8 @@ func interact(hero: Hero) -> void:
 func set_on(value: bool) -> void:
 	on = value
 	Sfx.play(&"lever_on" if on else &"lever_off")
+	if on and Sfx.settled():
+		Fx.sparks(self, Vector3(0.0, 1.05, 0.14), Color.WHITE, 7, 0.8)
 	_show(true)
 	state_changed.emit(on)
 

@@ -52,7 +52,7 @@
    "id": "L",
    "name": "Richer look",
    "status": "review",
-   "note": "the look is approved everywhere; sprites and effects still to come"
+   "note": "the look is approved everywhere; step 3, effects, is waiting for you"
   },
   {
    "id": "A",
@@ -1706,7 +1706,7 @@
     "note": "The scripted solution of the server room with L-D and A-B switched on. This is what the game would look like with both chosen.",
     "clip": "bold_demo",
     "clip_poster": "look_d_play.png",
-    "clip_note": "Shift 1 solved by script, in the bold look, with the new movement."
+    "clip_note": "Shift 1 solved by script, as the game is now."
    },
    {
     "id": "A-D",
@@ -1970,5 +1970,62 @@
   "reply": "",
   "next": "a session with a gamepad when you have one to hand, and the sprites and effects in the bold look.",
   "approved_note": "Decided on 2026-12-23: H-1, H-2 and H-3 are in the game. H-4, the drifting camera, is out."
+ },
+ "lookfx": {
+  "kicker": "Gate L, step 3: effects",
+  "heading": "Small things that happen when you do something",
+  "note": "The last part of the look: until now only a failed start (a puff of steam) and the end of a shift (confetti) had an effect. Now each thing you do answers. They are in the game already, because they are small and easy to turn down or take out.",
+  "run_note": "Play shift 1 and watch what happens at each step:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1",
+  "try": [
+   "Put the fuse in and switch the breaker on: little stars.",
+   "Push the crate: dust under it. Onto the pedal: a green ring spreads.",
+   "Start the rack: sparks and steam from its top, and the room lights up green.",
+   "Watch the job sheet as each job is done: the box pops."
+  ],
+  "items": [
+   {
+    "id": "L-F1",
+    "status": "proposed",
+    "recommended": true,
+    "title": "Sparks, rings, steam, dust and ticks that pop",
+    "note": "Stars where a fuse goes in, a lever switches on and a machine starts. A ring on the floor at a pedal or a button. Dust under a dragged crate and at a door. A box on the job sheet swells and throws off rays when ticked, and the job sheet fades in. Stars over the temp at the end of a shift. In the bold look the stars and rings glow.",
+    "clip": "bold_demo",
+    "clip_poster": "fx_start.png",
+    "clip_note": "Shift 1 solved by script, with the effects.",
+    "shots": [
+     {
+      "file": "fx_fuse.png",
+      "caption": "The fuse goes in.",
+      "alt": "The temp at the fuse box with small yellow stars flying off around it, and the first box on the job sheet popping green."
+     },
+     {
+      "file": "fx_start.png",
+      "caption": "The crate holds the pedal down and the rack starts.",
+      "alt": "A green ring spreading on the floor round the pedal under the crate, and a burst of stars on top of the rack."
+     },
+     {
+      "file": "fx_steam.png",
+      "caption": "A moment later.",
+      "alt": "The rack lit green with a puff of steam and a few stars above it, and the floor cable lit yellow."
+     },
+     {
+      "file": "fx_done.png",
+      "caption": "The end of the shift.",
+      "alt": "The temp on the green exit mat with stars above its head, the Shift complete banner and confetti."
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "I saw these as single frames taken from the recording, not moving. Whether they are too much, too little or too slow is for you to say.",
+   "They make no sound of their own: each goes with the sound the part already makes.",
+   "The airlock and the dish room get the same effects from the same parts; I looked only at shift 1."
+  ],
+  "questions": [
+   "L-F1: fine, or turn something down or up?"
+  ],
+  "reply": "L-F1 ok",
+  "next": "a session with a gamepad when you have one to hand, then release 0.2.0 when you ask for it."
  }
 }

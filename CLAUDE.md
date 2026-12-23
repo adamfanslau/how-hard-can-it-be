@@ -80,6 +80,7 @@ Run from the repo root.
 | `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter, `LOOK=p` shows the simple look (`a`, `b`, `c` the steps between), `PLUS=1` adds the bold look's costly extras, `MOVES=a` shows the hand-keyed movement |
 | `make outside` | Runs `levels/outside.tscn`, the street outside Clever Clogs AI, to walk about on |
 | `make gym` | Runs `levels/gym.tscn`, a plain room with a crate, a fuse and a lever for trying movement and handling (`MOVES=a` for the hand-keyed movement) |
+| `make effect-shots` | Gate L, step 3: shift 1 solved by script, and stills of its effects |
 | `make handling-clips` | Gate H: the gym's scripted run of the handling, stills from it, and pose sheets of its clips |
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless. Fails if a test file does not load: GUT would only leave it out |
@@ -305,6 +306,11 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   the keyboard key or the gamepad button, whichever the player last touched.
 - **A container undoes the rotation of its children.** To tilt something inside one, wrap it with
   `UiKit.tilted`.
+- **An effect is asked for beside the sound it goes with:** `Fx` (`game/look/fx.gd`) has
+  `sparks`, `steam`, `dust` and `ring`, each added to the part at a place in the part's own
+  space, played once and freed. A part asks only when `Sfx.settled()`, so that nothing goes
+  off while a level puts its parts in their starting states. A box on the job sheet pops when
+  it is ticked (`TickBox`).
 - **A sound is asked for by name:** `Sfx.play(&"lever_on")`, from the part that makes it. `Sfx`
   (`game/audio/sfx.gd`, an autoload) keeps a new scene silent for its first moments, while parts
   settle into their starting states; a scene's own first sound must come after `Sfx.SETTLE`. A

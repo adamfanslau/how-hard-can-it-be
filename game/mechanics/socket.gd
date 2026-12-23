@@ -55,6 +55,8 @@ func interact(hero: Hero) -> void:
 		item = null
 		hero.pick_up(taken, true)
 	Sfx.play(&"fuse_in" if item else &"fuse_out")
+	if item and Sfx.settled():
+		Fx.sparks(self, _slot.position + Vector3(0.0, 0.2, 0.0), Color.WHITE, 9)
 	_changed()
 
 

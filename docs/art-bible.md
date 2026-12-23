@@ -39,6 +39,10 @@ It keeps the dark line and the palette, and replaces the two rules above about t
 - **Rooms have life:** sky and roofs in the windows, plants that stir, screens that are on, small
   lights flickering on a running rack.
 - **Background** outside a cutaway room is a sky that deepens upwards from the same pale blue.
+- **Effects are small and quick,** and say that something happened: little stars where a thing
+  connects or switches on, a ring spreading on the floor where a thing is pressed, puffs of
+  steam from a machine, dust under what is dragged. They use the sprites' own drawing (white
+  with the navy line), last about half a second, and never hide a part's state.
 - **The simple look** is the look of Gate 1 exactly as it was, kept as the Looks setting in the
   pause menu for a computer the bold look is too much for. Nothing may be readable only in the
   bold look: a part's state must show in both.
