@@ -44,6 +44,19 @@ func test_two_tracks_take_turns() -> void:
 	assert_eq(Music.following(1, both), 0, "then the first again")
 
 
+func test_one_track_hands_over_to_the_next_without_a_dip() -> void:
+	assert_eq(Music.blend_levels(0.0), Vector2(1.0, 0.0), "at first only the old track")
+	assert_almost_eq(Music.blend_levels(1.0).x, 0.0, 0.001, "at the end only the new one")
+	assert_almost_eq(Music.blend_levels(1.0).y, 1.0, 0.001)
+	for done: float in [0.1, 0.25, 0.5, 0.75, 0.9]:
+		var levels: Vector2 = Music.blend_levels(done)
+		assert_between(levels.length(), 0.85, 1.0, "about as loud as one track at %.2f" % done)
+	assert_lt(Music.blend_levels(0.9).x, 0.03, "the old track is all but gone before it stops")
+	assert_false(Music.is_time_to_blend(30.0, 60.0), "not in the middle of a track")
+	assert_true(Music.is_time_to_blend(60.0 - Music.BLEND, 60.0), "but before it stops dead")
+	assert_false(Music.is_time_to_blend(5.0, 6.0), "a very short track is played to its end")
+
+
 func test_a_missing_track_is_skipped() -> void:
 	assert_eq(Music.following(0, [true, false] as Array[bool]), 0, "the only track repeats")
 	assert_eq(Music.following(-1, [false, true] as Array[bool]), 1)

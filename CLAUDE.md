@@ -310,8 +310,10 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   settle into their starting states; a scene's own first sound must come after `Sfx.SETTLE`. A
   sound that lasts as long as something does (a crate being pushed, a machine running) is a
   player from `Sfx.loop`, started and stopped by its owner.
-- **Music is the `Music` autoload:** its tracks take turns, each played to its end, and it is not
-  restarted by a change of scene. It mixes on its own bus, below the effects (`Sfx.MUSIC_DB`).
+- **Music is the `Music` autoload:** its tracks take turns, and it is not restarted by a change of
+  scene. The tracks stop dead at their ends, so the next one comes in under the last
+  `Music.BLEND` seconds of the one playing while that fades away (`-- --music-at=50` starts
+  the first track that far in, to check a handover without waiting for it). It mixes on its own bus, below the effects (`Sfx.MUSIC_DB`).
   Nothing plays in a headless run, under a tool script, or with `-- --mute`.
 - **A machine's big moments belong to `Shift`,** not to the level: when a `Machine` starts, the
   camera draws back and trembles (`FollowCamera.pull_back`, `shake`), the room flashes brighter and
