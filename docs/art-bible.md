@@ -19,6 +19,30 @@ solid").
 - **Lighting is simple:** one sun with a crisp shadow, plus even white fill light. No coloured lamps.
 - **Background** outside a cutaway room is pale sky blue (`#CFEAF5`).
 
+### The bold look
+
+Approved at Gate L on 2026-12-23 (L-D), after three lighter variants were found too small a step.
+It keeps the dark line and the palette, and replaces the two rules above about tones and lighting:
+
+- **Light behaves like light.** A room is closed to the sun except at its windows, where it comes
+  in low and warm as bright patches, with a faint beam and dust above them. A lamp overhead lights
+  the room evenly and gives everything one soft shadow. Shade is a little cooler than light.
+- **Things that are lit light the room.** A desk lamp, the biggest screens and signs, and above
+  all a running machine throw their own colour on what is near them. A machine starting up should
+  change the mood of its room.
+- **Surfaces say what they are made of.** Wood, carpet, fabric, plaster, terrazzo, cardboard and
+  brushed metal carry a quiet grey pattern over their palette colour, and catch the light as that
+  material would: a polished floor and dark metal shine, carpet and plaster do not. Puzzle parts
+  stay plain, apart from the crate, so that they stand out.
+- **Soft tones, not two.** Colour runs smoothly from light to shade. The line still draws the shape.
+- **Far things go slightly out of focus,** as in a photograph of a model.
+- **Rooms have life:** sky and roofs in the windows, plants that stir, screens that are on, small
+  lights flickering on a running rack.
+- **Background** outside a cutaway room is a sky that deepens upwards from the same pale blue.
+- **The simple look** is the look of Gate 1 exactly as it was, kept as the Looks setting in the
+  pause menu for a computer the bold look is too much for. Nothing may be readable only in the
+  bold look: a part's state must show in both.
+
 The look is implemented once, in `game/look/toon_look.gd` (`ToonLook`). Levels call it; they do not
 set up their own materials or lights. The reference scene is `game/levels/look_room.tscn`, captured
 by `make look-shots`.
@@ -40,8 +64,9 @@ the machine kit is made (Gate 4), probably with a finer line for thin parts.
 
 - Cartoonish but believable: real-world furniture and machines at real-world sizes, with chunky,
   simplified forms and rounded edges.
-- Detail is modelled, not textured: there are no image textures. A screen is a coloured panel, a
-  label is modelled lettering.
+- Detail is modelled, not painted on: a screen is a coloured panel, a label is modelled lettering.
+  The only image textures are the grey surface tiles of the bold look, which say what a thing is
+  made of and never draw detail.
 - Machines must read at a glance: what is connected to what, and what state each part is in.
 
 ## Scale
@@ -73,6 +98,12 @@ Approved at Gate 2 step 4 (CH-A1) on 2026-12-13.
 
 - Clips are keyed by script in `art/blender/lib/moves.py`, pose by pose, on the shared skeleton, so
   the man and the woman always have the same set.
+- **Since Gate A (A-B, approved 2026-12-23)** the everyday clips (idle, walk, run, jump, land,
+  cheer, wave, reaching out) are borrowed from a CC0 library made for big-headed characters and
+  carried over to that skeleton, and the body reacts on top of them: it leans into a run, banks in
+  a turn, stretches in a jump and squashes on landing, turns its head to what could be used,
+  glances about when standing, and kicks up dust. Clips with a joke in them (shrug, fail) stay
+  hand-keyed.
 - Snappy and readable rather than realistic: few poses, clear silhouettes, no long wind-ups. A jump
   starts the moment the button is pressed.
 - Failure is slapstick: a startled hop, a slump, a shake of the head. Never pain.
@@ -98,7 +129,10 @@ airlock E-03, the dish room E-04 and the street E-05.
   alone: a lever also moves, a pedal sinks, a door opens, a fuse is in the box or is not.
 - **Rooms are lived-in.** Clutter tells the joke (a poster, pizza on the desk) and stays out of
   the way: against a wall or in a corner. A room can still be shown without it (`-- --tidy`).
-- **Everything is made by the project's own scripts.** No third-party kit is used as filler.
+- **Almost everything is made by the project's own scripts.** Since 2026-12-23 a room may also
+  have a few pieces from a CC0 kit as clutter (a lamp, books, a cactus), brought in by its
+  generator and given the game's shading and line. Never a puzzle part, and never the bulk of a
+  room.
 - Lettering on walls and signs is short, in capitals, and in Fredoka, the typeface of the logo.
 - **Outdoors:** pastel buildings with darker blue windows, a pale pavement,
   a dark road. The agency's van is yellow, like everything on screen that can be pressed.

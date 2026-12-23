@@ -9,14 +9,16 @@ var _level: ToonLook.Level
 
 func before_each() -> void:
 	_level = ToonLook.level
+	# Each test starts from the plain look and asks for the layer it is about.
+	ToonLook.level = ToonLook.Level.PLAIN
 
 
 func after_each() -> void:
 	ToonLook.level = _level
 
 
-func test_the_game_shows_the_plain_look_unless_asked() -> void:
-	assert_eq(_level, ToonLook.Level.PLAIN)
+func test_the_game_shows_the_bold_look_unless_asked() -> void:
+	assert_eq(_level, ToonLook.Level.BOLD, "L-D, chosen at Gate L")
 
 
 func test_every_surface_has_its_tile_and_the_generators_know_the_same_kinds() -> void:
@@ -148,3 +150,34 @@ func test_a_room_is_shut_off_from_the_sun_except_at_its_windows() -> void:
 	var sun: Vector3 = RoomLight.sun_through(inward)
 	assert_gt(sun.x, 0.5, "the sun shines in at the windows")
 	assert_lt(sun.y, -0.3, "and down to the floor")
+
+
+func test_a_change_of_look_starts_from_the_models_own_material() -> void:
+	ToonLook.level = ToonLook.Level.BOLD
+	var wood: StandardMaterial3D = _material("mat_wood_light-of-wood")
+	var colour: Color = wood.albedo_color
+	ToonLook._restyle(wood)
+	assert_not_null(wood.albedo_texture)
+	ToonLook.level = ToonLook.Level.PLAIN
+	ToonLook._restyle(wood)
+	assert_null(wood.albedo_texture, "the simple look has no surfaces")
+	assert_eq(wood.albedo_color, colour, "nor their lifted colour")
+	assert_eq(wood.diffuse_mode, BaseMaterial3D.DIFFUSE_TOON)
+	wood.albedo_color = Color.RED
+	ToonLook._restyle(wood)
+	assert_eq(
+		wood.albedo_color, Color.RED, "styled once for a look: a lamp keeps the colour it was given"
+	)
+
+
+func test_the_looks_setting_switches_between_bold_and_simple() -> void:
+	ToonLook.set_simple(false)
+	assert_eq(ToonLook.level, ToonLook.Level.BOLD)
+	assert_false(ToonLook.is_simple())
+	ToonLook.set_simple(true)
+	assert_eq(ToonLook.level, ToonLook.Level.PLAIN)
+	var menu: PauseMenu = PauseMenu.new()
+	add_child_autofree(menu)
+	var ids: Array = PauseMenu.ROWS.map(func(row: Dictionary) -> StringName: return row["id"])
+	assert_has(ids, &"looks")
+	assert_has(PauseMenu.ENDS, &"looks", "the shift starts again to show the other look")

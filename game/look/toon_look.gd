@@ -138,6 +138,13 @@ static func dress_part(model: Node3D, name: String) -> void:
 
 
 static func _restyle(material: StandardMaterial3D) -> void:
+	# A material is shared by everything of its colour and comes round again
+	# and again. It is styled once for a look, and starts from the model's
+	# own values when the look changes (the Looks setting).
+	if material.get_meta(&"look", -1) == level:
+		return
+	_own(material)
+	material.set_meta(&"look", level)
 	if level >= Level.BOLD:
 		_bold_material(material)
 		return
@@ -149,6 +156,45 @@ static func _restyle(material: StandardMaterial3D) -> void:
 		_surface(material)
 	if level >= Level.LIGHT and material.resource_name.contains("_emit"):
 		_brighten(material)
+
+
+## Puts a material back as its model made it. The first time, remembers that.
+static func _own(material: StandardMaterial3D) -> void:
+	if not material.has_meta(&"own"):
+		var kept: Array = [
+			material.albedo_color,
+			material.roughness,
+			material.metallic,
+			material.emission_energy_multiplier,
+		]
+		material.set_meta(&"own", kept)
+		return
+	var own: Array = material.get_meta(&"own")
+	material.albedo_color = own[0]
+	material.roughness = own[1]
+	material.metallic = own[2]
+	material.emission_energy_multiplier = own[3]
+	material.albedo_texture = null
+	material.uv1_triplanar = false
+	material.uv1_scale = Vector3.ONE
+	for mark: StringName in [&"bold", &"brightened"]:
+		if material.has_meta(mark):
+			material.remove_meta(mark)
+
+
+## Whether the game shows the plain look of Gate 1 and not the bold one: the
+## Looks setting, for a computer the bold look is too much for.
+static func is_simple() -> bool:
+	return level == Level.PLAIN
+
+
+## Changes the Looks setting. What is on screen changes when its scene is
+## loaded again. A look asked for on the command line stays.
+static func set_simple(simple: bool) -> void:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--look="):
+			return
+	level = Level.PLAIN if simple else Level.BOLD
 
 
 ## Lays the tile of what the thing is made of over its colour. The models have
@@ -207,13 +253,16 @@ static func _bold_environment(result: Environment) -> void:
 	result.ambient_light_color = Color("b9c9f5")
 	result.ambient_light_energy = 0.36
 	var sky_look: ProceduralSkyMaterial = ProceduralSkyMaterial.new()
-	sky_look.sky_top_color = Color("8fc7ee")
+	sky_look.sky_top_color = Color("6fb4ea")
+	sky_look.sky_curve = 0.35
 	sky_look.sky_horizon_color = SKY
-	sky_look.ground_bottom_color = Color("c9cfdb")
+	sky_look.ground_bottom_color = Color("bfe1f1")
 	sky_look.ground_horizon_color = SKY
+	sky_look.sun_angle_max = 0.0
 	var sky: Sky = Sky.new()
 	sky.sky_material = sky_look
 	result.sky = sky
+	result.background_mode = Environment.BG_SKY
 	result.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	# The costly parts are kept cheap: shade in corners is worked out at half
 	# size, and the blur of what is far away is the plainest kind.
@@ -249,7 +298,8 @@ static func _bold_environment(result: Environment) -> void:
 static func _bold_sun(sun: DirectionalLight3D) -> void:
 	var indoors: bool = sun.has_meta(&"indoors")
 	sun.light_color = Color("ffe2b8") if indoors else Color("ffeccd")
-	sun.light_energy = 3.2 if indoors else 1.5
+	sun.light_energy = 3.2 if indoors else 1.9
+	sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	sun.light_angular_distance = 0.5
 	sun.shadow_opacity = 1.0
 	sun.shadow_blur = 1.0
@@ -274,10 +324,12 @@ static func _bold_room(model: Node3D, size: Vector3) -> void:
 		RoomLight.daylight(model, model.global_basis.inverse() * towards, false)
 	else:
 		sun.visible = false
+	var windowless: bool = inward == Vector3.ZERO
 	var lamp: DirectionalLight3D = DirectionalLight3D.new()
 	lamp.name = "Overhead"
-	lamp.light_color = Color("fff4e4")
-	lamp.light_energy = 0.62
+	lamp.light_color = Color("fff0d8") if windowless else Color("fff4e4")
+	lamp.light_energy = 0.8 if windowless else 0.62
+	lamp.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	lamp.shadow_enabled = true
 	lamp.shadow_opacity = 0.8
 	lamp.shadow_blur = 2.2
@@ -342,7 +394,7 @@ static func _level_asked() -> Level:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--look="):
 			return maxi(0, "pabcd".find(arg.trim_prefix("--look="))) as Level
-	return Level.PLAIN
+	return Level.BOLD
 
 
 ## The line is the object's own shape, grown a little, drawn inside out in one

@@ -100,7 +100,8 @@ func _on_menu_chosen(what: StringName) -> void:
 	if get_tree().current_scene != self:
 		return
 	match what:
-		&"start_again":
+		&"start_again", &"looks":
+			# A change of looks shows when the room is loaded again.
 			get_tree().reload_current_scene()
 		&"title":
 			Session.briefed = ""

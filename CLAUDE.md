@@ -67,8 +67,9 @@ Run from the repo root.
 | `make move-clips` | Clips of every animation on both heroes (`dev/reel.tscn`), and a scripted run round the gym |
 | `make sounds` | Makes every sound effect (`art/audio/build_sounds.py`) into `game/assets/audio/sfx/`, and a table of their measurements into `build/sounds/` |
 | `make textures` | Makes the surface tiles (`tools/build_textures.py`) from the CC0 photographs in `art/third_party/ambientcg/` into `game/assets/textures/` |
-| `make look-variants` | Gate L: stills from four fixed views and a flight of the server room in today's look, the three richer ones and the bold one (`VARIANTS="p d"` for some) |
-| `make move-variants` | Gate A: the gym run as the temp moves today and in the livelier way, pose sheets of the borrowed clips, and shift 1 solved in the bold look with the new movement |
+| `make look-variants` | Gate L: stills from four fixed views and a flight of the server room in the plain look, the three steps between and the bold one (`VARIANTS="p d"` for some) |
+| `make look-rooms` | Gate L, step 2: stills and a flight of the airlock, the dish room and the street in the bold look, the title, and the parts sheet |
+| `make move-variants` | Gate A: the gym run with the hand-keyed and the lively movement, pose sheets of the borrowed clips, and shift 1 solved by script |
 | `make sprites` | Redraws every 2D sprite (icons, bubbles, particles, logo, app icon) into `game/assets/sprites/`, and a sheet of them into `build/concepts/ui/` |
 | `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
@@ -76,9 +77,9 @@ Run from the repo root.
 | `make slice-clips` | Gate 5: a clip of the title screen, of the arrival and of shift 1's scripted solution, and stills taken from them |
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make env-shots` | The parts kit sheet (`dev/kit_sheet.tscn`), and for every room and the street: stills, a camera flight (`dev/tour.tscn`) and the solution clip |
-| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter, `LOOK=a`, `b`, `c` or `d` shows a variant of Gate L (`PLUS=1` adds the bold look's costly extras), `MOVES=b` the livelier movement of Gate A |
+| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter, `LOOK=p` shows the simple look (`a`, `b`, `c` the steps between), `PLUS=1` adds the bold look's costly extras, `MOVES=a` shows the hand-keyed movement |
 | `make outside` | Runs `levels/outside.tscn`, the street outside Clever Clogs AI, to walk about on |
-| `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement (`MOVES=b` for the livelier movement) |
+| `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement (`MOVES=a` for the hand-keyed movement) |
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless. Fails if a test file does not load: GUT would only leave it out |
 | `make lint` | `gdlint` and `gdformat --check` (`make format` rewrites) |
@@ -153,10 +154,14 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **The look is applied in Godot, in one place:** `game/look/toon_look.gd`. A level calls
   `ToonLook.environment()`, `ToonLook.light(sun)` and `ToonLook.apply(model, width)`; it does not
   set up its own materials. Change the look there and in the art bible together.
-- **The richer look of Gate L is layers over that look, switched off in the game.**
-  `ToonLook.level` is PLAIN unless the scene is run with `-- --look=a` (SURFACES), `b` (LIGHT),
-  `c` (LIFE) or `d` (BOLD), each adding to the one before. Until Adam chooses at Gate L, nothing may change what
-  PLAIN shows; `game/tests/test_look.gd` checks that. What each layer is:
+- **The game shows the bold look, chosen at Gate L (L-D) on 2026-12-23; the look of Gate 1 is
+  kept as the simple one.** `ToonLook.level` is BOLD, or PLAIN with the Looks setting in the
+  pause menu (kept in `user://settings.cfg` by `Sfx.set_simple_looks`, and shown when the scene
+  is loaded again). `-- --look=p` after a scene asks for the plain look, and `a` (SURFACES), `b`
+  (LIGHT), `c` (LIFE) for the layers in between, which exist only as steps on the way: each adds
+  to the one before. The plain look must stay exactly as it was approved, and a part's state
+  must read in both. A material is styled once for a look (`ToonLook._restyle`) and starts from
+  the model's own values when the look changes. What each layer is:
   - *Surfaces:* a material may say what it is made of, one of `core.SURFACES`, as a flag after
     the colour: `"wood_light|wood"`, `"rack_dark|metal+brushed"`. It ends the material's name
     (`mat_wood_light-of-wood`), and `ToonLook` lays the grey tile of that kind over the colour by
@@ -170,13 +175,15 @@ build/       gitignored: renders, shots, clips, exports, assembled board
     plants that stir, a screen that is on, a rack's small lights flickering while it runs
     (`RoomLife.activity`, driven by `Machine`). Things are found by the names and material names
     the generators gave them.
-  - *Bold* (added 2026-12-23, when Adam asked for a more dramatic step than a to c): the light
-    itself changes. `RoomLight.enclose` shuts a room off from the sun with a lid and walls that
+  - *Bold:* the light itself changes. `RoomLight.enclose` shuts a room off from the sun with a lid and walls that
     only cast shadow (on the layer `SUN_ONLY`), with a hole at every window, and `ToonLook`
     turns the sun to shine in at them; a second light, `Overhead`, lights the room evenly and
     casts everything's shadow, and does not see that layer. Materials drop the two tones and
     keep the model's own roughness and metal (`BOLD_ROUGH` sets it by surface). A lamp and a
-    running machine (`RoomLife.spill`) light what is near them. It runs on the Mobile renderer.
+    running machine (`RoomLife.spill`) light what is near them, and so do the three biggest
+    screens or signs of a room (`RoomLife._glows`): no more, because the Mobile renderer lets
+    eight lights fall on one mesh and the floor is one mesh. A room without windows has no sun at
+    all. Out of doors the sun is the light. It runs on the Mobile renderer.
     With `--rendering-method forward_plus` (`PLUS=1`) it adds worked-out corner shade and a
     mirroring floor, at about half the frame rate: measure before relying on either.
   `ToonLook.dress_room` and `dress_part` add the layers; `GreyboxRoom` and `Kit.model` call them.
@@ -185,7 +192,7 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **A piece from a CC0 kit** is brought into a room's model by its generator with
   `core.kit(name, pack, piece, at, turn, scale)`, from `art/third_party/<pack>/`. It keeps the
   kit's own texture and gets the game's shading and line like everything else. A piece with
-  `kit` in its name is shown in the LIFE look only, for now. It has no collider of its own: stand
+  `kit` in its name is left out of the simple look. It has no collider of its own: stand
   it on something that is already in the way, or add a `solid`.
 - **A hero's face is a second mesh,** `<name>_face`, with one blend shape per expression. The
   expressions are the `EXPRESSIONS` table in `art/blender/lib/face.py`; `game/actors/hero_face.gd`
@@ -201,8 +208,10 @@ build/       gitignored: renders, shots, clips, exports, assembled board
   hero's bone, so it becomes an ordinary clip in the hero's model. Both skeletons must rest in a
   T-pose. The table is `BORROWED` in `moves.py`; a clip named `<X>_b` stands in for the
   hand-keyed `<X>`. The library files are in `art/third_party/kaykit_animations/`.
-- **The livelier movement of Gate A is switched off in the game.** `Hero.lively` is false unless
-  the scene is run with `-- --moves=b`. With it the hero plays the `_b` clips (`Hero._clip`) and
+- **The temp moves the lively way, chosen at Gate A (A-B) on 2026-12-23.** `Hero.lively` is true
+  unless the scene is run with `-- --moves=a`, which shows the hand-keyed movement it replaced.
+  `Hero.current_clip()` names a clip by the hand-keyed one it is or stands in for. Lively, the
+  hero plays the `_b` clips (`Hero._clip`) and
   puts its model under a `HeroMotion` (`game/actors/hero_motion.gd`), which leans, banks,
   squashes and stretches, turns the head to `Hero.focus` and kicks up dust. `HeroMotion` only
   moves the model: it must never change where the hero is or what it collides with, so that
@@ -303,6 +312,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   camera draws back and trembles (`FollowCamera.pull_back`, `shake`), the room flashes brighter and
   the temp is pleased. When a handle is pulled and the machine still lacks something, the machine
   coughs (`Machine.sputter`: a fizz, a puff of steam, the `sputtered` signal) and the temp shrugs.
+- **The Looks row of the pause menu** switches between the bold and the simple look and starts
+  the shift again, because a room is dressed for its look when it is loaded.
 - **Every shift has the pause menu** (`game/ui/pause_menu.gd`, added by `Shift`): the `pause`
   action stops the tree and puts it up. It changes settings itself and reports the rows that end
   the shift with `chosen`, which `Shift` acts on. It lets the game go on only once the key that

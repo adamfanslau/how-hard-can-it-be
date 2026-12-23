@@ -159,11 +159,23 @@ func level(bus: StringName) -> int:
 func set_level(bus: StringName, steps: int) -> void:
 	_levels[bus] = clampi(steps, 0, STEPS)
 	_apply(bus)
+	_save()
+
+
+## Chooses the simple look or the bold one, and remembers it for the next
+## run. The setting is kept here because this is where the settings file is.
+func set_simple_looks(simple: bool) -> void:
+	ToonLook.set_simple(simple)
+	_save()
+
+
+func _save() -> void:
 	if settings_path == "":
 		return
 	var file: ConfigFile = ConfigFile.new()
 	for a_bus: StringName in _levels:
 		file.set_value("volume", String(a_bus).to_lower(), _levels[a_bus])
+	file.set_value("looks", "simple", ToonLook.is_simple())
 	file.save(settings_path)
 
 
@@ -176,6 +188,7 @@ func load_levels() -> void:
 		var saved: Variant = file.get_value("volume", String(bus).to_lower(), STEPS)
 		_levels[bus] = clampi(int(saved), 0, STEPS) if saved is int or saved is float else STEPS
 		_apply(bus)
+	ToonLook.set_simple(file.get_value("looks", "simple", false) == true)
 
 
 ## How much quieter than full a setting is, in decibels. Each step down sounds

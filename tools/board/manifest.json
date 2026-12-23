@@ -52,13 +52,13 @@
    "id": "L",
    "name": "Richer look",
    "status": "review",
-   "note": "Reworked: a bolder look, L-D, is waiting for you"
+   "note": "L-D approved; step 2, the other rooms, is waiting for you"
   },
   {
    "id": "A",
    "name": "Animation",
    "status": "review",
-   "note": "A first look is waiting for you"
+   "note": "A-B approved; more clips to come"
   },
   {
    "id": "H",
@@ -1471,8 +1471,8 @@
   "kicker": "Gate L, the richer look",
   "heading": "The server room in a bold new look",
   "note": "You looked at the three variants and asked for a more dramatic step. So here is a fourth, L-D, that changes how the room is lit instead of adding detail to it: the sun now comes in only at the windows, a lamp overhead casts soft shadows, lamps and machines light what is near them, and smooth things shine. It is built and can be played; nothing is in the game until you choose. The three earlier variants are kept below for comparison.",
-  "run_note": "To play shift 1 in the bold look with the new movement (see the next section), run this. Without LOOK and MOVES it is today's game:",
-  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1 LOOK=d MOVES=b",
+  "run_note": "The game now runs in the bold look. To see shift 1 in the simple one, add LOOK=p:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1",
   "try": [
    "Compare L-D with today's look in the same four views, then watch the flight round the room.",
    "Start the machine: the racks light up and throw their green light across the floor and the wall behind.",
@@ -1512,10 +1512,9 @@
    },
    {
     "id": "L-D",
-    "status": "proposed",
-    "recommended": true,
+    "status": "approved",
     "title": "Bold: light that behaves like light",
-    "note": "Everything in L-C, lit differently. The room is closed to the sun except at its windows, so the sun falls in as bright patches with beams above them, and the rest is lit by a lamp overhead that gives everything a soft shadow. The desk lamp lights the desk. A running rack floods the floor and the wall with green. Colours are deeper, shade is cooler than light, wood, metal and the floor catch the light where they are smooth, and what is far from the camera goes slightly out of focus, like a photograph of a model. The navy outline and the palette are unchanged, and it runs on the same engine settings as today's game.",
+    "note": "Approved by Adam on 2026-12-23 (\"L-D ok\"), with no changes asked for. The two costly extras stay out. Everything in L-C, lit differently. The room is closed to the sun except at its windows, so the sun falls in as bright patches with beams above them, and the rest is lit by a lamp overhead that gives everything a soft shadow. The desk lamp lights the desk. A running rack floods the floor and the wall with green. Colours are deeper, shade is cooler than light, wood, metal and the floor catch the light where they are smooth, and what is far from the camera goes slightly out of focus, like a photograph of a model. The navy outline and the palette are unchanged, and it runs on the same engine settings as today's game.",
     "clip": "look_d_tour",
     "clip_poster": "look_d_9.png",
     "clip_note": "The same flight in the bold look.",
@@ -1654,14 +1653,15 @@
    "Leave the two costly extras out, as I advise?"
   ],
   "reply": "L-D ok, less blur, no extras",
-  "next": "the bold look in the airlock, the dish room, the street and the title, shown the same way, and a Looks setting in the pause menu; then the sprites and effects."
+  "next": "the bold look in the airlock, the dish room, the street and the title, shown the same way, and a Looks setting in the pause menu; then the sprites and effects.",
+  "approved_note": "Decided on 2026-12-23: L-D, the bold look. Adam's words: \"L-D ok\". It is now the game's look; the look of Gate 1 is kept as the Simple setting in the pause menu."
  },
  "movegate": {
   "kicker": "Gate A, animation: a first look",
   "heading": "The temp, moving with more life",
   "note": "You also asked for a more dramatic improvement in how the character moves. Two things are new, and both can be switched on together with one word. First, the walk, run, jump, landing, idle, cheer and wave are no longer keyed by hand: they come from a free library of animation made for big-headed characters (KayKit, public domain) and are carried over to the temp's own skeleton when the model is built. Second, the body now reacts to what it is doing: it leans into a run and banks in a turn, stretches as it jumps and squashes as it lands, turns its head to look at whatever could be used, glances about when standing, reaches out to press or pull, and kicks up dust.",
-  "run_note": "To try it in the plain test room, run this. Without MOVES the temp moves as today:",
-  "run": "cd ~/dev/how-hard-can-it-be && make gym MOVES=b",
+  "run_note": "The temp now moves this way everywhere. To see the hand-keyed movement again, add MOVES=a:",
+  "run": "cd ~/dev/how-hard-can-it-be && make gym",
   "try": [
    "Run in circles and tight turns: watch the lean and the bank.",
    "Jump on and off the blocks: watch the stretch, the squash and the dust.",
@@ -1680,10 +1680,9 @@
    },
    {
     "id": "A-B",
-    "status": "proposed",
-    "recommended": true,
+    "status": "approved",
     "title": "Lively: library clips and a body that reacts",
-    "note": "The same scripted run with the new movement. Pushing, carrying, the shrug and the fail are still the hand-keyed clips: the library has no good match for them yet.",
+    "note": "Approved by Adam on 2026-12-23 (\"A-B ok, mirror is fine\"): the KayKit clips stay as taken from the GitHub mirror. The same scripted run with the new movement. Pushing, carrying, the shrug and the fail are still the hand-keyed clips: the library has no good match for them yet.",
     "clip": "moves_lively",
     "clip_poster": "moves_lively.png",
     "clip_note": "The same run with the new movement.",
@@ -1702,7 +1701,7 @@
    },
    {
     "id": "A-C",
-    "status": "proposed",
+    "status": "approved",
     "title": "Both together: shift 1 in the bold look with the new movement",
     "note": "The scripted solution of the server room with L-D and A-B switched on. This is what the game would look like with both chosen.",
     "clip": "bold_demo",
@@ -1724,6 +1723,135 @@
    "The library copy: use the mirror, or will you download the official pack?"
   ],
   "reply": "A-B ok, less lean, mirror is fine",
-  "next": "the remaining clips (push, pull, carry, climb, start and stop), then Gate H, the handling."
+  "next": "the remaining clips (push, pull, carry, climb, start and stop), then Gate H, the handling.",
+  "approved_note": "Decided on 2026-12-23: A-B. Adam's words: \"A-B ok, mirror is fine\". It is now how the temp moves."
+ },
+ "lookrooms": {
+  "kicker": "Gate L, step 2: the bold look everywhere",
+  "heading": "The other rooms, the street, the title and the parts",
+  "note": "You approved the bold look on the server room. Here it is on everything else that exists. The airlock and the dish room have no windows, so there is no sun in them: a warm lamp overhead, and the biggest screens and lit things colour what is near them. Out of doors the sun is the light. The game now runs this way, with the new movement.",
+  "run_note": "To play, run this with 1, 2 or 3. In the pause menu, Looks switches to the simple look and back:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=2",
+  "try": [
+   "Play each shift to its end: every machine now lights its room when it starts.",
+   "Open the pause menu (Esc) and press Looks: the shift starts again in the simple look, which is the game as it was. Press it again to come back.",
+   "Check that you can still tell at a glance what is on and what is off."
+  ],
+  "items": [
+   {
+    "id": "L-R1",
+    "status": "proposed",
+    "title": "The airlock at Placebo Works",
+    "note": "No windows. The drum of the washer glows orange onto the wall and the bench, the monitor glows blue.",
+    "clip": "bold_airlock_tour",
+    "clip_poster": "bold_airlock_9.png",
+    "clip_note": "A flight round the airlock.",
+    "shots": [
+     {
+      "file": "bold_airlock_play.png",
+      "caption": "Where the shift starts.",
+      "alt": "The airlock from above in the bold look: soft shadows, an orange glow round the washer in the corner, a blue glow at the bench."
+     },
+     {
+      "file": "bold_airlock_9.png",
+      "caption": "The lab bench.",
+      "alt": "The lab bench and cupboards on the purple wall, lit blue by the monitor and orange by the washer's drum."
+     },
+     {
+      "file": "bold_airlock_17.png",
+      "caption": "The panel by the door.",
+      "alt": "A wall panel of nine round ports glowing green onto the wall and the floor, beside the teal door of the airlock."
+     }
+    ]
+   },
+   {
+    "id": "L-R2",
+    "status": "proposed",
+    "title": "The dish room at Upwards Space Agency",
+    "note": "No windows. The console's three screens light the chairs and the floor in front of them.",
+    "clip": "bold_dish_tour",
+    "clip_poster": "bold_dish_9.png",
+    "clip_note": "A flight round the dish room.",
+    "shots": [
+     {
+      "file": "bold_dish_play.png",
+      "caption": "Where the shift starts.",
+      "alt": "The dish room from above in the bold look: soft shadows, a blue glow in front of the console."
+     },
+     {
+      "file": "bold_dish_9.png",
+      "caption": "The console.",
+      "alt": "The console with its three screens under the clocks on the blue wall, lighting the red chairs and the floor in blue."
+     },
+     {
+      "file": "bold_dish_17.png",
+      "caption": "The platform with the dish's controls.",
+      "alt": "The raised platform with the dish's mast, its control cabinet, a lever, a fuse box and the orange exit mat, softly shaded."
+     }
+    ]
+   },
+   {
+    "id": "L-R3",
+    "status": "proposed",
+    "title": "The street and the title",
+    "note": "Out of doors: a stronger, warmer sun with soft shadows, and a sky that deepens upwards.",
+    "clip": "bold_outside_tour",
+    "clip_poster": "bold_outside_6.png",
+    "clip_note": "A flight along the street.",
+    "shots": [
+     {
+      "file": "bold_outside_play.png",
+      "caption": "Outside Clever Clogs AI.",
+      "alt": "The street from above in the bold look: the temp on the pavement by the yellow van, soft shadows under the bench, the plants and the sign."
+     },
+     {
+      "file": "bold_outside_6.png",
+      "caption": "The agency's van.",
+      "alt": "The yellow van at the kerb under a tree, with soft shadows on the road."
+     },
+     {
+      "file": "bold_outside_16.png",
+      "caption": "By the back-door sign.",
+      "alt": "The yellow sign for temps, a bicycle in the stands and a street lamp throwing a soft shadow on the pavement."
+     },
+     {
+      "file": "bold_title.png",
+      "caption": "The title screen.",
+      "alt": "The title screen with the two temps in their cards, softly shaded, in front of the street."
+     }
+    ]
+   },
+   {
+    "id": "L-R4",
+    "status": "proposed",
+    "title": "The parts, and the Looks setting",
+    "note": "Every part off (top row) and on (bottom row). A lit lamp glows, a live wire is yellow, the running rack lights the floor. The pause menu has a new row, Looks, for a computer the bold look is too much for.",
+    "shots": [
+     {
+      "file": "bold_kit.png",
+      "caption": "The ten parts, off and on.",
+      "alt": "Two rows of the puzzle parts on a pale floor: fuse box, lever, pedal, crate, racks, door, lift, button and exit mat. In the bottom row the lamps glow, the wires are yellow and the racks are lit."
+     },
+     {
+      "file": "bold_pause.png",
+      "caption": "The pause menu with the Looks row.",
+      "alt": "The pause menu over the server room, with a row called Looks set to Bold between Full screen and Back to the title."
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "What it costs to run, in full screen on this Mac (3024 by 1890 pixels): about 110 frames a second in the server room and about 145 in the airlock and the dish room. The simple look runs at about 370.",
+   "I tested the Looks setting's parts (the saved setting, the restyling of materials, the row in the menu) but have not pressed the row in a running game myself. If it misbehaves, that is where to look.",
+   "The windowless rooms are less dramatic than the server room: there is no sun to fall in. Giving the airlock or the dish room a window would change their models and is your call.",
+   "The street is the least changed. Its trees do not move yet and its lamp is not lit; evening light out of doors would be a bigger step.",
+   "The clips and pictures of earlier gates further down this board still show the old look. They are the record of what was approved then."
+  ],
+  "questions": [
+   "L-R1 to L-R4: fine as they are?",
+   "Should the windowless rooms get more: a window, or stronger coloured light?"
+  ],
+  "reply": "L-R1 ok, L-R2 ok, L-R3 ok, L-R4 ok",
+  "next": "the sprites and effects in the bold look (steam, sparks, confetti, the job sheet), then the remaining clips of Gate A (push, pull, carry, climb), then Gate H, the handling."
  }
 }

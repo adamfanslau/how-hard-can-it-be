@@ -17,11 +17,15 @@ const ROWS: Array[Dictionary] = [
 	{"id": &"music", "words": "Music", "icon": "sound_on", "bus": &"Music"},
 	{"id": &"effects", "words": "Sound effects", "icon": "sound_on", "bus": &"Sfx"},
 	{"id": &"fullscreen", "words": "Full screen", "icon": "settings"},
+	{"id": &"looks", "words": "Looks", "icon": "settings"},
 	{"id": &"title", "words": "Back to the title", "icon": "exit"},
 	{"id": &"quit", "words": "Quit", "icon": "power"},
 ]
 ## The rows that close the menu.
-const ENDS: Array[StringName] = [&"carry_on", &"start_again", &"title", &"quit"]
+const ENDS: Array[StringName] = [&"carry_on", &"start_again", &"looks", &"title", &"quit"]
+## Pressing the Looks row switches between the bold look and the simple one
+## and starts the shift again, because a room is dressed for its look when it
+## is loaded.
 ## The keys that press a row, and so must be let go before the game goes on:
 ## the temp would jump, or use whatever is in reach.
 const PRESS: Array[StringName] = [&"interact", &"jump"]
@@ -90,6 +94,8 @@ func change(by: int) -> void:
 ## Does what the picked row says.
 func press() -> void:
 	var id: StringName = picked()
+	if id == &"looks":
+		Sfx.set_simple_looks(not ToonLook.is_simple())
 	if ENDS.has(id):
 		Sfx.play(&"ui_select" if id != &"carry_on" else &"card_out")
 		_screen.hide()
@@ -174,6 +180,8 @@ func _refresh() -> void:
 				(pips[index] as ColorRect).color = fill
 		elif id == &"fullscreen":
 			(_values[id] as Label).text = "On" if WindowKeys.is_fullscreen() else "Off"
+		elif id == &"looks":
+			(_values[id] as Label).text = "Simple" if ToonLook.is_simple() else "Bold"
 
 
 func _build() -> Control:
@@ -244,7 +252,7 @@ func _row(index: int) -> PanelContainer:
 			bar.add_child(pip)
 		_pips[id] = pips
 		line.add_child(bar)
-	elif id == &"fullscreen":
+	elif id == &"fullscreen" or id == &"looks":
 		var value: Label = UiKit.label("", 19, UiKit.display())
 		_values[id] = value
 		line.add_child(value)

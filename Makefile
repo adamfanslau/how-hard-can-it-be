@@ -16,7 +16,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants move-variants board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
+.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants look-rooms move-variants board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -138,9 +138,26 @@ look-variants: import ## Gate L: the server room in today's look (p), the three 
 	@NAME=look_dplus_play SECONDS_ARG=1.0 GODOT_FLAGS="$(PLUS_FLAGS)" SCENE_ARGS="--no-card --no-hud --look=d" tools/capture.sh shot res://levels/server_room.tscn
 	@NAME=look_dplus_running SECONDS_ARG=35.0 GODOT_FLAGS="$(PLUS_FLAGS)" SCENE_ARGS="--demo --no-card --no-hud --look=d" tools/capture.sh shot res://levels/server_room.tscn
 
-move-variants: import ## Gate A: the gym run as the temp moves today and in the livelier way, and shift 1 solved in the bold look with it
-	@NAME=moves_today SCENE_ARGS="--demo" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
-	@NAME=moves_lively SCENE_ARGS="--demo --moves=b" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
+look-rooms: import ## Gate L, step 2: the bold look in the other rooms, on the street, on the title and on the parts
+	@for r in airlock dish; do \
+		NAME=bold_$${r}_play SECONDS_ARG=1.0 SCENE_ARGS="--no-card --no-hud" tools/capture.sh shot res://levels/$$r.tscn || exit 1; \
+		for t in 9 17; do \
+			NAME=bold_$${r}_$$t SECONDS_ARG=1.0 SCENE_ARGS="--no-hud --room=res://levels/$$r.tscn --at=$$t" tools/capture.sh shot res://dev/tour.tscn || exit 1; \
+		done; \
+		NAME=bold_$${r}_tour SECONDS_ARG=28 SCENE_ARGS="--no-hud --room=res://levels/$$r.tscn" tools/capture.sh clip res://dev/tour.tscn || exit 1; \
+	done
+	@NAME=bold_outside_play SECONDS_ARG=1.5 tools/capture.sh shot res://levels/outside.tscn
+	@for t in 6 16; do \
+		NAME=bold_outside_$$t SECONDS_ARG=1.0 SCENE_ARGS="--room=res://levels/outside.tscn --at=$$t" tools/capture.sh shot res://dev/tour.tscn || exit 1; \
+	done
+	@NAME=bold_outside_tour SECONDS_ARG=28 SCENE_ARGS="--room=res://levels/outside.tscn" tools/capture.sh clip res://dev/tour.tscn
+	@NAME=bold_title SECONDS_ARG=2.0 tools/capture.sh shot res://ui/title.tscn
+	@NAME=bold_kit SIZE_ARG=2560x1440 SECONDS_ARG=3.0 tools/capture.sh shot res://dev/kit_sheet.tscn
+	@magick build/shots/bold_kit.png -crop 2360x920+100+190 +repage -resize 1600x build/shots/bold_kit.png
+
+move-variants: import ## Gate A: the gym run with the hand-keyed and the lively movement, pose sheets, and shift 1 solved by script
+	@NAME=moves_today SCENE_ARGS="--demo --moves=a --look=p" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
+	@NAME=moves_lively SCENE_ARGS="--demo --look=p" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
 	@$(GODOT) --path game --windowed --resolution 300x380 -s res://dev/move_shots.gd -- $(CURDIR)/build/shots/moves_b man >/dev/null 2>&1
 	@cd build/shots/moves_b && for c in Walk Walk_b Run Run_b Idle_b Jump_b Fall_b Land_b Use_b PickUp_b Celebrate_b Wave_b; do \
 		magick $${c}_0.png $${c}_1.png $${c}_2.png $${c}_3.png $${c}_4.png +append row_$$c.png; done \
@@ -148,18 +165,18 @@ move-variants: import ## Gate A: the gym run as the temp moves today and in the 
 		&& magick row_Fall_b.png row_Land_b.png row_Use_b.png row_PickUp_b.png row_Celebrate_b.png row_Wave_b.png -append ../moves_sheet_2.png
 	@ffmpeg -y -loglevel error -ss 6 -i build/clips/moves_today.mp4 -frames:v 1 build/shots/moves_today.png
 	@ffmpeg -y -loglevel error -ss 6 -i build/clips/moves_lively.mp4 -frames:v 1 build/shots/moves_lively.png
-	@NAME=bold_demo SCENE_ARGS="--demo --no-card --look=d --moves=b" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=bold_demo SCENE_ARGS="--demo --no-card" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
 
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=a, b, c or d for a variant of Gate L, PLUS=1 for the bold look's extras, MOVES=b for the livelier movement of Gate A)
+run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement)
 	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)))
 
 outside: import ## Walk about on the street outside Clever Clogs AI (WINDOW=1 for a window)
 	@$(GODOT) --path game res://levels/outside.tscn $(if $(WINDOW),-- --windowed)
 
-gym: import ## Run the plain test room for trying movement (MOVES=b for the livelier movement of Gate A)
+gym: import ## Run the plain test room for trying movement (MOVES=a for the hand-keyed movement)
 	@$(GODOT) --path game res://levels/gym.tscn $(if $(MOVES),-- --moves=$(MOVES))
 
 trace: import ## Play a level's scripted solution headless and print what happens: make trace SCENE=res://levels/server_room.tscn

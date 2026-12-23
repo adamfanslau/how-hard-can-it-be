@@ -5,8 +5,8 @@ extends GutTest
 const HERO: PackedScene = preload("res://actors/hero.tscn")
 
 
-func test_the_temp_moves_as_approved_unless_asked() -> void:
-	assert_false(Hero.lively)
+func test_the_temp_moves_the_lively_way_unless_asked() -> void:
+	assert_true(Hero.lively, "A-B, chosen at Gate A")
 
 
 func test_both_heroes_have_every_borrowed_clip_under_the_name_of_the_one_it_replaces() -> void:
@@ -65,9 +65,15 @@ func test_the_body_leans_into_a_run_squashes_on_landing_and_comes_to_rest() -> v
 	assert_almost_eq(motion.rotation, Vector3.ZERO, Vector3.ONE * 0.01)
 
 
-func test_a_lively_temp_still_plays_and_finishes_its_clips() -> void:
-	Hero.lively = true
+func test_the_hand_keyed_clips_can_still_be_asked_for() -> void:
 	var hero: Hero = HERO.instantiate()
 	add_child_autofree(hero)
-	assert_eq(hero.current_clip(), &"Idle_b")
+	assert_eq(
+		hero.current_clip(), &"Idle", "a borrowed clip goes by the name of the one it replaces"
+	)
+	assert_eq(hero._player.current_animation, "Idle_b")
 	Hero.lively = false
+	var plain: Hero = HERO.instantiate()
+	add_child_autofree(plain)
+	Hero.lively = true
+	assert_eq(plain._player.current_animation, "Idle")

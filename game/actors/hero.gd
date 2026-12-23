@@ -60,9 +60,10 @@ const BUBBLES: Dictionary = {
 const BUBBLE_SPRITES: String = "res://assets/sprites/bubbles/%s.svg"
 const STILL: Dictionary = {"move": Vector2.ZERO, "jump": false, "walk": false, "interact": false}
 
-## The livelier movement proposed at Gate A: `-- --moves=b` after the scene.
-## Without it the temp moves as approved.
-static var lively: bool = OS.get_cmdline_user_args().has("--moves=b")
+## The livelier movement chosen at Gate A (A-B): borrowed clips and a body
+## that reacts. `-- --moves=a` after the scene shows the hand-keyed movement
+## it replaced.
+static var lively: bool = not OS.get_cmdline_user_args().has("--moves=a")
 
 @export_enum("man", "woman") var build: String = "man"
 
@@ -253,8 +254,10 @@ func take_carried() -> Carryable:
 	return item
 
 
+## The clip that is playing, by the name of the hand-keyed clip it is or
+## stands in for.
 func current_clip() -> StringName:
-	return _player.current_animation
+	return StringName(String(_player.current_animation).trim_suffix(BORROWED))
 
 
 func _physics_process(delta: float) -> void:
