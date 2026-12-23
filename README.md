@@ -11,11 +11,13 @@ levers. How hard can it be?
 - Short missions in compact, colourful, cartoonish-but-believable locations.
 - No enemies, no violence, no way to get permanently stuck.
 
-**Status:** the first playable slice is out as version 0.1.0. It has a title screen, the temp's
-arrival by van, and three shifts, each in its own room: a server room, a lab airlock and a space
-agency's dish room. There are sound effects, made by script like the models, music made with Suno,
-a pause menu with the volumes, and a hint when you are stuck. The design is in
-[docs/gdd.md](docs/gdd.md). Next: a signed Mac build, a richer look and smoother handling, then more and longer shifts
+**Status:** version 0.2.0 is out. It has a title screen, the temp's arrival by van, and three
+shifts, each in its own room: a server room, a lab airlock and a space agency's dish room. Since
+0.1.0 the rooms have light that behaves like light, the temp moves with more life, a crate can be
+taken hold of and pulled, a jump that falls short of a low ledge ends in pulling up, and what you
+do is answered by small effects. There are sound effects, made by script like the models, music
+made with Suno, a pause menu with settings, and a hint when you are stuck. The design is in
+[docs/gdd.md](docs/gdd.md). Next: a signed Mac build, then more and longer shifts
 ([the plan](docs/workflow.md#the-next-iteration)).
 
 ## Play it
@@ -26,11 +28,11 @@ Download the build for your computer from the
 - **macOS:** the `.dmg`, for Apple and Intel processors. Open it and double-click the app.
 - **Windows:** the `.exe`. It is one file and installs nothing.
 
-Version 0.1.0 is not signed, so both systems warn the first time:
+The builds are not signed, so both systems warn the first time:
 
 - **On a Mac,** double-click the app once and let macOS refuse it, then go to System Settings,
   Privacy & Security, and choose Open Anyway beside its name (on macOS 14 and earlier, right-click
-  the app and choose Open). The next version is signed and opens like any other app.
+  the app and choose Open). A signed Mac build, which opens like any other app, is planned.
 - **On Windows,** a blue box says "Windows protected your PC". Choose More info, then Run anyway.
   The Windows build stays unsigned for now; each release's notes carry the file's SHA-256
   checksum, which `certutil -hashfile <file> SHA256` prints for the file you downloaded.

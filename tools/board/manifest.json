@@ -51,8 +51,7 @@
   {
    "id": "L",
    "name": "Richer look",
-   "status": "review",
-   "note": "the look is approved everywhere; step 3, effects, is waiting for you"
+   "status": "approved"
   },
   {
    "id": "A",
@@ -1986,10 +1985,10 @@
   "items": [
    {
     "id": "L-F1",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "Sparks, rings, steam, dust and ticks that pop",
-    "note": "Stars where a fuse goes in, a lever switches on and a machine starts. A ring on the floor at a pedal or a button. Dust under a dragged crate and at a door. A box on the job sheet swells and throws off rays when ticked, and the job sheet fades in. Stars over the temp at the end of a shift. In the bold look the stars and rings glow.",
+    "note": "Approved by Adam on 2026-12-23 (\"L-F1 ok\"). Stars where a fuse goes in, a lever switches on and a machine starts. A ring on the floor at a pedal or a button. Dust under a dragged crate and at a door. A box on the job sheet swells and throws off rays when ticked, and the job sheet fades in. Stars over the temp at the end of a shift. In the bold look the stars and rings glow.",
     "clip": "bold_demo",
     "clip_poster": "fx_start.png",
     "clip_note": "Shift 1 solved by script, with the effects.",
@@ -2026,6 +2025,7 @@
    "L-F1: fine, or turn something down or up?"
   ],
   "reply": "L-F1 ok",
-  "next": "a session with a gamepad when you have one to hand, then release 0.2.0 when you ask for it."
+  "next": "a session with a gamepad when you have one to hand, then release 0.2.0 when you ask for it.",
+  "approved_note": "Decided on 2026-12-23: L-F1 approved. Gate L is closed."
  }
 }
