@@ -52,9 +52,9 @@ class Room:
         wall in the accent colour and three white walls with an accent stripe."""
         w, d, h = self.width, self.depth, self.height
         north, south, west, east = self.north, self.south, self.west, self.east
-        core.join([box("floor", "floor_grey", (0, 0, -0.1), (w + 2 * T, d + 2 * T, 0.2), 0.01)],
+        core.join([box("floor", "floor_grey|terrazzo", (0, 0, -0.1), (w + 2 * T, d + 2 * T, 0.2), 0.01)],
                   "shell_floor", crisp=True)
-        core.join([box("corridor", exit_floor, (east + T + 1.2, self.door_y, -0.1), (2.4, 2.4, 0.2), 0.01)],
+        core.join([box("corridor", f"{exit_floor}|terrazzo", (east + T + 1.2, self.door_y, -0.1), (2.4, 2.4, 0.2), 0.01)],
                   "shell_exit_floor", crisp=True)
         half_w, half_d = int(w / 2), int(d / 2)
         lines = [box("line", "floor_tile_line", (x, 0, 0.001), (0.014, d, 0.004), 0.001)
@@ -64,22 +64,22 @@ class Room:
         core.join(lines, "shell_floor_tiles")
 
         stripe_z = 2.2
-        core.join([box("wall", "wall_white", (0, north + T / 2, h / 2), (w + 2 * T, T, h), 0.01),
+        core.join([box("wall", "wall_white|plaster", (0, north + T / 2, h / 2), (w + 2 * T, T, h), 0.01),
                    box("skirting", "grey_mid", (0, north - 0.015, 0.06), (w, 0.03, 0.12), 0.008),
                    box("stripe", self.accent, (0, north - 0.004, stripe_z), (w, 0.01, 0.1), 0.002)],
                   "shell_north_wall", crisp=True)
-        core.join([box("wall", "wall_white", (0, south - T / 2, h / 2), (w + 2 * T, T, h), 0.01),
+        core.join([box("wall", "wall_white|plaster", (0, south - T / 2, h / 2), (w + 2 * T, T, h), 0.01),
                    box("skirting", "grey_mid", (0, south + 0.015, 0.06), (w, 0.03, 0.12), 0.008),
                    box("stripe", self.accent, (0, south + 0.004, stripe_z), (w, 0.01, 0.1), 0.002)],
                   "shell_south_wall", crisp=True)
-        core.join([box("wall", self.accent, (west - T / 2, 0, h / 2), (T, d, h), 0.01),
+        core.join([box("wall", f"{self.accent}|plaster", (west - T / 2, 0, h / 2), (T, d, h), 0.01),
                    box("skirting", "grey_mid", (west + 0.015, 0, 0.06), (0.03, d, 0.12), 0.008)],
                   "shell_west_wall", crisp=True)
         low, high = self.door_y - self.door_w / 2, self.door_y + self.door_w / 2
         east_wall = [
-            box("wall_a", "wall_white", (east + T / 2, (south + low) / 2, h / 2), (T, low - south, h), 0.01),
-            box("wall_b", "wall_white", (east + T / 2, (high + north) / 2, h / 2), (T, north - high, h), 0.01),
-            box("wall_c", "wall_white", (east + T / 2, self.door_y, (self.door_h + h) / 2),
+            box("wall_a", "wall_white|plaster", (east + T / 2, (south + low) / 2, h / 2), (T, low - south, h), 0.01),
+            box("wall_b", "wall_white|plaster", (east + T / 2, (high + north) / 2, h / 2), (T, north - high, h), 0.01),
+            box("wall_c", "wall_white|plaster", (east + T / 2, self.door_y, (self.door_h + h) / 2),
                 (T, self.door_w, h - self.door_h), 0.01),
         ]
         # Skirting and stripe on the longer stretch of wall beside the door.

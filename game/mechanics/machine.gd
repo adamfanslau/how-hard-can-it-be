@@ -33,6 +33,8 @@ var _art: Node3D
 var _spinner: Node3D
 
 var _lights: Array[StandardMaterial3D] = []
+## The model's small lights that flicker while it runs, in the richer look.
+var _activity: ShaderMaterial
 var _blink: float = 0.0
 var _hum: AudioStreamPlayer
 var _hum_fade: Tween
@@ -48,6 +50,7 @@ func _ready() -> void:
 		_art = Kit.model(model)
 		add_child(_art)
 		_spinner = Kit.piece(_art, "spin")
+		_activity = RoomLife.activity(_art)
 		_hide_spare_lights.call_deferred()
 		_show.call_deferred()
 		return
@@ -153,6 +156,9 @@ func _process(delta: float) -> void:
 		var top: float = FAST_SPIN.get(model, SPIN)
 		_speed = move_toward(_speed, top if is_on() else 0.0, top / SPIN_UP * delta)
 		_spinner.rotate_y(delta * _speed)
+	if _activity:
+		var busy: float = clampf(_running - LIGHT_UP[-1], 0.0, 1.0) if is_on() else 0.0
+		_activity.set_shader_parameter(&"running", busy)
 	# A running rack flickers its lights; anything else holds them steady.
 	if not is_on():
 		return
@@ -163,7 +169,7 @@ func _process(delta: float) -> void:
 		if _running < LIGHT_UP[mini(index, LIGHT_UP.size() - 1)]:
 			continue
 		var dim: bool = int(_blink * 6.0 + index * 1.7) % 5 == 0
-		_lights[index].albedo_color = RUNNING.darkened(0.35) if dim else RUNNING
+		Kit.shine(_lights[index], RUNNING.darkened(0.35) if dim else RUNNING)
 
 
 ## A model has more lights than most machines have inputs.
@@ -177,4 +183,4 @@ func _hide_spare_lights() -> void:
 func _show() -> void:
 	var states: Array = _inputs.values()
 	for index: int in mini(_lights.size(), states.size()):
-		_lights[index].albedo_color = WAITING if states[index] else DEAD
+		Kit.shine(_lights[index], WAITING if states[index] else DEAD)

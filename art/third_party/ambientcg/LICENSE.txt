@@ -1,0 +1,19 @@
+Surface photographs from ambientCG (https://ambientcg.com), by Lennart Demes.
+
+Licence: Creative Commons CC0 1.0 Universal (public domain dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+https://docs.ambientcg.com/license/
+
+Files here are the colour maps of these materials, at 1K, unmodified apart
+from the file name:
+
+  Wood026            -> surface_wood
+  Carpet012          -> surface_carpet
+  Fabric030          -> surface_fabric
+  PaintedPlaster017  -> surface_plaster
+  Terrazzo013        -> surface_terrazzo
+  Cardboard004       -> surface_cardboard
+  Metal009           -> surface_brushed
+
+tools/build_textures.py turns them into the grey surface tiles in
+game/assets/textures/. The photographs themselves are not part of the game.

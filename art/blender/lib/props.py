@@ -25,7 +25,7 @@ def server_rack(name, origin, leds=("led_green",) * 8, width=0.62, depth=0.9, he
     top to bottom; "led_off" is a dead blade."""
     front = -depth / 2
     parts = [
-        box("body", "rack_dark|metal", _at(origin, dz=height / 2 + 0.03), (width, depth, height), 0.025),
+        box("body", "rack_dark|metal+brushed", _at(origin, dz=height / 2 + 0.03), (width, depth, height), 0.025),
         box("plinth", "vent_dark", _at(origin, dz=0.03), (width * 0.9, depth * 0.9, 0.06), 0.01),
         box("recess", "screen_dark", _at(origin, dy=front + 0.005, dz=height / 2 + 0.03),
             (width * 0.86, 0.02, height * 0.9), 0.008),
@@ -111,7 +111,7 @@ def breaker_panel(name, origin, breakers=(True, True, False, True)):
 
 def desk(name, origin, length=1.6, depth=0.72, height=0.74):
     """Desk running along Y, with the user's side at +X."""
-    parts = [box("top", "wood_light", _at(origin, dz=height - 0.025), (depth, length, 0.05), 0.012)]
+    parts = [box("top", "wood_light|wood", _at(origin, dz=height - 0.025), (depth, length, 0.05), 0.012)]
     for sx in (-1, 1):
         for sy in (-1, 1):
             parts.append(box(f"leg_{sx}_{sy}", "badge_white",
@@ -156,8 +156,8 @@ def office_chair(name, origin, colour="tee_teal"):
     parts = [
         cylinder("base", "vent_dark", origin, 0.26, 0.03, bevel=0.01),
         cylinder("post", "grey_mid|metal", _at(origin, dz=0.03), 0.03, 0.36),
-        box("seat", colour, _at(origin, dz=0.44), (0.46, 0.46, 0.09), 0.035),
-        box("back", colour, _at(origin, dx=0.22, dz=0.74), (0.08, 0.42, 0.46), 0.035),
+        box("seat", f"{colour}|fabric", _at(origin, dz=0.44), (0.46, 0.46, 0.09), 0.035),
+        box("back", f"{colour}|fabric", _at(origin, dx=0.22, dz=0.74), (0.08, 0.42, 0.46), 0.035),
         box("spine", "vent_dark", _at(origin, dx=0.25, dz=0.52), (0.03, 0.06, 0.22), 0.008),
     ]
     return core.join(parts, name)
@@ -165,8 +165,8 @@ def office_chair(name, origin, colour="tee_teal"):
 
 def beanbag(name, origin, colour="tee_coral"):
     parts = [
-        ellipsoid("bag", colour, _at(origin, dz=0.26), (0.5, 0.5, 0.3), segments=24, rings=14),
-        ellipsoid("top", colour, _at(origin, dy=0.12, dz=0.46), (0.34, 0.3, 0.2), segments=20, rings=12),
+        ellipsoid("bag", f"{colour}|fabric", _at(origin, dz=0.26), (0.5, 0.5, 0.3), segments=24, rings=14),
+        ellipsoid("top", f"{colour}|fabric", _at(origin, dy=0.12, dz=0.46), (0.34, 0.3, 0.2), segments=20, rings=12),
     ]
     return core.join(parts, name)
 
@@ -235,7 +235,7 @@ def cardboard_boxes(name, origin):
                                             (0.42, 0.14, 0.0, (0.36, 0.36, 0.3)),
                                             (0.05, 0.02, 0.36, (0.38, 0.34, 0.26)))):
         centre = _at(origin, dx=dx, dy=dy, dz=dz + size[2] / 2)
-        parts.append(box(f"box_{i}", "cardboard", centre, size, 0.012))
+        parts.append(box(f"box_{i}", "cardboard|cardboard", centre, size, 0.012))
         parts.append(box(f"tape_{i}", "cardboard_tape", _at(centre, dz=size[2] / 2),
                          (size[0] * 1.002, 0.06, 0.006), 0.002))
     return core.join(parts, name, crisp=True)
@@ -243,7 +243,7 @@ def cardboard_boxes(name, origin):
 
 def pizza_box(name, origin):
     parts = [
-        box("box", "cardboard", _at(origin, dz=0.022), (0.36, 0.36, 0.044), 0.008),
+        box("box", "cardboard|cardboard", _at(origin, dz=0.022), (0.36, 0.36, 0.044), 0.008),
         cylinder("logo", "pipe_red", _at(origin, dz=0.044), 0.1, 0.004),
     ]
     return core.join(parts, name, crisp=True)
@@ -263,9 +263,9 @@ def window(name, origin, width=1.3, height=1.0, glass="glass_blue|lit"):
 
 def shelf_unit(name, origin, width=1.7, depth=0.42, height=1.8):
     """Open metal shelving with binders and boxes, its back against the wall."""
-    parts = [box("back", "grey_mid", _at(origin, dy=depth / 2 - 0.01, dz=height / 2), (width, 0.02, height), 0.006)]
+    parts = [box("back", "grey_mid|brushed", _at(origin, dy=depth / 2 - 0.01, dz=height / 2), (width, 0.02, height), 0.006)]
     for sx in (-1, 1):
-        parts.append(box("side", "grey_light", _at(origin, dx=sx * (width / 2 - 0.02), dz=height / 2),
+        parts.append(box("side", "grey_light|brushed", _at(origin, dx=sx * (width / 2 - 0.02), dz=height / 2),
                          (0.04, depth, height), 0.01))
     levels = [0.1, 0.55, 1.0, 1.45, height - 0.02]
     for z in levels:
@@ -274,15 +274,15 @@ def shelf_unit(name, origin, width=1.7, depth=0.42, height=1.8):
     for i, colour in enumerate(binders):
         parts.append(box("binder", colour, _at(origin, dx=-width / 2 + 0.16 + 0.085 * i, dy=-0.03, dz=1.02 + 0.17),
                          (0.07, depth * 0.7, 0.32 - 0.03 * (i % 2)), 0.008))
-    parts.append(box("carton", "cardboard", _at(origin, dx=width * 0.22, dy=-0.02, dz=1.02 + 0.13),
+    parts.append(box("carton", "cardboard|cardboard", _at(origin, dx=width * 0.22, dy=-0.02, dz=1.02 + 0.13),
                      (0.42, depth * 0.78, 0.26), 0.012))
-    parts.append(box("carton", "cardboard", _at(origin, dx=-width * 0.2, dy=-0.02, dz=0.57 + 0.15),
+    parts.append(box("carton", "cardboard|cardboard", _at(origin, dx=-width * 0.2, dy=-0.02, dz=0.57 + 0.15),
                      (0.5, depth * 0.8, 0.3), 0.012))
     parts.append(box("case", "vent_dark", _at(origin, dx=width * 0.2, dy=-0.02, dz=0.57 + 0.1),
                      (0.46, depth * 0.8, 0.2), 0.02))
     parts.append(box("drum", "pipe_blue", _at(origin, dx=-width * 0.22, dy=-0.02, dz=0.12 + 0.17),
                      (0.36, depth * 0.8, 0.34), 0.03))
-    parts.append(box("carton", "cardboard", _at(origin, dx=width * 0.2, dy=-0.02, dz=0.12 + 0.14),
+    parts.append(box("carton", "cardboard|cardboard", _at(origin, dx=width * 0.2, dy=-0.02, dz=0.12 + 0.14),
                      (0.52, depth * 0.8, 0.28), 0.012))
     parts.append(box("spool", "hazard_yellow", _at(origin, dx=0.0, dy=-0.02, dz=1.47 + 0.09),
                      (0.3, depth * 0.6, 0.18), 0.04))
@@ -353,8 +353,8 @@ def waste_bin(name, origin):
 def noticeboard(name, origin, width=1.2, height=0.8):
     """Cork board with notes. `origin` is the centre of its back."""
     parts = [
-        box("frame", "wood_light", _at(origin, dy=-0.02), (width + 0.08, 0.04, height + 0.08), 0.012),
-        box("cork", "cardboard", _at(origin, dy=-0.035), (width, 0.02, height), 0.004),
+        box("frame", "wood_light|wood", _at(origin, dy=-0.02), (width + 0.08, 0.04, height + 0.08), 0.012),
+        box("cork", "cardboard|cardboard", _at(origin, dy=-0.035), (width, 0.02, height), 0.004),
     ]
     notes = ((-0.36, 0.16, "sticky_yellow", 0.2), (-0.08, 0.2, "badge_white", 0.26), (0.3, 0.12, "tee_coral", 0.2),
              (-0.3, -0.18, "badge_white", 0.3), (0.1, -0.16, "sticky_yellow", 0.2), (0.38, -0.2, "wall_teal", 0.18))
@@ -419,7 +419,7 @@ def glassware(name, origin):
     parts = _flask("a", _at(origin, dy=-0.3), "tee_coral")
     parts += _flask("b", _at(origin, dx=0.07, dy=-0.08), "led_green", 0.8)
     parts += _flask("c", _at(origin, dx=-0.06, dy=0.1), "pipe_blue", 1.15)
-    parts.append(box("rack", "wood_light", _at(origin, dy=0.4, dz=0.05), (0.09, 0.3, 0.1), 0.01))
+    parts.append(box("rack", "wood_light|wood", _at(origin, dy=0.4, dz=0.05), (0.09, 0.3, 0.1), 0.01))
     for i, colour in enumerate(("tee_yellow", "tee_coral", "hoodie_lilac", "led_green")):
         parts.append(cylinder(f"tube_{i}", colour, _at(origin, dy=0.295 + 0.07 * i, dz=0.03), 0.017, 0.15, segments=10,
                               bevel=0.008))
@@ -512,7 +512,7 @@ def air_shower(name, origin, width=1.5, height=1.5):
 def coat_hooks(name, origin, coats=("badge_white", "badge_white", "shirt_sky")):
     """A rail of hooks with lab coats on them. `origin` is on the wall, at the rail."""
     width = 0.5 * len(coats) + 0.2
-    parts = [box("rail", "wood_light", _at(origin, dy=-0.015), (width, 0.03, 0.1), 0.01)]
+    parts = [box("rail", "wood_light|wood", _at(origin, dy=-0.015), (width, 0.03, 0.1), 0.01)]
     for i, colour in enumerate(coats):
         x = (i - (len(coats) - 1) / 2) * 0.5
         parts.append(capsule(f"hook_{i}", "grey_mid", _at(origin, dx=x, dy=-0.03), _at(origin, dx=x, dy=-0.1, dz=0.02),
@@ -721,9 +721,9 @@ def bench(name, origin, length=1.6):
     """Park bench facing -Y."""
     parts = []
     for i in range(3):
-        parts.append(box(f"seat_{i}", "wood_light", _at(origin, dy=-0.16 + 0.16 * i, dz=0.45), (length, 0.13, 0.04), 0.012))
+        parts.append(box(f"seat_{i}", "wood_light|wood", _at(origin, dy=-0.16 + 0.16 * i, dz=0.45), (length, 0.13, 0.04), 0.012))
     for i in range(2):
-        parts.append(box(f"back_{i}", "wood_light", _at(origin, dy=0.22, dz=0.62 + 0.17 * i), (length, 0.04, 0.13), 0.012))
+        parts.append(box(f"back_{i}", "wood_light|wood", _at(origin, dy=0.22, dz=0.62 + 0.17 * i), (length, 0.04, 0.13), 0.012))
     for sx in (-1, 1):
         x = sx * (length / 2 - 0.15)
         parts.append(box(f"leg_{sx}", "vent_dark", _at(origin, dx=x, dy=0.0, dz=0.22), (0.06, 0.44, 0.44), 0.012))

@@ -26,6 +26,16 @@ font, so `art/blender/fonts/fredoka-semibold.ttf` is a modified copy: the same f
 600 by `make model-font`, under the same licence, which is beside it. It is used to build the models
 and is not part of the game.
 
+## Third-party art (CC0)
+
+Used by the richer look that is in review at Gate L. Each keeps its licence file beside it in
+`art/third_party/`.
+
+| What | From | Licence | Where it ends up |
+|---|---|---|---|
+| Seven photographs of surfaces: Wood026, Carpet012, Fabric030, PaintedPlaster017, Terrazzo013, Cardboard004, Metal009 | [ambientCG](https://ambientcg.com/) | CC0 1.0 | Turned by `tools/build_textures.py` into the grey surface tiles in `game/assets/textures/`. The photographs are not in the game |
+| Five models: table lamp, small cactus, set of books, two picture frames, and their texture | [KayKit Furniture Bits](https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0) by Kay Lousberg | CC0 1.0 | Built into the server room's model by its generator, as clutter |
+
 ## Music
 
 The two tracks in `game/assets/audio/music/` ("Level Up!", parts 1 and 2) were made with

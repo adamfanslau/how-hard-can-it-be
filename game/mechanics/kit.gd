@@ -11,6 +11,7 @@ const MODELS: String = "res://assets/models/props/%s.glb"
 static func model(name: String) -> Node3D:
 	var result: Node3D = (load(MODELS % name) as PackedScene).instantiate()
 	ToonLook.apply(result, ToonLook.OUTLINE_PROP)
+	ToonLook.dress_part(result, name)
 	return result
 
 
@@ -32,6 +33,12 @@ static func pivot(a_model: Node3D, names: Array[String], at: Vector3 = Vector3.Z
 	return result
 
 
+## Sets the colour of a lamp made by `lamp`. In the richer looks, a lamp whose
+## colour says it is lit also glows.
+static func shine(material: StandardMaterial3D, colour: Color) -> void:
+	material.albedo_color = ToonLook.lamp(colour)
+
+
 ## Takes a piece out of its model, to be put somewhere else.
 static func take(a_model: Node3D, name: String) -> MeshInstance3D:
 	var node: MeshInstance3D = piece(a_model, name)
@@ -48,6 +55,7 @@ static func lamp(
 	var material: StandardMaterial3D = Greybox.material(colour)
 	if glows:
 		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.albedo_color = ToonLook.lamp(colour)
 	for surface: int in node.mesh.get_surface_count():
 		node.set_surface_override_material(surface, material)
 	return material

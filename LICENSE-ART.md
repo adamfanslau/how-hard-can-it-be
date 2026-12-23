@@ -12,7 +12,9 @@ Attribution: "How Hard Can It Be? by Adam Fanslau", with a link to this reposito
 It does not cover:
 
 - the scripts that generate the models (`art/blender/`), which are code under the [MIT licence](LICENSE);
-- third-party assets in `art/third_party/`, which keep their own licences, listed in [CREDITS.md](CREDITS.md);
+- third-party assets in `art/third_party/`, which keep their own licences, listed in [CREDITS.md](CREDITS.md).
+  The surface tiles in `game/assets/textures/` are made from CC0 photographs and are themselves CC0, and
+  the pieces of a room's model that come from a CC0 kit stay CC0;
 - the fonts in `game/assets/fonts/` and `art/blender/fonts/`, which are under the SIL Open Font Licence;
 - **the music in `game/assets/audio/music/`**, which is not under an open licence at all: see
   [CREDITS.md](CREDITS.md) before copying it anywhere.

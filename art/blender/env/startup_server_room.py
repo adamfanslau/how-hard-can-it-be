@@ -43,7 +43,7 @@ core.join([box("frame", "skirting", (LEFT + 0.02, -1.1, 1.6), (0.06, 1.7, 1.3), 
            box("pane", "glass_blue|lit", (LEFT + 0.045, -1.1, 1.6), (0.02, 1.54, 1.14), 0.004),
            box("bar", "skirting", (LEFT + 0.055, -1.1, 1.6), (0.03, 0.04, 1.14), 0.006)],
           "prop_window", crisp=True)
-core.join([box("rug", "rug_lilac", (-1.5, 0.6, 0.008), (2.3, 2.2, 0.016), 0.006)], "prop_rug")
+core.join([box("rug", "rug_lilac|carpet", (-1.5, 0.6, 0.008), (2.3, 2.2, 0.016), 0.006)], "prop_rug")
 
 # ---- the machines, along the back wall on the right
 rack_y = BACK - 0.5

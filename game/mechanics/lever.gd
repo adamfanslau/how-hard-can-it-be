@@ -55,7 +55,7 @@ func set_on(value: bool) -> void:
 
 
 func _show(animated: bool) -> void:
-	_knob.albedo_color = ON_COLOUR if on else OFF_COLOUR
+	Kit.shine(_knob, ON_COLOUR if on else OFF_COLOUR)
 	var angle: float = deg_to_rad(55.0 if on else -35.0)
 	if animated:
 		create_tween().tween_property(_handle, "rotation:x", angle, 0.18)

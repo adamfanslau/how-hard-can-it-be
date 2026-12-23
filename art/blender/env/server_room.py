@@ -58,7 +58,7 @@ props.desk_clutter("prop_clutter_desk", (-3.92, -1.88, 0.74))
 props.office_chair("prop_west_chair", (-3.45, -1.95, 0))
 solid("chair", (-3.45, -1.95, 0.4), (0.44, 0.44, 0.8))
 props.pizza_box("prop_clutter_pizza", (-4.05, -2.35, 0.742))
-core.join([box("rug", "shirt_mint", (-3.4, -2.0, 0.008), (1.9, 2.5, 0.016), 0.006)], "prop_rug")
+core.join([box("rug", "shirt_mint|carpet", (-3.4, -2.0, 0.008), (1.9, 2.5, 0.016), 0.006)], "prop_rug")
 props.beanbag("prop_clutter_beanbag", (-3.95, -3.05, 0))
 solid("clutter_beanbag", (-3.95, -3.05, 0.25), (0.8, 0.8, 0.5))
 
@@ -76,5 +76,14 @@ props.plant("prop_south_plant", (4.1, -3.15, 0))
 solid("plant_south", (4.1, -3.15, 0.5), (0.4, 0.4, 1.0))
 props.waste_bin("prop_south_clutter_bin", (0.15, -3.25, 0))
 solid("clutter_bin", (0.15, -3.25, 0.18), (0.3, 0.3, 0.36))
+
+# ---- pieces from a CC0 kit (KayKit Furniture Bits), shown in the richer look only for now.
+# All of them stand on something that is already in the way, so none needs a collider.
+KIT = "kaykit_furniture"
+core.kit("prop_west_clutter_kit_lamp", KIT, "lamp_table", (-4.24, -1.26, 0.765), scale=0.42)
+core.kit("prop_north_clutter_kit_cactus", KIT, "cactus_small_A", (4.2, 2.95, 1.34), scale=0.5)
+core.kit("prop_east_clutter_kit_books", KIT, "book_set", (4.28, 1.15, 1.8 + 0.125), turn=-90, scale=0.5)
+core.kit("prop_north_clutter_kit_frame", KIT, "pictureframe_medium", (-4.0, NORTH, 1.95), scale=0.55)
+core.kit("prop_north_clutter_kit_frame_small", KIT, "pictureframe_small_A", (-3.6, NORTH, 2.3), scale=0.5)
 
 core.export_glb(args.out, apply_modifiers=True)

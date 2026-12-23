@@ -51,7 +51,8 @@
   {
    "id": "L",
    "name": "Richer look",
-   "status": "todo"
+   "status": "review",
+   "note": "Waiting for you"
   },
   {
    "id": "A",
@@ -1464,5 +1465,161 @@
   "kicker": "Gate 5, step 2 of 4, approved",
   "heading": "The arrival, the racks starting, and a wrong move",
   "approved_note": "Approved on 13 December: the arrival (B-01), the racks starting (B-02), the wrong move (B-03) and the two van sounds, as they are."
+ },
+ "lookgate": {
+  "kicker": "Gate L, the richer look",
+  "heading": "The server room, three ways richer",
+  "note": "You asked for better textures and a livelier room, kept the toon look and its outlines, and allowed CC0 libraries. Here is the same room four times: as it is today, and in three variants that each add to the one before. All three are built and can be played; none is in the game until you choose.",
+  "run_note": "To play shift 1 in a variant, run this with a, b or c at the end. Without LOOK it is today's game:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1 LOOK=c",
+  "try": [
+   "Compare the same four views in each card below, then watch a flight round the room.",
+   "In c, look at the windows (the clouds move, and the roofs shift as you walk), the plants, and the small lights on the racks once the machine runs.",
+   "Start the machine in b or c: the status lights and the lamps on the handle and the fuse box glow when they are lit, and stay plain grey when dead."
+  ],
+  "items": [
+   {
+    "id": "L-0",
+    "status": "approved",
+    "title": "Today, for comparison",
+    "note": "The look approved at Gate 1: flat colour in two tones, a navy line, one sun. Nothing here has changed; with no variant chosen the game is exactly this.",
+    "clip": "look_p_tour",
+    "clip_poster": "look_p_9.png",
+    "clip_note": "A flight round the room as it is today.",
+    "shots": [
+     {
+      "file": "look_p_play.png",
+      "caption": "Where the shift starts.",
+      "alt": "The server room from above at the start of the shift: desk and windows at the left, the storage unit, the racks at the back, the crate and the pedal at the right, the temp in the middle. Flat colours, a plain pale floor."
+     },
+     {
+      "file": "look_p_9.png",
+      "caption": "The office corner.",
+      "alt": "The west wall seen from inside the room: two windows with a poster between them, the desk with its monitor, the beanbag and the rug. Flat colours, a plain pale floor."
+     },
+     {
+      "file": "look_p_17.png",
+      "caption": "The machines.",
+      "alt": "The racks against the back wall with the fuse box at their left and the cooling unit, the start handle and the shelves at their right. Flat colours, a plain pale floor."
+     },
+     {
+      "file": "look_p_running.png",
+      "caption": "The racks running.",
+      "alt": "The room from above with the racks running: the cables on the floor are yellow, the three status lights green, the crate on the pedal, the temp at the start handle. Flat colours, a plain pale floor."
+     }
+    ]
+   },
+   {
+    "id": "L-A",
+    "status": "proposed",
+    "title": "Surfaces",
+    "note": "Things say what they are made of. The floor is speckled terrazzo, the desk and the crate have grain, the rug and the beanbag a weave, the walls a trace of the paint roller, the boxes are cardboard. Each is a soft grey tile made from a CC0 photograph, cut down to a few steps like the shading is and laid over the palette colour, so the colours themselves stay as approved. The puzzle parts stay plain apart from the crate, so they still stand out.",
+    "clip": "look_a_tour",
+    "clip_poster": "look_a_9.png",
+    "clip_note": "The same flight with surfaces.",
+    "shots": [
+     {
+      "file": "look_a_play.png",
+      "caption": "Where the shift starts.",
+      "alt": "The server room from above at the start of the shift: desk and windows at the left, the storage unit, the racks at the back, the crate and the pedal at the right, the temp in the middle. The floor is speckled, the wood has grain."
+     },
+     {
+      "file": "look_a_9.png",
+      "caption": "The office corner.",
+      "alt": "The west wall seen from inside the room: two windows with a poster between them, the desk with its monitor, the beanbag and the rug. The floor is speckled, the wood has grain."
+     },
+     {
+      "file": "look_a_17.png",
+      "caption": "The machines.",
+      "alt": "The racks against the back wall with the fuse box at their left and the cooling unit, the start handle and the shelves at their right. The floor is speckled, the wood has grain."
+     },
+     {
+      "file": "look_a_running.png",
+      "caption": "The racks running.",
+      "alt": "The room from above with the racks running: the cables on the floor are yellow, the three status lights green, the crate on the pedal, the temp at the start handle. The floor is speckled, the wood has grain."
+     }
+    ]
+   },
+   {
+    "id": "L-B",
+    "status": "proposed",
+    "title": "Surfaces and light",
+    "note": "L-A, plus light that does more. Daylight comes in at the windows as soft beams with dust drifting in them, and leaves bright patches on the floor inside the wall's shadow. There is soft shade where furniture, machines and walls meet the floor. Sunlight is a little warm and shade a little blue. A lamp that is lit glows: the status lights, the knob of the handle, the lamp on the fuse box. A dead light stays flat grey, so the state of a part reads more clearly, not less.",
+    "clip": "look_b_tour",
+    "clip_poster": "look_b_9.png",
+    "clip_note": "The same flight with surfaces and light. Watch the dust by the windows.",
+    "shots": [
+     {
+      "file": "look_b_play.png",
+      "caption": "Where the shift starts.",
+      "alt": "The server room from above at the start of the shift: desk and windows at the left, the storage unit, the racks at the back, the crate and the pedal at the right, the temp in the middle. Beams of daylight slant in from the windows, and things have soft shade at their feet."
+     },
+     {
+      "file": "look_b_9.png",
+      "caption": "The office corner.",
+      "alt": "The west wall seen from inside the room: two windows with a poster between them, the desk with its monitor, the beanbag and the rug. Beams of daylight slant in from the windows, and things have soft shade at their feet."
+     },
+     {
+      "file": "look_b_17.png",
+      "caption": "The machines.",
+      "alt": "The racks against the back wall with the fuse box at their left and the cooling unit, the start handle and the shelves at their right. Beams of daylight slant in from the windows, and things have soft shade at their feet."
+     },
+     {
+      "file": "look_b_running.png",
+      "caption": "The racks running.",
+      "alt": "The room from above with the racks running: the cables on the floor are yellow, the three status lights green, the crate on the pedal, the temp at the start handle. Beams of daylight slant in from the windows, and things have soft shade at their feet."
+     }
+    ]
+   },
+   {
+    "id": "L-C",
+    "status": "proposed",
+    "recommended": true,
+    "title": "Surfaces, light and life",
+    "note": "L-B, plus a room that is not standing still. Through the windows there is sky, clouds that drift, and the roofs across the street, which shift as you move. The plants stir. The monitor has a band of light crossing it. When the racks run, the small lights on every blade flicker. And there are five pieces from a CC0 kit (KayKit Furniture Bits) as clutter, given the game's shading and line: a lamp on the desk that is lit, a cactus on the cooling unit, books on the shelves, two empty picture frames. My pick: it costs next to nothing to run, and it is the one that looks like someone works here.",
+    "clip": "look_c_tour",
+    "clip_poster": "look_c_9.png",
+    "clip_note": "The same flight with everything. The clouds, the plants and the dust move.",
+    "shots": [
+     {
+      "file": "look_c_play.png",
+      "caption": "Where the shift starts.",
+      "alt": "The server room from above at the start of the shift: desk and windows at the left, the storage unit, the racks at the back, the crate and the pedal at the right, the temp in the middle. Sky and roofs show through the windows, a lamp stands on the desk, a cactus on the cooling unit and books on the shelves."
+     },
+     {
+      "file": "look_c_9.png",
+      "caption": "The office corner.",
+      "alt": "The west wall seen from inside the room: two windows with a poster between them, the desk with its monitor, the beanbag and the rug. Sky and roofs show through the windows, a lamp stands on the desk, a cactus on the cooling unit and books on the shelves."
+     },
+     {
+      "file": "look_c_17.png",
+      "caption": "The machines.",
+      "alt": "The racks against the back wall with the fuse box at their left and the cooling unit, the start handle and the shelves at their right. Sky and roofs show through the windows, a lamp stands on the desk, a cactus on the cooling unit and books on the shelves."
+     },
+     {
+      "file": "look_c_running.png",
+      "caption": "The racks running.",
+      "alt": "The room from above with the racks running: the cables on the floor are yellow, the three status lights green, the crate on the pedal, the temp at the start handle. Sky and roofs show through the windows, a lamp stands on the desk, a cactus on the cooling unit and books on the shelves."
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "Only the server room is shown. The other two rooms, the street and the title screen get the chosen look after you choose. They share furniture with this room, so much of it will carry over, but I have not looked at them in any variant yet.",
+   "What it costs to run, on this Mac at 1920 by 1080 with the frame limiter off: today 2.7 milliseconds a frame, L-A 2.7, L-B 3.0, L-C 2.8. The game has 16.7 to spend. I have no slower computer to measure on.",
+   "What it costs to download: the seven surface tiles are 0.6 MB together and the kit pieces under 0.1 MB. The photographs they are made from (7.5 MB) are in the repository, not in the game.",
+   "The renderer is unchanged (Godot's Mobile renderer). Nothing here needed the heavier one.",
+   "The shade under things is drawn, not worked out from the light: a soft patch the size of the thing. It follows the crate. Small things you carry have none.",
+   "The kit pieces have no solid shape of their own. All five stand on furniture that is already in the way, so nothing can be walked through. A kit piece on the floor would need one.",
+   "The picture frames are empty, and the lamp is a little big for the desk. Both are easy to change; say so if the kit's style does not sit well beside the rest.",
+   "Not part of this step: better steam, sparks and confetti, and menus and notes that animate. They come next, in whichever look you choose.",
+   "Third-party material, all CC0: seven photographs from ambientCG and five models from KayKit Furniture Bits, each with its licence in the repository and a line in the credits."
+  ],
+  "questions": [
+   "Which look: L-A, L-B or L-C, or stay with today's?",
+   "Anything to push further or take out: the speckled floor, the beams, the glow, the kit pieces?"
+  ],
+  "reply": "L-C, lamp smaller",
+  "next": "the chosen look in the airlock, the dish room, the street and the title, shown the same way; then the sprites and effects."
  }
 }

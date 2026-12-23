@@ -92,10 +92,14 @@ func _dress() -> void:
 	var model: Node3D = art.instantiate()
 	add_child(model)
 	ToonLook.apply(model, ToonLook.OUTLINE_PROP)
+	ToonLook.dress_room(model)
 	var tidy: bool = OS.get_cmdline_user_args().has("--tidy")
 	for node: Node in model.get_children():
 		var words: PackedStringArray = String(node.name).split("_")
 		if tidy and words.has("clutter"):
+			node.queue_free()
+		elif words.has("kit") and ToonLook.level < ToonLook.Level.LIFE:
+			# Pieces from a CC0 kit are part of the richer look only, for now.
 			node.queue_free()
 		elif words.size() > 1 and node is Node3D and Wall.keys().has(words[1].to_upper()):
 			if not _dressing.has(words[1]):

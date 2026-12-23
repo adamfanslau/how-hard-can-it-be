@@ -67,5 +67,5 @@ func _start_filled() -> void:
 
 
 func _changed() -> void:
-	_lamp.albedo_color = Lever.ON_COLOUR if is_on() else Lever.OFF_COLOUR
+	Kit.shine(_lamp, Lever.ON_COLOUR if is_on() else Lever.OFF_COLOUR)
 	state_changed.emit(is_on())

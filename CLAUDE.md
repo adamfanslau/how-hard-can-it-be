@@ -66,6 +66,8 @@ Run from the repo root.
 | `make look-shots` | Shot and clips of the reference room `levels/look_room.tscn`, and a photo of every hero expression into `build/shots/faces/` |
 | `make move-clips` | Clips of every animation on both heroes (`dev/reel.tscn`), and a scripted run round the gym |
 | `make sounds` | Makes every sound effect (`art/audio/build_sounds.py`) into `game/assets/audio/sfx/`, and a table of their measurements into `build/sounds/` |
+| `make textures` | Makes the surface tiles (`tools/build_textures.py`) from the CC0 photographs in `art/third_party/ambientcg/` into `game/assets/textures/` |
+| `make look-variants` | Gate L: stills from four fixed views and a flight of the server room in today's look and the three richer ones (`VARIANTS="b c"` for some) |
 | `make sprites` | Redraws every 2D sprite (icons, bubbles, particles, logo, app icon) into `game/assets/sprites/`, and a sheet of them into `build/concepts/ui/` |
 | `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
@@ -73,11 +75,11 @@ Run from the repo root.
 | `make slice-clips` | Gate 5: a clip of the title screen, of the arrival and of shift 1's scripted solution, and stills taken from them |
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make env-shots` | The parts kit sheet (`dev/kit_sheet.tscn`), and for every room and the street: stills, a camera flight (`dev/tour.tscn`) and the solution clip |
-| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter |
+| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter, `LOOK=a`, `b` or `c` shows a variant of Gate L |
 | `make outside` | Runs `levels/outside.tscn`, the street outside Clever Clogs AI, to walk about on |
 | `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement |
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
-| `make test` | GUT tests, headless |
+| `make test` | GUT tests, headless. Fails if a test file does not load: GUT would only leave it out |
 | `make lint` | `gdlint` and `gdformat --check` (`make format` rewrites) |
 | `make export-mac` / `make export-win` | Builds `HowHardCanItBe-<version>.dmg` and `.exe` into `build/export/`. The `.dmg` is unsigned: for trying out, never for a release |
 | `make release-mac` | The Mac build for a release (`tools/sign_mac.sh`): signed with the Developer ID in the keychain, notarised by Apple, ticket stapled. Takes minutes and needs the internet |
@@ -96,7 +98,7 @@ game/        Godot project
   ui/        UiKit (the 2D look), HUD, title screen
   audio/     Sfx and Music, the two autoloads that play sound
   dev/       capture and debug scripts, left out of exported builds
-  assets/    models/ sprites/ fonts/ textures/ audio/   (models and sprites are build outputs, see below)
+  assets/    models/ sprites/ fonts/ textures/ audio/   (models, sprites and textures are build outputs, see below)
   tests/     GUT tests, left out of exported builds
 art/
   blender/   Python generators: lib/ shared helpers, characters/, props/, env/
@@ -104,7 +106,7 @@ art/
   audio/     build_sounds.py, which makes every sound effect
   concepts/  mock-ups made to choose a direction
   third_party/  CC0 kits, each with its licence file
-tools/       asset build, render and capture scripts; board/ is the review page source
+tools/       asset build, texture, render, capture and signing scripts; board/ is the review page source
 build/       gitignored: renders, shots, clips, exports, assembled board
 ```
 
@@ -150,6 +152,31 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **The look is applied in Godot, in one place:** `game/look/toon_look.gd`. A level calls
   `ToonLook.environment()`, `ToonLook.light(sun)` and `ToonLook.apply(model, width)`; it does not
   set up its own materials. Change the look there and in the art bible together.
+- **The richer look of Gate L is layers over that look, switched off in the game.**
+  `ToonLook.level` is PLAIN unless the scene is run with `-- --look=a` (SURFACES), `b` (LIGHT) or
+  `c` (LIFE), each adding to the one before. Until Adam chooses at Gate L, nothing may change what
+  PLAIN shows; `game/tests/test_look.gd` checks that. What each layer is:
+  - *Surfaces:* a material may say what it is made of, one of `core.SURFACES`, as a flag after
+    the colour: `"wood_light|wood"`, `"rack_dark|metal+brushed"`. It ends the material's name
+    (`mat_wood_light-of-wood`), and `ToonLook` lays the grey tile of that kind over the colour by
+    position, because the models have no texture coordinates. The kinds are in two places that
+    must match: `SURFACES` in `art/blender/lib/core.py` and in `toon_look.gd`. Puzzle parts stay
+    plain, apart from the crate, so that they stand out.
+  - *Light:* `game/look/room_light.gd` (`RoomLight`): soft shade under what stands on the floor,
+    daylight at every piece named `…window…` with dust in it. A lamp that is lit glows: a part
+    sets a lamp's colour with `Kit.shine(material, colour)`, never `albedo_color` directly.
+  - *Life:* `game/look/room_life.gd` (`RoomLife`) and the shaders beside it: sky in the windows,
+    plants that stir, a screen that is on, a rack's small lights flickering while it runs
+    (`RoomLife.activity`, driven by `Machine`). Things are found by the names and material names
+    the generators gave them.
+  `ToonLook.dress_room` and `dress_part` add the layers; `GreyboxRoom` and `Kit.model` call them.
+  Keep nothing that holds a material or texture in a static variable: the engine reports it as
+  a leak when the game quits, and `tools/check_build.sh` treats that as an error.
+- **A piece from a CC0 kit** is brought into a room's model by its generator with
+  `core.kit(name, pack, piece, at, turn, scale)`, from `art/third_party/<pack>/`. It keeps the
+  kit's own texture and gets the game's shading and line like everything else. A piece with
+  `kit` in its name is shown in the LIFE look only, for now. It has no collider of its own: stand
+  it on something that is already in the way, or add a `solid`.
 - **A hero's face is a second mesh,** `<name>_face`, with one blend shape per expression. The
   expressions are the `EXPRESSIONS` table in `art/blender/lib/face.py`; `game/actors/hero_face.gd`
   shows them. Adding one means adding it in both, and `game/tests/test_hero_face.gd` checks they

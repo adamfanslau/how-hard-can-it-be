@@ -108,20 +108,20 @@ def crate(size=(0.8, 0.6, 0.8)):
     """A wooden crate to push and stand on. `size` is width, height, depth."""
     w, h, d = size
     rail = 0.07
-    parts = [box("body", "wood_light", (0, 0, h / 2), (w - 0.04, d - 0.04, h - 0.04), 0.01)]
+    parts = [box("body", "wood_light|wood", (0, 0, h / 2), (w - 0.04, d - 0.04, h - 0.04), 0.01)]
     for sx in (-1, 1):
         for sy in (-1, 1):
-            parts.append(box("post", "crate_rail", (sx * (w - rail) / 2, sy * (d - rail) / 2, h / 2),
+            parts.append(box("post", "crate_rail|wood", (sx * (w - rail) / 2, sy * (d - rail) / 2, h / 2),
                              (rail, rail, h), 0.012))
     for z in (rail / 2, h - rail / 2):
         for sy in (-1, 1):
-            parts.append(box("rail_x", "crate_rail", (0, sy * (d - rail) / 2, z), (w, rail, rail), 0.012))
+            parts.append(box("rail_x", "crate_rail|wood", (0, sy * (d - rail) / 2, z), (w, rail, rail), 0.012))
         for sx in (-1, 1):
-            parts.append(box("rail_y", "crate_rail", (sx * (w - rail) / 2, 0, z), (rail, d, rail), 0.012))
+            parts.append(box("rail_y", "crate_rail|wood", (sx * (w - rail) / 2, 0, z), (rail, d, rail), 0.012))
     for sy in (-1, 1):
-        parts.append(box("slat", "crate_rail", (0, sy * (d / 2 - 0.012), h / 2), (w - 0.1, 0.024, 0.09), 0.008))
+        parts.append(box("slat", "crate_rail|wood", (0, sy * (d / 2 - 0.012), h / 2), (w - 0.1, 0.024, 0.09), 0.008))
     for sx in (-1, 1):
-        parts.append(box("slat", "crate_rail", (sx * (w / 2 - 0.012), 0, h / 2), (0.024, d - 0.1, 0.09), 0.008))
+        parts.append(box("slat", "crate_rail|wood", (sx * (w / 2 - 0.012), 0, h / 2), (0.024, d - 0.1, 0.09), 0.008))
     core.join(parts, "crate", crisp=True)
 
 

@@ -32,16 +32,31 @@ def reset_scene(fps: int = 30) -> None:
     bpy.context.scene.unit_settings.system = "METRIC"
 
 
+# What a thing can be made of. Each has a tile in game/assets/textures/, made
+# by tools/build_textures.py, and an entry in ToonLook.SURFACES in the game.
+SURFACES = {"wood", "fabric", "carpet", "plaster", "terrazzo", "cardboard", "brushed"}
+
+
 def material(colour: str, roughness: float = 0.75) -> bpy.types.Material:
     """One flat-colour material per palette colour, created on first use.
 
     A colour may carry flags after a bar: "rack_dark|metal", "led_green|emit",
     "screen_blue|lit". The flags end up in the material name (mat_led_green_emit),
     which is how the game recognises screens, lights and metal.
+
+    One flag may say what the thing is made of, one of SURFACES:
+    "wood_light|wood", "rack_dark|metal+brushed". It changes nothing here; it
+    ends the material's name (mat_wood_light-of-wood), and the game lays the
+    surface tile of that kind over the colour (game/look/toon_look.gd).
     """
     colour, _, flag_text = colour.partition("|")
     flags = set(flag_text.split("+")) if flag_text else set()
+    made_of = sorted(flags & SURFACES)
+    assert len(made_of) <= 1, f"{colour}: one surface at most, not {made_of}"
+    flags -= SURFACES
     name = "_".join([f"mat_{colour.lstrip('#')}", *sorted(flags)])
+    if made_of:
+        name += f"-of-{made_of[0]}"
     mat = bpy.data.materials.get(name)
     if mat:
         return mat
@@ -287,6 +302,31 @@ def join(objects: list[bpy.types.Object], name: str, crisp: bool = False) -> bpy
         modifier = target.modifiers.new("WeightedNormal", "WEIGHTED_NORMAL")
         modifier.keep_sharp = False
         modifier.weight = 100
+    return target
+
+
+KITS = Path(__file__).resolve().parents[2] / "third_party"
+
+
+def kit(name: str, pack: str, piece: str, at=(0, 0, 0), turn: float = 0.0,
+        scale: float = 1.0) -> bpy.types.Object:
+    """A piece from a CC0 kit, art/third_party/<pack>/<piece>.gltf, as one
+    object standing on `at`, turned `turn` degrees about the vertical. It
+    keeps the kit's own material and texture; the game gives it the same
+    shading and outline as everything else."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(KITS / pack / f"{piece}.gltf"))
+    added = [o for o in bpy.data.objects if o not in before]
+    meshes = [o for o in added if o.type == "MESH"]
+    for obj in meshes:
+        obj.data.transform(obj.matrix_world)
+        obj.matrix_world = Matrix.Identity(4)
+    for obj in added:
+        if obj.type != "MESH":
+            bpy.data.objects.remove(obj)
+    target = join(meshes, name)
+    target.data.transform(Matrix.Translation(at) @ Matrix.Rotation(math.radians(turn), 4, "Z")
+                          @ Matrix.Scale(scale, 4))
     return target
 
 

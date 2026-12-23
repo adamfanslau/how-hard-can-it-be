@@ -1,6 +1,9 @@
+# Recipes use bash (PIPESTATUS); on Linux make's own default is not bash.
+SHELL   := /bin/bash
 GODOT   ?= godot
 BLENDER ?= blender
 SCENE   ?= res://levels/test_room.tscn
+VARIANTS ?= p a b c
 # The game's version, set in one place: the project file. Builds are named after it.
 VERSION := $(shell sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)
 
@@ -10,7 +13,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
+.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -36,6 +39,9 @@ sprites: ## Redraw every 2D sprite (icons, bubbles, logo, app icon) and the revi
 	@uv run --quiet --with fonttools python3 art/sprites/build_sprites.py
 	@tools/render_page.sh build/concepts/ui/sheet.html build/concepts/ui/sheet.png 1280 860
 	@rsvg-convert -w 1024 -h 1024 game/assets/sprites/app_icon.svg -o game/assets/sprites/app_icon_1024.png
+
+textures: ## Make the surface tiles (wood, carpet, plaster ...) from the CC0 sources in art/third_party/ into game/assets/textures/
+	@uv run --quiet --with pillow --with numpy python3 tools/build_textures.py
 
 sounds: ## Make every sound effect from art/audio/build_sounds.py into game/assets/audio/sfx/
 	@uv run --quiet --with numpy python3 art/audio/build_sounds.py
@@ -117,11 +123,21 @@ slice-clips: import ## Gate 5: the title, the arrival and the server room's star
 	@ffmpeg -y -loglevel error -ss 38.7 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/slice_start.png
 	@ffmpeg -y -loglevel error -ss 40.2 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/slice_running.png
 
+look-variants: import ## Gate L: the server room in today's look (p) and the three richer ones (a, b, c). VARIANTS="b c" does some of them
+	@for v in $(VARIANTS); do \
+		NAME=look_$${v}_play SECONDS_ARG=1.0 SCENE_ARGS="--no-card --no-hud --look=$$v" tools/capture.sh shot res://levels/server_room.tscn || exit 1; \
+		for t in 9 13 17; do \
+			NAME=look_$${v}_$$t SECONDS_ARG=1.0 SCENE_ARGS="--no-hud --room=res://levels/server_room.tscn --at=$$t --look=$$v" tools/capture.sh shot res://dev/tour.tscn || exit 1; \
+		done; \
+		NAME=look_$${v}_running SECONDS_ARG=35.0 SCENE_ARGS="--demo --no-card --no-hud --look=$$v" tools/capture.sh shot res://levels/server_room.tscn || exit 1; \
+		NAME=look_$${v}_tour SECONDS_ARG=28 SCENE_ARGS="--no-hud --room=res://levels/server_room.tscn --look=$$v" tools/capture.sh clip res://dev/tour.tscn || exit 1; \
+	done
+
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter)
-	@$(GODOT) --path game $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy))
+run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=a, b or c for a variant of Gate L)
+	@$(GODOT) --path game $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)))
 
 outside: import ## Walk about on the street outside Clever Clogs AI (WINDOW=1 for a window)
 	@$(GODOT) --path game res://levels/outside.tscn $(if $(WINDOW),-- --windowed)
@@ -133,7 +149,12 @@ trace: import ## Play a level's scripted solution headless and print what happen
 	@$(GODOT) --headless --path game -s res://dev/trace_run.gd -- $(SCENE)
 
 test: import ## Run GUT tests headless
-	@$(GODOT) --headless --path game -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
+	@mkdir -p build
+	@$(GODOT) --headless --path game -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit 2>&1 | tee build/test.log; \
+		status=$${PIPESTATUS[0]}; \
+		if grep -q "Ignoring script\|Parse Error" build/test.log; then \
+			echo "[test] a test file did not load: it was left out, which is a failure"; exit 1; \
+		fi; exit $$status
 
 lint: ## gdlint and gdformat --check
 	@gdlint $$(find game -name '*.gd' -not -path 'game/addons/*')
