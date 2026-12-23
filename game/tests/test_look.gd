@@ -119,3 +119,32 @@ func _box(size: Vector3, centre_height: float) -> MeshInstance3D:
 	result.mesh = moved
 	add_child_autofree(result)
 	return result
+
+
+func test_the_bold_look_keeps_what_a_thing_is_made_of_and_drops_the_two_tones() -> void:
+	ToonLook.level = ToonLook.Level.BOLD
+	var metal: StandardMaterial3D = _material("mat_rack_dark_metal-of-brushed")
+	metal.metallic = 0.85
+	ToonLook._restyle(metal)
+	assert_almost_eq(metal.metallic, 0.85, 0.001, "metal stays metal")
+	assert_almost_eq(metal.roughness, ToonLook.BOLD_ROUGH["brushed"], 0.001)
+	assert_ne(metal.diffuse_mode, BaseMaterial3D.DIFFUSE_TOON)
+	assert_not_null(metal.albedo_texture, "the surfaces of the lighter looks are kept")
+	for kind: String in ToonLook.BOLD_ROUGH:
+		assert_true(ToonLook.SURFACES.has(kind), "%s is not a surface" % kind)
+
+
+func test_a_room_is_shut_off_from_the_sun_except_at_its_windows() -> void:
+	var room: Node3D = (load(ROOM) as PackedScene).instantiate()
+	add_child_autofree(room)
+	var inward: Vector3 = RoomLight.enclose(room, Vector3(9.0, 3.0, 7.0))
+	assert_almost_eq(inward, Vector3.RIGHT, Vector3.ONE * 0.01, "the windows are in the west wall")
+	var blocks: Array[Node] = room.get_node("sun_shell").get_children()
+	# A lid, three whole walls, and the west wall in five pieces round two windows.
+	assert_eq(blocks.size(), 9)
+	for block: MeshInstance3D in blocks:
+		assert_eq(block.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+		assert_eq(block.layers, RoomLight.SUN_ONLY, "the lamp overhead must not be shut out")
+	var sun: Vector3 = RoomLight.sun_through(inward)
+	assert_gt(sun.x, 0.5, "the sun shines in at the windows")
+	assert_lt(sun.y, -0.3, "and down to the floor")

@@ -52,12 +52,13 @@
    "id": "L",
    "name": "Richer look",
    "status": "review",
-   "note": "Waiting for you"
+   "note": "Reworked: a bolder look, L-D, is waiting for you"
   },
   {
    "id": "A",
    "name": "Animation",
-   "status": "todo"
+   "status": "review",
+   "note": "A first look is waiting for you"
   },
   {
    "id": "H",
@@ -1468,14 +1469,14 @@
  },
  "lookgate": {
   "kicker": "Gate L, the richer look",
-  "heading": "The server room, three ways richer",
-  "note": "You asked for better textures and a livelier room, kept the toon look and its outlines, and allowed CC0 libraries. Here is the same room four times: as it is today, and in three variants that each add to the one before. All three are built and can be played; none is in the game until you choose.",
-  "run_note": "To play shift 1 in a variant, run this with a, b or c at the end. Without LOOK it is today's game:",
-  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1 LOOK=c",
+  "heading": "The server room in a bold new look",
+  "note": "You looked at the three variants and asked for a more dramatic step. So here is a fourth, L-D, that changes how the room is lit instead of adding detail to it: the sun now comes in only at the windows, a lamp overhead casts soft shadows, lamps and machines light what is near them, and smooth things shine. It is built and can be played; nothing is in the game until you choose. The three earlier variants are kept below for comparison.",
+  "run_note": "To play shift 1 in the bold look with the new movement (see the next section), run this. Without LOOK and MOVES it is today's game:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1 LOOK=d MOVES=b",
   "try": [
-   "Compare the same four views in each card below, then watch a flight round the room.",
-   "In c, look at the windows (the clouds move, and the roofs shift as you walk), the plants, and the small lights on the racks once the machine runs.",
-   "Start the machine in b or c: the status lights and the lamps on the handle and the fuse box glow when they are lit, and stay plain grey when dead."
+   "Compare L-D with today's look in the same four views, then watch the flight round the room.",
+   "Start the machine: the racks light up and throw their green light across the floor and the wall behind.",
+   "Walk through the patches of sun by the windows, and look at the shadows of the temp, the crate and the furniture."
   ],
   "items": [
    {
@@ -1510,10 +1511,47 @@
     ]
    },
    {
-    "id": "L-A",
+    "id": "L-D",
     "status": "proposed",
+    "recommended": true,
+    "title": "Bold: light that behaves like light",
+    "note": "Everything in L-C, lit differently. The room is closed to the sun except at its windows, so the sun falls in as bright patches with beams above them, and the rest is lit by a lamp overhead that gives everything a soft shadow. The desk lamp lights the desk. A running rack floods the floor and the wall with green. Colours are deeper, shade is cooler than light, wood, metal and the floor catch the light where they are smooth, and what is far from the camera goes slightly out of focus, like a photograph of a model. The navy outline and the palette are unchanged, and it runs on the same engine settings as today's game.",
+    "clip": "look_d_tour",
+    "clip_poster": "look_d_9.png",
+    "clip_note": "The same flight in the bold look.",
+    "shots": [
+     {
+      "file": "look_d_play.png",
+      "caption": "Where the shift starts.",
+      "alt": "The server room from above in the bold look: two bright patches of sun on the floor under beams from the windows, soft shadows beside the temp, the crate, the pedal and the furniture, deeper colours than today."
+     },
+     {
+      "file": "look_d_9.png",
+      "caption": "The office corner.",
+      "alt": "The west wall from inside the room: sky and clouds in the windows, beams of light coming in, a bright patch of sun on the speckled floor, the desk lamp lit, the temp casting a shadow."
+     },
+     {
+      "file": "look_d_17.png",
+      "caption": "The machines.",
+      "alt": "The racks, the fuse box and the handle in the bold look, with shadows on the wall behind them and the dark metal catching the light."
+     },
+     {
+      "file": "look_d_running.png",
+      "caption": "The racks running: their light fills that end of the room.",
+      "alt": "The racks running in the bold look: their fronts glow green-white and green light lies across the floor, the wall and the storage unit."
+     },
+     {
+      "file": "look_dplus_play.png",
+      "caption": "With the two extras switched on (see the notes below): shade in every corner, and a floor that mirrors.",
+      "alt": "The same view as the first, with slightly darker corners where things meet and faint reflections in the floor."
+     }
+    ]
+   },
+   {
+    "id": "L-A",
+    "status": "rework",
     "title": "Surfaces",
-    "note": "Things say what they are made of. The floor is speckled terrazzo, the desk and the crate have grain, the rug and the beanbag a weave, the walls a trace of the paint roller, the boxes are cardboard. Each is a soft grey tile made from a CC0 photograph, cut down to a few steps like the shading is and laid over the palette colour, so the colours themselves stay as approved. The puzzle parts stay plain apart from the crate, so they still stand out.",
+    "note": "Set aside on 2026-12-23: you wanted a bigger change than this. Things say what they are made of. The floor is speckled terrazzo, the desk and the crate have grain, the rug and the beanbag a weave, the walls a trace of the paint roller, the boxes are cardboard. Each is a soft grey tile made from a CC0 photograph, cut down to a few steps like the shading is and laid over the palette colour, so the colours themselves stay as approved. The puzzle parts stay plain apart from the crate, so they still stand out.",
     "clip": "look_a_tour",
     "clip_poster": "look_a_9.png",
     "clip_note": "The same flight with surfaces.",
@@ -1542,9 +1580,9 @@
    },
    {
     "id": "L-B",
-    "status": "proposed",
+    "status": "rework",
     "title": "Surfaces and light",
-    "note": "L-A, plus light that does more. Daylight comes in at the windows as soft beams with dust drifting in them, and leaves bright patches on the floor inside the wall's shadow. There is soft shade where furniture, machines and walls meet the floor. Sunlight is a little warm and shade a little blue. A lamp that is lit glows: the status lights, the knob of the handle, the lamp on the fuse box. A dead light stays flat grey, so the state of a part reads more clearly, not less.",
+    "note": "Set aside on 2026-12-23: you wanted a bigger change than this. L-A, plus light that does more. Daylight comes in at the windows as soft beams with dust drifting in them, and leaves bright patches on the floor inside the wall's shadow. There is soft shade where furniture, machines and walls meet the floor. Sunlight is a little warm and shade a little blue. A lamp that is lit glows: the status lights, the knob of the handle, the lamp on the fuse box. A dead light stays flat grey, so the state of a part reads more clearly, not less.",
     "clip": "look_b_tour",
     "clip_poster": "look_b_9.png",
     "clip_note": "The same flight with surfaces and light. Watch the dust by the windows.",
@@ -1573,10 +1611,9 @@
    },
    {
     "id": "L-C",
-    "status": "proposed",
-    "recommended": true,
+    "status": "rework",
     "title": "Surfaces, light and life",
-    "note": "L-B, plus a room that is not standing still. Through the windows there is sky, clouds that drift, and the roofs across the street, which shift as you move. The plants stir. The monitor has a band of light crossing it. When the racks run, the small lights on every blade flicker. And there are five pieces from a CC0 kit (KayKit Furniture Bits) as clutter, given the game's shading and line: a lamp on the desk that is lit, a cactus on the cooling unit, books on the shelves, two empty picture frames. My pick: it costs next to nothing to run, and it is the one that looks like someone works here.",
+    "note": "Set aside on 2026-12-23: you wanted a bigger change than this. L-B, plus a room that is not standing still. Through the windows there is sky, clouds that drift, and the roofs across the street, which shift as you move. The plants stir. The monitor has a band of light crossing it. When the racks run, the small lights on every blade flicker. And there are five pieces from a CC0 kit (KayKit Furniture Bits) as clutter, given the game's shading and line: a lamp on the desk that is lit, a cactus on the cooling unit, books on the shelves, two empty picture frames. My pick: it costs next to nothing to run, and it is the one that looks like someone works here.",
     "clip": "look_c_tour",
     "clip_poster": "look_c_9.png",
     "clip_note": "The same flight with everything. The clouds, the plants and the dust move.",
@@ -1605,21 +1642,88 @@
    }
   ],
   "caveats": [
-   "Only the server room is shown. The other two rooms, the street and the title screen get the chosen look after you choose. They share furniture with this room, so much of it will carry over, but I have not looked at them in any variant yet.",
-   "What it costs to run, on this Mac at 1920 by 1080 with the frame limiter off: today 2.7 milliseconds a frame, L-A 2.7, L-B 3.0, L-C 2.8. The game has 16.7 to spend. I have no slower computer to measure on.",
-   "What it costs to download: the seven surface tiles are 0.6 MB together and the kit pieces under 0.1 MB. The photographs they are made from (7.5 MB) are in the repository, not in the game.",
-   "The renderer is unchanged (Godot's Mobile renderer). Nothing here needed the heavier one.",
-   "The shade under things is drawn, not worked out from the light: a soft patch the size of the thing. It follows the crate. Small things you carry have none.",
-   "The kit pieces have no solid shape of their own. All five stand on furniture that is already in the way, so nothing can be walked through. A kit piece on the floor would need one.",
-   "The picture frames are empty, and the lamp is a little big for the desk. Both are easy to change; say so if the kit's style does not sit well beside the rest.",
-   "Not part of this step: better steam, sparks and confetti, and menus and notes that animate. They come next, in whichever look you choose.",
-   "Third-party material, all CC0: seven photographs from ambientCG and five models from KayKit Furniture Bits, each with its licence in the repository and a line in the credits."
+   "Only the server room is shown. The other two rooms, the street and the title screen get the chosen look after you choose; I have not looked at them in it yet. The street has no windows to shut the sun out of, so out of doors the bold look will be a strong sun with soft shadows, which I still have to build.",
+   "What it costs to run, on this Mac in full screen (3024 by 1890 pixels) with the frame limiter off: today's look about 370 frames a second, L-C about 350, L-D about 110. That is plenty here, but it is three times the work, and I have no slower computer to measure on. If L-D is chosen I would add a Looks setting to the pause menu, so a slow laptop can fall back to today's look.",
+   "Two extras need a heavier way of drawing (the engine's Forward+ renderer): shade worked out for every corner, and a floor that mirrors what stands on it. With them L-D runs at about 76 frames a second here, and only by drawing the room at two thirds of the screen's pixels. The last picture in the L-D card shows them. My advice is to leave them out.",
+   "The earlier corrections still hold: earlier frame times on this board said 1920 by 1080; they were measured in full screen at 3024 by 1890.",
+   "What it costs to download is unchanged from L-C: 0.6 MB of surface tiles and under 0.1 MB of kit pieces."
   ],
   "questions": [
-   "Which look: L-A, L-B or L-C, or stay with today's?",
-   "Anything to push further or take out: the speckled floor, the beams, the glow, the kit pieces?"
+   "Is L-D the size of step you wanted, or should it go further still? If further, say what you miss: more things in the room, more detailed models, a different camera, moodier light?",
+   "Anything to take out or turn down: the beams, the green light from the racks, the blur in the distance, the shine?",
+   "Leave the two costly extras out, as I advise?"
   ],
-  "reply": "L-C, lamp smaller",
-  "next": "the chosen look in the airlock, the dish room, the street and the title, shown the same way; then the sprites and effects."
+  "reply": "L-D ok, less blur, no extras",
+  "next": "the bold look in the airlock, the dish room, the street and the title, shown the same way, and a Looks setting in the pause menu; then the sprites and effects."
+ },
+ "movegate": {
+  "kicker": "Gate A, animation: a first look",
+  "heading": "The temp, moving with more life",
+  "note": "You also asked for a more dramatic improvement in how the character moves. Two things are new, and both can be switched on together with one word. First, the walk, run, jump, landing, idle, cheer and wave are no longer keyed by hand: they come from a free library of animation made for big-headed characters (KayKit, public domain) and are carried over to the temp's own skeleton when the model is built. Second, the body now reacts to what it is doing: it leans into a run and banks in a turn, stretches as it jumps and squashes as it lands, turns its head to look at whatever could be used, glances about when standing, reaches out to press or pull, and kicks up dust.",
+  "run_note": "To try it in the plain test room, run this. Without MOVES the temp moves as today:",
+  "run": "cd ~/dev/how-hard-can-it-be && make gym MOVES=b",
+  "try": [
+   "Run in circles and tight turns: watch the lean and the bank.",
+   "Jump on and off the blocks: watch the stretch, the squash and the dust.",
+   "Stand still for a few seconds: the temp looks about.",
+   "In a shift, walk up to the handle or the fuse box: the head turns to it before you press F."
+  ],
+  "items": [
+   {
+    "id": "A-0",
+    "status": "approved",
+    "title": "Today, for comparison",
+    "note": "The fourteen clips keyed by hand that you approved as CH-A1, cut from one to the next.",
+    "clip": "moves_today",
+    "clip_poster": "moves_today.png",
+    "clip_note": "The scripted run round the test room, as the temp moves today."
+   },
+   {
+    "id": "A-B",
+    "status": "proposed",
+    "recommended": true,
+    "title": "Lively: library clips and a body that reacts",
+    "note": "The same scripted run with the new movement. Pushing, carrying, the shrug and the fail are still the hand-keyed clips: the library has no good match for them yet.",
+    "clip": "moves_lively",
+    "clip_poster": "moves_lively.png",
+    "clip_note": "The same run with the new movement.",
+    "shots": [
+     {
+      "file": "moves_sheet.png",
+      "caption": "Five moments of each clip. From the top: today's walk, the new walk, today's run, the new run, the new idle, the new jump.",
+      "alt": "Six rows of five pictures of the temp in profile. The new walk and run have longer strides and arms that swing wider than today's."
+     },
+     {
+      "file": "moves_sheet_2.png",
+      "caption": "More of the new clips. From the top: in the air, landing, using something, picking up, cheering, waving.",
+      "alt": "Six rows of five pictures of the temp: arms out in the air, crouching on landing, reaching forward, bending down, an arm raised in a cheer, a wave."
+     }
+    ]
+   },
+   {
+    "id": "A-C",
+    "status": "proposed",
+    "title": "Both together: shift 1 in the bold look with the new movement",
+    "note": "The scripted solution of the server room with L-D and A-B switched on. This is what the game would look like with both chosen.",
+    "clip": "bold_demo",
+    "clip_poster": "look_d_play.png",
+    "clip_note": "Shift 1 solved by script, in the bold look, with the new movement."
+   }
+  ],
+  "caveats": [
+   "I checked the clips as still pictures and as contact sheets of frames, not by watching them play. You are the first to see them move.",
+   "The library's characters are wider than the temp and hold their arms further out. I lowered the arms of the walk, run, jump and idle; in the cheer and the wave a hand comes close to the big head.",
+   "In the air the arms are held straight out to the sides, which may look stiff. It is the library's pose; a hand-keyed tuck could replace it.",
+   "The library copy I could download by script is an unofficial mirror of KayKit's pack on GitHub, with Kay Lousberg's own public-domain licence text in it. The official download is on itch.io, which needs a browser. Nothing is wrong with using it, but you may prefer to download the official copy yourself and let me swap it in.",
+   "Nothing here changes where the temp goes or how the puzzles play: every shift's scripted solution and all tests pass with it switched on or off. Handling (pushing and pulling the crate, climbing up, the camera) is Gate H and comes after this.",
+   "Still missing and planned for this gate: clips for pushing, pulling, carrying and climbing in the same style, and start, stop and turn-on-the-spot."
+  ],
+  "questions": [
+   "A-B: is this the kind of movement you meant, and is it enough of a step?",
+   "Anything to turn down or take out: the lean, the squash and stretch, the dust, the glancing about?",
+   "The library copy: use the mirror, or will you download the official pack?"
+  ],
+  "reply": "A-B ok, less lean, mirror is fine",
+  "next": "the remaining clips (push, pull, carry, climb, start and stop), then Gate H, the handling."
  }
 }

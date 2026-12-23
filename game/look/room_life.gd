@@ -11,6 +11,9 @@ const LEAF: Shader = preload("res://look/leaf.gdshader")
 const LEAF_LINE: Shader = preload("res://look/leaf_line.gdshader")
 const ACTIVITY: Shader = preload("res://look/activity.gdshader")
 const LAMPLIGHT: Color = Color("ffd9a0")
+const SPILL: Color = Color("7dffc8")
+## How bright a running machine's light is in the room.
+const SPILL_ENERGY: float = 2.6
 
 
 static func liven(model: Node3D) -> void:
@@ -63,6 +66,24 @@ static func activity(model: Node3D) -> ShaderMaterial:
 	return result
 
 
+## The light a machine throws into the room while it runs, in the bold look:
+## the machine sets its energy. Null in the plainer looks.
+static func spill(model: Node3D, size: Vector3) -> OmniLight3D:
+	if ToonLook.level < ToonLook.Level.BOLD:
+		return null
+	var light: OmniLight3D = OmniLight3D.new()
+	light.name = "spill"
+	light.light_color = SPILL
+	light.light_energy = 0.0
+	light.omni_range = maxf(size.x, size.y) * 2.2
+	light.omni_attenuation = 1.2
+	light.shadow_enabled = true
+	light.shadow_blur = 2.0
+	light.position = Vector3(0.0, size.y * 0.55, size.z / 2.0 + 0.9)
+	model.add_child(light)
+	return light
+
+
 static func _foot(box: AABB) -> Vector3:
 	return Vector3(box.get_center().x, box.position.y, box.get_center().z)
 
@@ -90,5 +111,11 @@ static func _lamplight(box: AABB) -> OmniLight3D:
 	light.light_energy = 0.2
 	light.omni_range = 1.1
 	light.shadow_enabled = false
+	if ToonLook.level >= ToonLook.Level.BOLD:
+		light.light_energy = 1.6
+		light.omni_range = 2.6
+		light.omni_attenuation = 1.3
+		light.shadow_enabled = true
+		light.shadow_blur = 2.0
 	light.position = Vector3(box.get_center().x, box.end.y - box.size.y * 0.3, box.get_center().z)
 	return light

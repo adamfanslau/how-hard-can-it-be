@@ -92,7 +92,7 @@ func _dress() -> void:
 	var model: Node3D = art.instantiate()
 	add_child(model)
 	ToonLook.apply(model, ToonLook.OUTLINE_PROP)
-	ToonLook.dress_room(model)
+	ToonLook.dress_room(model, size)
 	var tidy: bool = OS.get_cmdline_user_args().has("--tidy")
 	for node: Node in model.get_children():
 		var words: PackedStringArray = String(node.name).split("_")

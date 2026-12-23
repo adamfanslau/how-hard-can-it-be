@@ -18,6 +18,24 @@ const FLAT: float = 0.06
 const SHADE_UP: float = 0.02
 const PATCH_UP: float = 0.024
 const DAYLIGHT: Color = Color("fff3d6")
+## The bold look. What stands between the sun and a room is on a layer of its
+## own, so that the lamp overhead can shine through the ceiling.
+const SUN_ONLY: int = 1 << 9
+const BLOCK_THICK: float = 0.2
+## How much of a window is frame, on each side.
+const FRAME: float = 0.07
+## Where the sun stands when it shines in at a window: degrees above the
+## horizon, and degrees to one side of straight in.
+const SUN_HIGH: float = 34.0
+const SUN_ASIDE: float = -28.0
+## The sky's own light, coming in at a window.
+const SKYLIGHT: Color = Color("cfe4ff")
+const SIDES: Dictionary[String, Vector3] = {
+	"north": Vector3(0, 0, -1),
+	"south": Vector3(0, 0, 1),
+	"east": Vector3(1, 0, 0),
+	"west": Vector3(-1, 0, 0),
+}
 
 
 ## Puts shade under every piece of a room's model that stands on the floor.
@@ -46,10 +64,117 @@ static func ground_part(model: Node3D) -> void:
 		_shade(model, box, SHADE_REACH, false, _shade_look())
 
 
+## Shuts a room off from the sun, except at its windows: a ceiling and four
+## walls that nobody sees and that only cast the sun's shadow, with a hole at
+## every piece named prop_<side>_window... `size` is the room's inside. Gives
+## the direction that points into the room from its windows, or nothing for
+## a room without any.
+static func enclose(model: Node3D, size: Vector3) -> Vector3:
+	var holes: Dictionary[String, Array] = {}
+	for node: Node in model.get_children():
+		var mesh: MeshInstance3D = node as MeshInstance3D
+		if mesh == null:
+			continue
+		var name: String = String(mesh.name)
+		if name.begins_with("shell_"):
+			# The real walls come and go with the camera; the light must not.
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		elif name.begins_with("prop_") and _hangs_flat(mesh):
+			# A sign or a picture high on a wall would throw its shadow on the
+			# floor in front of a wall that throws none.
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if name.begins_with("prop_") and name.contains("window"):
+			var side: String = name.get_slice("_", 1)
+			if not holes.has(side):
+				holes[side] = []
+			holes[side].append(mesh.transform * mesh.get_aabb())
+			# The pane is glass: the sun comes through it, and the sky's light.
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var sky: OmniLight3D = OmniLight3D.new()
+			sky.name = "skylight"
+			sky.light_color = SKYLIGHT
+			sky.light_energy = 0.9
+			sky.omni_range = 3.6
+			sky.omni_attenuation = 1.4
+			sky.light_specular = 0.0
+			var inside: Vector3 = SIDES.get(side, Vector3.ZERO) * -0.7
+			sky.position = mesh.get_aabb().get_center() + mesh.transform.basis.inverse() * inside
+			mesh.add_child(sky)
+	var shell: Node3D = Node3D.new()
+	shell.name = "sun_shell"
+	model.add_child(shell)
+	var lid: Vector3 = Vector3(size.x + BLOCK_THICK * 2.0, BLOCK_THICK, size.z + BLOCK_THICK * 2.0)
+	_block(shell, Vector3(0.0, size.y + BLOCK_THICK / 2.0, 0.0), lid)
+	var inward: Vector3 = Vector3.ZERO
+	for side: String in SIDES:
+		var outward: Vector3 = SIDES[side]
+		var along: Vector3 = Vector3(absf(outward.z), 0.0, absf(outward.x))
+		var half: float = (size * along).length() / 2.0 + BLOCK_THICK
+		var wall: Callable = func(from: float, to: float, low: float, high: float) -> void:
+			if to - from < 0.01 or high - low < 0.01:
+				return
+			var slab: Vector3 = (
+				along * (to - from) + outward.abs() * BLOCK_THICK + Vector3.UP * (high - low)
+			)
+			var out: float = (size * outward.abs()).length() / 2.0 + BLOCK_THICK / 2.0
+			var centre: Vector3 = (
+				outward * out + along * (from + to) / 2.0 + Vector3.UP * (low + high) / 2.0
+			)
+			_block(shell, centre, slab)
+		var windows: Array = holes.get(side, [])
+		if windows.is_empty():
+			wall.call(-half, half, 0.0, size.y)
+			continue
+		inward -= outward * windows.size()
+		var low: float = size.y
+		var high: float = 0.0
+		var spans: Array[Vector2] = []
+		for box: AABB in windows:
+			low = minf(low, box.position.y + FRAME)
+			high = maxf(high, box.end.y - FRAME)
+			spans.append(Vector2(box.position.dot(along) + FRAME, box.end.dot(along) - FRAME))
+		spans.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
+		wall.call(-half, half, 0.0, low)
+		wall.call(-half, half, high, size.y)
+		var from: float = -half
+		for span: Vector2 in spans:
+			wall.call(from, span.x, low, high)
+			from = span.y
+		wall.call(from, half, low, high)
+	return inward.normalized() if inward != Vector3.ZERO else Vector3.ZERO
+
+
+static func _hangs_flat(mesh: MeshInstance3D) -> bool:
+	var box: AABB = mesh.transform * mesh.get_aabb()
+	return box.position.y > 1.5 and minf(box.size.x, box.size.z) < 0.14
+
+
+## Where sunlight goes when it comes in at windows that face `inward`: low
+## enough to reach well into the room, and a little from one side.
+static func sun_through(inward: Vector3) -> Vector3:
+	var level: Vector3 = inward.rotated(Vector3.UP, deg_to_rad(SUN_ASIDE))
+	return (
+		(level * cos(deg_to_rad(SUN_HIGH)) + Vector3.DOWN * sin(deg_to_rad(SUN_HIGH))).normalized()
+	)
+
+
+static func _block(parent: Node3D, centre: Vector3, slab: Vector3) -> void:
+	var shape: BoxMesh = BoxMesh.new()
+	shape.size = slab
+	var block: MeshInstance3D = MeshInstance3D.new()
+	block.mesh = shape
+	block.position = centre
+	block.layers = SUN_ONLY
+	block.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	parent.add_child(block)
+
+
 ## Lets daylight in at every window of a room's model: a beam from the window
 ## to the floor along the sun's direction, the bright patch it makes there,
 ## and dust drifting in it. A window is a piece named prop_<side>_window...
-static func daylight(model: Node3D, sun_direction: Vector3) -> void:
+## With `patch` off the beam and the dust are all: in the bold look the sun
+## itself lights the floor.
+static func daylight(model: Node3D, sun_direction: Vector3, patch: bool = true) -> void:
 	if sun_direction.y > -0.2:
 		return
 	var beam_look: StandardMaterial3D = _flat(null, true)
@@ -67,7 +192,7 @@ static func daylight(model: Node3D, sun_direction: Vector3) -> void:
 		var inward: Vector3 = -across if middle.dot(across) > 0.0 else across
 		if sun_direction.dot(inward) < 0.15:
 			continue
-		_beam(mesh, box, across, sun_direction, beam_look, speck)
+		_beam(mesh, box, across, sun_direction, beam_look, speck, patch)
 
 
 static func _shade(
@@ -115,7 +240,8 @@ static func _beam(
 	across: Vector3,
 	towards: Vector3,
 	look: StandardMaterial3D,
-	speck: QuadMesh
+	speck: QuadMesh,
+	with_patch: bool
 ) -> void:
 	var along: Vector3 = Vector3.BACK if across == Vector3.RIGHT else Vector3.RIGHT
 	var middle: Vector3 = box.get_center()
@@ -131,22 +257,23 @@ static func _beam(
 		var floor_point: Vector3 = corner + towards * (corner.y / -towards.y)
 		landed.append(Vector3(floor_point.x, PATCH_UP, floor_point.z))
 
+	window.add_child(_dust(corners, landed, speck))
 	var tool: SurfaceTool = SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var bright: Color = Color(DAYLIGHT, 0.11)
+	var bright: Color = Color(DAYLIGHT, 0.11 if with_patch else 0.2)
 	var faint: Color = Color(DAYLIGHT, 0.0)
 	for i: int in 4:
 		var j: int = (i + 1) % 4
 		_quad(tool, [corners[i], corners[j], landed[j], landed[i]], [bright, bright, faint, faint])
-	var patch: Color = Color(DAYLIGHT, 0.2)
-	_quad(tool, landed, [patch, patch, patch, patch])
+	if with_patch:
+		var patch: Color = Color(DAYLIGHT, 0.2)
+		_quad(tool, landed, [patch, patch, patch, patch])
 	var beam: MeshInstance3D = MeshInstance3D.new()
 	beam.name = "daylight"
 	beam.mesh = tool.commit()
 	beam.material_override = look
 	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	window.add_child(beam)
-	window.add_child(_dust(corners, landed, speck))
 
 
 static func _quad(tool: SurfaceTool, points: Array[Vector3], colours: Array[Color]) -> void:

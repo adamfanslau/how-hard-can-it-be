@@ -10,12 +10,24 @@ const MODELS: Dictionary = {
 	"woman": "res://assets/models/characters/hero_woman.glb",
 }
 ## Clips that repeat; the rest play once. Must match LOOPS in art/blender/lib/moves.py.
-const LOOPING: Array[StringName] = [&"Idle", &"Walk", &"Run", &"Fall", &"Push", &"Carry"]
+const LOOPING: Array[StringName] = [
+	&"Idle", &"Walk", &"Run", &"Fall", &"Push", &"Carry", &"Idle_b", &"Walk_b", &"Run_b", &"Fall_b"
+]
+## A clip borrowed from the animation library is named after the hand-keyed
+## one it stands in for, with this on the end. Only the lively temp uses them.
+const BORROWED: String = "_b"
 
 ## Speeds the Walk and Run clips were animated for, in metres a second. The
 ## clips are played faster or slower to match the real speed, so feet do not slide.
 const WALK_SPEED: float = 1.0
 const RUN_SPEED: float = 2.6
+## The same for the borrowed Walk and Run, which take longer strides more slowly.
+const WALK_SPEED_BORROWED: float = 0.5
+const RUN_SPEED_BORROWED: float = 1.25
+## How fast the borrowed clip of using something is played, and the clips of
+## leaving the floor and coming back to it.
+const USE_PACE: float = 1.7
+const JUMP_PACE: float = 1.6
 const CARRY_SPEED: float = 1.8
 const PUSH_SPEED: float = 1.0
 const ACCELERATION: float = 18.0
@@ -48,6 +60,10 @@ const BUBBLES: Dictionary = {
 const BUBBLE_SPRITES: String = "res://assets/sprites/bubbles/%s.svg"
 const STILL: Dictionary = {"move": Vector2.ZERO, "jump": false, "walk": false, "interact": false}
 
+## The livelier movement proposed at Gate A: `-- --moves=b` after the scene.
+## Without it the temp moves as approved.
+static var lively: bool = OS.get_cmdline_user_args().has("--moves=b")
+
 @export_enum("man", "woman") var build: String = "man"
 
 ## When set, the hero is steered by this instead of the player: used for demos
@@ -66,6 +82,7 @@ var carrying: Carryable
 var focus: Interactable
 
 var _model: Node3D
+var _motion: HeroMotion
 var _player: AnimationPlayer
 var _busy: StringName = &""  # a play-once clip that is running: an emote or Land
 var _coyote: float = 0.0
@@ -116,7 +133,13 @@ func set_build(wanted: String) -> void:
 	if _model:
 		_model.queue_free()
 	_model = (load(MODELS[build]) as PackedScene).instantiate()
-	add_child(_model)
+	if lively:
+		if _motion == null:
+			_motion = HeroMotion.new()
+			add_child(_motion)
+		_motion.attach(_model)
+	else:
+		add_child(_model)
 	ToonLook.apply(_model, ToonLook.OUTLINE_HERO)
 	_player = _model.find_children("*", "AnimationPlayer", true, false)[0]
 	for clip: StringName in LOOPING:
@@ -126,16 +149,18 @@ func set_build(wanted: String) -> void:
 	face = HeroFace.new()
 	_model.add_child(face)
 	_busy = &""
-	_player.play(&"Idle")
+	_player.play(_clip(&"Idle"))
 
 
 ## Plays a clip once with an expression, standing still: Shrug, Celebrate, Fail ...
 ## Returns false if the hero is in the air or already busy.
 func emote(clip: StringName, expression: StringName = HeroFace.NEUTRAL) -> bool:
-	if not is_on_floor() or _busy != &"" or not _player.has_animation(clip):
+	var free: bool = _busy == &"" or _busy == &"Use"
+	if not is_on_floor() or not free or not _player.has_animation(clip):
 		return false
 	_busy = clip
-	_player.play(clip, 0.15)
+	_player.speed_scale = 1.0
+	_player.play(_clip(clip), 0.15)
 	face.show_expression(expression)
 	if BUBBLES.has(expression):
 		bubble(BUBBLES[expression])
@@ -234,7 +259,7 @@ func current_clip() -> StringName:
 
 func _physics_process(delta: float) -> void:
 	var input: Dictionary = _read_input()
-	var emoting: bool = _busy != &"" and _busy != &"Land"
+	var emoting: bool = _busy != &"" and _busy != &"Land" and _busy != &"Use"
 	var direction: Vector3 = Vector3.ZERO
 	if not emoting:
 		direction = _camera_relative(input.move)
@@ -263,7 +288,10 @@ func _physics_process(delta: float) -> void:
 		_buffer = 0.0
 		_coyote = 0.0
 		_busy = &""
-		_player.play(&"Jump", 0.05)
+		_player.speed_scale = JUMP_PACE if lively else 1.0
+		_player.play(_clip(&"Jump"), 0.05)
+		if _motion:
+			_motion.jumped()
 	elif not is_on_floor():
 		var rising_without_jump: bool = velocity.y > 0.0 and not input.jump
 		velocity.y -= GRAVITY * (SHORT_HOP_GRAVITY if rising_without_jump else 1.0) * delta
@@ -283,11 +311,14 @@ func _physics_process(delta: float) -> void:
 	if use and not _use_held and not emoting:
 		if focus:
 			focus.interact(self)
+			_reach()
 		elif carrying and is_on_floor():
 			put_down()
 		elif not carrying:
 			bubble(&"question", 0.8)
 	_use_held = use
+	if _motion:
+		_motion.move(delta, velocity, rotation.y, is_on_floor(), focus)
 	_animate(delta, flat.length(), is_on_floor() and not was_on_floor, pushing)
 
 
@@ -300,6 +331,8 @@ func _footsteps(walked: float) -> void:
 	if _stride >= STRIDE:
 		_stride = 0.0
 		Sfx.play(StringName("step_%d" % randi_range(1, 3)), 0.0, 0.06)
+		if _motion:
+			_motion.stepped(Vector2(velocity.x, velocity.z).length())
 
 
 ## Carries on pushing the crate the hero is leaning on, moving it ahead of the
@@ -356,19 +389,23 @@ func _animate(delta: float, speed: float, just_landed: bool, pushing: bool) -> v
 	if just_landed:
 		landed.emit()
 		Sfx.play(&"land", 0.0 if _fall_speed > HARD_LANDING else -9.0, 0.05)
+		if _motion:
+			_motion.landed(_fall_speed)
 		if _fall_speed > HARD_LANDING and speed <= WALK_SPEED * 1.25:
 			_busy = &"Land"
-			_player.play(&"Land", 0.05)
+			_player.speed_scale = JUMP_PACE if lively else 1.0
+			_player.play(_clip(&"Land"), 0.05)
 		_fall_speed = 0.0
 	_air_time = 0.0 if is_on_floor() else _air_time + delta
 
-	if _busy == &"Land" and speed > WALK_SPEED * 1.25:
+	if (_busy == &"Land" or _busy == &"Use") and speed > WALK_SPEED * 1.25:
 		_busy = &""
 	if _busy != &"":
 		return
 	_player.speed_scale = 1.0
 	if not is_on_floor():
-		if _player.current_animation == &"Jump" and velocity.y > 0.0:
+		if _player.current_animation == _clip(&"Jump") and velocity.y > 0.0:
+			_player.speed_scale = JUMP_PACE if lively else 1.0
 			return
 		if _air_time > FALL_DELAY:
 			_play(&"Fall", 0.2)
@@ -386,17 +423,36 @@ func _animate(delta: float, speed: float, just_landed: bool, pushing: bool) -> v
 		_show(HeroFace.NEUTRAL)
 	elif speed <= WALK_SPEED * 1.25:
 		_play(&"Walk", 0.15)
-		_player.speed_scale = speed / WALK_SPEED
+		_player.speed_scale = speed / (WALK_SPEED_BORROWED if lively else WALK_SPEED)
 		_show(HeroFace.NEUTRAL)
 	else:
 		_play(&"Run", 0.15)
-		_player.speed_scale = speed / RUN_SPEED
+		_player.speed_scale = speed / (RUN_SPEED_BORROWED if lively else RUN_SPEED)
 		_show(HeroFace.NEUTRAL)
 
 
 func _play(clip: StringName, blend: float) -> void:
-	if _player.current_animation != clip:
-		_player.play(clip, blend)
+	var wanted: StringName = _clip(clip)
+	if _player.current_animation != wanted:
+		_player.play(wanted, blend * 1.6 if lively else blend)
+
+
+## The clip to play for `clip`: the borrowed one when the temp is lively and
+## there is one, or the hand-keyed one.
+func _clip(clip: StringName) -> StringName:
+	var borrowed: StringName = StringName(String(clip) + BORROWED)
+	return borrowed if lively and _player.has_animation(borrowed) else clip
+
+
+## The lively temp reaches out to what it uses. Walking on cuts it short.
+func _reach() -> void:
+	if not lively or not is_on_floor() or _busy != &"" or carrying:
+		return
+	if not _player.has_animation(&"Use" + BORROWED):
+		return
+	_busy = &"Use"
+	_player.speed_scale = USE_PACE
+	_player.play(&"Use" + BORROWED, 0.1)
 
 
 func _show(expression: StringName) -> void:
@@ -405,7 +461,7 @@ func _show(expression: StringName) -> void:
 
 
 func _on_clip_finished(clip: StringName) -> void:
-	if clip == _busy:
+	if String(clip).trim_suffix(BORROWED) == String(_busy):
 		_busy = &""
 
 

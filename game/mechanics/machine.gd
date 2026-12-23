@@ -35,6 +35,7 @@ var _spinner: Node3D
 var _lights: Array[StandardMaterial3D] = []
 ## The model's small lights that flicker while it runs, in the richer look.
 var _activity: ShaderMaterial
+var _spill: OmniLight3D
 var _blink: float = 0.0
 var _hum: AudioStreamPlayer
 var _hum_fade: Tween
@@ -51,6 +52,7 @@ func _ready() -> void:
 		add_child(_art)
 		_spinner = Kit.piece(_art, "spin")
 		_activity = RoomLife.activity(_art)
+		_spill = RoomLife.spill(_art, size)
 		_hide_spare_lights.call_deferred()
 		_show.call_deferred()
 		return
@@ -159,6 +161,9 @@ func _process(delta: float) -> void:
 	if _activity:
 		var busy: float = clampf(_running - LIGHT_UP[-1], 0.0, 1.0) if is_on() else 0.0
 		_activity.set_shader_parameter(&"running", busy)
+	if _spill:
+		var lit: float = clampf(_running / LIGHT_UP[-1], 0.0, 1.0) if is_on() else 0.0
+		_spill.light_energy = lerpf(_spill.light_energy, RoomLife.SPILL_ENERGY * lit, 0.1)
 	# A running rack flickers its lights; anything else holds them steady.
 	if not is_on():
 		return

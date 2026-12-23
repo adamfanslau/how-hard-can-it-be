@@ -13,11 +13,23 @@ import math
 
 from mathutils import Matrix
 
-from . import core
+from . import borrow, core
 
 # Clips that repeat. Every other clip plays once. The game reads this list from
 # game/actors/hero.gd, which must match.
-LOOPS = ("Idle", "Walk", "Run", "Fall", "Push", "Carry")
+LOOPS = ("Idle", "Walk", "Run", "Fall", "Push", "Carry", "Idle_b", "Walk_b", "Run_b", "Fall_b")
+
+# Clips borrowed from KayKit's Character Animations (CC0) for the livelier
+# movement proposed at Gate A: file -> {its clip: the name here}. A clip named
+# <X>_b stands in for the hand-keyed <X> when the game runs with --moves=b.
+BORROWED = {
+    "Rig_Medium_General.glb": {"Idle_B": "Idle_b", "Interact": "Use_b", "PickUp": "PickUp_b"},
+    "Rig_Medium_MovementBasic.glb": {
+        "Walking_A": "Walk_b", "Running_A": "Run_b", "Jump_Start": "Jump_b",
+        "Jump_Idle": "Fall_b", "Jump_Land": "Land_b",
+    },
+    "Rig_Medium_Simulation.glb": {"Cheering": "Celebrate_b", "Waving": "Wave_b"},
+}
 
 HANG = 76.0  # how far an arm drops from the T-pose to hang at the side
 _FLIP = Matrix.Diagonal((-1.0, 1.0, 1.0))
@@ -268,4 +280,9 @@ def add_animations(armature, body_height: float) -> None:
     anim.key(62, stand, plant=True)
     anim.end()
 
+    for file, clips in BORROWED.items():
+        borrow.borrow(anim, "kaykit_animations", file, clips,
+                      lift_feet=("Jump_Start", "Jump_Idle", "Cheering"),
+                      arms_down={"Idle_B": 8, "Walking_A": 16, "Running_A": 10,
+                                 "Jump_Start": 18, "Jump_Idle": 28, "Jump_Land": 14})
     anim.finish()

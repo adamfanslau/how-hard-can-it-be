@@ -3,7 +3,10 @@ SHELL   := /bin/bash
 GODOT   ?= godot
 BLENDER ?= blender
 SCENE   ?= res://levels/test_room.tscn
-VARIANTS ?= p a b c
+VARIANTS ?= p a b c d
+# The bold look's extras (corner shade, a floor that mirrors) need the Forward+
+# renderer; the game's own is Mobile. PLUS=1 asks for them.
+PLUS_FLAGS := --rendering-method forward_plus
 # The game's version, set in one place: the project file. Builds are named after it.
 VERSION := $(shell sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)
 
@@ -13,7 +16,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
+.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants move-variants board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -123,7 +126,7 @@ slice-clips: import ## Gate 5: the title, the arrival and the server room's star
 	@ffmpeg -y -loglevel error -ss 38.7 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/slice_start.png
 	@ffmpeg -y -loglevel error -ss 40.2 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/slice_running.png
 
-look-variants: import ## Gate L: the server room in today's look (p) and the three richer ones (a, b, c). VARIANTS="b c" does some of them
+look-variants: import ## Gate L: the server room in today's look (p), the three richer ones (a, b, c) and the bold one (d). VARIANTS="b c" does some of them
 	@for v in $(VARIANTS); do \
 		NAME=look_$${v}_play SECONDS_ARG=1.0 SCENE_ARGS="--no-card --no-hud --look=$$v" tools/capture.sh shot res://levels/server_room.tscn || exit 1; \
 		for t in 9 13 17; do \
@@ -132,18 +135,32 @@ look-variants: import ## Gate L: the server room in today's look (p) and the thr
 		NAME=look_$${v}_running SECONDS_ARG=35.0 SCENE_ARGS="--demo --no-card --no-hud --look=$$v" tools/capture.sh shot res://levels/server_room.tscn || exit 1; \
 		NAME=look_$${v}_tour SECONDS_ARG=28 SCENE_ARGS="--no-hud --room=res://levels/server_room.tscn --look=$$v" tools/capture.sh clip res://dev/tour.tscn || exit 1; \
 	done
+	@NAME=look_dplus_play SECONDS_ARG=1.0 GODOT_FLAGS="$(PLUS_FLAGS)" SCENE_ARGS="--no-card --no-hud --look=d" tools/capture.sh shot res://levels/server_room.tscn
+	@NAME=look_dplus_running SECONDS_ARG=35.0 GODOT_FLAGS="$(PLUS_FLAGS)" SCENE_ARGS="--demo --no-card --no-hud --look=d" tools/capture.sh shot res://levels/server_room.tscn
+
+move-variants: import ## Gate A: the gym run as the temp moves today and in the livelier way, and shift 1 solved in the bold look with it
+	@NAME=moves_today SCENE_ARGS="--demo" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
+	@NAME=moves_lively SCENE_ARGS="--demo --moves=b" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
+	@$(GODOT) --path game --windowed --resolution 300x380 -s res://dev/move_shots.gd -- $(CURDIR)/build/shots/moves_b man >/dev/null 2>&1
+	@cd build/shots/moves_b && for c in Walk Walk_b Run Run_b Idle_b Jump_b Fall_b Land_b Use_b PickUp_b Celebrate_b Wave_b; do \
+		magick $${c}_0.png $${c}_1.png $${c}_2.png $${c}_3.png $${c}_4.png +append row_$$c.png; done \
+		&& magick row_Walk.png row_Walk_b.png row_Run.png row_Run_b.png row_Idle_b.png row_Jump_b.png -append ../moves_sheet.png \
+		&& magick row_Fall_b.png row_Land_b.png row_Use_b.png row_PickUp_b.png row_Celebrate_b.png row_Wave_b.png -append ../moves_sheet_2.png
+	@ffmpeg -y -loglevel error -ss 6 -i build/clips/moves_today.mp4 -frames:v 1 build/shots/moves_today.png
+	@ffmpeg -y -loglevel error -ss 6 -i build/clips/moves_lively.mp4 -frames:v 1 build/shots/moves_lively.png
+	@NAME=bold_demo SCENE_ARGS="--demo --no-card --look=d --moves=b" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
 
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=a, b or c for a variant of Gate L)
-	@$(GODOT) --path game $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)))
+run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=a, b, c or d for a variant of Gate L, PLUS=1 for the bold look's extras, MOVES=b for the livelier movement of Gate A)
+	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)))
 
 outside: import ## Walk about on the street outside Clever Clogs AI (WINDOW=1 for a window)
 	@$(GODOT) --path game res://levels/outside.tscn $(if $(WINDOW),-- --windowed)
 
-gym: import ## Run the plain test room for trying movement
-	@$(GODOT) --path game res://levels/gym.tscn
+gym: import ## Run the plain test room for trying movement (MOVES=b for the livelier movement of Gate A)
+	@$(GODOT) --path game res://levels/gym.tscn $(if $(MOVES),-- --moves=$(MOVES))
 
 trace: import ## Play a level's scripted solution headless and print what happens: make trace SCENE=res://levels/server_room.tscn
 	@$(GODOT) --headless --path game -s res://dev/trace_run.gd -- $(SCENE)
