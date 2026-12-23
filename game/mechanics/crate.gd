@@ -11,6 +11,9 @@ const MODEL_SIZE: Vector3 = Vector3(0.8, 0.6, 0.8)
 
 @export var size: Vector3 = Vector3(0.8, 0.6, 0.8)
 
+## Where the hero takes hold of it.
+var grip: CrateGrip
+
 var _start: Vector3
 var _scrape: AudioStreamPlayer
 ## Counts down from the last push; the scraping sound stops when it runs out.
@@ -25,6 +28,9 @@ func _ready() -> void:
 	add_child(model)
 	add_child(Greybox.collider(size, middle))
 	_start = global_position
+	grip = CrateGrip.new()
+	grip.crate = self
+	add_child(grip)
 	_scrape = Sfx.loop(&"scrape", self)
 
 
@@ -51,6 +57,13 @@ func push(motion: Vector3) -> void:
 		move_and_collide(rest)
 
 
+## How far the crate's side is from someone standing at `from` and facing
+## along `direction`.
+func gap_from(from: Vector3, direction: Vector3, radius: float) -> float:
+	var half_along: float = (absf(direction.x) * size.x + absf(direction.z) * size.z) / 2.0
+	return (global_position - from).dot(direction) - half_along - radius
+
+
 ## Back to where it started.
 func reset() -> void:
 	global_position = _start
@@ -58,16 +71,17 @@ func reset() -> void:
 
 
 ## True if someone standing at `from` is pressed against the crate's side and
-## facing along `direction`, so that pushing can carry on.
-func is_pushed_from(from: Vector3, direction: Vector3, radius: float) -> bool:
+## facing along `direction`, so that pushing can carry on. `slack` is how far
+## from the side that someone may be.
+func is_pushed_from(from: Vector3, direction: Vector3, radius: float, slack: float = 0.12) -> bool:
 	var offset: Vector3 = global_position - from
 	var sideways: Vector3 = direction.cross(Vector3.UP)
 	var half_along: float = (absf(direction.x) * size.x + absf(direction.z) * size.z) / 2.0
 	var half_across: float = (absf(sideways.x) * size.x + absf(sideways.z) * size.z) / 2.0
-	var gap: float = offset.dot(direction) - half_along - radius
+	var gap: float = gap_from(from, direction, radius)
 	return (
 		gap > -0.1
-		and gap < 0.12
+		and gap < slack
 		and absf(offset.dot(sideways)) < half_across + radius * 0.5
 		and absf(offset.y) < 0.3
 	)

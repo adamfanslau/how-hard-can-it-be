@@ -262,6 +262,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
       <a href="#lookrooms">Waiting for you: the bold look everywhere</a>
+      <a href="#handgate">Waiting for you: the handling</a>
       <a href="#lookgate">Decided: the bold look</a>
       <a href="#movegate">Waiting for you: pushing and carrying</a>
       <a href="#production">The plan: three releases</a>
@@ -964,6 +965,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     return section;
   }
   document.getElementById("waiting").appendChild(stepSection("lookrooms", manifest.lookrooms));
+  document.getElementById("waiting").appendChild(stepSection("handgate", manifest.handgate));
   document.getElementById("waiting").appendChild(stepSection("lookgate", manifest.lookgate));
   document.getElementById("waiting").appendChild(stepSection("movegate", manifest.movegate));
   ["step4", "step3", "step2"].forEach(function (key) {

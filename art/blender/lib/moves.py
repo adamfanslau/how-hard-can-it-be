@@ -18,7 +18,7 @@ from . import borrow, core
 # Clips that repeat. Every other clip plays once. The game reads this list from
 # game/actors/hero.gd, which must match.
 LOOPS = ("Idle", "Walk", "Run", "Fall", "Push", "Carry", "Idle_b", "Walk_b", "Run_b", "Fall_b",
-         "Push_b", "Carry_b", "CarryIdle_b")
+         "Push_b", "Carry_b", "CarryIdle_b", "Pull_b", "Hold_b")
 
 # Clips borrowed from KayKit's Character Animations (CC0) for the livelier
 # movement proposed at Gate A: file -> {its clip: the name here}. A clip named
@@ -281,6 +281,23 @@ def add_animations(armature, body_height: float) -> None:
     anim.key(62, stand, plant=True)
     anim.end()
 
+    # Climb: hands on the edge, a knee up, and stand. The game carries the
+    # body up and onto the ledge while it plays.
+    anim.begin("Climb")
+    anim.key(1, pose(spine=(-4, 0, 0), head=(-14, 0, 0), arms=dict(swing=150, elbow=12),
+                     left_leg=dict(swing=8, knee=14, pitch=30),
+                     right_leg=dict(swing=-6, knee=20, pitch=30)))
+    anim.key(6, pose(hips=(10, 0, 0), spine=(16, 0, 0), head=(-18, 0, 0),
+                     arms=dict(swing=62, elbow=58),
+                     left_leg=dict(swing=88, knee=104, pitch=10),
+                     right_leg=dict(swing=-10, knee=24, pitch=35)))
+    anim.key(10, pose(hips=(14, 0, 0), spine=(12, 0, 0), head=(-12, 0, 0),
+                      arms=dict(lower=58, swing=24, elbow=30),
+                      left_leg=dict(swing=62, knee=92), right_leg=dict(swing=40, knee=84)),
+             plant=True)
+    anim.key(14, stand, plant=True)
+    anim.end()
+
     for file, clips in BORROWED.items():
         borrow.borrow(anim, "kaykit_animations", file, clips,
                       lift_feet=("Jump_Start", "Jump_Idle", "Cheering"),
@@ -301,4 +318,13 @@ def add_animations(armature, body_height: float) -> None:
                   add={"Spine": _turn(x=-7), "Head": _turn(x=5)})
     borrow.borrow(anim, "kaykit_animations", idle, {"Idle_B": "CarryIdle_b"}, over=holding,
                   add={"Spine": _turn(x=-5), "Head": _turn(x=4)})
+    # Standing with the hands on a crate.
+    borrow.borrow(anim, "kaykit_animations", idle, {"Idle_B": "Hold_b"}, over=shoving,
+                  add={"Spine": _turn(x=16), "Chest": _turn(x=6), "Head": _turn(x=-20)})
+    # Pulling: the library's walk backwards, leaning away from what is held.
+    borrow.borrow(anim, "kaykit_animations", "Rig_Medium_MovementAdvanced.glb",
+                  {"Walking_Backwards": "Pull_b"},
+                  over={**arm("Left", swing=84, elbow=10), **arm("Right", swing=84, elbow=10),
+                        **hands},
+                  add={"Spine": _turn(x=-12), "Head": _turn(x=10)})
     anim.finish()

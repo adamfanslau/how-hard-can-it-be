@@ -18,8 +18,8 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | Production | plan approved 2026-12-23, replacing the one of 2026-12-13: three releases, 0.1.1 (a signed Mac build), 0.2.0 (a richer look, better animation and handling) and 0.3.0 (new parts, deeper and more shifts, the rota). See [The next iteration](#the-next-iteration) |
 | 0.1.1 Signed Mac build | tools built 2026-12-23; waiting for Adam's Developer ID certificate |
 | L The richer look | step 1 closed 2026-12-23: Adam set aside the three lighter variants (L-A, L-B, L-C) as too small a step and approved **L-D, the bold look** ("L-D ok"), with the two costly Forward+ extras left out. It is now the game's look, with the look of Gate 1 kept as the Simple setting in the pause menu. Step 2 in review: the bold look in the airlock, the dish room, the street, the title and on the parts. Then sprites and effects |
-| A Animation | first step closed 2026-12-23: Adam approved **A-B** ("A-B ok, mirror is fine"): clips borrowed from KayKit's CC0 library, taken from a GitHub mirror, and a body that reacts. It is now how the temp moves. Still to do: push, pull, carry and climb clips in the same style, start and stop |
-| H Handling | not started |
+| A Animation | first step closed 2026-12-23: Adam approved **A-B** ("A-B ok, mirror is fine"): clips borrowed from KayKit's CC0 library, taken from a GitHub mirror, and a body that reacts. It is now how the temp moves. Still to do: push, pull, carry and climb clips in the same style, start and stop. A-D in review: push, carry and standing-with-a-box clips made from the library's walk; pull, hold and climb clips came with Gate H |
+| H Handling | step 1 in review since 2026-12-23, built behind switches (`Handling`): H-1 take hold of a crate to push and pull, H-2 pull up onto a low ledge, H-3 a mark on what would be used and where a carried thing goes, H-4 a camera that drifts behind (not my pick). Still to do: camera speed and invert in the pause menu, a gamepad tried by Adam |
 | P New parts | not started |
 
 The review board is a private page; its address is kept in the local file `.board.json`.

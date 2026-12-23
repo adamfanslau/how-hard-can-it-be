@@ -8,6 +8,7 @@ extends Node
 ##   ["wait", seconds]
 ##   ["goto", place on the floor (x, z), walk?, jump when blocked?]
 ##   ["jump", seconds to hold the button]
+##   ["move", the stick (x, y), seconds to hold it there, seconds of jump at the start]
 ##   ["use"]                                  press the interact key
 ##   ["emote", clip, expression, seconds]
 
@@ -71,6 +72,8 @@ func _physics_process(delta: float) -> void:
 		"emote":
 			_left = step[3]
 			hero.emote(step[1], step[2])
+		"move":
+			_left = step[2]
 		_:
 			_left = step[1]
 
@@ -92,6 +95,9 @@ func read() -> Dictionary:
 			)
 		"jump":
 			input.jump = true
+		"move":
+			input.move = step[1]
+			input.jump = step.size() > 3 and step[2] - _left < step[3]
 		"use":
 			input.interact = _press_use
 			_press_use = false

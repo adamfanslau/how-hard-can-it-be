@@ -16,7 +16,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants look-rooms move-variants board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
+.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -168,11 +168,23 @@ move-variants: import ## Gate A: the gym run with the hand-keyed and the lively 
 	@ffmpeg -y -loglevel error -ss 6 -i build/clips/moves_lively.mp4 -frames:v 1 build/shots/moves_lively.png
 	@NAME=bold_demo SCENE_ARGS="--demo --no-card" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
 
+handling-clips: import ## Gate H: the gym run that shows taking hold of a crate, the mark on what would be used and pulling up, with stills from it
+	@NAME=handling SCENE_ARGS="--demo-handling" SECONDS_ARG=27 tools/capture.sh clip res://levels/gym.tscn
+	@ffmpeg -y -loglevel error -ss 6.2 -i build/clips/handling.mp4 -frames:v 1 build/shots/handling_grab.png
+	@ffmpeg -y -loglevel error -ss 11.8 -i build/clips/handling.mp4 -frames:v 1 build/shots/handling_ring.png
+	@ffmpeg -y -loglevel error -ss 13.8 -i build/clips/handling.mp4 -frames:v 1 build/shots/handling_mark.png
+	@for t in 19.1 19.3 19.5 19.7; do ffmpeg -y -loglevel error -ss $$t -i build/clips/handling.mp4 -frames:v 1 -vf scale=640:-1 build/shots/handling_climb_$$t.png; done
+	@cd build/shots && magick handling_climb_19.1.png handling_climb_19.3.png handling_climb_19.5.png handling_climb_19.7.png +append handling_climb.png
+	@$(GODOT) --path game --windowed --resolution 300x380 -s res://dev/move_shots.gd -- $(CURDIR)/build/shots/moves_b man >/dev/null 2>&1
+	@cd build/shots/moves_b && for c in Hold_b Pull_b Climb; do \
+		magick $${c}_0.png $${c}_1.png $${c}_2.png $${c}_3.png $${c}_4.png +append row_$$c.png; done \
+		&& magick row_Hold_b.png row_Pull_b.png row_Climb.png -append ../moves_sheet_4.png
+
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement)
-	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)))
+run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement, HANDLING=all for the handling of Gate H)
+	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES)$(HANDLING),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)) $(if $(HANDLING),--handling=$(HANDLING)))
 
 outside: import ## Walk about on the street outside Clever Clogs AI (WINDOW=1 for a window)
 	@$(GODOT) --path game res://levels/outside.tscn $(if $(WINDOW),-- --windowed)

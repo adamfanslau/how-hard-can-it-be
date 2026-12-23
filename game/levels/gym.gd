@@ -1,9 +1,12 @@
 extends Node3D
 ## A plain room for trying the hero's movement: steps to jump up, a gap to jump
-## across, and keys for the emotes. Greybox: blocks, no art.
+## across, and keys for the emotes. Greybox: blocks, no art. It also has a
+## crate, a fuse and a lever, for trying the handling of Gate H, which is all
+## switched on here apart from the drifting camera; keys 7 to 0 switch each
+## change off and on.
 ##
 ## `-- --demo` plays a scripted run instead of reading the keyboard, for the
-## review clip.
+## review clip of the movement, and `-- --demo-handling` one of the handling.
 
 ## Blocks to climb: [centre, size, colour].
 const BLOCKS: Array[Array] = [
@@ -41,6 +44,52 @@ const DEMO: Array[Array] = [
 	["wait", 1.2],
 	["emote", &"Wave", &"Happy", 2.4],
 ]
+## The same for the handling: take hold of the crate, pull it and push it;
+## carry the fuse and put it down; go up to the lever; hop short of a block
+## and be pulled up onto it.
+const DEMO_HANDLING: Array[Array] = [
+	["wait", 1.0],
+	["goto", Vector2(-2.0, 3.75), false],
+	["goto", Vector2(-2.0, 3.42), true],
+	["wait", 0.7],
+	["use"],
+	["wait", 0.4],
+	["move", Vector2(0.0, 1.0), 1.3],
+	["wait", 0.3],
+	["move", Vector2(0.0, -1.0), 1.6],
+	["wait", 0.3],
+	["use"],
+	["goto", Vector2(1.5, 3.5), false],
+	["wait", 0.6],
+	["use"],
+	["goto", Vector2(0.2, 3.3), true],
+	["wait", 0.9],
+	["use"],
+	["goto", Vector2(3.0, 3.5), false],
+	["wait", 0.8],
+	["use"],
+	["wait", 0.5],
+	["goto", Vector2(-2.6, 0.1), false],
+	["wait", 0.3],
+	["move", Vector2(0.0, -1.0), 1.4, 0.08],
+	["wait", 0.5],
+	["emote", &"Celebrate", &"Happy", 2.0],
+	["goto", Vector2(-2.6, 1.2), false],
+]
+## Number keys that switch a change of Gate H, and what the list calls it.
+const SWITCHES: Dictionary = {
+	KEY_7: [&"grab", "Take hold of a crate (F), push and pull"],
+	KEY_8: [&"climb", "Pull up onto a low ledge"],
+	KEY_9: [&"mark", "Show what F would use"],
+	KEY_0: [&"drift", "Camera drifts behind"],
+}
+const CRATE: PackedScene = preload("res://mechanics/crate.tscn")
+const CARRYABLE: PackedScene = preload("res://mechanics/carryable.tscn")
+const LEVER: PackedScene = preload("res://mechanics/lever.tscn")
+
+var _switches: Label
+var _prompt: Label
+
 @onready var _hero: Hero = $Hero
 @onready var _start: Vector3 = $Hero.position
 
@@ -57,14 +106,33 @@ func _ready() -> void:
 	for index: int in BLOCKS.size():
 		var block: Array = BLOCKS[index]
 		_add_block("shell_block_%d" % index, block[0], block[1], Color(block[2]))
-	if OS.get_cmdline_user_args().has("--demo"):
+	_add_part(CRATE, Vector3(-2.0, 0.0, 2.6))
+	_add_part(CARRYABLE, Vector3(1.5, 0.0, 2.9))
+	_add_part(LEVER, Vector3(3.0, 0.0, 2.7))
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if args.has("--demo"):
 		Autopilot.steer(_hero, DEMO, true)
 		$Hint.hide()
+		return
+	for key: Key in SWITCHES:
+		Handling.turn(SWITCHES[key][0], SWITCHES[key][0] != &"drift")
+	_switches = _add_words(Vector2(16.0, 44.0))
+	_prompt = _add_words(Vector2(16.0, 150.0))
+	_list_switches()
+	if args.has("--demo-handling"):
+		Autopilot.steer(_hero, DEMO_HANDLING, true)
+		$Hint.hide()
+
+
+func _exit_tree() -> void:
+	Handling.turn_all(false)
 
 
 func _process(_delta: float) -> void:
 	if _hero.position.y < -5.0:
 		_reset()
+	if _prompt:
+		_prompt.text = "F: %s" % _hero.focus.prompt_for(_hero) if _hero.focus else ""
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -76,6 +144,35 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key and key.pressed and not key.echo and EMOTES.has(key.physical_keycode):
 		var act: Array = EMOTES[key.physical_keycode]
 		_hero.emote(act[0], act[1])
+	if key and key.pressed and not key.echo and SWITCHES.has(key.physical_keycode) and _switches:
+		var what: StringName = SWITCHES[key.physical_keycode][0]
+		Handling.turn(what, not Handling.is_on(what))
+		_list_switches()
+
+
+func _list_switches() -> void:
+	var lines: PackedStringArray = []
+	for key: Key in SWITCHES:
+		var on: bool = Handling.is_on(SWITCHES[key][0])
+		lines.append(
+			"%s  %s: %s" % [OS.get_keycode_string(key), SWITCHES[key][1], "ON" if on else "off"]
+		)
+	_switches.text = "\n".join(lines)
+
+
+func _add_part(scene: PackedScene, at: Vector3) -> void:
+	var part: Node3D = scene.instantiate()
+	part.position = at
+	add_child(part)
+
+
+func _add_words(at: Vector2) -> Label:
+	var words: Label = Label.new()
+	words.position = at
+	words.add_theme_color_override(&"font_color", Color("1b2440"))
+	words.add_theme_font_size_override(&"font_size", 16)
+	add_child(words)
+	return words
 
 
 func _reset() -> void:

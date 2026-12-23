@@ -23,7 +23,9 @@ const LOOPING: Array[StringName] = [
 	&"Fall_b",
 	&"Push_b",
 	&"Carry_b",
-	&"CarryIdle_b"
+	&"CarryIdle_b",
+	&"Pull_b",
+	&"Hold_b"
 ]
 ## A clip borrowed from the animation library is named after the hand-keyed
 ## one it stands in for, with this on the end. Only the lively temp uses them.
@@ -42,6 +44,14 @@ const USE_PACE: float = 1.7
 const JUMP_PACE: float = 1.6
 const CARRY_SPEED: float = 1.8
 const PUSH_SPEED: float = 1.0
+const PULL_SPEED: float = 0.8
+## The highest thing the hero pulls itself up onto, above the floor it last
+## stood on (a crate), how far below the edge its feet may be when it takes
+## hold, how long pulling up takes and how far onto the thing it ends up.
+const CLIMB_HEIGHT: float = 0.65
+const CLIMB_REACH: float = 0.5
+const CLIMB_TIME: float = 0.45
+const CLIMB_IN: float = 0.14
 const ACCELERATION: float = 18.0
 const AIR_CONTROL: float = 0.6
 const TURN_SPEED: float = 12.0
@@ -110,6 +120,12 @@ var _push_crate: Crate
 var _push_direction: Vector3 = Vector3.ZERO
 var _bubble: Sprite3D
 var _bubble_tween: Tween
+var _grip: Crate  # the crate the hero has hold of
+var _ground: float = 0.0  # how high the floor it last stood on is
+var _climb_left: float = 0.0
+var _climb_from: Vector3
+var _climb_to: Vector3
+var _mark: FocusMark
 
 
 func _ready() -> void:
@@ -128,6 +144,9 @@ func _ready() -> void:
 	_bubble.render_priority = 10
 	_bubble.hide()
 	add_child(_bubble)
+	_mark = FocusMark.new()
+	_mark.hero = self
+	add_child(_mark)
 	set_build(build)
 
 
@@ -211,6 +230,44 @@ func is_busy() -> bool:
 	return _busy != &""
 
 
+## The crate the hero has hold of, if any.
+func gripping() -> Crate:
+	return _grip
+
+
+func is_climbing() -> bool:
+	return _climb_left > 0.0
+
+
+## What shows the player what would be used.
+func mark() -> FocusMark:
+	return _mark
+
+
+## Takes hold of a crate from beside it, to push along `direction` and pull
+## the other way. Moving sideways does nothing until the hero lets go.
+func grip(crate: Crate, direction: Vector3) -> void:
+	if carrying != null or not is_on_floor() or direction == Vector3.ZERO:
+		return
+	_grip = crate
+	_push_crate = null
+	_push_direction = direction
+	var gap: float = crate.gap_from(global_position, direction, RADIUS)
+	if gap > 0.02:
+		move_and_collide(direction * (gap - 0.01))
+	velocity = Vector3.ZERO
+	_busy = &""
+	Sfx.play(&"pick_up", -6.0)
+
+
+func release() -> void:
+	if _grip == null:
+		return
+	_grip = null
+	_player.speed_scale = 1.0
+	Sfx.play(&"put_down", -6.0)
+
+
 ## Turns to face a point straight away.
 func look_towards(point: Vector3) -> void:
 	var offset: Vector3 = point - global_position
@@ -235,6 +292,18 @@ func pick_up(item: Carryable, quiet: bool = false) -> void:
 func put_down() -> void:
 	if carrying == null:
 		return
+	var spot: Variant = drop_spot()
+	if spot == null:
+		return
+	var item: Carryable = take_carried()
+	item.reparent(get_parent(), false)
+	item.global_transform = Transform3D(Basis.IDENTITY, spot as Vector3)
+	item.enabled = true
+	Sfx.play(&"put_down")
+
+
+## Where a carried thing would be put down now, or null where it cannot be.
+func drop_spot() -> Variant:
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var chest: Vector3 = global_position + Vector3.UP * 0.4
 	var spot: Vector3 = global_position + global_basis.z * 0.55
@@ -251,12 +320,8 @@ func put_down() -> void:
 	var hit: Dictionary = space.intersect_ray(ray)
 	# Not onto something that moves, such as a crate: it would be left in the air.
 	if hit.get("collider") is CharacterBody3D:
-		return
-	var item: Carryable = take_carried()
-	item.reparent(get_parent(), false)
-	item.global_transform = Transform3D(Basis.IDENTITY, hit.get("position", spot))
-	item.enabled = true
-	Sfx.play(&"put_down")
+		return null
+	return hit.get("position", spot)
 
 
 ## Hands over the carried thing, for a socket to take. Null if there is none.
@@ -274,6 +339,14 @@ func current_clip() -> StringName:
 
 func _physics_process(delta: float) -> void:
 	var input: Dictionary = _read_input()
+	if _climb_left > 0.0:
+		_pull_up(delta)
+		return
+	if _grip != null:
+		_haul(input, delta)
+		return
+	if is_on_floor():
+		_ground = global_position.y
 	var emoting: bool = _busy != &"" and _busy != &"Land" and _busy != &"Use"
 	var direction: Vector3 = Vector3.ZERO
 	if not emoting:
@@ -318,6 +391,8 @@ func _physics_process(delta: float) -> void:
 	_footsteps(flat.length() * delta)
 	if not pushing:
 		_look_for_crate(direction)
+	if Handling.climb and not emoting:
+		_look_for_ledge(direction)
 
 	if direction.length() > 0.1:
 		rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z), TURN_SPEED * delta)
@@ -335,6 +410,112 @@ func _physics_process(delta: float) -> void:
 	if _motion:
 		_motion.move(delta, velocity, rotation.y, is_on_floor(), focus)
 	_animate(delta, flat.length(), is_on_floor() and not was_on_floor, pushing)
+
+
+## With a crate in its hands the hero only goes along the line it took hold
+## on: forward pushes, back pulls. The interact key or a jump lets go.
+func _haul(input: Dictionary, delta: float) -> void:
+	var along: float = _camera_relative(input.move).dot(_push_direction)
+	var use: bool = input.get("interact", false)
+	var lets_go: bool = (use and not _use_held) or (input.jump and not _jump_held)
+	_use_held = use
+	_jump_held = input.jump
+	var holds: bool = _grip.is_pushed_from(global_position, _push_direction, RADIUS)
+	if lets_go or not holds or not is_on_floor() or not Handling.grab:
+		release()
+		return
+	var speed: float = 0.0
+	if along > 0.3:
+		speed = PUSH_SPEED
+	elif along < -0.3:
+		speed = -PULL_SPEED
+	var before: Vector3 = global_position
+	if speed > 0.0:
+		_grip.push(_push_direction * speed * delta)
+	velocity = _push_direction * speed
+	move_and_slide()
+	if speed < 0.0:
+		# The crate follows as far as the hero got.
+		var gone: float = (global_position - before).dot(_push_direction)
+		if gone < -0.0001:
+			_grip.push(_push_direction * gone)
+	var walked: float = (global_position - before).length()
+	_footsteps(walked)
+	rotation.y = lerp_angle(
+		rotation.y, atan2(_push_direction.x, _push_direction.z), TURN_SPEED * delta
+	)
+	focus = _grip.grip
+	if _motion:
+		_motion.move(delta, velocity, rotation.y, true, null)
+	_show(&"Determined")
+	_busy = &""
+	_player.speed_scale = 1.0
+	if lively and speed == 0.0 and _player.has_animation(&"Hold" + BORROWED):
+		_play(&"Hold", 0.15)
+	elif lively and speed < 0.0 and _player.has_animation(&"Pull" + BORROWED):
+		_play(&"Pull", 0.15)
+		_player.speed_scale = PULL_SPEED / WALK_SPEED_BORROWED
+	else:
+		# The hand-keyed push, played backwards to pull and stopped to stand. A
+		# stopped clip cannot be blended into, so it is cut to.
+		_play(&"Push", 0.15 if speed != 0.0 else 0.0)
+		var pace: float = PUSH_SPEED / WALK_SPEED_BORROWED if lively else 1.0
+		_player.speed_scale = pace * speed / PUSH_SPEED
+
+
+## Takes hold of a low ledge the hero is falling past with its feet not far
+## below it, and has it pull itself up: a jump need not be exact.
+func _look_for_ledge(direction: Vector3) -> void:
+	if is_on_floor() or carrying != null or velocity.y > 1.0:
+		return
+	if direction.length() < 0.5 or not is_on_wall():
+		return
+	var into: Vector3 = -get_wall_normal()
+	into.y = 0.0
+	if into.length() < 0.7 or direction.dot(into.normalized()) < 0.6:
+		return
+	into = into.normalized()
+	var over: Vector3 = global_position + into * (RADIUS + CLIMB_IN)
+	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		over + Vector3.UP * (CLIMB_REACH + 0.05), over + Vector3.DOWN * 0.05
+	)
+	ray.exclude = [get_rid()]
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty() or (hit["normal"] as Vector3).y < 0.9:
+		return
+	var top: Vector3 = hit["position"]
+	if top.y - global_position.y < 0.06 or top.y > _ground + CLIMB_HEIGHT:
+		return
+	# Is there room to stand there?
+	if test_move(Transform3D(global_basis, top + Vector3.UP * 0.03), Vector3.UP * 0.02):
+		return
+	_climb_from = global_position
+	_climb_to = top + Vector3.UP * 0.01
+	_climb_left = CLIMB_TIME
+	velocity = Vector3.ZERO
+	rotation.y = atan2(into.x, into.z)
+	if _player.has_animation(&"Climb"):
+		_busy = &"Climb"
+		_player.speed_scale = _player.get_animation(&"Climb").length / CLIMB_TIME
+		_player.play(&"Climb", 0.06)
+	face.show_expression(&"Determined")
+
+
+## Carries the hero up the side of the ledge and then onto it.
+func _pull_up(delta: float) -> void:
+	_climb_left -= delta
+	var done: float = clampf(1.0 - _climb_left / CLIMB_TIME, 0.0, 1.0)
+	var up: float = 1.0 - pow(1.0 - clampf(done / 0.65, 0.0, 1.0), 2.0)
+	var onto: float = smoothstep(0.45, 1.0, done)
+	var flat: Vector3 = _climb_from.lerp(_climb_to, onto)
+	global_position = Vector3(flat.x, lerpf(_climb_from.y, _climb_to.y, up), flat.z)
+	velocity = Vector3.ZERO
+	if _motion:
+		_motion.move(delta, Vector3.ZERO, rotation.y, true, null)
+	if _climb_left <= 0.0:
+		_fall_speed = 0.0
+		_busy = &""
+		_player.speed_scale = 1.0
 
 
 ## A footstep sound for every stride walked on the floor.
@@ -466,7 +647,7 @@ func _clip(clip: StringName) -> StringName:
 
 ## The lively temp reaches out to what it uses. Walking on cuts it short.
 func _reach() -> void:
-	if not lively or not is_on_floor() or _busy != &"" or carrying:
+	if not lively or not is_on_floor() or _busy != &"" or carrying or _grip:
 		return
 	if not _player.has_animation(&"Use" + BORROWED):
 		return

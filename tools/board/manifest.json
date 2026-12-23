@@ -63,7 +63,8 @@
   {
    "id": "H",
    "name": "Handling",
-   "status": "todo"
+   "status": "review",
+   "note": "step 1, four changes behind switches, is waiting for you"
   },
   {
    "id": "P",
@@ -1866,5 +1867,96 @@
   ],
   "reply": "L-R1 ok, L-R2 ok, L-R3 ok, L-R4 ok",
   "next": "the sprites and effects in the bold look (steam, sparks, confetti, the job sheet), then the remaining clips of Gate A (push, pull, carry, climb), then Gate H, the handling."
+ },
+ "handgate": {
+  "kicker": "Gate H, handling: a first step",
+  "heading": "Crates you can pull, ledges you need not hit exactly",
+  "note": "Four changes to how the temp handles, each with its own switch so you can feel it on and off. None is in the game yet: they are on in the gym, and in a shift only if you ask. The clip is a scripted run in the gym. The height of a jump by how long the key is held, and steering in the air, were already in the game and are unchanged.",
+  "run_note": "In the gym, keys 7, 8, 9 and 0 switch each change off and on; the list in the corner shows which are on. To play shift 1 with all of them, run make run SHIFT=1 HANDLING=all instead:",
+  "run": "cd ~/dev/how-hard-can-it-be && make gym",
+  "try": [
+   "Stand beside the crate and press F: the temp takes hold. Forward pushes, back pulls, F or Space lets go. Try pulling it out of a corner.",
+   "Tap Space while walking into one of the low purple blocks: a hop that would have fallen short ends in the temp pulling itself up.",
+   "Walk up to the lever, the fuse and the crate, and watch which one lights up before you press F. Pick up the fuse and look for the ring on the floor.",
+   "Press 0 and run about to feel the drifting camera, then press 0 again."
+  ],
+  "items": [
+   {
+    "id": "H-1",
+    "status": "proposed",
+    "recommended": true,
+    "title": "Take hold of a crate: push and pull",
+    "note": "F beside a crate takes hold of it. The temp then goes only along that line: forward pushes, back pulls, and sideways does nothing, so a crate no longer slips off at an angle. F or Space lets go. Walking into a crate still pushes it as before. Pulling means a crate pushed into a corner is no longer stuck there, which makes some of the 'call the crate back' buttons less needed, and will change what puzzles can ask.",
+    "clip": "handling",
+    "clip_poster": "handling_grab.png",
+    "clip_note": "The gym run: the crate, then the fuse, the lever and the block.",
+    "shots": [
+     {
+      "file": "handling_grab.png",
+      "caption": "Pulling the crate.",
+      "alt": "The temp seen from behind with both hands on a crate lined in yellow, walking backwards. The corner of the screen says F: Let go."
+     },
+     {
+      "file": "moves_sheet_4.png",
+      "caption": "The new clips: hands on the crate, pulling, climbing.",
+      "alt": "Three rows of five pictures of the temp: standing with both arms out in front, walking backwards with the arms out, and reaching up then bringing a knee up and standing."
+     }
+    ]
+   },
+   {
+    "id": "H-2",
+    "status": "proposed",
+    "recommended": true,
+    "title": "Pull up onto a low ledge",
+    "note": "A jump that falls a little short of an edge now ends with the temp taking hold and pulling itself up. Only onto things no higher than a crate above the floor it jumped from, so nothing becomes reachable that a good jump could not reach already: it forgives, it does not open shortcuts.",
+    "shots": [
+     {
+      "file": "handling_climb.png",
+      "caption": "A short hop at a block, caught and pulled up.",
+      "alt": "Four pictures in a row: the temp hops towards a low purple block, hangs at its edge, comes up over it and stands on top."
+     }
+    ]
+   },
+   {
+    "id": "H-3",
+    "status": "proposed",
+    "recommended": true,
+    "title": "See what F would use, and where a thing would go",
+    "note": "Whatever F would use gets a yellow outline that throbs, before the key is pressed. While something is carried, a yellow ring on the floor shows where it would be put down.",
+    "shots": [
+     {
+      "file": "handling_mark.png",
+      "caption": "The lever is lined in yellow as the temp comes near.",
+      "alt": "The temp beside a lever on a stand whose outline is yellow instead of dark."
+     },
+     {
+      "file": "handling_ring.png",
+      "caption": "Carrying the fuse: the ring shows where it would be put down.",
+      "alt": "The temp carrying a yellow fuse, with a small yellow ring on the floor in front of it."
+     }
+    ]
+   },
+   {
+    "id": "H-4",
+    "status": "proposed",
+    "title": "A camera that drifts round behind the temp",
+    "note": "Left alone for a moment, the camera slowly comes round to look the way the temp is going. It is off in the gym until you press 0. I would leave it out: the rooms are small and seen from one side with the near walls cut away, and a camera that turns on its own keeps changing which way 'left' is. But it is here to feel.",
+    "shots": []
+   }
+  ],
+  "caveats": [
+   "I checked all this as contact sheets of frames and by tests, not by playing: I cannot feel a control. You are the judge of whether it handles well.",
+   "All three shifts' scripted solutions still pass with every change switched on, and there are tests for each change.",
+   "With a crate in hand the temp cannot turn or go sideways until it lets go. That is the point, but it may feel stiff: say so.",
+   "The climbing clip is keyed by hand and short. In the stills the arms pass through a wide pose on the way up.",
+   "Not in this step: the camera's speed and an invert switch in the pause menu, and anything about a gamepad, which only you can hold. I have not seen the camera end up inside furniture; if you have, tell me where."
+  ],
+  "questions": [
+   "H-1, H-2, H-3: put them in the game?",
+   "H-4, the drifting camera: in or out?",
+   "With a crate in hand: is F to take hold and F to let go right, or would you rather hold the key down?"
+  ],
+  "reply": "H-1 ok, H-2 ok, H-3 ok, H-4 out",
+  "next": "the camera settings in the pause menu and a session with a gamepad, then the sprites and effects in the bold look."
  }
 }
