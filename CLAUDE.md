@@ -326,6 +326,9 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   the shift with `chosen`, which `Shift` acts on. It lets the game go on only once the key that
   pressed the row is up, or the temp would jump. Anything that must work while paused sets
   `process_mode` to always.
+- **The camera's two settings,** how fast it swings and whether its keys are swapped, are
+  `Sfx.camera_speed` and `Sfx.camera_swapped`, set from the pause menu with `Sfx.set_camera`
+  and read by `FollowCamera.swing()`.
 - **The two volumes** are `Sfx.level(bus)` and `Sfx.set_level(bus, steps)`, 0 to `Sfx.STEPS`,
   kept in `user://settings.cfg`. A test, a screenshot or a recording neither reads nor writes
   that file (`Sfx.settings_path` is empty), so clips are always at the mixed levels.

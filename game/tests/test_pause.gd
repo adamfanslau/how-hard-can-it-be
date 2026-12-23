@@ -219,3 +219,30 @@ func test_escape_on_the_title_asks_to_quit() -> void:
 	assert_signal_emitted(title, "quit_asked")
 	assert_eq(Controls.glyph(&"quit"), "Esc")
 	assert_eq(Controls.glyph(&"quit", true), "Back")
+
+
+func test_the_camera_rows_set_how_the_camera_swings() -> void:
+	var speed_was: int = Sfx.camera_speed
+	var swapped_was: bool = Sfx.camera_swapped
+	Sfx.set_camera(1, false)
+	assert_eq(FollowCamera.swing(), 1.0, "normal speed, the usual way round")
+	var menu: PauseMenu = PauseMenu.new()
+	add_child_autofree(menu)
+	await wait_process_frames(2)
+	var ids: Array[StringName] = []
+	for row: Dictionary in PauseMenu.ROWS:
+		ids.append(row["id"])
+	menu.open()
+	menu.step(ids.find(&"camera_speed") - ids.find(menu.picked()))
+	menu.change(1)
+	assert_gt(FollowCamera.swing(), 1.0, "right on the row makes the camera faster")
+	menu.change(1)
+	assert_eq(Sfx.camera_speed, FollowCamera.SPEEDS.size() - 1, "and no faster than the fastest")
+	menu.press()
+	assert_lt(FollowCamera.swing(), 1.0, "pressing the row goes round to the slowest")
+	menu.step(1)
+	assert_eq(menu.picked(), &"camera_keys")
+	menu.press()
+	assert_lt(FollowCamera.swing(), 0.0, "the keys are the other way round")
+	assert_true(menu.is_open(), "neither row closes the menu")
+	Sfx.set_camera(speed_was, swapped_was)

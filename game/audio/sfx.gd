@@ -60,6 +60,12 @@ const SETTINGS: String = "user://settings.cfg"
 ## neither: a test, a screenshot or a recording keeps the levels as mixed.
 var settings_path: String = ""
 
+## How fast the camera swings round, a place in `FollowCamera.SPEEDS`, and
+## whether its keys are the other way round. Kept here with the other
+## settings, because this is where the settings file is.
+var camera_speed: int = 1
+var camera_swapped: bool = false
+
 var _streams: Dictionary = {}
 var _voices: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
@@ -169,6 +175,13 @@ func set_simple_looks(simple: bool) -> void:
 	_save()
 
 
+## Sets how the camera swings and remembers it for the next run.
+func set_camera(speed: int, swapped: bool) -> void:
+	camera_speed = clampi(speed, 0, FollowCamera.SPEEDS.size() - 1)
+	camera_swapped = swapped
+	_save()
+
+
 func _save() -> void:
 	if settings_path == "":
 		return
@@ -176,6 +189,8 @@ func _save() -> void:
 	for a_bus: StringName in _levels:
 		file.set_value("volume", String(a_bus).to_lower(), _levels[a_bus])
 	file.set_value("looks", "simple", ToonLook.is_simple())
+	file.set_value("camera", "speed", camera_speed)
+	file.set_value("camera", "swapped", camera_swapped)
 	file.save(settings_path)
 
 
@@ -189,6 +204,9 @@ func load_levels() -> void:
 		_levels[bus] = clampi(int(saved), 0, STEPS) if saved is int or saved is float else STEPS
 		_apply(bus)
 	ToonLook.set_simple(file.get_value("looks", "simple", false) == true)
+	var speed: Variant = file.get_value("camera", "speed", 1)
+	camera_speed = clampi(int(speed), 0, FollowCamera.SPEEDS.size() - 1) if speed is int else 1
+	camera_swapped = file.get_value("camera", "swapped", false) == true
 
 
 ## How much quieter than full a setting is, in decibels. Each step down sounds

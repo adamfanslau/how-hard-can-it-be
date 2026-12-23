@@ -63,7 +63,7 @@
    "id": "H",
    "name": "Handling",
    "status": "review",
-   "note": "H-1 to H-3 in the game; camera settings and a gamepad still to come"
+   "note": "H-1 to H-3 and the camera settings are in the game; a gamepad still to try"
   },
   {
    "id": "P",
@@ -1848,7 +1848,7 @@
      {
       "file": "bold_pause.png",
       "caption": "The pause menu with the Looks row.",
-      "alt": "The pause menu over the server room, with a row called Looks set to Bold between Full screen and Back to the title."
+      "alt": "The pause menu over the server room, with a row called Looks set to Bold, above two rows for the camera."
      }
     ]
    }
@@ -1941,6 +1941,20 @@
     "title": "A camera that drifts round behind the temp",
     "note": "Not chosen on 2026-12-23, as I advised, and taken out of the game. Left alone for a moment, the camera slowly comes round to look the way the temp is going. I would leave it out: the rooms are small and seen from one side with the near walls cut away, and a camera that turns on its own keeps changing which way 'left' is.",
     "shots": []
+   },
+   {
+    "id": "H-5",
+    "status": "proposed",
+    "recommended": true,
+    "title": "Camera speed and camera keys in the pause menu",
+    "note": "Two new rows in the pause menu: Camera speed (Slow, Normal, Fast) and Camera keys (Normal, or Swapped so that Q and E, and the right stick, turn the other way). Both are remembered. They are in the game; say if you want them changed.",
+    "shots": [
+     {
+      "file": "bold_pause.png",
+      "caption": "The pause menu with the two camera rows.",
+      "alt": "The pause menu over the server room with ten rows, among them Looks set to Bold, Camera speed set to Normal and Camera keys set to Normal."
+     }
+    ]
    }
   ],
   "caveats": [
@@ -1948,13 +1962,13 @@
    "All three shifts' scripted solutions still pass with every change switched on, and there are tests for each change.",
    "With a crate in hand the temp cannot turn or go sideways until it lets go. That is the point, but it may feel stiff: say so.",
    "The climbing clip is keyed by hand and short. In the stills the arms pass through a wide pose on the way up.",
-   "Not in this step: the camera's speed and an invert switch in the pause menu, and anything about a gamepad, which only you can hold. I have not seen the camera end up inside furniture; if you have, tell me where."
+   "Nothing here has been tried with a gamepad, which only you can hold. I have not seen the camera end up inside furniture; if you have, tell me where."
   ],
   "questions": [
    "With a crate in hand: is F to take hold and F to let go right, or would you rather hold the key down? Say if it feels wrong when you play."
   ],
   "reply": "",
-  "next": "the camera settings in the pause menu and a session with a gamepad, then the sprites and effects in the bold look.",
+  "next": "a session with a gamepad when you have one to hand, and the sprites and effects in the bold look.",
   "approved_note": "Decided on 2026-12-23: H-1, H-2 and H-3 are in the game. H-4, the drifting camera, is out."
  }
 }

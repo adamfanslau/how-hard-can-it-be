@@ -4,6 +4,12 @@ extends Node3D
 ## round it with Q and E, the right stick, or by dragging with the right mouse
 ## button.
 
+## How fast the camera swings for each setting of the pause menu's Camera
+## speed row, as a share of `turn_degrees_per_second`, and what the menu
+## calls them.
+const SPEEDS: Array[float] = [0.55, 1.0, 1.7]
+const SPEED_NAMES: Array[String] = ["Slow", "Normal", "Fast"]
+
 @export var target: Node3D
 @export var distance: float = 5.4
 @export var pitch_degrees: float = -24.0
@@ -33,7 +39,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var turn: float = Input.get_axis(&"camera_left", &"camera_right")
-	yaw -= turn * deg_to_rad(turn_degrees_per_second) * delta
+	yaw -= turn * swing() * deg_to_rad(turn_degrees_per_second) * delta
 	rotation = Vector3(deg_to_rad(pitch_degrees), yaw, 0.0)
 	if target:
 		var goal: Vector3 = target.global_position + Vector3.UP * look_height
@@ -42,6 +48,12 @@ func _process(delta: float) -> void:
 	var tremble: float = _shake_size * minf(_shake, 1.0)
 	_camera.h_offset = randf_range(-tremble, tremble)
 	_camera.v_offset = randf_range(-tremble, tremble)
+
+
+## How fast and which way the camera swings, by the player's settings: more
+## than 1 is faster, and negative is the other way round.
+static func swing() -> float:
+	return SPEEDS[Sfx.camera_speed] * (-1.0 if Sfx.camera_swapped else 1.0)
 
 
 ## Draws back by `extra` metres to take in more of the room, holds, and
@@ -69,4 +81,4 @@ func drawn_back() -> float:
 func _unhandled_input(event: InputEvent) -> void:
 	var motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if motion and motion.button_mask & MOUSE_BUTTON_MASK_RIGHT:
-		yaw -= motion.relative.x * 0.006
+		yaw -= motion.relative.x * 0.006 * swing()

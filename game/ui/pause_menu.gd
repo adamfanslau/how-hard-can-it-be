@@ -18,6 +18,8 @@ const ROWS: Array[Dictionary] = [
 	{"id": &"effects", "words": "Sound effects", "icon": "sound_on", "bus": &"Sfx"},
 	{"id": &"fullscreen", "words": "Full screen", "icon": "settings"},
 	{"id": &"looks", "words": "Looks", "icon": "settings"},
+	{"id": &"camera_speed", "words": "Camera speed", "icon": "settings"},
+	{"id": &"camera_keys", "words": "Camera keys", "icon": "settings"},
 	{"id": &"title", "words": "Back to the title", "icon": "exit"},
 	{"id": &"quit", "words": "Quit", "icon": "power"},
 ]
@@ -88,6 +90,12 @@ func change(by: int) -> void:
 		Sfx.play(&"ui_move")
 	elif row["id"] == &"fullscreen":
 		WindowKeys.toggle()
+	elif row["id"] == &"camera_speed":
+		Sfx.set_camera(Sfx.camera_speed + by, Sfx.camera_swapped)
+		Sfx.play(&"ui_move")
+	elif row["id"] == &"camera_keys":
+		Sfx.set_camera(Sfx.camera_speed, not Sfx.camera_swapped)
+		Sfx.play(&"ui_move")
 	_refresh()
 
 
@@ -101,8 +109,12 @@ func press() -> void:
 		_screen.hide()
 		_pending = id
 		_finish()
-	elif id == &"fullscreen":
+	elif id == &"fullscreen" or id == &"camera_keys":
 		change(1)
+	elif id == &"camera_speed":
+		# Round again from the fastest to the slowest.
+		var last: int = FollowCamera.SPEEDS.size() - 1
+		change(-last if Sfx.camera_speed == last else 1)
 	else:
 		# A volume row: pressing it switches the sound off, or back on.
 		var bus: StringName = ROWS[_at]["bus"]
@@ -182,6 +194,10 @@ func _refresh() -> void:
 			(_values[id] as Label).text = "On" if WindowKeys.is_fullscreen() else "Off"
 		elif id == &"looks":
 			(_values[id] as Label).text = "Simple" if ToonLook.is_simple() else "Bold"
+		elif id == &"camera_speed":
+			(_values[id] as Label).text = FollowCamera.SPEED_NAMES[Sfx.camera_speed]
+		elif id == &"camera_keys":
+			(_values[id] as Label).text = "Swapped" if Sfx.camera_swapped else "Normal"
 
 
 func _build() -> Control:
@@ -252,7 +268,7 @@ func _row(index: int) -> PanelContainer:
 			bar.add_child(pip)
 		_pips[id] = pips
 		line.add_child(bar)
-	elif id == &"fullscreen" or id == &"looks":
+	elif not ENDS.has(id) or id == &"looks":
 		var value: Label = UiKit.label("", 19, UiKit.display())
 		_values[id] = value
 		line.add_child(value)
