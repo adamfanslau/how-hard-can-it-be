@@ -261,6 +261,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
+      <a href="#partsgate">Waiting: four new parts</a>
       <a href="#lookfx">Decided: effects</a>
       <a href="#lookrooms">Decided: the bold look everywhere</a>
       <a href="#handgate">Decided: the handling</a>
@@ -965,6 +966,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     section.appendChild(wrap);
     return section;
   }
+  document.getElementById("waiting").appendChild(stepSection("partsgate", manifest.partsgate));
   document.getElementById("waiting").appendChild(stepSection("lookfx", manifest.lookfx));
   document.getElementById("waiting").appendChild(stepSection("lookrooms", manifest.lookrooms));
   document.getElementById("waiting").appendChild(stepSection("handgate", manifest.handgate));

@@ -92,6 +92,8 @@ ICONS: dict[str, str] = {
     "cable": '<path d="M19 5v8M29 5v8"/><path class="b" d="M13 13h22v7a11 11 0 0 1-22 0z"/><path d="M24 31v4a8 8 0 0 0 8 8h12"/>',
     "valve": '<circle class="coral" cx="24" cy="24" r="17"/><path d="M24 7v34M7 24h34"/><circle class="a" cx="24" cy="24" r="5.5"/>',
     "gear": f'<path class="c" d="{gear_path()}"/><circle class="a" cx="24" cy="24" r="5.5"/>',
+    "belt": '<rect class="c" x="4" y="24" width="40" height="14" rx="7"/><circle class="a" cx="11" cy="31" r="3"/>'
+    '<circle class="a" cx="37" cy="31" r="3"/><rect class="wood" x="15" y="8" width="14" height="13" rx="2"/><path d="M33 14h10M39 9l5 5-5 5"/>',
     "gauge": '<path class="a" d="M5 34a19 19 0 0 1 38 0v2a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M11 30l3 1.5M24 19v3.5M37 30l-3 1.5"/>'
     '<path d="M24 33l8-10"/><circle class="coral" cx="24" cy="33" r="3"/>',
     "key": '<circle class="b" cx="15" cy="24" r="9.5"/><circle class="a" cx="15" cy="24" r="2.6"/><path d="M25 24h19M37 24v7M43 24v5"/>',

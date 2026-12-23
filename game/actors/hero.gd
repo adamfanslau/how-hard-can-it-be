@@ -103,6 +103,8 @@ var face: HeroFace
 var carrying: Carryable
 ## The thing in reach that the interact key would use, if any.
 var focus: Interactable
+## How fast the floor under it is moving: a conveyor sets it every step.
+var ride: Vector3 = Vector3.ZERO
 
 var _model: Node3D
 var _motion: HeroMotion
@@ -283,6 +285,8 @@ func pick_up(item: Carryable, quiet: bool = false) -> void:
 		Sfx.play(&"pick_up")
 	carrying = item
 	item.enabled = false
+	item.loose = false
+	item.holder = self
 	item.reparent(_hands, false)
 	item.transform = Transform3D.IDENTITY
 
@@ -299,6 +303,7 @@ func put_down() -> void:
 	item.reparent(get_parent(), false)
 	item.global_transform = Transform3D(Basis.IDENTITY, spot as Vector3)
 	item.enabled = true
+	item.loose = true
 	Sfx.play(&"put_down")
 
 
@@ -328,6 +333,8 @@ func drop_spot() -> Variant:
 func take_carried() -> Carryable:
 	var item: Carryable = carrying
 	carrying = null
+	if item:
+		item.holder = null
 	return item
 
 
@@ -387,7 +394,12 @@ func _physics_process(delta: float) -> void:
 	var was_on_floor: bool = is_on_floor()
 	if not was_on_floor:
 		_fall_speed = maxf(_fall_speed, -velocity.y)
+	if carrying:
+		velocity = carrying.restrain(self, velocity)
+	velocity += ride
 	move_and_slide()
+	velocity -= ride
+	ride = Vector3.ZERO
 	_footsteps(flat.length() * delta)
 	if not pushing:
 		_look_for_crate(direction)

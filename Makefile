@@ -16,7 +16,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
+.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots part-clips board run outside gym parts trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -187,6 +187,13 @@ effect-shots: import ## Gate L, step 3: shift 1 solved by script, and stills of 
 	@ffmpeg -y -loglevel error -ss 35.4 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_steam.png
 	@ffmpeg -y -loglevel error -ss 38.0 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_done.png
 
+part-clips: import ## Gate P: the room of new parts solved by script, and stills of each part before and after
+	@NAME=parts_demo SCENE_ARGS="--demo" SECONDS_ARG=58 tools/capture.sh clip res://levels/parts_room.tscn
+	@for v in all belt valves cable gears; do \
+		NAME=parts_$${v}_off SCENE_ARGS="--view=$$v" SECONDS_ARG=1.5 tools/capture.sh shot res://levels/parts_room.tscn || exit 1; \
+		NAME=parts_$${v}_on SCENE_ARGS="--view=$$v --solved" SECONDS_ARG=6 tools/capture.sh shot res://levels/parts_room.tscn || exit 1; \
+	done
+
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
@@ -198,6 +205,9 @@ outside: import ## Walk about on the street outside Clever Clogs AI (WINDOW=1 fo
 
 gym: import ## Run the plain test room for trying movement (MOVES=a for the hand-keyed movement)
 	@$(GODOT) --path game res://levels/gym.tscn $(if $(MOVES),-- --moves=$(MOVES))
+
+parts: import ## Run the plain room for trying the new parts of Gate P: conveyor, valves, cable, gears (WINDOW=1 for a window)
+	@$(GODOT) --path game res://levels/parts_room.tscn $(if $(WINDOW),-- --windowed)
 
 trace: import ## Play a level's scripted solution headless and print what happens: make trace SCENE=res://levels/server_room.tscn
 	@$(GODOT) --headless --path game -s res://dev/trace_run.gd -- $(SCENE)

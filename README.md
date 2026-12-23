@@ -17,7 +17,8 @@ shifts, each in its own room: a server room, a lab airlock and a space agency's 
 taken hold of and pulled, a jump that falls short of a low ledge ends in pulling up, and what you
 do is answered by small effects. There are sound effects, made by script like the models, music
 made with Suno, a pause menu with settings, and a hint when you are stuck. The design is in
-[docs/gdd.md](docs/gdd.md). Next: a signed Mac build, then more and longer shifts
+[docs/gdd.md](docs/gdd.md). Next: a signed Mac build, then more and longer shifts, with four new
+things to puzzle with (a conveyor, valves, a cable and gears), which are built and under review
 ([the plan](docs/workflow.md#the-next-iteration)).
 
 ## Play it

@@ -12,6 +12,15 @@ fixed names; the game finds them by name, so do not rename them:
     rack      body, light_0 .. light_3, spin (the roof fan; turns while the machine runs)
     dish      body, light_0 .. light_3, spin (turns while the machine runs)
 
+    belt_mid  frame (one metre of rails)  belt_end  frame (the plate at an end)
+    belt_post body, lamp, arrow (turns to point the way the belt runs)
+    valve     base, wheel (turns about its own axle), arrow (turns on top, and is the valve's lamp)
+    plug      body (takes its cable's colour), prongs
+    outlet    body, lamp                  reel     body, drum (the cable's colour), lamp
+    gear_small, gear_medium, gear_large: one object each, lying flat, tooth 0 towards +X
+    gear_board body                       peg      one object
+    gear_drive body, lamp                 gear_goal body, arrow (clockwise, seen from the front), lamp
+
 The sizes are the default sizes of the parts in the game. Change both together.
 """
 
@@ -252,8 +261,273 @@ def exit_mat(size=(1.6, 2.0)):
     core.join(parts, "exit_mat")
 
 
+# ------------------------------------------------------------------ the belt
+
+BELT_WIDTH = 1.0
+
+
+def belt_mid():
+    """One metre of a floor conveyor's rails. The belt itself is drawn by the
+    game, because it moves. It runs along X."""
+    parts = [box("bed", DARK, (0, 0, 0.008), (1.0, BELT_WIDTH + 0.04, 0.016), 0.004)]
+    for sy in (-1, 1):
+        y = sy * (BELT_WIDTH / 2 + 0.05)
+        parts.append(box("rail", METAL, (0, y, 0.035), (1.0, 0.07, 0.07), 0.012))
+        parts.append(box("stripe", "hazard_yellow", (0, y, 0.071), (0.5, 0.072, 0.006), 0.002))
+        for i in range(4):
+            parts.append(cylinder("roller", "vent_dark", (-0.375 + 0.25 * i, y + sy * 0.03, 0.035), 0.022, 0.012,
+                                  axis="Y" if sy > 0 else "-Y", segments=10))
+    core.join(parts, "frame", crisp=True)
+
+
+def belt_end():
+    """The plate where a conveyor ends, drawn for the +X end."""
+    parts = [
+        box("comb", "hazard_yellow", (0.07, 0, 0.012), (0.14, BELT_WIDTH + 0.04, 0.024), 0.006),
+        box("lip", DARK, (0.15, 0, 0.008), (0.04, BELT_WIDTH + 0.04, 0.016), 0.004),
+    ]
+    for sy in (-1, 1):
+        y = sy * (BELT_WIDTH / 2 + 0.05)
+        parts.append(box("cap", "vent_dark", (0.07, y, 0.04), (0.16, 0.09, 0.08), 0.02))
+    for i in range(-3, 4):
+        parts.append(box("tooth", DARK, (0.02, i * 0.14, 0.024), (0.07, 0.05, 0.006), 0.002))
+    core.join(parts, "frame", crisp=True)
+
+
+def belt_post():
+    """The conveyor's control post: a lamp, and an arrow on top that points
+    the way the belt runs (+X as drawn)."""
+    parts = [
+        box("foot", "vent_dark", (0, 0, 0.03), (0.3, 0.3, 0.06), 0.015),
+        core.rounded_box("column", DARK, (0, 0, 0.36), (0.2, 0.2, 0.6), 0.03, taper_top=0.9),
+        box("band", "hazard_yellow", (0, 0, 0.2), (0.21, 0.21, 0.06), 0.01),
+        cylinder("dial", METAL, (0, 0, 0.66), 0.17, 0.03, bevel=0.008),
+        cylinder("lamp_ring", "vent_dark", (0, -0.1, 0.45), 0.06, 0.02, axis="-Y"),
+    ]
+    core.join(parts, "body", crisp=True)
+    core.join([ellipsoid("lamp", "led_red", (0, -0.115, 0.45), (0.045, 0.03, 0.045), segments=14, rings=8)], "lamp")
+    head = [(0.15, 0.0), (0.03, 0.1), (0.03, 0.04), (-0.13, 0.04), (-0.13, -0.04), (0.03, -0.04), (0.03, -0.1)]
+    core.join([core.prism("arrow", "hazard_yellow", head, 0.03, 0.006, core.place((0, 0, 0.69)))], "arrow")
+
+
+# ------------------------------------------------------------------ the valve
+
+
+def valve():
+    """A valve on a short length of pipe, on a pedestal. The pipe runs along X
+    at 0.55 m, with a third port at the back. The wheel faces the front and
+    turns about (0, -0.24, 0.55); the arrow on top turns about the vertical, and
+    the game colours it: it is the valve's lamp."""
+    high = 0.55
+    parts = [
+        box("foot", "vent_dark", (0, 0, 0.03), (0.44, 0.36, 0.06), 0.015),
+        core.rounded_box("column", DARK, (0, 0, 0.26), (0.24, 0.22, 0.4), 0.03, taper_top=0.85),
+        box("band", "hazard_yellow", (0, 0, 0.16), (0.25, 0.23, 0.06), 0.01),
+        cylinder("pipe", "pipe_blue", (-0.3, 0, high), 0.085, 0.6, axis="X", segments=18),
+        cylinder("branch", "pipe_blue", (0, 0, high), 0.085, 0.24, axis="Y", segments=18),
+        ellipsoid("bulb", "pipe_blue", (0, 0, high), (0.15, 0.15, 0.15), segments=18, rings=12),
+        cylinder("stem", METAL, (0, 0, high), 0.035, 0.24, axis="-Y", segments=12),
+        cylinder("neck", "pipe_blue", (0, 0, high), 0.06, 0.2, segments=14),
+        cylinder("dial", "screen_dark", (0, 0, high + 0.19), 0.15, 0.025, bevel=0.006),
+    ]
+    for sx in (-1, 1):
+        parts.append(cylinder("flange", METAL, (sx * 0.3 - 0.02, 0, high), 0.12, 0.04, axis="X", segments=18,
+                              bevel=0.008))
+    parts.append(cylinder("flange_back", METAL, (0, 0.22, high), 0.12, 0.04, axis="Y", segments=18, bevel=0.008))
+    core.join(parts, "base", crisp=True)
+    rim = core.ring("rim", "valve_red", (0, -0.24, high), 0.2, 0.2, 0.03, plane="XZ", segments=28)
+    spokes = []
+    for i in range(4):
+        a = math.radians(45 + 90 * i)
+        spokes += core.polyline(f"spoke_{i}", "valve_red", [(0, -0.24, high), (0.19 * math.cos(a), -0.24,
+                                                                                high + 0.19 * math.sin(a))], 0.02)
+    hub = cylinder("hub", METAL, (0, -0.21, high), 0.05, 0.07, axis="-Y", segments=14, bevel=0.01)
+    # A knob on the rim, so that a turn can be seen.
+    knob = ellipsoid("grip", "badge_white", (0, -0.27, high + 0.2), (0.04, 0.04, 0.04), segments=12, rings=8)
+    core.join([rim, *spokes, hub, knob], "wheel")
+    head = [(0.14, 0.0), (0.04, 0.085), (0.04, 0.032), (-0.12, 0.032), (-0.12, -0.032), (0.04, -0.032), (0.04, -0.085)]
+    core.join([core.prism("arrow", "hazard_yellow", head, 0.028, 0.006, core.place((0, 0, high + 0.215)))], "arrow")
+
+
+# ------------------------------------------------------------------ plug and cable
+
+
+def plug():
+    """A fat plug, standing on the end its cable leaves by, prongs up. 0.34 m tall."""
+    core.join([
+        core.rounded_box("grip", "tee_coral", (0, 0, 0.165), (0.2, 0.13, 0.17), 0.035, taper_bottom=0.8),
+        box("ridge", "tee_coral", (0, 0, 0.13), (0.215, 0.14, 0.022), 0.008),
+    ], "body")
+    core.join([
+        cylinder("boot", "screen_dark", (0, 0, 0), 0.05, 0.09, segments=14, bevel=0.012),
+        box("face", "badge_white", (0, 0, 0.252), (0.17, 0.1, 0.012), 0.004),
+        box("prong_l", METAL, (-0.045, 0, 0.295), (0.03, 0.014, 0.085), 0.005),
+        box("prong_r", METAL, (0.045, 0, 0.295), (0.03, 0.014, 0.085), 0.005),
+    ], "prongs", crisp=True)
+
+
+def outlet():
+    """A big wall socket. The plug goes in at (0, -0.12, 0.9), prongs to the wall."""
+    parts = [
+        box("case", METAL, (0, 0, 0.9), (0.52, 0.2, 0.56), 0.03),
+        box("plate", "badge_white", (0, -0.098, 0.9), (0.34, 0.02, 0.3), 0.02),
+        box("slot_l", "screen_dark", (-0.045, -0.107, 0.9), (0.034, 0.008, 0.1), 0.003),
+        box("slot_r", "screen_dark", (0.045, -0.107, 0.9), (0.034, 0.008, 0.1), 0.003),
+        box("sticker", "hazard_yellow", (-0.17, -0.102, 1.1), (0.11, 0.008, 0.11), 0.004),
+        cylinder("conduit", "vent_dark", (0.16, 0.03, 0.0), 0.035, 0.64),
+        cylinder("lamp_ring", "vent_dark", (0.12, -0.085, 1.1), 0.06, 0.025, axis="-Y"),
+    ]
+    parts += core.polyline("bolt", "screen_dark", [(-0.158, -0.108, 1.13), (-0.182, -0.108, 1.098),
+                                                   (-0.16, -0.108, 1.102), (-0.184, -0.108, 1.07)], 0.007)
+    core.join(parts, "body", crisp=True)
+    core.join([ellipsoid("lamp", "led_red", (0.12, -0.105, 1.1), (0.045, 0.03, 0.045), segments=14, rings=8)], "lamp")
+
+
+def reel():
+    """Where a cable comes from: a drum of it on a stand. The cable leaves at
+    the front, at (0, -0.24, 0.05)."""
+    parts = [
+        box("foot", "vent_dark", (0, 0, 0.03), (0.56, 0.44, 0.06), 0.015),
+        cylinder("axle", METAL, (-0.26, 0, 0.36), 0.035, 0.52, axis="X", segments=12),
+        box("spout", "vent_dark", (0, -0.2, 0.06), (0.16, 0.1, 0.1), 0.02),
+        cylinder("lamp_ring", "vent_dark", (0.245, -0.12, 0.2), 0.05, 0.02, axis="X"),
+    ]
+    for sx in (-1, 1):
+        parts.append(box("cheek", DARK, (sx * 0.22, 0, 0.3), (0.05, 0.3, 0.5), 0.02))
+        parts.append(cylinder("flange", "hazard_yellow", (sx * 0.175 - 0.0125, 0, 0.36), 0.25, 0.025, axis="X",
+                              segments=24, bevel=0.006))
+    core.join(parts, "body", crisp=True)
+    turns = [cylinder(f"turn_{i}", "tee_coral", (-0.16 + 0.04 * i, 0, 0.36), 0.19 - 0.006 * (i % 2), 0.04, axis="X",
+                      segments=20, bevel=0.012) for i in range(8)]
+    core.join(turns, "drum")
+    core.join([ellipsoid("lamp", "led_red", (0.262, -0.12, 0.2), (0.025, 0.04, 0.04), segments=14, rings=8)], "lamp")
+
+
+# ------------------------------------------------------------------ gears
+
+# The pitch of every gear's teeth along its rim, so that any two mesh: a gear
+# of pitch radius r has round(2 pi r / TOOTH) teeth.
+TOOTH = 2 * math.pi * 0.15 / 12
+GEARS = {"gear_small": (0.15, "tee_yellow"), "gear_medium": (0.25, "tee_coral"), "gear_large": (0.35, "tee_teal")}
+GEAR_THICK = 0.07
+
+
+def gear(name: str):
+    """A gear lying flat on the floor, its teeth round the vertical axis and
+    the middle of tooth 0 pointing along +X."""
+    radius, colour = GEARS[name]
+    teeth = round(2 * math.pi * radius / TOOTH)
+    pitch = 2 * math.pi / teeth
+    tip, root = radius + 0.026, radius - 0.03
+    outline = []
+    for i in range(teeth):
+        a = i * pitch
+        for r, part in ((root, -0.3), (tip, -0.15), (tip, 0.15), (root, 0.3)):
+            outline.append((r * math.cos(a + part * pitch), r * math.sin(a + part * pitch)))
+    parts = [
+        core.prism("wheel", colour, outline, GEAR_THICK, 0.008),
+        cylinder("web", "screen_dark", (0, 0, GEAR_THICK - 0.004), root - 0.035, 0.008, segments=32),
+        cylinder("hub", METAL, (0, 0, GEAR_THICK - 0.004), 0.06, 0.03, segments=18, bevel=0.008),
+        cylinder("bore", "screen_dark", (0, 0, GEAR_THICK + 0.02), 0.03, 0.008, segments=12),
+    ]
+    # Spokes in the gear's own colour over the dark web, and one white dot,
+    # so that the eye can follow a turn.
+    spokes = 3 if radius < 0.2 else 5
+    for i in range(spokes):
+        a = math.radians(90) + i * 2 * math.pi / spokes
+        length = root - 0.035
+        parts.append(_slab(f"spoke_{i}", colour, a, 0.04, length, 0.05, GEAR_THICK))
+    parts.append(cylinder("dot", "badge_white", ((root - 0.075) * math.cos(0.0), 0.0, GEAR_THICK + 0.004),
+                          0.028, 0.008, segments=12))
+    core.join(parts, name, crisp=True)
+
+
+def _slab(name, colour, angle, start, end, width, base):
+    """A flat bar lying from `start` to `end` metres out from the vertical
+    axis, in the direction `angle`."""
+    middle = (start + end) / 2
+    transform = core.Matrix.Rotation(angle, 4, "Z") @ core.Matrix.Translation((middle, 0, base + 0.002))
+    obj = box(name, colour, (0, 0, 0), (end - start, width, 0.01), 0.003)
+    obj.data.transform(transform)
+    return obj
+
+
+def gear_board(size=(3.2, 1.5), foot=0.3):
+    """The board gears are hung on: a dark panel in a light frame, against a
+    wall. Its face is at y = -0.04."""
+    w, h = size
+    mid = foot + h / 2
+    parts = [
+        box("panel", "night_blue", (0, 0, mid), (w, 0.08, h), 0.02),
+        box("frame_top", METAL, (0, 0, foot + h + 0.03), (w + 0.12, 0.14, 0.07), 0.02),
+        box("frame_low", METAL, (0, 0, foot - 0.03), (w + 0.12, 0.14, 0.07), 0.02),
+        box("stripe", "hazard_yellow", (0, -0.035, foot + 0.07), (w - 0.06, 0.02, 0.05), 0.006),
+    ]
+    for sx in (-1, 1):
+        parts.append(box("frame_side", METAL, (sx * (w / 2 + 0.03), 0, mid), (0.07, 0.14, h + 0.13), 0.02))
+        parts.append(box("leg", "vent_dark", (sx * (w / 2 - 0.3), 0, foot / 2 - 0.03), (0.12, 0.12, foot - 0.06), 0.02))
+        parts.append(box("shoe", "vent_dark", (sx * (w / 2 - 0.3), 0, 0.025), (0.3, 0.3, 0.05), 0.012))
+    core.join(parts, "body", crisp=True)
+
+
+def peg():
+    """A peg for one gear, standing out of the board towards the front. Its
+    origin is where it meets the board."""
+    core.join([
+        cylinder("plate", "grey_mid", (0, 0, 0), 0.075, 0.016, axis="-Y", segments=18, bevel=0.004),
+        cylinder("pin", METAL, (0, 0, 0), 0.026, 0.125, axis="-Y", segments=12, bevel=0.008),
+        cylinder("tip", "hazard_yellow", (0, -0.117, 0), 0.027, 0.012, axis="-Y", segments=12, bevel=0.004),
+    ], "peg", crisp=True)
+
+
+def gear_drive():
+    """The motor that turns the first gear: a box below it, on the board, with
+    a shaft up to the gear's middle, which is the origin."""
+    parts = [
+        box("motor", "hazard_yellow", (0, -0.07, -0.52), (0.36, 0.16, 0.24), 0.03),
+        box("grille", "screen_dark", (-0.07, -0.152, -0.52), (0.14, 0.01, 0.15), 0.004),
+        box("shaft", "vent_dark", (0, -0.02, -0.25), (0.07, 0.04, 0.5), 0.012),
+        cylinder("boss", "vent_dark", (0, 0, 0), 0.09, 0.03, axis="-Y", segments=18, bevel=0.006),
+        cylinder("pin", METAL, (0, 0, 0), 0.026, 0.125, axis="-Y", segments=12, bevel=0.008),
+        cylinder("lamp_ring", "vent_dark", (0.1, -0.145, -0.52), 0.05, 0.02, axis="-Y"),
+    ]
+    core.join(parts, "body", crisp=True)
+    core.join([ellipsoid("lamp", "led_red", (0.1, -0.165, -0.52), (0.038, 0.026, 0.038), segments=14, rings=8)], "lamp")
+
+
+def gear_goal():
+    """What the last gear has to turn: a ring round it with an arrow that
+    shows which way (clockwise as drawn, seen from the front) and a lamp.
+    The gear's middle is the origin."""
+    reach = 0.47
+    parts = [
+        core.ring("ring", METAL, (0, -0.012, 0), reach, reach, 0.022, plane="XZ", segments=40),
+        cylinder("boss", "vent_dark", (0, 0, 0), 0.09, 0.03, axis="-Y", segments=18, bevel=0.006),
+        cylinder("pin", METAL, (0, 0, 0), 0.026, 0.125, axis="-Y", segments=12, bevel=0.008),
+        cylinder("lamp_ring", "vent_dark", (0, -0.01, -reach), 0.06, 0.03, axis="-Y"),
+    ]
+    core.join(parts, "body", crisp=True)
+    core.join([ellipsoid("lamp", "led_red", (0, -0.045, -reach), (0.045, 0.03, 0.045), segments=14, rings=8)], "lamp")
+    # The arrow: an arc over the top, from upper left round to upper right.
+    arc = [(reach * math.cos(math.radians(a)), -0.02, reach * math.sin(math.radians(a))) for a in range(150, 44, -15)]
+    pieces = core.polyline("arc", "hazard_yellow", arc, 0.03, segments=8)
+    end = math.radians(36)
+    along = (math.sin(end), 0.0, -math.cos(end))  # clockwise, at the arc's end
+    out = (math.cos(end), 0.0, math.sin(end))
+    tip_at = (reach * math.cos(end), -0.02, reach * math.sin(end))
+    head = []
+    for back, wide in ((-0.11, 0.085), (-0.11, -0.085), (0.06, 0.0)):
+        head.append(tuple(tip_at[k] + along[k] * back + out[k] * wide for k in range(3)))
+    pieces += core.polyline("head", "hazard_yellow", [head[0], head[2], head[1], head[0]], 0.03, segments=8)
+    core.join(pieces, "arrow")
+
+
 BUILDERS = {"fuse": fuse, "fuse_box": fuse_box, "lever": lever, "button": button, "pedal": pedal,
-            "crate": crate, "door": door, "lift": lift, "rack": rack, "dish": dish, "exit_mat": exit_mat}
+            "crate": crate, "door": door, "lift": lift, "rack": rack, "dish": dish, "exit_mat": exit_mat,
+            "belt_mid": belt_mid, "belt_end": belt_end, "belt_post": belt_post, "valve": valve,
+            "plug": plug, "outlet": outlet, "reel": reel, "gear_board": gear_board, "peg": peg,
+            "gear_drive": gear_drive, "gear_goal": gear_goal,
+            **{name: (lambda name=name: gear(name)) for name in GEARS}}
 
 
 def build(name: str) -> None:

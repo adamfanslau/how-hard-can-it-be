@@ -46,9 +46,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-## Moves the crate by `motion`, as far as it can go.
-func push(motion: Vector3) -> void:
-	if motion.length() > 0.0001 and is_on_floor():
+## Moves the crate by `motion`, as far as it can go. `carried` is for what
+## moves it without dragging it over the floor: a conveyor.
+func push(motion: Vector3, carried: bool = false) -> void:
+	if motion.length() > 0.0001 and is_on_floor() and not carried:
 		_pushed = 0.12
 		_dragged += motion.length()
 		if _dragged > DUST_EVERY:

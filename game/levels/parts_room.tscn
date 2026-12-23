@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/parts_room.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://actors/hero.tscn" id="2_hero"]
+[ext_resource type="Script" path="res://actors/follow_camera.gd" id="3_camera"]
+
+[node name="PartsRoom" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8192, 0.4699, -0.329, 0, 0.5736, 0.8192, 0.5736, -0.6711, 0.4699, 0, 5, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="Hero" parent="." instance=ExtResource("2_hero")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, 2.2)
+
+[node name="FollowCamera" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("3_camera")
+target = NodePath("../Hero")
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 800.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.106, 0.141, 0.251, 1)
+theme_override_font_sizes/font_size = 16
+text = "Move: WASD or arrows   Jump: Space   Walk: Shift   Camera: Q / E   Use: F   Start again: R"

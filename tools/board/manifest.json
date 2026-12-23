@@ -67,7 +67,8 @@
   {
    "id": "P",
    "name": "New parts",
-   "status": "todo"
+   "status": "review",
+   "note": "four new parts built in a plain room: P-1 to P-4 are waiting for you"
   }
  ],
  "frame": {
@@ -1019,6 +1020,95 @@
        "heard": "A wrong move (comes with the start-up sequence)",
        "like": "Electrical crackle and a sad little slide down.",
        "wired": false,
+       "loops": false
+      }
+     ]
+    },
+    {
+     "title": "The new parts (Gate P, not yet heard by anyone)",
+     "rows": [
+      {
+       "name": "belt_start",
+       "heard": "A conveyor starts, or turns round",
+       "like": "A motor taking up the load, with a clack.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "belt_run",
+       "heard": "A conveyor is running",
+       "like": "A low rumble with rollers ticking by.",
+       "wired": true,
+       "loops": true
+      },
+      {
+       "name": "belt_stop",
+       "heard": "A conveyor stops",
+       "like": "The motor letting go.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "valve_turn",
+       "heard": "A valve's wheel is turned",
+       "like": "Three squeaks over a grind.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "flow",
+       "heard": "A pipe starts to flow",
+       "like": "A rush with bubbles in it.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "plug_in",
+       "heard": "A plug goes into a socket",
+       "like": "A slide, a clunk and two rising notes.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "plug_out",
+       "heard": "A plug is pulled out",
+       "like": "The same, falling.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "cable_taut",
+       "heard": "A cable runs out",
+       "like": "A plucked string that wobbles.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "gear_on",
+       "heard": "A gear is hung on a peg",
+       "like": "Metal on metal and a short ratchet.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "gear_off",
+       "heard": "A gear is taken off",
+       "like": "The same, lower.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "gears_turn",
+       "heard": "Gears are turning",
+       "like": "A steady ticking over a whirr.",
+       "wired": true,
+       "loops": true
+      },
+      {
+       "name": "gears_jam",
+       "heard": "Gears jam, or a gear will not fit",
+       "like": "Four knocks and a dull stop.",
+       "wired": true,
        "loops": false
       }
      ]
@@ -2027,5 +2117,115 @@
   "reply": "L-F1 ok",
   "next": "a session with a gamepad when you have one to hand, then release 0.2.0 when you ask for it.",
   "approved_note": "Decided on 2026-12-23: L-F1 approved. Gate L is closed."
+ },
+ "partsgate": {
+  "kicker": "Gate P, new parts: waiting for you",
+  "heading": "Four new things to puzzle with",
+  "note": "Release 0.3.0 starts here. The four parts from the plan are built: a conveyor, a valve with pipes, a cable with a plug, and gears on a board. They stand in one plain room, each with something small to do, and all four feed one rack. Nothing is in a shift yet: that waits for your verdict on the parts and then for the puzzle designs. The clip is the room solved by script.",
+  "run_note": "The room is playable. In a terminal:",
+  "run": "cd ~/dev/how-hard-can-it-be && make parts",
+  "try": [
+   "The belt, on the left: pull the first handle and the crate rides through a hatch that is too low for the temp, onto a pedal behind glass. Pull the second handle to turn the belt round and fetch the crate back. Stand on the belt yourself.",
+   "The valves: open the first one and watch where the water goes. Then turn the second.",
+   "The cable: pick up the plug and take it to the socket round the front of the purple cabinet. Then try round the back.",
+   "The gears: there are two small ones and a large one on the floor, and three pegs. Try a gear on the wrong peg too.",
+   "R starts the room again."
+  ],
+  "items": [
+   {
+    "id": "P-1",
+    "status": "proposed",
+    "recommended": true,
+    "title": "The conveyor",
+    "note": "A belt set in the floor. While it has power it carries whatever is on it: a crate, a fuse that was put down, the temp. Chevrons on the belt point the way it runs and move with it; an arrow on its post does the same. A second wire turns it round. It is slower than the temp runs and faster than it walks, so the temp can run against it. What makes it a puzzle: it takes a crate where the temp cannot go, here through a low hatch. It cannot lose anything: what reaches the end is set down within the belt's reach, so turning it round always brings it back.",
+    "clip": "parts_demo",
+    "clip_poster": "parts_all_on.png",
+    "clip_note": "All four parts in turn, 55 seconds: the belt, the valves, the cable the long way and the short way, the gears, and the rack starting.",
+    "shots": [
+     {
+      "file": "parts_belt_off.png",
+      "caption": "Before: the crate on the belt, the pedal behind glass.",
+      "alt": "A wooden crate on a dark belt with yellow chevrons, two handles on stands behind it, and a glass box at the belt's end with a red pedal inside."
+     },
+     {
+      "file": "parts_belt_on.png",
+      "caption": "After: the belt has taken the crate through the hatch onto the pedal.",
+      "alt": "The same belt with bright chevrons; the crate now sits inside the glass box on a pedal that has turned green."
+     }
+    ]
+   },
+   {
+    "id": "P-2",
+    "status": "proposed",
+    "recommended": true,
+    "title": "The valve and its pipes",
+    "note": "A valve with a red wheel that the temp turns. The arrow on top is its lamp: green and in line with the pipe when open, red and across it when shut, as on a real valve. A pipe is grey while dry; with water in it, light and dark bands run along it from where the water comes from to where it goes, so the direction can be read. The second kind of valve is a diverter: it has no shut position, its arrow is yellow, and it sends the water either straight on or out of its back. What makes it a puzzle: where the water ends up depends on which valves point where, and it can be seen going the wrong way first.",
+    "shots": [
+     {
+      "file": "parts_valves_off.png",
+      "caption": "Before: both valves shut, the pipes dry.",
+      "alt": "Two valves with red wheels joined by grey pipes that run on to a rack of servers; the arrows on top of the valves point at the wall."
+     },
+     {
+      "file": "parts_valves_on.png",
+      "caption": "After: both open, the water running to the rack.",
+      "alt": "The same valves with their arrows pointing along the pipes, which now show light and dark blue bands."
+     }
+    ]
+   },
+   {
+    "id": "P-3",
+    "status": "proposed",
+    "recommended": true,
+    "title": "The plug and its cable",
+    "note": "A cable on a reel, with a fat plug that is carried like a fuse. The cable lies where the temp took it: it bends round whatever was in the way and straightens when the temp comes back. It has a length, counted round those bends. When it runs out the temp is held back, the cable twangs, and a socket that is too far says so before F is pressed. What makes it a puzzle: the way round a thing matters. Here the cable reaches the socket behind the cabinet and not round the front of it. The plan's other idea, more sockets than cables, needs no more than a second socket in a room.",
+    "shots": [
+     {
+      "file": "parts_cable_off.png",
+      "caption": "Before: the plug on the floor by its reel.",
+      "alt": "A reel of orange cable beside a rack, a small plug on the floor in front of it, a purple cabinet, and a socket on the wall beyond."
+     },
+     {
+      "file": "parts_cable_on.png",
+      "caption": "After: plugged in, by the short way behind the cabinet.",
+      "alt": "The orange cable runs from the reel along the wall behind the cabinet and up into the socket, whose lamp is green."
+     }
+    ]
+   },
+   {
+    "id": "P-4",
+    "status": "proposed",
+    "recommended": true,
+    "title": "The gears",
+    "note": "A board on the wall with a motor's gear on the left, a last gear on the right with an arrow round it, and pegs between. Gears come in three sizes and colours and are carried flat, like a tray. Two gears that touch turn each other, each the opposite way, and a small one turns faster than a large one; the teeth really mesh. A gear that would overlap its neighbour does not go on, and the prompt says so. Three gears that all touch jam and rattle. The board is on only while the last gear turns the way its arrow shows: with an even number of gears in the row it turns backwards and its lamp goes yellow. What makes it a puzzle: which size fits where, and how many gears the row needs.",
+    "shots": [
+     {
+      "file": "parts_gears_off.png",
+      "caption": "Before: bare pegs, and three gears on the floor.",
+      "alt": "A dark board with a coral gear at each end, the right one inside a ring with a yellow arrow, three small pegs between them, and two yellow gears and a large teal one lying on the floor."
+     },
+     {
+      "file": "parts_gears_on.png",
+      "caption": "After: small, large, small, and the last gear turns with its arrow.",
+      "alt": "Five gears in a row across the board, their teeth meshing: coral, yellow, teal, yellow, coral. The lamp under the ring is green."
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "I checked all this as pictures, a contact sheet of the clip and 17 new tests, not by playing: I cannot feel a control. You are the first to try the room.",
+   "There are twelve new sounds, in the sound list further down under \"The new parts\". I cannot hear them; they are checked by their numbers only.",
+   "The room is plain on purpose, as the first rooms of Gate M were. The parts themselves are finished models in the bold look.",
+   "The temp turns a valve with the clip it uses for a lever. A clip of its own can follow if the valve stays.",
+   "A cable lies under crates and under a door. It bends round furniture and walls only.",
+   "Pegs are chosen by where the temp stands along the wall, so two pegs cannot be one above the other. A board with rows of pegs would need a way to choose between them.",
+   "The simple look (the pause menu's Looks row) has not been looked at with these parts yet."
+  ],
+  "questions": [
+   "Do the four parts stay as they are? If one feels wrong in the hand, say which and how.",
+   "The cable holds the temp back when it runs out. The other way would be for the plug to be pulled out of its hands. I would keep it as it is: nothing to pick up again."
+  ],
+  "reply": "P-1 ok, P-2 ok, P-3 ok, P-4 ok",
+  "next": "the puzzle designs on paper: a second stage for each of the three shifts using one of these parts, and two new shifts at Clever Clogs AI, each with two ideas to choose from. Nothing is built into a shift before you have seen those."
  }
 }

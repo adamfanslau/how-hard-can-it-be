@@ -13,9 +13,18 @@ var item: Carryable
 
 var _slot: Node3D
 var _lamp: StandardMaterial3D
+var _sound_in: StringName = &"fuse_in"
+var _sound_out: StringName = &"fuse_out"
 
 
 func _ready() -> void:
+	_build()
+	if not holds.is_empty():
+		_start_filled.call_deferred()
+
+
+## Makes the box, its lamp and the place the thing sits in.
+func _build() -> void:
 	reach = 1.3
 	add_child(Kit.blocker(Vector3(0.7, 0.9, 0.24), Vector3(0.0, 0.75, 0.0)))
 	var model: Node3D = Kit.model("fuse_box")
@@ -24,8 +33,6 @@ func _ready() -> void:
 	_slot = Node3D.new()
 	_slot.position = Vector3(0.0, 0.54, 0.2)
 	add_child(_slot)
-	if not holds.is_empty():
-		_start_filled.call_deferred()
 
 
 func is_on() -> bool:
@@ -54,7 +61,7 @@ func interact(hero: Hero) -> void:
 		var taken: Carryable = item
 		item = null
 		hero.pick_up(taken, true)
-	Sfx.play(&"fuse_in" if item else &"fuse_out")
+	Sfx.play(_sound_in if item else _sound_out)
 	if item and Sfx.settled():
 		Fx.sparks(self, _slot.position + Vector3(0.0, 0.2, 0.0), Color.WHITE, 9)
 	_changed()
@@ -63,6 +70,7 @@ func interact(hero: Hero) -> void:
 func _start_filled() -> void:
 	item = get_node(holds) as Carryable
 	item.enabled = false
+	item.loose = false
 	item.reparent(_slot, false)
 	item.transform = Transform3D.IDENTITY
 	_changed()

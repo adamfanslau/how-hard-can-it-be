@@ -181,6 +181,34 @@ def lathe(name: str, colour: str, profile: list[tuple[float, float]], bone: str 
     return _finish(lathe_bmesh(profile, segments), name, colour, bone, transform)
 
 
+def prism(name: str, colour: str, outline: list[tuple[float, float]], depth: float,
+          bevel: float = 0.008, transform: Matrix | None = None) -> bpy.types.Object:
+    """A flat shape with thickness: `outline` (x, y), anticlockwise round the
+    origin, which every point must be able to see, raised from z = 0 to
+    `depth`. The top and bottom edges are slightly bevelled."""
+    bm = bmesh.new()
+    rings = []
+    for z, inset in ((0.0, bevel), (bevel, 0.0), (depth - bevel, 0.0), (depth, bevel)):
+        ring_verts = []
+        for x, y in outline:
+            reach = math.hypot(x, y)
+            keep = (reach - inset) / reach if reach > 1e-6 else 1.0
+            ring_verts.append(bm.verts.new((x * keep, y * keep, z)))
+        rings.append(ring_verts)
+    count = len(outline)
+    for lower, upper in zip(rings, rings[1:]):
+        for i in range(count):
+            n = (i + 1) % count
+            bm.faces.new((lower[i], lower[n], upper[n], upper[i]))
+    low = bm.verts.new((0.0, 0.0, 0.0))
+    high = bm.verts.new((0.0, 0.0, depth))
+    for i in range(count):
+        n = (i + 1) % count
+        bm.faces.new((low, rings[0][n], rings[0][i]))
+        bm.faces.new((high, rings[-1][i], rings[-1][n]))
+    return _finish(bm, name, colour, None, transform)
+
+
 def rounded_box(name: str, colour: str, centre, size, bevel: float, bone: str | None = None,
                 taper_top: float = 1.0, taper_bottom: float = 1.0,
                 segments: int = 3) -> bpy.types.Object:

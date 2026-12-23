@@ -40,9 +40,21 @@ const SOUNDS: Array[StringName] = [
 	&"complete",
 	&"fizz",
 	&"bubble",
+	&"plug_in",
+	&"plug_out",
+	&"cable_taut",
+	&"valve_turn",
+	&"flow",
+	&"gear_on",
+	&"gear_off",
+	&"gears_turn",
+	&"gears_jam",
+	&"belt_run",
+	&"belt_start",
+	&"belt_stop",
 ]
 ## The sounds that run for as long as something lasts: see `loop`.
-const LOOPS: Array[StringName] = [&"machine_hum", &"scrape"]
+const LOOPS: Array[StringName] = [&"machine_hum", &"scrape", &"gears_turn", &"belt_run"]
 const BUS: StringName = &"Sfx"
 const MUSIC_BUS: StringName = &"Music"
 ## The music sits under the effects: it is mastered loud.

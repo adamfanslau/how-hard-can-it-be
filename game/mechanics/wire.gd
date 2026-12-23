@@ -54,8 +54,12 @@ func _read_source() -> void:
 
 func _on_source_changed(source_on: bool) -> void:
 	var on: bool = source_on != inverted
-	_material.albedo_color = LIT if on else DARK
+	_show(on)
 	_target.set_input(self, on)
+
+
+func _show(on: bool) -> void:
+	_material.albedo_color = LIT if on else DARK
 
 
 func _draw_cable() -> void:

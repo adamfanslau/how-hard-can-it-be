@@ -80,6 +80,8 @@ Run from the repo root.
 | `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter, `LOOK=p` shows the simple look (`a`, `b`, `c` the steps between), `PLUS=1` adds the bold look's costly extras, `MOVES=a` shows the hand-keyed movement |
 | `make outside` | Runs `levels/outside.tscn`, the street outside Clever Clogs AI, to walk about on |
 | `make gym` | Runs `levels/gym.tscn`, a plain room with a crate, a fuse and a lever for trying movement and handling (`MOVES=a` for the hand-keyed movement) |
+| `make parts` | Runs `levels/parts_room.tscn`, a plain room with the four new parts of Gate P, each with something small to do (R starts it again) |
+| `make part-clips` | Gate P: that room solved by script, and stills of each part before and after |
 | `make effect-shots` | Gate L, step 3: shift 1 solved by script, and stills of its effects |
 | `make handling-clips` | Gate H: the gym's scripted run of the handling, stills from it, and pose sheets of its clips |
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
@@ -286,6 +288,28 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   A wire with `inverted` set carries its signal while its source is off (an interlock). A
   `Powered` part that takes time to switch (a `Door` waits for a clear doorway) reports its real
   state with `is_on()` and what its inputs ask for with `is_powered()`.
+- **The parts of Gate P** (in review since 2026-12-23, in no shift yet; `levels/parts_room.tscn`
+  shows them and `game/tests/test_parts.gd` checks them):
+  - `Conveyor`, a `Powered`: while on, it carries crates, loose carryables and the hero along
+    its own x (`Hero.ride`). A wire to its child `Reverse` turns it round. It never moves a
+    thing out of its own reach, so turned round it always fetches the thing back.
+  - `Valve`, a `Powered` whose inputs are pipes (with none it is on the mains). Open, it is on;
+    a `diverter` shut sends the same out of its child `Branch`, a `Port`. `Pipe` is a `Wire`
+    drawn as a pipe, with bands that run from source to target while it carries.
+  - `Cable` is the reel; it makes its own `Plug`, a `Carryable`, as its child `Plug`. The cable
+    bends round what does not move (`Cable._follow`), counts its length round the bends and
+    holds the hero back through `Carryable.restrain`. `PlugSocket` is a `Socket` that is on
+    while a live cable's plug is in it.
+  - `GearBoard`, a `Powered` (with no inputs its motor always runs): `Gear`s, which are
+    `Carryable`s, hang on its `GearPeg`s. Gears that touch turn each other the opposite way;
+    the board is on while the last gear turns the way `goal_clockwise` says. A peg stands on
+    the floor in front of the board, so two pegs must not be one above the other.
+  A part of a part that the hero uses is a `Handle` (the valve's wheel), and a second way out
+  for a wire or pipe is a `Port` or a `Powered` child, made in `_init` so that a wire that is
+  ready first can find it.
+- **A script never names its own class** (`Pipe.along(…)` inside `pipe.gd`): depending on the
+  order scripts load in, the engine then does not let go of them when the game quits, and
+  reports dozens of leaks. Call the function by its bare name there.
 - **A part's starting state is read deferred,** after the whole level is ready (`Wire`,
   `MissionTracker`). Read it at that moment, never pass a value captured in `_ready`: a part that
   settles into its start state later (a fuse box that starts filled) would be overwritten.
