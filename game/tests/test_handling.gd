@@ -1,7 +1,7 @@
 extends "res://tests/shift_test.gd"
-## The handling changes of Gate H: taking hold of a crate, pulling up onto a
-## low ledge, the mark on what would be used, the drifting camera. Each is
-## off unless asked for, and none may break a shift's scripted solution.
+## The handling chosen at Gate H: taking hold of a crate, pulling up onto a
+## low ledge, the mark on what would be used. None of it may break a shift's
+## scripted solution.
 
 const HERO_SCENE: PackedScene = preload("res://actors/hero.tscn")
 const SHIFTS: Array[String] = ["server_room", "airlock", "dish"]
@@ -11,32 +11,10 @@ var _temp: Hero
 
 
 func before_each() -> void:
-	Handling.turn_all(false)
 	_input = {"move": Vector2.ZERO, "jump": false, "walk": false, "interact": false}
 
 
-func after_each() -> void:
-	Handling.turn_all(false)
-	super.after_each()
-
-
-func test_every_change_is_off_unless_asked_for() -> void:
-	for what: StringName in Handling.ALL:
-		assert_false(Handling.is_on(what), "%s is off" % what)
-	Handling.turn(&"grab", true)
-	assert_true(Handling.grab)
-	assert_false(Handling.climb, "switching one on leaves the others")
-
-
-func test_a_crate_cannot_be_taken_hold_of_while_that_is_off() -> void:
-	var crate: Crate = await _room_with_crate()
-	assert_false(crate.grip.can_interact(_temp), "no grip without the switch")
-	await _press_use()
-	assert_null(_temp.gripping())
-
-
 func test_a_crate_is_taken_hold_of_pulled_pushed_and_let_go() -> void:
-	Handling.grab = true
 	var crate: Crate = await _room_with_crate()
 	assert_eq(_temp.focus, crate.grip, "the crate's grip is what would be used")
 	assert_eq(crate.grip.prompt_for(_temp), "Take hold of the crate")
@@ -73,21 +51,14 @@ func test_a_crate_is_taken_hold_of_pulled_pushed_and_let_go() -> void:
 
 
 func test_a_short_hop_at_a_low_block_ends_on_top_of_it() -> void:
-	Handling.climb = true
 	assert_almost_eq(await _hop_at_block(0.6), 0.6, 0.03, "pulled up onto a crate-high block")
 
 
-func test_without_the_switch_a_short_hop_falls_back() -> void:
-	assert_almost_eq(await _hop_at_block(0.6), 0.0, 0.03, "back on the floor")
-
-
 func test_nothing_higher_than_a_crate_is_climbed() -> void:
-	Handling.climb = true
 	assert_almost_eq(await _hop_at_block(0.9), 0.0, 0.03, "a 0.9 m block stays out of reach")
 
 
 func test_what_would_be_used_is_marked_and_unmarked() -> void:
-	Handling.mark = true
 	var crate: Crate = await _room_with_crate()
 	var lever: Lever = Lever.new()
 	lever.position = Vector3(0.9, 0.0, 0.9)
@@ -118,7 +89,6 @@ func test_what_would_be_used_is_marked_and_unmarked() -> void:
 
 
 func test_a_ring_shows_where_a_carried_thing_would_go() -> void:
-	Handling.mark = true
 	await _room_with_crate()
 	_temp.position = Vector3(5.0, 0.0, 5.0)
 	var fuse: Carryable = Carryable.new()
@@ -134,27 +104,8 @@ func test_a_ring_shows_where_a_carried_thing_would_go() -> void:
 	assert_almost_eq(fuse.global_position.distance_to(spot), 0.0, 0.01, "and that is where it goes")
 
 
-func test_the_camera_drifts_behind_only_when_asked_and_never_for_a_script() -> void:
-	await _room_with_crate()
-	var camera: FollowCamera = FollowCamera.new()
-	camera.target = _temp
-	add_child_autofree(camera)
-	await wait_physics_frames(2)
-	var steering: Callable = _temp.autopilot
-	_temp.autopilot = Callable()
-	_temp.velocity = Vector3(2.0, 0.0, 0.0)  # going to the right of the screen
-	assert_lt(camera.drift_towards(0.1), 0.0, "the camera comes round to look the same way")
-	_temp.velocity = Vector3(0.0, 0.0, 2.0)  # coming straight at the camera
-	assert_eq(camera.drift_towards(0.1), 0.0, "but not when the temp comes towards it")
-	_temp.velocity = Vector3(2.0, 0.0, 0.0)
-	_temp.autopilot = steering
-	assert_eq(camera.drift_towards(0.1), 0.0, "and not while a script steers")
-	_temp.velocity = Vector3.ZERO
-
-
-func test_every_shift_is_still_solved_with_all_of_it_on() -> void:
+func test_every_shift_is_still_solved() -> void:
 	for shift: String in SHIFTS:
-		Handling.turn_all(true)
 		await load_level(load("res://levels/%s.tscn" % shift))
 		assert_true(await play_solution(), "%s: the scripted run reached its last step" % shift)
 		var tracker: MissionTracker = part("Tracker")

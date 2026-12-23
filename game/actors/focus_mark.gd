@@ -1,7 +1,7 @@
 class_name FocusMark
 extends Node3D
-## Shows what the interact key would use, before it is pressed
-## (`Handling.mark`): the thing's outline turns yellow and throbs. While
+## Shows what the interact key would use, before it is pressed: the thing's
+## outline turns yellow and throbs. While
 ## something is carried, a ring on the floor shows where it would be put down.
 
 const COLOUR: Color = Color("ffc928")
@@ -53,13 +53,12 @@ func shows_drop() -> bool:
 
 
 func _process(delta: float) -> void:
-	var wanted: Node = hero.focus if Handling.mark else null
-	if wanted != _marked:
-		_mark(wanted)
+	if hero.focus != _marked:
+		_mark(hero.focus)
 	_time += delta
 	_line.grow_amount = _width * (THICKER + THROB * (0.5 + 0.5 * sin(_time * 7.0)))
 	var spot: Variant = null
-	if Handling.mark and hero.carrying != null and hero.focus == null and hero.is_on_floor():
+	if hero.carrying != null and hero.focus == null and hero.is_on_floor():
 		spot = hero.drop_spot()
 	_ring.visible = spot != null
 	if spot != null:

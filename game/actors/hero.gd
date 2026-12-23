@@ -391,7 +391,7 @@ func _physics_process(delta: float) -> void:
 	_footsteps(flat.length() * delta)
 	if not pushing:
 		_look_for_crate(direction)
-	if Handling.climb and not emoting:
+	if not emoting:
 		_look_for_ledge(direction)
 
 	if direction.length() > 0.1:
@@ -421,7 +421,7 @@ func _haul(input: Dictionary, delta: float) -> void:
 	_use_held = use
 	_jump_held = input.jump
 	var holds: bool = _grip.is_pushed_from(global_position, _push_direction, RADIUS)
-	if lets_go or not holds or not is_on_floor() or not Handling.grab:
+	if lets_go or not holds or not is_on_floor():
 		release()
 		return
 	var speed: float = 0.0

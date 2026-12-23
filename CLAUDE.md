@@ -77,9 +77,9 @@ Run from the repo root.
 | `make slice-clips` | Gate 5: a clip of the title screen, of the arrival and of shift 1's scripted solution, and stills taken from them |
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make env-shots` | The parts kit sheet (`dev/kit_sheet.tscn`), and for every room and the street: stills, a camera flight (`dev/tour.tscn`) and the solution clip |
-| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter, `LOOK=p` shows the simple look (`a`, `b`, `c` the steps between), `PLUS=1` adds the bold look's costly extras, `MOVES=a` shows the hand-keyed movement, `HANDLING=all` switches on the handling proposed at Gate H |
+| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter, `LOOK=p` shows the simple look (`a`, `b`, `c` the steps between), `PLUS=1` adds the bold look's costly extras, `MOVES=a` shows the hand-keyed movement |
 | `make outside` | Runs `levels/outside.tscn`, the street outside Clever Clogs AI, to walk about on |
-| `make gym` | Runs `levels/gym.tscn`, a plain room for trying movement and the handling of Gate H, which keys 7 to 0 switch (`MOVES=a` for the hand-keyed movement) |
+| `make gym` | Runs `levels/gym.tscn`, a plain room with a crate, a fuse and a lever for trying movement and handling (`MOVES=a` for the hand-keyed movement) |
 | `make handling-clips` | Gate H: the gym's scripted run of the handling, stills from it, and pose sheets of its clips |
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless. Fails if a test file does not load: GUT would only leave it out |
@@ -342,16 +342,15 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
 - **To run physics faster than real time,** in a test or tool, call `Autopilot.fast_forward(times)`.
   Never set `Engine.time_scale` alone: that lengthens the physics step, and a level can then pass
   in the test and fail on screen.
-- **The handling proposed at Gate H is switched off in the game** until Adam has chosen:
-  `Handling` (`game/actors/handling.gd`) has one switch for each change, `grab`, `climb`, `mark`
-  and `drift`, set with `-- --handling=all` or a list after a scene; the gym turns on all but
-  `drift`. With `grab`, a `CrateGrip` on every crate lets the hero take hold of it
-  (`Hero.grip`), and then it goes only along that line, forward to push and back to pull. With
-  `climb`, a jump that falls short of an edge no higher than a crate above the floor the hero
-  left ends in pulling up (`Hero._look_for_ledge`); it must never reach what a full jump could
-  not. With `mark`, `FocusMark` lines `Hero.focus` in yellow and shows where a carried thing
-  would be put down. Every shift's `SOLUTION` must pass with all of them on:
-  `game/tests/test_handling.gd` checks that.
+- **Handling, chosen at Gate H on 2026-12-23.** A `CrateGrip` on every crate lets the hero
+  take hold of it with the interact key (`Hero.grip`); it then goes only along that line,
+  forward to push and back to pull, until the key or a jump lets go. Walking into a crate
+  still pushes it. A jump that falls short of an edge no higher than a crate above the floor
+  the hero left ends in pulling up (`Hero._look_for_ledge`); it must never reach what a full
+  jump could not. `FocusMark` lines `Hero.focus` in yellow and shows where a carried thing
+  would be put down. Every shift's `SOLUTION` must still pass:
+  `game/tests/test_handling.gd` checks that. A camera that turns by itself was tried and
+  turned down (H-4): do not bring it back unasked.
 - Puzzle logic that can be tested without rendering gets a GUT test.
 - The hero is `game/actors/hero.tscn` (`Hero`). It reads input through `Controls`, which registers
   the input actions in code, or from its `autopilot` callable, which is how tests and the demo

@@ -183,8 +183,8 @@ handling-clips: import ## Gate H: the gym run that shows taking hold of a crate,
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement, HANDLING=all for the handling of Gate H)
-	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES)$(HANDLING),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)) $(if $(HANDLING),--handling=$(HANDLING)))
+run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement)
+	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)))
 
 outside: import ## Walk about on the street outside Clever Clogs AI (WINDOW=1 for a window)
 	@$(GODOT) --path game res://levels/outside.tscn $(if $(WINDOW),-- --windowed)

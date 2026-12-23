@@ -1,7 +1,7 @@
 class_name CrateGrip
 extends Interactable
-## Where the hero takes hold of a crate, to push it and to pull it
-## (`Handling.grab`). The crate adds one to itself.
+## Where the hero takes hold of a crate, to push it and to pull it. The crate
+## adds one to itself.
 
 ## How far from a side of the crate the hero may stand and still take hold.
 const SLACK: float = 0.45
@@ -14,7 +14,7 @@ func _init() -> void:
 
 
 func can_interact(hero: Hero) -> bool:
-	if not enabled or not Handling.grab or hero.carrying != null or not hero.is_on_floor():
+	if not enabled or hero.carrying != null or not hero.is_on_floor():
 		return false
 	return hero.gripping() == crate or side(hero) != Vector3.ZERO
 

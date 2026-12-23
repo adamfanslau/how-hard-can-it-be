@@ -1,9 +1,8 @@
 extends Node3D
 ## A plain room for trying the hero's movement: steps to jump up, a gap to jump
 ## across, and keys for the emotes. Greybox: blocks, no art. It also has a
-## crate, a fuse and a lever, for trying the handling of Gate H, which is all
-## switched on here apart from the drifting camera; keys 7 to 0 switch each
-## change off and on.
+## crate, a fuse and a lever, for trying the handling: taking hold, carrying,
+## pulling up.
 ##
 ## `-- --demo` plays a scripted run instead of reading the keyboard, for the
 ## review clip of the movement, and `-- --demo-handling` one of the handling.
@@ -76,18 +75,10 @@ const DEMO_HANDLING: Array[Array] = [
 	["emote", &"Celebrate", &"Happy", 2.0],
 	["goto", Vector2(-2.6, 1.2), false],
 ]
-## Number keys that switch a change of Gate H, and what the list calls it.
-const SWITCHES: Dictionary = {
-	KEY_7: [&"grab", "Take hold of a crate (F), push and pull"],
-	KEY_8: [&"climb", "Pull up onto a low ledge"],
-	KEY_9: [&"mark", "Show what F would use"],
-	KEY_0: [&"drift", "Camera drifts behind"],
-}
 const CRATE: PackedScene = preload("res://mechanics/crate.tscn")
 const CARRYABLE: PackedScene = preload("res://mechanics/carryable.tscn")
 const LEVER: PackedScene = preload("res://mechanics/lever.tscn")
 
-var _switches: Label
 var _prompt: Label
 
 @onready var _hero: Hero = $Hero
@@ -114,18 +105,10 @@ func _ready() -> void:
 		Autopilot.steer(_hero, DEMO, true)
 		$Hint.hide()
 		return
-	for key: Key in SWITCHES:
-		Handling.turn(SWITCHES[key][0], SWITCHES[key][0] != &"drift")
-	_switches = _add_words(Vector2(16.0, 44.0))
-	_prompt = _add_words(Vector2(16.0, 150.0))
-	_list_switches()
+	_prompt = _add_words(Vector2(16.0, 44.0))
 	if args.has("--demo-handling"):
 		Autopilot.steer(_hero, DEMO_HANDLING, true)
 		$Hint.hide()
-
-
-func _exit_tree() -> void:
-	Handling.turn_all(false)
 
 
 func _process(_delta: float) -> void:
@@ -144,20 +127,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key and key.pressed and not key.echo and EMOTES.has(key.physical_keycode):
 		var act: Array = EMOTES[key.physical_keycode]
 		_hero.emote(act[0], act[1])
-	if key and key.pressed and not key.echo and SWITCHES.has(key.physical_keycode) and _switches:
-		var what: StringName = SWITCHES[key.physical_keycode][0]
-		Handling.turn(what, not Handling.is_on(what))
-		_list_switches()
-
-
-func _list_switches() -> void:
-	var lines: PackedStringArray = []
-	for key: Key in SWITCHES:
-		var on: bool = Handling.is_on(SWITCHES[key][0])
-		lines.append(
-			"%s  %s: %s" % [OS.get_keycode_string(key), SWITCHES[key][1], "ON" if on else "off"]
-		)
-	_switches.text = "\n".join(lines)
 
 
 func _add_part(scene: PackedScene, at: Vector3) -> void:

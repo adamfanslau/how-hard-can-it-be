@@ -52,19 +52,18 @@
    "id": "L",
    "name": "Richer look",
    "status": "review",
-   "note": "L-D approved; step 2, the other rooms, is waiting for you"
+   "note": "the look is approved everywhere; sprites and effects still to come"
   },
   {
    "id": "A",
    "name": "Animation",
-   "status": "review",
-   "note": "A-B approved; A-D, pushing and carrying, is waiting for you"
+   "status": "approved"
   },
   {
    "id": "H",
    "name": "Handling",
    "status": "review",
-   "note": "step 1, four changes behind switches, is waiting for you"
+   "note": "H-1 to H-3 in the game; camera settings and a gamepad still to come"
   },
   {
    "id": "P",
@@ -1661,7 +1660,7 @@
   "kicker": "Gate A, animation: a first look",
   "heading": "The temp, moving with more life",
   "note": "You also asked for a more dramatic improvement in how the character moves. Two things are new, and both can be switched on together with one word. First, the walk, run, jump, landing, idle, cheer and wave are no longer keyed by hand: they come from a free library of animation made for big-headed characters (KayKit, public domain) and are carried over to the temp's own skeleton when the model is built. Second, the body now reacts to what it is doing: it leans into a run and banks in a turn, stretches as it jumps and squashes as it lands, turns its head to look at whatever could be used, glances about when standing, reaches out to press or pull, and kicks up dust.",
-  "run_note": "To try pushing, push the crate in shift 1. To carry, pick up the fuse. MOVES=a shows the hand-keyed movement:",
+  "run_note": "The temp moves this way everywhere. To try pushing, push the crate in shift 1; to carry, pick up the fuse:",
   "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1",
   "try": [
    "Run in circles and tight turns: watch the lean and the bank.",
@@ -1711,10 +1710,10 @@
    },
    {
     "id": "A-D",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "Pushing and carrying, in the same style",
-    "note": "The library has no clip for pushing a crate or carrying a box, so these are its walk with the arms and the lean keyed on top: the legs move as in the approved walk. Standing still with something in the hands is new too; before, the temp froze in mid-step. They are in the game now: the clip of shift 1 above (A-C) is recorded again with them.",
+    "note": "Approved by Adam on 2026-12-23 (\"let's go with your recommendations\"). The library has no clip for pushing a crate or carrying a box, so these are its walk with the arms and the lean keyed on top: the legs move as in the approved walk. Standing still with something in the hands is new too; before, the temp froze in mid-step. They are in the game now: the clip of shift 1 above (A-C) is recorded again with them.",
     "shots": [
      {
       "file": "moves_sheet_3.png",
@@ -1738,7 +1737,7 @@
   ],
   "reply": "A-D ok",
   "next": "Gate H, the handling: pushing and pulling the crate, climbing up, the jump, the camera, a gamepad.",
-  "approved_note": "Decided on 2026-12-23: A-B. Adam's words: \"A-B ok, mirror is fine\". It is now how the temp moves."
+  "approved_note": "Decided on 2026-12-23: A-B (\"A-B ok, mirror is fine\") and A-D. Gate A is closed."
  },
  "lookrooms": {
   "kicker": "Gate L, step 2: the bold look everywhere",
@@ -1754,9 +1753,9 @@
   "items": [
    {
     "id": "L-R1",
-    "status": "proposed",
+    "status": "approved",
     "title": "The airlock at Placebo Works",
-    "note": "No windows. The drum of the washer glows orange onto the wall and the bench, the monitor glows blue.",
+    "note": "Approved by Adam on 2026-12-23 (\"let's go with your recommendations\"). No windows. The drum of the washer glows orange onto the wall and the bench, the monitor glows blue.",
     "clip": "bold_airlock_tour",
     "clip_poster": "bold_airlock_9.png",
     "clip_note": "A flight round the airlock.",
@@ -1780,9 +1779,9 @@
    },
    {
     "id": "L-R2",
-    "status": "proposed",
+    "status": "approved",
     "title": "The dish room at Upwards Space Agency",
-    "note": "No windows. The console's three screens light the chairs and the floor in front of them.",
+    "note": "Approved by Adam on 2026-12-23 (\"let's go with your recommendations\"). No windows. The console's three screens light the chairs and the floor in front of them.",
     "clip": "bold_dish_tour",
     "clip_poster": "bold_dish_9.png",
     "clip_note": "A flight round the dish room.",
@@ -1806,9 +1805,9 @@
    },
    {
     "id": "L-R3",
-    "status": "proposed",
+    "status": "approved",
     "title": "The street and the title",
-    "note": "Out of doors: a stronger, warmer sun with soft shadows, and a sky that deepens upwards.",
+    "note": "Approved by Adam on 2026-12-23 (\"let's go with your recommendations\"). Out of doors: a stronger, warmer sun with soft shadows, and a sky that deepens upwards.",
     "clip": "bold_outside_tour",
     "clip_poster": "bold_outside_6.png",
     "clip_note": "A flight along the street.",
@@ -1837,9 +1836,9 @@
    },
    {
     "id": "L-R4",
-    "status": "proposed",
+    "status": "approved",
     "title": "The parts, and the Looks setting",
-    "note": "Every part off (top row) and on (bottom row). A lit lamp glows, a live wire is yellow, the running rack lights the floor. The pause menu has a new row, Looks, for a computer the bold look is too much for.",
+    "note": "Approved by Adam on 2026-12-23 (\"let's go with your recommendations\"). Every part off (top row) and on (bottom row). A lit lamp glows, a live wire is yellow, the running rack lights the floor. The pause menu has a new row, Looks, for a computer the bold look is too much for.",
     "shots": [
      {
       "file": "bold_kit.png",
@@ -1866,27 +1865,27 @@
    "Should the windowless rooms get more: a window, or stronger coloured light?"
   ],
   "reply": "L-R1 ok, L-R2 ok, L-R3 ok, L-R4 ok",
-  "next": "the sprites and effects in the bold look (steam, sparks, confetti, the job sheet), then the remaining clips of Gate A (push, pull, carry, climb), then Gate H, the handling."
+  "next": "the sprites and effects in the bold look (steam, sparks, confetti, the job sheet).",
+  "approved_note": "Decided on 2026-12-23: L-R1 to L-R4 approved as they are."
  },
  "handgate": {
   "kicker": "Gate H, handling: a first step",
   "heading": "Crates you can pull, ledges you need not hit exactly",
-  "note": "Four changes to how the temp handles, each with its own switch so you can feel it on and off. None is in the game yet: they are on in the gym, and in a shift only if you ask. The clip is a scripted run in the gym. The height of a jump by how long the key is held, and steering in the air, were already in the game and are unchanged.",
-  "run_note": "In the gym, keys 7, 8, 9 and 0 switch each change off and on; the list in the corner shows which are on. To play shift 1 with all of them, run make run SHIFT=1 HANDLING=all instead:",
+  "note": "Three changes to how the temp handles are now in the game, and a fourth was tried and left out. The clip is a scripted run in the gym. The height of a jump by how long the key is held, and steering in the air, were already in the game and are unchanged.",
+  "run_note": "They are in every shift now. The gym is the quickest place to try them:",
   "run": "cd ~/dev/how-hard-can-it-be && make gym",
   "try": [
    "Stand beside the crate and press F: the temp takes hold. Forward pushes, back pulls, F or Space lets go. Try pulling it out of a corner.",
    "Tap Space while walking into one of the low purple blocks: a hop that would have fallen short ends in the temp pulling itself up.",
-   "Walk up to the lever, the fuse and the crate, and watch which one lights up before you press F. Pick up the fuse and look for the ring on the floor.",
-   "Press 0 and run about to feel the drifting camera, then press 0 again."
+   "Walk up to the lever, the fuse and the crate, and watch which one lights up before you press F. Pick up the fuse and look for the ring on the floor."
   ],
   "items": [
    {
     "id": "H-1",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "Take hold of a crate: push and pull",
-    "note": "F beside a crate takes hold of it. The temp then goes only along that line: forward pushes, back pulls, and sideways does nothing, so a crate no longer slips off at an angle. F or Space lets go. Walking into a crate still pushes it as before. Pulling means a crate pushed into a corner is no longer stuck there, which makes some of the 'call the crate back' buttons less needed, and will change what puzzles can ask.",
+    "note": "Approved by Adam on 2026-12-23 (\"let's go with your recommendations\"). F beside a crate takes hold of it. The temp then goes only along that line: forward pushes, back pulls, and sideways does nothing, so a crate no longer slips off at an angle. F or Space lets go. Walking into a crate still pushes it as before. Pulling means a crate pushed into a corner is no longer stuck there, which makes some of the 'call the crate back' buttons less needed, and will change what puzzles can ask.",
     "clip": "handling",
     "clip_poster": "handling_grab.png",
     "clip_note": "The gym run: the crate, then the fuse, the lever and the block.",
@@ -1905,10 +1904,10 @@
    },
    {
     "id": "H-2",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "Pull up onto a low ledge",
-    "note": "A jump that falls a little short of an edge now ends with the temp taking hold and pulling itself up. Only onto things no higher than a crate above the floor it jumped from, so nothing becomes reachable that a good jump could not reach already: it forgives, it does not open shortcuts.",
+    "note": "Approved by Adam on 2026-12-23 (\"let's go with your recommendations\"). A jump that falls a little short of an edge now ends with the temp taking hold and pulling itself up. Only onto things no higher than a crate above the floor it jumped from, so nothing becomes reachable that a good jump could not reach already: it forgives, it does not open shortcuts.",
     "shots": [
      {
       "file": "handling_climb.png",
@@ -1919,10 +1918,10 @@
    },
    {
     "id": "H-3",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "See what F would use, and where a thing would go",
-    "note": "Whatever F would use gets a yellow outline that throbs, before the key is pressed. While something is carried, a yellow ring on the floor shows where it would be put down.",
+    "note": "Approved by Adam on 2026-12-23 (\"let's go with your recommendations\"). Whatever F would use gets a yellow outline that throbs, before the key is pressed. While something is carried, a yellow ring on the floor shows where it would be put down.",
     "shots": [
      {
       "file": "handling_mark.png",
@@ -1938,9 +1937,9 @@
    },
    {
     "id": "H-4",
-    "status": "proposed",
+    "status": "declined",
     "title": "A camera that drifts round behind the temp",
-    "note": "Left alone for a moment, the camera slowly comes round to look the way the temp is going. It is off in the gym until you press 0. I would leave it out: the rooms are small and seen from one side with the near walls cut away, and a camera that turns on its own keeps changing which way 'left' is. But it is here to feel.",
+    "note": "Not chosen on 2026-12-23, as I advised, and taken out of the game. Left alone for a moment, the camera slowly comes round to look the way the temp is going. I would leave it out: the rooms are small and seen from one side with the near walls cut away, and a camera that turns on its own keeps changing which way 'left' is.",
     "shots": []
    }
   ],
@@ -1952,11 +1951,10 @@
    "Not in this step: the camera's speed and an invert switch in the pause menu, and anything about a gamepad, which only you can hold. I have not seen the camera end up inside furniture; if you have, tell me where."
   ],
   "questions": [
-   "H-1, H-2, H-3: put them in the game?",
-   "H-4, the drifting camera: in or out?",
-   "With a crate in hand: is F to take hold and F to let go right, or would you rather hold the key down?"
+   "With a crate in hand: is F to take hold and F to let go right, or would you rather hold the key down? Say if it feels wrong when you play."
   ],
-  "reply": "H-1 ok, H-2 ok, H-3 ok, H-4 out",
-  "next": "the camera settings in the pause menu and a session with a gamepad, then the sprites and effects in the bold look."
+  "reply": "",
+  "next": "the camera settings in the pause menu and a session with a gamepad, then the sprites and effects in the bold look.",
+  "approved_note": "Decided on 2026-12-23: H-1, H-2 and H-3 are in the game. H-4, the drifting camera, is out."
  }
 }

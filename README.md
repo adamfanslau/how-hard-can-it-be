@@ -35,7 +35,9 @@ Version 0.1.0 is not signed, so both systems warn the first time:
   The Windows build stays unsigned for now; each release's notes carry the file's SHA-256
   checksum, which `certutil -hashfile <file> SHA256` prints for the file you downloaded.
 
-Move with WASD or the arrow keys, jump with Space, use things with F. Escape pauses.
+Move with WASD or the arrow keys, jump with Space, use things with F. Escape pauses. F beside a
+crate takes hold of it: forward pushes, back pulls, and F again lets go. Whatever F would use is
+lined in yellow.
 
 ## How it is made
 

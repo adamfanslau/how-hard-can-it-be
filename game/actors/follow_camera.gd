@@ -4,11 +4,6 @@ extends Node3D
 ## round it with Q and E, the right stick, or by dragging with the right mouse
 ## button.
 
-## How fast the camera comes round behind the temp when it drifts
-## (`Handling.drift`), and how long it is left alone before it starts.
-const DRIFT: float = 0.9
-const DRIFT_AFTER: float = 1.2
-
 @export var target: Node3D
 @export var distance: float = 5.4
 @export var pitch_degrees: float = -24.0
@@ -22,7 +17,6 @@ var _camera: Camera3D
 var _pull: Tween
 var _shake: float = 0.0
 var _shake_size: float = 0.0
-var _left_alone: float = 0.0
 
 
 func _ready() -> void:
@@ -39,10 +33,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var turn: float = Input.get_axis(&"camera_left", &"camera_right")
-	_left_alone = 0.0 if absf(turn) > 0.05 else _left_alone + delta
 	yaw -= turn * deg_to_rad(turn_degrees_per_second) * delta
-	if Handling.drift and _left_alone > DRIFT_AFTER:
-		yaw += drift_towards(delta)
 	rotation = Vector3(deg_to_rad(pitch_degrees), yaw, 0.0)
 	if target:
 		var goal: Vector3 = target.global_position + Vector3.UP * look_height
@@ -51,22 +42,6 @@ func _process(delta: float) -> void:
 	var tremble: float = _shake_size * minf(_shake, 1.0)
 	_camera.h_offset = randf_range(-tremble, tremble)
 	_camera.v_offset = randf_range(-tremble, tremble)
-
-
-## How far to turn in this frame to come round behind the way the target is
-## going. Nothing when it is coming towards the camera, standing, or steered
-## by a script, which counts on the camera staying put.
-func drift_towards(delta: float) -> float:
-	var hero: Hero = target as Hero
-	if hero == null or hero.autopilot.is_valid():
-		return 0.0
-	var going: Vector2 = Vector2(hero.velocity.x, hero.velocity.z)
-	if going.length() < 0.6:
-		return 0.0
-	var off: float = angle_difference(yaw, atan2(-going.x, -going.y))
-	if absf(off) > deg_to_rad(120.0):
-		return 0.0
-	return off * minf(DRIFT * delta * going.length() / Hero.RUN_SPEED, 1.0)
 
 
 ## Draws back by `extra` metres to take in more of the room, holds, and
@@ -95,4 +70,3 @@ func _unhandled_input(event: InputEvent) -> void:
 	var motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if motion and motion.button_mask & MOUSE_BUTTON_MASK_RIGHT:
 		yaw -= motion.relative.x * 0.006
-		_left_alone = 0.0
