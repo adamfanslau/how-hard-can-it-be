@@ -17,7 +17,8 @@ from . import borrow, core
 
 # Clips that repeat. Every other clip plays once. The game reads this list from
 # game/actors/hero.gd, which must match.
-LOOPS = ("Idle", "Walk", "Run", "Fall", "Push", "Carry", "Idle_b", "Walk_b", "Run_b", "Fall_b")
+LOOPS = ("Idle", "Walk", "Run", "Fall", "Push", "Carry", "Idle_b", "Walk_b", "Run_b", "Fall_b",
+         "Push_b", "Carry_b", "CarryIdle_b")
 
 # Clips borrowed from KayKit's Character Animations (CC0) for the livelier
 # movement proposed at Gate A: file -> {its clip: the name here}. A clip named
@@ -285,4 +286,19 @@ def add_animations(armature, body_height: float) -> None:
                       lift_feet=("Jump_Start", "Jump_Idle", "Cheering"),
                       arms_down={"Idle_B": 8, "Walking_A": 16, "Running_A": 10,
                                  "Jump_Start": 18, "Jump_Idle": 28, "Jump_Land": 14})
+
+    # What the library lacks is made from what it has: its walk and its idle
+    # with the arms and the lean of the hand-keyed clips above.
+    still = Matrix.Identity(3)
+    hands = {"LeftHand": still, "RightHand": still}
+    holding = {**arm("Left", lower=70, swing=18, elbow=88),
+               **arm("Right", lower=70, swing=18, elbow=88), **hands}
+    shoving = {**arm("Left", swing=114, elbow=14), **arm("Right", swing=114, elbow=14), **hands}
+    walk, idle = "Rig_Medium_MovementBasic.glb", "Rig_Medium_General.glb"
+    borrow.borrow(anim, "kaykit_animations", walk, {"Walking_A": "Push_b"}, over=shoving,
+                  add={"Spine": _turn(x=27), "Chest": _turn(x=10), "Head": _turn(x=-32)})
+    borrow.borrow(anim, "kaykit_animations", walk, {"Walking_A": "Carry_b"}, over=holding,
+                  add={"Spine": _turn(x=-7), "Head": _turn(x=5)})
+    borrow.borrow(anim, "kaykit_animations", idle, {"Idle_B": "CarryIdle_b"}, over=holding,
+                  add={"Spine": _turn(x=-5), "Head": _turn(x=4)})
     anim.finish()

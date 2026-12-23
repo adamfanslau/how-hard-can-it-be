@@ -102,8 +102,9 @@ Approved at Gate 2 step 4 (CH-A1) on 2026-12-13.
   cheer, wave, reaching out) are borrowed from a CC0 library made for big-headed characters and
   carried over to that skeleton, and the body reacts on top of them: it leans into a run, banks in
   a turn, stretches in a jump and squashes on landing, turns its head to what could be used,
-  glances about when standing, and kicks up dust. Clips with a joke in them (shrug, fail) stay
-  hand-keyed.
+  glances about when standing, and kicks up dust. Pushing and carrying are the library's walk
+  with the arms and the lean keyed on top, so the legs move the same way in all of them. Clips
+  with a joke in them (shrug, fail) stay hand-keyed.
 - Snappy and readable rather than realistic: few poses, clear silhouettes, no long wind-ups. A jump
   starts the moment the button is pressed.
 - Failure is slapstick: a startled hop, a slump, a shake of the head. Never pain.

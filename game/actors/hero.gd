@@ -11,7 +11,19 @@ const MODELS: Dictionary = {
 }
 ## Clips that repeat; the rest play once. Must match LOOPS in art/blender/lib/moves.py.
 const LOOPING: Array[StringName] = [
-	&"Idle", &"Walk", &"Run", &"Fall", &"Push", &"Carry", &"Idle_b", &"Walk_b", &"Run_b", &"Fall_b"
+	&"Idle",
+	&"Walk",
+	&"Run",
+	&"Fall",
+	&"Push",
+	&"Carry",
+	&"Idle_b",
+	&"Walk_b",
+	&"Run_b",
+	&"Fall_b",
+	&"Push_b",
+	&"Carry_b",
+	&"CarryIdle_b"
 ]
 ## A clip borrowed from the animation library is named after the hand-keyed
 ## one it stands in for, with this on the end. Only the lively temp uses them.
@@ -416,10 +428,15 @@ func _animate(delta: float, speed: float, just_landed: bool, pushing: bool) -> v
 				face.show_expression(&"Worried")
 	elif pushing:
 		_play(&"Push", 0.15)
+		if lively:
+			_player.speed_scale = PUSH_SPEED / WALK_SPEED_BORROWED
 		_show(&"Determined")
+	elif carrying and lively and speed < 0.15:
+		_play(&"CarryIdle", 0.2)
+		_show(HeroFace.NEUTRAL)
 	elif carrying:
 		_play(&"Carry", 0.15)
-		_player.speed_scale = speed / WALK_SPEED
+		_player.speed_scale = speed / (WALK_SPEED_BORROWED if lively else WALK_SPEED)
 		_show(HeroFace.NEUTRAL)
 	elif speed < 0.15:
 		_play(&"Idle", 0.2)

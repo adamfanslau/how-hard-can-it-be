@@ -58,7 +58,7 @@
    "id": "A",
    "name": "Animation",
    "status": "review",
-   "note": "A-B approved; more clips to come"
+   "note": "A-B approved; A-D, pushing and carrying, is waiting for you"
   },
   {
    "id": "H",
@@ -1660,8 +1660,8 @@
   "kicker": "Gate A, animation: a first look",
   "heading": "The temp, moving with more life",
   "note": "You also asked for a more dramatic improvement in how the character moves. Two things are new, and both can be switched on together with one word. First, the walk, run, jump, landing, idle, cheer and wave are no longer keyed by hand: they come from a free library of animation made for big-headed characters (KayKit, public domain) and are carried over to the temp's own skeleton when the model is built. Second, the body now reacts to what it is doing: it leans into a run and banks in a turn, stretches as it jumps and squashes as it lands, turns its head to look at whatever could be used, glances about when standing, reaches out to press or pull, and kicks up dust.",
-  "run_note": "The temp now moves this way everywhere. To see the hand-keyed movement again, add MOVES=a:",
-  "run": "cd ~/dev/how-hard-can-it-be && make gym",
+  "run_note": "To try pushing, push the crate in shift 1. To carry, pick up the fuse. MOVES=a shows the hand-keyed movement:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1",
   "try": [
    "Run in circles and tight turns: watch the lean and the bank.",
    "Jump on and off the blocks: watch the stretch, the squash and the dust.",
@@ -1707,23 +1707,36 @@
     "clip": "bold_demo",
     "clip_poster": "look_d_play.png",
     "clip_note": "Shift 1 solved by script, in the bold look, with the new movement."
+   },
+   {
+    "id": "A-D",
+    "status": "proposed",
+    "recommended": true,
+    "title": "Pushing and carrying, in the same style",
+    "note": "The library has no clip for pushing a crate or carrying a box, so these are its walk with the arms and the lean keyed on top: the legs move as in the approved walk. Standing still with something in the hands is new too; before, the temp froze in mid-step. They are in the game now: the clip of shift 1 above (A-C) is recorded again with them.",
+    "shots": [
+     {
+      "file": "moves_sheet_3.png",
+      "caption": "Five moments of each. From the top: the old push, the new push, the old carry, the new carry, standing with something in the hands.",
+      "alt": "Five rows of five pictures of the temp. Rows one and two: leaning forward with both arms out, pushing, hand-keyed and new. Rows three and four: walking with both forearms held up in front, carrying. Row five: standing with the forearms held up."
+     }
+    ]
    }
   ],
   "caveats": [
+   "A-D: the new push leans less from the hips than the hand-keyed one did, because the legs are the library's walk. Say if it should strain more.",
    "I checked the clips as still pictures and as contact sheets of frames, not by watching them play. You are the first to see them move.",
    "The library's characters are wider than the temp and hold their arms further out. I lowered the arms of the walk, run, jump and idle; in the cheer and the wave a hand comes close to the big head.",
    "In the air the arms are held straight out to the sides, which may look stiff. It is the library's pose; a hand-keyed tuck could replace it.",
    "The library copy I could download by script is an unofficial mirror of KayKit's pack on GitHub, with Kay Lousberg's own public-domain licence text in it. The official download is on itch.io, which needs a browser. Nothing is wrong with using it, but you may prefer to download the official copy yourself and let me swap it in.",
    "Nothing here changes where the temp goes or how the puzzles play: every shift's scripted solution and all tests pass with it switched on or off. Handling (pushing and pulling the crate, climbing up, the camera) is Gate H and comes after this.",
-   "Still missing and planned for this gate: clips for pushing, pulling, carrying and climbing in the same style, and start, stop and turn-on-the-spot."
+   "Pulling and climbing have no clip yet because the temp cannot do either yet: they come with the handling at Gate H. Starting and stopping are blended between clips, with the lean on top, and have no clips of their own."
   ],
   "questions": [
-   "A-B: is this the kind of movement you meant, and is it enough of a step?",
-   "Anything to turn down or take out: the lean, the squash and stretch, the dust, the glancing about?",
-   "The library copy: use the mirror, or will you download the official pack?"
+   "A-D: are the new push and carry fine?"
   ],
-  "reply": "A-B ok, less lean, mirror is fine",
-  "next": "the remaining clips (push, pull, carry, climb, start and stop), then Gate H, the handling.",
+  "reply": "A-D ok",
+  "next": "Gate H, the handling: pushing and pulling the crate, climbing up, the jump, the camera, a gamepad.",
   "approved_note": "Decided on 2026-12-23: A-B. Adam's words: \"A-B ok, mirror is fine\". It is now how the temp moves."
  },
  "lookrooms": {

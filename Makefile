@@ -159,10 +159,11 @@ move-variants: import ## Gate A: the gym run with the hand-keyed and the lively 
 	@NAME=moves_today SCENE_ARGS="--demo --moves=a --look=p" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
 	@NAME=moves_lively SCENE_ARGS="--demo --look=p" SECONDS_ARG=26 tools/capture.sh clip res://levels/gym.tscn
 	@$(GODOT) --path game --windowed --resolution 300x380 -s res://dev/move_shots.gd -- $(CURDIR)/build/shots/moves_b man >/dev/null 2>&1
-	@cd build/shots/moves_b && for c in Walk Walk_b Run Run_b Idle_b Jump_b Fall_b Land_b Use_b PickUp_b Celebrate_b Wave_b; do \
+	@cd build/shots/moves_b && for c in Walk Walk_b Run Run_b Idle_b Jump_b Fall_b Land_b Use_b PickUp_b Celebrate_b Wave_b Push Push_b Carry Carry_b CarryIdle_b; do \
 		magick $${c}_0.png $${c}_1.png $${c}_2.png $${c}_3.png $${c}_4.png +append row_$$c.png; done \
 		&& magick row_Walk.png row_Walk_b.png row_Run.png row_Run_b.png row_Idle_b.png row_Jump_b.png -append ../moves_sheet.png \
-		&& magick row_Fall_b.png row_Land_b.png row_Use_b.png row_PickUp_b.png row_Celebrate_b.png row_Wave_b.png -append ../moves_sheet_2.png
+		&& magick row_Fall_b.png row_Land_b.png row_Use_b.png row_PickUp_b.png row_Celebrate_b.png row_Wave_b.png -append ../moves_sheet_2.png \
+		&& magick row_Push.png row_Push_b.png row_Carry.png row_Carry_b.png row_CarryIdle_b.png -append ../moves_sheet_3.png
 	@ffmpeg -y -loglevel error -ss 6 -i build/clips/moves_today.mp4 -frames:v 1 build/shots/moves_today.png
 	@ffmpeg -y -loglevel error -ss 6 -i build/clips/moves_lively.mp4 -frames:v 1 build/shots/moves_lively.png
 	@NAME=bold_demo SCENE_ARGS="--demo --no-card" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn

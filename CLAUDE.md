@@ -207,7 +207,11 @@ build/       gitignored: renders, shots, clips, exports, assembled board
   library's clip is read on its own skeleton and each bone's turn from rest is given to the
   hero's bone, so it becomes an ordinary clip in the hero's model. Both skeletons must rest in a
   T-pose. The table is `BORROWED` in `moves.py`; a clip named `<X>_b` stands in for the
-  hand-keyed `<X>`. The library files are in `art/third_party/kaykit_animations/`.
+  hand-keyed `<X>`. The library files are in `art/third_party/kaykit_animations/`. What the
+  library lacks is made from what it has: `borrow(…, over=…, add=…)` takes a library clip and
+  replaces or adds to the turn of some bones with a hand-keyed pose, which is how the pushing
+  and carrying clips are its walk with other arms and a lean. A change to `borrow` must leave
+  the clips that are already approved exactly as they were.
 - **The temp moves the lively way, chosen at Gate A (A-B) on 2026-12-23.** `Hero.lively` is true
   unless the scene is run with `-- --moves=a`, which shows the hand-keyed movement it replaced.
   `Hero.current_clip()` names a clip by the hand-keyed one it is or stands in for. Lively, the
