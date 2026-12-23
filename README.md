@@ -15,7 +15,8 @@ levers. How hard can it be?
 arrival by van, and three shifts, each in its own room: a server room, a lab airlock and a space
 agency's dish room. There are sound effects, made by script like the models, music made with Suno,
 a pause menu with the volumes, and a hint when you are stuck. The design is in
-[docs/gdd.md](docs/gdd.md). Next is production: more shifts, built the same way.
+[docs/gdd.md](docs/gdd.md). Next: a signed Mac build, a richer look and smoother handling, then more and longer shifts
+([the plan](docs/workflow.md#the-next-iteration)).
 
 ## Play it
 
@@ -25,10 +26,14 @@ Download the build for your computer from the
 - **macOS:** the `.dmg`, for Apple and Intel processors. Open it and double-click the app.
 - **Windows:** the `.exe`. It is one file and installs nothing.
 
-The builds are not signed yet, so both systems warn the first time. On a Mac, double-click the
-app once and let macOS refuse it, then go to System Settings, Privacy & Security, and choose Open
-Anyway beside its name (on macOS 14 and earlier, right-click the app and choose Open). On Windows, choose More
-info, then Run anyway.
+Version 0.1.0 is not signed, so both systems warn the first time:
+
+- **On a Mac,** double-click the app once and let macOS refuse it, then go to System Settings,
+  Privacy & Security, and choose Open Anyway beside its name (on macOS 14 and earlier, right-click
+  the app and choose Open). The next version is signed and opens like any other app.
+- **On Windows,** a blue box says "Windows protected your PC". Choose More info, then Run anyway.
+  The Windows build stays unsigned for now; each release's notes carry the file's SHA-256
+  checksum, which `certutil -hashfile <file> SHA256` prints for the file you downloaded.
 
 Move with WASD or the arrow keys, jump with Space, use things with F. Escape pauses.
 

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Checks the two builds in build/export/ and launches the Mac one.
-#   tools/check_build.sh 0.1.0
+#   tools/check_build.sh 0.1.0 [--signed]
+# With --signed the Mac build must be the release made by tools/sign_mac.sh:
+# signed with a Developer ID, accepted by Apple, the ticket stapled on. Without
+# it, a build signed that way is still checked in full, and one that is not is
+# only reported as such. MAC_DMG names another .dmg to check than the usual one.
 # The Mac app is copied out of its .dmg and run twice in a window, muted and
 # recording itself: three seconds of the title screen, then shift 1 played by
 # its script. A window opens for each and closes by itself. Frames of both go
@@ -9,9 +13,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-version="${1:?usage: tools/check_build.sh <version>}"
+version="${1:?usage: tools/check_build.sh <version> [--signed]}"
+need_signed=0; [ "${2:-}" = "--signed" ] && need_signed=1
 root="$(pwd)"
-dmg="$root/build/export/mac/HowHardCanItBe-$version.dmg"
+dmg="${MAC_DMG:-$root/build/export/mac/HowHardCanItBe-$version.dmg}"
 exe="$root/build/export/win/HowHardCanItBe-$version.exe"
 work="$root/build/check"
 [ -f "$dmg" ] || { echo "[check] no $dmg: run make export-mac" >&2; exit 1; }
@@ -39,8 +44,32 @@ packed() { grep -a -c "$1" "$2" || true; }
 say "Mac: $(du -h "$dmg" | cut -f1) $(basename "$dmg")"
 want "version" "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")" "$version"
 want "processors" "$(lipo -archs "$binary")" "x86_64 arm64"
-if codesign --verify --deep "$app" 2>/dev/null; then say "ok    signature holds (not a Developer ID: macOS will warn on another Mac)"
+if codesign --verify --deep --strict "$app" 2>/dev/null; then say "ok    signature holds"
 else say "WRONG signature does not verify"; fail=1; fi
+# Who signed it is shown by name in the signature; here only the kind is printed.
+if codesign -dvv "$app" 2>&1 | grep -q '^Authority=Developer ID Application'; then
+  # What a Mac decides about a copy that came from the internet.
+  quarantined="$work/app/quarantined.app"
+  if [ -d "$quarantined" ]; then rm -r "$quarantined"; fi
+  cp -R "$app" "$quarantined"
+  xattr -w com.apple.quarantine "0083;$(printf '%x' "$(date +%s)");Safari;" "$quarantined"
+  verdict="$(spctl --assess --type execute -vv "$quarantined" 2>&1 || true)"
+  rm -r "$quarantined"
+  want "a downloaded copy of the app" "$(printf '%s' "$verdict" | sed -n 's/^source=//p')" "Notarized Developer ID"
+  if xcrun stapler validate "$app" >/dev/null 2>&1; then say "ok    Apple's ticket is stapled to the app"
+  else say "WRONG no ticket on the app: it would need the internet to open"; fail=1; fi
+  if xcrun stapler validate "$dmg" >/dev/null 2>&1; then say "ok    Apple's ticket is stapled to the .dmg"
+  else say "WRONG no ticket on the .dmg"; fail=1; fi
+  if spctl --assess --type open --context context:primary-signature "$dmg" 2>/dev/null; then say "ok    a Mac accepts the .dmg"
+  else say "WRONG a Mac would refuse the .dmg"; fail=1; fi
+  if codesign -d --entitlements - "$app" 2>/dev/null | grep -q 'get-task-allow'; then
+    say "WRONG the app allows a debugger to attach"; fail=1
+  fi
+elif [ "$need_signed" = 1 ]; then
+  say "WRONG not signed with a Developer ID: run make release-mac"; fail=1
+else
+  say "note  not signed with a Developer ID: another Mac will refuse to open it. For a release: make release-mac"
+fi
 sips -s format png "$app/Contents/Resources/icon.icns" --out "$root/build/shots/build_icon.png" >/dev/null
 want "icon size" "$(sips -g pixelWidth "$root/build/shots/build_icon.png" | awk '/pixelWidth/{print $2}')" "1024"
 sips -Z 256 "$root/build/shots/build_icon.png" >/dev/null  # a small one is enough to look at

@@ -15,7 +15,12 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | 4 Environment | approved, closed 2026-12-13: the puzzle parts as models (E-01), the server room (E-02), the airlock room (E-03), the dish room and the dish as a machine (E-04), the street outside Clever Clogs AI (E-05); rooms lived-in, with clutter (E-A); no third-party filler for now; the company names Placebo Works and Upwards Space Agency. See [art-bible.md](art-bible.md) |
 | M Mechanics | approved, closed 2026-12-13: movement, jump and camera (M-01); the parts kit and three greybox rooms: a machine start, [the server room](puzzles/server-room.md) (M-02); an escape, [the airlock](puzzles/airlock.md) (M-03); and both together with a goods lift, [the dish](puzzles/dish.md) (M-04) |
 | 5 Vertical slice | plan approved 2026-12-13: the scope (V-01), shift 1 finished first (MI-1), the temp is dropped off by the agency's van (IN-A), effects made by script (SO-A) with two music tracks of Adam's own, played in turn. Built in four steps. Step 1 approved 2026-12-13: the music (A-01, made with Suno on its free plan, so non-commercial use only and credited on the title screen) and the 29 effects (A-02). Step 2 approved 2026-12-13: the arrival by van (B-01), the racks' start-up sequence (B-02), the joke for a wrong move (B-03), two van sounds. Step 3 approved 2026-12-13: the pause menu with two volumes (C-01), the hint as a PS on the staff note (C-02), the street behind the title screen (C-03). Step 4 approved 2026-12-13: the Mac build (D-01) and the Windows build (D-02), version 0.1.0. **Closed 2026-12-13 with a go for production.** Released on GitHub as v0.1.0 |
-| Production | plan in review since 2026-12-13: how it runs (PR-01), how many shifts, the order, saving and picking a shift, new puzzle parts |
+| Production | plan approved 2026-12-23, replacing the one of 2026-12-13: three releases, 0.1.1 (a signed Mac build), 0.2.0 (a richer look, better animation and handling) and 0.3.0 (new parts, deeper and more shifts, the rota). See [The next iteration](#the-next-iteration) |
+| 0.1.1 Signed Mac build | tools built 2026-12-23; waiting for Adam's Developer ID certificate |
+| L The richer look | not started |
+| A Animation | not started |
+| H Handling | not started |
+| P New parts | not started |
 
 The review board is a private page; its address is kept in the local file `.board.json`.
 
@@ -158,13 +163,76 @@ After the vertical slice, each mission follows the same loop:
 - Failure is slapstick (a puff of steam, a shrug, try again), never harm.
 - An optional hint appears after a period of no progress.
 
+## The next iteration
+
+Approved by Adam on 2026-12-23, after he had played 0.1.0. His decisions: the Mac build is signed
+(he has Apple's paid membership) and the Windows one is not, for now; the toon look stays and gets
+richer, and CC0 textures, models and animation may now be used; puzzles get longer and harder,
+handling smoother, and there are more kinds of parts. The game is nine shifts in the end, three
+per workplace, Clever Clogs AI first, with a rota screen and saved progress.
+
+| Release | What it is | Why in this order |
+|---|---|---|
+| **0.1.1** | The same game, with a Mac build that opens with a double click | Small, and proves the signing before anything depends on it |
+| **0.2.0** | Looks and feels better: gates L, A and H, applied to everything that exists | No puzzle changes, so the scripted solutions and the tests are the safety net |
+| **0.3.0** | More to solve: gate P, the three shifts deepened, two new shifts at Clever Clogs AI, the rota | New puzzles are built once, in the final look and with the final handling |
+
+Placebo Works (0.4.0), Upwards Space Agency (0.5.0) and 1.0.0 follow and are not planned yet.
+
+| Gate | I present | Adam decides |
+|---|---|---|
+| **L The richer look** | The server room in three variants beside today's: L-A surfaces (soft CC0 textures under the toon shading), L-B surfaces and light (window light, contact shadows, glow), L-C surfaces, light and life (moving screens, fans, CC0 furniture as clutter). Then the sprites and effects in the chosen one | The look. The art bible is rewritten, then every room, the street and the parts follow |
+| **A Animation** | Clips that blend instead of cutting; today's hand-keyed clips beside clips from a CC0 library, on the same hero; the new clips (start and stop, turn, climb up, pick up, carry, strain) | Which version of each clip |
+| **H Handling** | A gym to play in, each change switchable: pushing and pulling the crate, climbing up, jump height, what would be used shown before the key is pressed, the camera, a gamepad | What feels right |
+| **P New parts** | Plug and cable, valve and pipes, gears, conveyor: each as a model, in a plain test room, with its test and sounds | Each part |
+
+Then, per shift, the loop under Production below, with a target of 6 to 10 minutes and two or
+three things to work out. Before 0.3.0: a credits screen, a frame-time check of the busiest room,
+the download size against 0.1.0, and someone who has never seen the game playing it.
+
+When gate L closes, two rules of the art bible change: detail may be textured as well as
+modelled, and CC0 kits may fill a room. Each source keeps its licence file in `art/third_party/`
+and gets a line in `CREDITS.md`.
+
 ## Release
 
-A release is made by hand, when Adam asks for one: set the version in `game/project.godot`, run
-`make export-mac export-win check-builds`, then `gh release create v<version>` with the two files.
-The first, v0.1.0, was made that way on 2026-12-13, after Adam had run the `.exe` on his PC.
-Building on GitHub Actions when a version tag is pushed is still to come. From macOS 15 an unsigned app can only be opened through System Settings, Privacy & Security,
-Open Anyway; a right-click no longer does it. To open without a Gatekeeper
-warning, the `.dmg` needs Developer ID signing and notarisation. The `.exe` shows a SmartScreen
-warning unless it is signed. Both are dealt with after Gate 5. The Windows build has to be tested on
-a real Windows PC before any release.
+A release is made by hand, on Adam's Mac, when Adam asks for one:
+
+1. Set the version in `game/project.godot`.
+2. `make release-mac export-win`, then `make check-builds SIGNED=1`.
+3. Search both files for local paths and personal details, as for a commit.
+4. `gh release create v<version>` with the two files, and their SHA-256 checksums in the notes.
+5. Adam downloads the `.dmg` in a browser and opens it with a double click, and runs the `.exe`
+   on a real Windows PC. Neither can be tried on the Mac that built them.
+
+The first, v0.1.0, was made on 2026-12-13 without step 2's signing, and macOS refused to open it.
+
+**The Mac build is signed and notarised** by `tools/sign_mac.sh` (`make release-mac`): it exports
+the app, signs it with the Developer ID Application certificate it finds in the keychain, has Apple
+check it, staples Apple's ticket to it, packs the `.dmg`, and does the same for the `.dmg`. The
+ticket on the app means a copy dragged out of the `.dmg` opens without the internet. What it needs
+on the Mac, once:
+
+- a **Developer ID Application** certificate (Xcode, Settings, Accounts, Manage Certificates),
+  which only a paid Apple Developer membership can make;
+- a notarytool profile called `hhcib-notary`, stored with
+  `xcrun notarytool store-credentials hhcib-notary` and an app-specific password.
+
+No name, team id or password is in this repository, and none may be added: the certificate is
+found in the keychain and the password stays there. `make export-mac` still makes an unsigned
+build for trying out, and `SIGN_IDENTITY=- tools/sign_mac.sh <version>` rehearses every step that
+needs no certificate. From macOS 15 an unsigned app can only be opened through System Settings,
+Privacy & Security, Open Anyway.
+
+**The Windows build is not signed,** by Adam's choice of 2026-12-23, so Windows shows "Windows
+protected your PC" until More info, Run anyway is chosen. The routes found, for later:
+
+| Route | Cost | Catch |
+|---|---|---|
+| Certum open-source certificate, key in their cloud | about 49 euro a year | Issued to a person after an identity check. The warning fades only as the certificate earns a reputation |
+| Microsoft Store | free for an individual | Microsoft signs the package, so no warning at all, but the game is installed from the Store and reviewed; the `.exe` on GitHub stays unsigned |
+| Azure Artifact Signing | about 10 dollars a month | Individuals only in the USA and Canada |
+| SignPath Foundation | free for open source | Every part must be open source, which the Suno music is not, and builds must come from CI |
+
+**On GitHub** a workflow (`.github/workflows/check.yml`) runs the lint and the tests on every
+push. It builds nothing: signing needs the certificate, and that stays on the Mac.

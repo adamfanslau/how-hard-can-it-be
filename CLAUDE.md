@@ -79,8 +79,9 @@ Run from the repo root.
 | `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
 | `make test` | GUT tests, headless |
 | `make lint` | `gdlint` and `gdformat --check` (`make format` rewrites) |
-| `make export-mac` / `make export-win` | Builds `HowHardCanItBe-<version>.dmg` and `.exe` into `build/export/` |
-| `make check-builds` | Checks both builds' contents, icon and version, and launches the Mac app: at its title screen, then playing shift 1 by script (a window opens twice) |
+| `make export-mac` / `make export-win` | Builds `HowHardCanItBe-<version>.dmg` and `.exe` into `build/export/`. The `.dmg` is unsigned: for trying out, never for a release |
+| `make release-mac` | The Mac build for a release (`tools/sign_mac.sh`): signed with the Developer ID in the keychain, notarised by Apple, ticket stapled. Takes minutes and needs the internet |
+| `make check-builds` | Checks both builds' contents, icon and version, and launches the Mac app: at its title screen, then playing shift 1 by script (a window opens twice). `SIGNED=1` fails unless the Mac build is the notarised one |
 
 ## Layout
 
@@ -310,3 +311,9 @@ they get back or reset?). Then greybox, playtest by Adam, art pass, review clip.
 - A release goes out only when Adam asks for one. The steps are under Release in
   [docs/workflow.md](docs/workflow.md). Before uploading, search both build files for local paths
   and personal details, as for a commit.
+- **Signing leaves nothing in the repository.** The Mac certificate is found in the keychain by
+  its kind, and the notary password is in the keychain profile `hhcib-notary`, which Adam stored
+  himself. Never write the certificate's name, the team id, an Apple ID or a password into a
+  file, a preset, a commit or a log that is kept. `game/export_presets.cfg` holds no identity.
+- Every push runs the lint and the tests on GitHub (`.github/workflows/check.yml`). The Godot
+  version there must match the one in the Stack table.

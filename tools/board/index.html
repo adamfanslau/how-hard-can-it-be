@@ -261,7 +261,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <p class="lede">An ordinary, slightly nerdy temp. A locked room. A machine with far too many levers. This page shows what is decided and what is waiting for you.</p>
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
-      <a href="#production">Waiting for you: the plan for production</a>
+      <a href="#production">The plan: three releases</a>
       <a href="#step4">The builds</a>
       <a href="#step3">The pause menu, the hint, the title</a>
       <a href="#step2">The arrival and the start-up</a>
@@ -855,13 +855,15 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     var notes = el("div", "notes-card");
     notes.style.marginTop = "26px";
     var inner = el("div");
-    inner.appendChild(el("p", "label", "What I am not sure of"));
+    inner.appendChild(el("p", "label", plan.caveats_label || "What I am not sure of"));
     var caveats = el("ul");
     plan.caveats.forEach(function (text) { caveats.appendChild(el("li", null, text)); });
     inner.appendChild(caveats);
     notes.appendChild(inner);
     wrap.appendChild(notes);
 
+    // An approved plan has nothing left to answer.
+    if (!plan.questions) { section.appendChild(wrap); return section; }
     var reply = el("div", "reply");
     reply.style.marginTop = "22px";
     reply.appendChild(el("h3", null, "How to answer"));

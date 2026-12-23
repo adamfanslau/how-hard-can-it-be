@@ -10,7 +10,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips board run outside gym trace test lint format export-mac export-win check-builds clean
+.PHONY: help setup asset assets model-font renders sprites sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips board run outside gym trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -142,7 +142,7 @@ lint: ## gdlint and gdformat --check
 format: ## Reformat GDScript in place
 	@gdformat $$(find game -name '*.gd' -not -path 'game/addons/*')
 
-export-mac: import ## Build the macOS .dmg into build/export/mac/, named after the version
+export-mac: import ## Build an unsigned macOS .dmg into build/export/mac/, named after the version. For trying out, not for release
 	@mkdir -p build/export/mac
 	@$(GODOT) --headless --path game --export-release "macOS" ../build/export/mac/HowHardCanItBe-$(VERSION).dmg >build/export/mac/export.log 2>&1 || (cat build/export/mac/export.log; exit 1)
 	@echo "[export] build/export/mac/HowHardCanItBe-$(VERSION).dmg"
@@ -152,8 +152,11 @@ export-win: import ## Build the Windows .exe into build/export/win/, named after
 	@$(GODOT) --headless --path game --export-release "Windows Desktop" ../build/export/win/HowHardCanItBe-$(VERSION).exe >build/export/win/export.log 2>&1 || (cat build/export/win/export.log; exit 1)
 	@echo "[export] build/export/win/HowHardCanItBe-$(VERSION).exe"
 
-check-builds: ## Check both builds' contents, icon and version, and launch the Mac one (a window opens twice)
-	@tools/check_build.sh $(VERSION)
+release-mac: ## The Mac build for a release: signed with the Developer ID in the keychain and notarised by Apple (takes minutes)
+	@tools/sign_mac.sh $(VERSION)
+
+check-builds: ## Check both builds' contents, icon and version, and launch the Mac one (a window opens twice). SIGNED=1 insists on a notarised Mac build
+	@tools/check_build.sh $(VERSION) $(if $(SIGNED),--signed)
 
 clean: ## Remove build outputs
 	@rm -rf build

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-23",
  "gates": [
   {
    "id": "0",
@@ -37,10 +37,36 @@
    "status": "approved"
   },
   {
-   "id": "P",
-   "name": "Production",
+   "id": "PR",
+   "name": "Plan for production",
+   "status": "approved",
+   "note": "Plan approved 2026-12-23"
+  },
+  {
+   "id": "S",
+   "name": "0.1.1, the signed Mac build",
    "status": "review",
-   "note": "The plan in review"
+   "note": "Waiting for your certificate"
+  },
+  {
+   "id": "L",
+   "name": "Richer look",
+   "status": "todo"
+  },
+  {
+   "id": "A",
+   "name": "Animation",
+   "status": "todo"
+  },
+  {
+   "id": "H",
+   "name": "Handling",
+   "status": "todo"
+  },
+  {
+   "id": "P",
+   "name": "New parts",
+   "status": "todo"
   }
  ],
  "frame": {
@@ -1034,126 +1060,110 @@
   "approved_note": "Approved on 13 December: the music (A-01) and the effects (A-02), as they are. The music was made on Suno's free plan: it is in the repository marked as not open source, for non-commercial use only, and the title screen says \"Music made with Suno\"."
  },
  "production": {
-  "kicker": "Production, the plan",
-  "heading": "What gets built next",
-  "note": "You said go. The slice showed that one shift can be made to the standard of the real game; production is making more of them the same way. Nothing here is built yet. This is how I would go about it, and four choices that are yours.",
+  "kicker": "The next iteration, the plan",
+  "heading": "Three releases: 0.1.1, 0.2.0, 0.3.0",
+  "note": "You approved this on 2026-12-23. It replaces the production plan of 2026-12-13, which was never answered; its open choices are settled below. First comes a Mac build that opens with a double click, then the look and the feel, then more to solve.",
   "scope": {
-   "id": "PR-01",
-   "status": "proposed",
-   "title": "How production runs",
-   "in_label": "In production",
+   "id": "PR-02",
+   "status": "approved",
+   "title": "What you decided",
+   "in_label": "In this iteration",
    "out_label": "Left for later",
    "in": [
-    "More shifts. Each goes through the same loop as the first three: a one-page puzzle design, a plain room with its scripted solution and a test, you play it, the art, a clip here.",
-    "Each workplace becomes a short run of shifts: the first teaches one idea, the next combines, the last twists.",
-    "New puzzle parts where a workplace needs them (choice 4). Each is reviewed like the first ten were.",
-    "A way to pick a shift, and progress that is kept between sessions (choice 3).",
-    "Every shift gets what shift 1 has: a job sheet, a note, hints, the machine's start-up, the sounds.",
-    "A release on GitHub each time a workplace is finished: 0.2.0, 0.3.0 and so on."
+    "The Mac build is signed with your Developer ID and checked by Apple (notarised), so it opens like any other app.",
+    "The toon look and its outlines stay and get richer. CC0 textures, models and animation may now be used; each source is credited and keeps its licence file.",
+    "Movement: clips that blend, more clips, and handling that is less fiddly (crate, climbing, jump, camera).",
+    "Puzzles: longer and harder (6 to 10 minutes, two or three things to work out), with four new kinds of part.",
+    "Nine shifts in the end, three per workplace, Clever Clogs AI first; a rota screen and saved progress.",
+    "The lint and the tests run on GitHub on every push."
    ],
    "out": [
-    "Staff on screen. They stay people who leave notes.",
-    "Signing the builds, and building them on GitHub automatically. Worth doing before the game is shown widely, not before.",
-    "More heroes or outfits.",
-    "Other languages.",
+    "Signing the Windows build. It stays unsigned by your choice; the routes found (a Certum certificate at about 49 euro a year, or the Microsoft Store) are written down in the workflow document.",
+    "Placebo Works and Upwards Space Agency beyond the one shift each has: releases 0.4.0 and 0.5.0, not planned yet.",
+    "Staff on screen, more heroes or outfits, other languages.",
     "Replacing the music. It has to happen before the game could ever be sold, and not otherwise."
    ]
   },
   "choices": [
    {
-    "title": "1. How big the game is",
+    "title": "The three releases",
     "options": [
      {
-      "id": "N-9",
-      "status": "proposed",
-      "recommended": true,
-      "title": "Nine shifts: three workplaces, three shifts each",
-      "note": "Clever Clogs AI, Placebo Works and Upwards Space Agency each get two more shifts beside the one they have. Six new rooms. Enough for each workplace to teach, combine and twist, and for the game to feel finished: about forty minutes of play."
+      "id": "0.1.1",
+      "status": "approved",
+      "title": "A Mac build that just opens",
+      "note": "The same game, signed and notarised. The tools are built and rehearsed; the last step needs a Developer ID Application certificate, which only you can make. Small, and it proves the signing before anything depends on it."
      },
      {
-      "id": "N-6",
-      "status": "proposed",
-      "title": "Six shifts: two per workplace",
-      "note": "Three new rooms. The quickest way to a game that is complete, but each workplace is over as soon as it has started, and there is little room to build on an idea."
+      "id": "0.2.0",
+      "status": "approved",
+      "title": "Looks and feels better",
+      "note": "Gates L, A and H below, then applied to all three rooms, the street, the title and the ten parts. No puzzle changes, so the three scripted solutions and the tests are the safety net while the look and the controls move."
      },
      {
-      "id": "N-12",
-      "status": "proposed",
-      "title": "Twelve shifts: a fourth workplace",
-      "note": "Nine, plus a data centre, a robot warehouse or a quantum lab with three shifts of its own. A new workplace costs more than its shifts: a new look, new furniture, new machines. I would decide this after the nine, not now."
+      "id": "0.3.0",
+      "status": "approved",
+      "title": "More to solve",
+      "note": "Four new parts (plug and cable, valve and pipes, gears, conveyor), the three shifts each given a second stage, two new shifts at Clever Clogs AI, the rota. New puzzles are built once, in the final look and with the final handling."
      }
     ]
    },
    {
-    "title": "2. The order they are built in",
+    "title": "Gate L, the richer look: what you will choose between",
     "options": [
      {
-      "id": "OR-A",
+      "id": "L-A",
       "status": "proposed",
-      "recommended": true,
-      "title": "One workplace at a time, Clever Clogs AI first",
-      "note": "Two more shifts at the AI startup, then a release; then Placebo Works; then Upwards. The furniture, the look and the jokes of a workplace are made once and used three times, and you get something whole to play after each."
+      "title": "Surfaces",
+      "note": "Wood, fabric, carpet, brushed metal and concrete get a soft texture under the toon shading, made from CC0 sources and reduced until it reads as drawn, not photographed. Not built yet: the server room will be shown in all three."
      },
      {
-      "id": "OR-B",
+      "id": "L-B",
       "status": "proposed",
-      "title": "One new shift at every workplace, then the last three",
-      "note": "More variety sooner, but nothing is finished until the end, and every step means switching between three sets of furniture and machines."
+      "title": "Surfaces and light",
+      "note": "L-A, plus light that does more: light from a window with dust in it, soft shadows where things touch the floor, glow on screens and lamps, a rim of light on the temp."
+     },
+     {
+      "id": "L-C",
+      "status": "proposed",
+      "recommended": true,
+      "title": "Surfaces, light and life",
+      "note": "L-B, plus a busier room: screens with something moving on them, fans and cables that move, a view through a window, and CC0 furniture as clutter, given the same shading and outline. My expected pick, if the game stays light to download and run."
      }
     ]
    },
    {
-    "title": "3. Picking a shift and keeping progress",
+    "title": "The gates after it",
     "options": [
      {
-      "id": "SV-A",
+      "id": "A",
       "status": "proposed",
-      "recommended": true,
-      "title": "The rota",
-      "note": "After the title screen, the agency's rota for the week: every shift on it, the finished ones ticked, the next one open. Any finished shift can be played again. Progress is saved by itself when a shift ends. I would show the screen as a mock-up first."
+      "title": "Animation",
+      "note": "Clips that blend instead of cutting. Today's hand-keyed clips beside clips from a CC0 library on the same temp, and you pick per clip. New clips: start and stop, turn, climb up, pick up, carry, strain."
      },
      {
-      "id": "SV-B",
+      "id": "H",
       "status": "proposed",
-      "title": "Carry on, nothing to choose",
-      "note": "The title screen gets a second button, Carry on, which goes to the first shift you have not finished. Less to build, but no way to go back to a shift you liked."
-     }
-    ]
-   },
-   {
-    "title": "4. New puzzle parts at Clever Clogs AI",
-    "options": [
-     {
-      "id": "NP-A",
-      "status": "proposed",
-      "recommended": true,
-      "title": "Two new parts: plugs and sockets, valves and pipes",
-      "note": "A cable you carry to a socket, with more sockets than cables; and a valve that sends cooling water one way or the other along pipes you can follow by eye. One new part in each of the two new shifts, as the design document imagined for this workplace."
+      "title": "Handling",
+      "note": "A gym to play in, each change switchable so you can feel before and after: pushing and pulling the crate, climbing up without an exact jump, jump height, what would be used shown before the key is pressed, the camera, a gamepad."
      },
      {
-      "id": "NP-B",
+      "id": "P",
       "status": "proposed",
-      "title": "No new parts yet",
-      "note": "The two new shifts use the ten parts that exist, in new arrangements. Faster, and the puzzles can still be good, but by the third shift at one workplace the player has seen every kind of thing there is."
+      "title": "New parts",
+      "note": "Plug and cable (more sockets than cables, and a cable has a length), valve and pipes (order and direction), gears (size and direction), conveyor (moves crates where the temp cannot). Each reviewed as the first ten were."
      }
     ]
    }
   ],
   "caveats": [
-   "Each new shift is about as much work as one of the three that exist: the puzzle, the room's model, the test, the art. I am not putting dates on it.",
-   "The three shifts that exist are one at each workplace. In a nine-shift game they have to find their places in three runs of three, and the dish room is hard enough to be the last shift of its run. That may mean changing which shift comes when.",
-   "Nobody but you has played the game. Before the second workplace it would be worth having one other person try 0.2.0 and watching where they get stuck.",
-   "A gamepad has still never been tried."
+   "The signature shows the name on your Apple developer account to anyone who inspects the app. It should be your own membership, not an employer's.",
+   "The Windows build will keep showing \"Windows protected your PC\" until More info, Run anyway is chosen.",
+   "I cannot check sound, a gamepad, a Windows PC, or whether a puzzle is fun. Those stay with you.",
+   "The three shifts that exist are one at each workplace. In a nine-shift game the dish room is hard enough to be the last of its run; that may mean changing which shift comes when.",
+   "Nobody but you has played the game. Before 0.3.0 it would be worth watching one other person play."
   ],
-  "questions": [
-   "Is this how production should run (PR-01)? Anything to move between the two lists?",
-   "How many shifts: N-9, N-6 or N-12?",
-   "Which order: OR-A or OR-B?",
-   "Picking a shift and saving: SV-A or SV-B?",
-   "New parts at the AI startup: NP-A or NP-B?"
-  ],
-  "reply": "PR-01 ok, N-9, OR-A, SV-A, NP-A",
-  "order": "With your answer, the first thing I would bring here is the puzzle designs for the two new shifts at Clever Clogs AI, on paper, with a choice of ideas for each."
+  "caveats_label": "Worth knowing"
  },
  "step4": {
   "kicker": "Gate 5, step 4 of 4, approved",
