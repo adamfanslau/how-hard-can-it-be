@@ -79,6 +79,12 @@
    "name": "Second stages",
    "status": "review",
    "note": "the three second stages are built, in plain blocks, and waiting for you to play them (ST-1 to ST-3)"
+  },
+  {
+   "id": "N",
+   "name": "New rooms",
+   "status": "review",
+   "note": "the two new shifts at Clever Clogs AI are built as plain rooms and waiting for you to play them (NR-1, NR-2)"
   }
  ],
  "frame": {
@@ -2352,7 +2358,7 @@
    "The dish: is the gearbox right on the back wall, or do you want it on the deck's side as drawn, with the camera turned for it?"
   ],
   "reply": "ST-1 ok, ST-2 ok, ST-3 ok",
-  "next": "plain rooms for the two new shifts at Clever Clogs AI (N2-A, N3-A), then art and sounds for the second stages you accept."
+  "next": "art and sounds for the second stages you accept. The plain rooms for the two new shifts are built: see above."
  },
  "puzzlegate": {
   "kicker": "Puzzle designs, on paper: decided",
@@ -2455,5 +2461,100 @@
   "reply": "PZ-1 ok, PZ-2 ok, PZ-3 ok, N2-A, N3-A",
   "next": "a plain room of each for you to play, the second stages first, since their rooms exist. Art, sounds and hints follow only when a room plays well.",
   "approved_note": "Approved on 2026-12-27: the three second stages (PZ-1 to PZ-3), and for the new shifts N2-A, Sign for a parcel, and N3-A, Working late. N2-B and N3-B were not chosen. With them: a second stage arrives as a second sticky note, and the week runs the three shifts at Clever Clogs AI, then the airlock, then the dish."
+ },
+ "plaingate": {
+  "kicker": "Two new rooms, in plain blocks: waiting for you to play",
+  "heading": "The second and third shift at Clever Clogs AI can be played",
+  "note": "Both designs you chose are built as rooms you can play from job sheet to way out. They are plain on purpose: blocks, a glass wall, the parts' own models, no new art and no new sounds. Nothing else is built on them until you have played them. Each has a clip of its scripted solution, which gives the answer away: play first if you want to meet the puzzle cold.",
+  "run_note": "Both are playable. In a terminal, one at a time:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=parcel\ncd ~/dev/how-hard-can-it-be && make run SHIFT=working_late",
+  "try": [
+   "Sign for a parcel: stand on the scale and run for the door. Then carry the plug towards the door and feel the cable stop you.",
+   "Sign for a parcel: once you are in the cold room with the door shut behind you, find your way back out.",
+   "Working late: do it by the book first (plug, crate on the pedal, handle) and watch the rack cough. Then walk between the two rooms and watch each go dark behind you.",
+   "Working late: get the rack running, then walk to the way out.",
+   "Each room has a button for each heavy thing, which calls it back to where it started.",
+   "Wait a while without doing anything: the hints come as a PS on the note. R starts a room again."
+  ],
+  "items": [
+   {
+    "id": "NR-1",
+    "status": "proposed",
+    "title": "Sign for a parcel",
+    "note": "Goods-in on the left, the cold room behind glass on the right. The belt runs through a hatch too low for the temp, and its two handles are in the cold room. The door between the rooms is open while the parcel stands on the scale, which is the belt's near end. So the belt is loaded first: the parcel, and the plug, which rides through the hatch trailing its cable the short way. Then the temp walks round and starts the belt. In the cold room the parcel is the step up to the fuse and the weight on the loading plate. Four things differ from the page you approved, each for a reason found while building: the plug goes on the belt ahead of the parcel, because the parcel stands on the belt's very end; the cable stops you before the door instead of a few steps inside, so that the door can never shut on a cable (a low barrier makes the way round longer); the job sheet has a first line for getting the parcel across, so that the hints follow where you are; and the wall is glass, so that you can see what you are trying to reach.",
+    "clip": "parcel_demo",
+    "clip_poster": "plain_parcel_22.png",
+    "clip_note": "56 seconds, and it gives the answer away: the whole room solved by script.",
+    "shots": [
+     {
+      "file": "parcel.png",
+      "caption": "The start. The parcel, the scale in orange, the belt, the reel, and the cold room behind the glass.",
+      "alt": "A plain room in two halves divided by a glass wall. On the near side a crate, an orange pad at the end of a striped conveyor, a cable reel and a low grey barrier; a teal door in the glass wall is shut. The job sheet lists five jobs, and a sticky note signed Gary says It's easy, just pop it on the belt."
+     },
+     {
+      "file": "plain_parcel_9.png",
+      "caption": "The parcel on the scale: the pad is green and the door between the rooms is open.",
+      "alt": "The crate stands on the end of the conveyor over a pad that has turned green; the temp reaches for the plug that lies by the reel, with the prompt Pick up the plug."
+     },
+     {
+      "file": "plain_parcel_22.png",
+      "caption": "The belt has brought the plug and the parcel through the hatch. The cable follows along the belt.",
+      "alt": "Seen from the cold room: the conveyor comes through a low framed hatch in the glass wall; the plug lies at its end with an orange cable trailing back through the hatch, and the crate stands behind it. The first job is ticked, and the temp stands at two handles with the prompt Start the belt."
+     },
+     {
+      "file": "plain_parcel_43.png",
+      "caption": "The fuse and the plug are in. The parcel is pulled back onto the loading plate.",
+      "alt": "The temp holds the crate by its side with the prompt Let go, beside an orange pad near the way out; three jobs are ticked."
+     }
+    ]
+   },
+   {
+    "id": "NR-2",
+    "status": "proposed",
+    "title": "Working late",
+    "note": "The server corner on the left, the office with the way out on the right, glass between them and an open doorway. Klomp has a screen in each room and switches a room off when nobody is in it: the floor goes dark, the screen says so, and what the room feeds goes dead. The office feeds the reel; the corner feeds the rack. Somebody is the temp, or anything heavy on the room's desk mat. By the book the rack only coughs, because the office is dark while you stand at the handle. Cardboard Gary on the office mat runs it. Then the way out is in the office, so Gary has to mind the rack instead: both mats and the doorway are on one line, and he is pushed straight through. Left open by the page and decided here: the five lines of the job sheet; Klomp's screens hang over the reel and over the rack; the rack has a fourth light for its own room; a dark room is a dark floor, not yet a change of light. One thing to know: nothing forces the first discovery. A player who sees the ending at once can push Gary straight to the rack's mat.",
+    "clip": "working_late_demo",
+    "clip_poster": "plain_late_45.png",
+    "clip_note": "68 seconds, and it gives the answer away: the whole room solved by script.",
+    "shots": [
+     {
+      "file": "plain_late_12.png",
+      "caption": "The temp is at the rack with the plug, so the office is off: dark floor, dark screen, dark cable.",
+      "alt": "The temp stands at a socket beside a server rack holding a plug. Through the glass wall the office floor is dark grey and its wall screen, dark blue, reads Nobody in the office. Lights off! The screen over the rack is bright teal."
+     },
+     {
+      "file": "plain_late_20.png",
+      "caption": "By the book: plug in, crate on the pedal, handle down. Three lights of four, a cough and a shrug.",
+      "alt": "The temp shrugs beside the rack under a question-mark bubble; the rack shows four lights, the first dark and three yellow; a crate stands on a green pad in front of it. Three jobs are ticked."
+     },
+     {
+      "file": "plain_late_45.png",
+      "caption": "Cardboard Gary at the office desk. The office stays on while the temp goes to the rack.",
+      "alt": "In the office a crate with a cardboard cut-out standing on it rests on a green pad in front of a desk block; the temp walks towards the doorway in the glass wall. Beyond it the server corner's floor is dark."
+     },
+     {
+      "file": "plain_late_55.png",
+      "caption": "Gary minds the rack from the corner's mat, the temp is back in the office, and the rack starts.",
+      "alt": "The cut-out stands on a green pad beyond the glass wall; the temp, in the office, has an exclamation mark over its head; the first four jobs are ticked."
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "I checked these as tests, clips and stills, not by playing: whether each one is fun, fair and the right length is yours to say. The scripted runs take 50 and 62 seconds; I do not know how long a person takes.",
+   "No new art and no new sounds. Klomp is silent, and its screens are often out of the picture while you work at the far end of a room, so the dark floor is the main sign. Say if that is not enough.",
+   "A dark room is a shade laid over the floor. The light itself does not change until the art is made.",
+   "The job sheets say Shift 2 and Shift 3, as in the week you decided, but the rooms are not in the week yet: they start only from the terminal, and the end card says it was the last shift.",
+   "Cardboard Gary is a crate with a board on it, and the temp can climb onto him.",
+   "Pushing the parcel along a running belt is allowed and looks odd. The scripted run stops the belt first.",
+   "Not looked at: the simple look, a gamepad, and the hints' wording on screen (they are tested as text)."
+  ],
+  "questions": [
+   "Does each room stay? For each: is the thing to work out clear enough, and is it too easy or too hard?",
+   "Working late: should the room force the first step (Gary at the office desk), or is it fine that a quick player can skip it?",
+   "Klomp is still my working name for the assistant. Keep it, or do you have a better one?"
+  ],
+  "reply": "NR-1 ok, NR-2 ok",
+  "next": "art and sounds for the second stages and the rooms you accept, then the week's five shifts in order, the rota and saved progress."
  }
 }

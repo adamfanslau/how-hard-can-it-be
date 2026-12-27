@@ -1,7 +1,8 @@
 # A third shift at Clever Clogs AI: two ideas
 
 Workplace: Clever Clogs AI. Status: Adam chose **N3-A, Working late**, on 2026-12-27. N3-B was not
-chosen and is kept here for the record. Next: a plain room to play.
+chosen and is kept here for the record. Built as a plain room on 2026-12-27
+(`make run SHIFT=working_late`), waiting for Adam to play it; see "As built" below.
 
 Its place in the week: a workplace's third shift twists what the first two taught. The twist at
 Clever Clogs AI is the office assistant from the design document: over-helpful, cheerful, and
@@ -64,6 +65,33 @@ handle. Nothing. Then run between the rooms and watch each one go dark behind th
 | Either room dark | Walk into it. Nothing in a dark room is locked or lost, only switched off |
 | Gary or the crate in a corner | Both can be pulled, and each has a button that returns it to its start |
 | Gary and the crate on each other's places | Any heavy thing does for a mat or the pedal. Only the count matters, and there are two |
+
+### As built (plain room, 2026-12-27)
+
+`game/levels/working_late.tscn`, with `working_late.gd` (its `SOLUTION`) and
+`game/tests/test_working_late.gd`. `make run SHIFT=working_late` plays it; `make plain-clips`
+records it. The new part is `Presence` (`game/mechanics/presence.gd`): on while the temp is in
+its room or something heavy is on its mat, with a screen for Klomp's line and a shade over the
+floor of a room that is off.
+
+What differs from the page above, or was left open by it:
+
+- **The job sheet:** plug the rack in, keep the cooling pedal down, pull the rack's handle, get
+  the rack running, leave. The plug's line is ticked by the plug being in, live or not; "get
+  the rack running" comes and goes with the rack.
+- **Klomp's screens** hang over the reel in the office and over the rack. The rack has a fourth
+  light, for its own room being on. The corner's line for Gary is new: "Evening, Gary! Minding
+  the rack?"
+- **A room that is off** has a dark floor and a dark screen, and what it feeds goes dark (the
+  reel and its cable, the socket's lamp). The light itself does not change yet: that is for
+  the art.
+- **The wall between the rooms is glass,** and both desks, both mats and the doorway are on one
+  line, so Gary is pushed straight from one mat to the other.
+- **Cardboard Gary** is a crate with a board standing on it. The desks are blocks.
+- **The first discovery can be skipped.** Nothing forces Gary onto the office mat first: a
+  player who sees the ending at once can push him straight to the server corner's mat. The
+  design has this too. Whether the room should force the first step is a question for Adam.
+- No sounds for Klomp yet.
 
 ### What it needs
 

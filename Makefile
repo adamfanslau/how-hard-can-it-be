@@ -16,7 +16,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts puzzle-plans ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots part-clips board run outside gym parts trace test lint format export-mac export-win release-mac check-builds clean
+.PHONY: plain-clips help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts puzzle-plans ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots part-clips board run outside gym parts trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -100,6 +100,9 @@ ui-shots: import ## The screens as they are in the game: title, job sheet, play,
 
 # The shifts in the order they are played.
 SHIFTS := server_room airlock dish
+# Seconds into each plain room's solution clip at which a still is taken for the board.
+PARCEL_STILLS := 9 14 22 27 33 43
+LATE_STILLS := 12 20 33 45 55 63
 
 env-shots: import ## Gate 4: the parts kit sheet, and stills, a camera flight and the solution clip of every room and the street
 	@NAME=env_kit SIZE_ARG=2560x1440 SECONDS_ARG=3.0 tools/capture.sh shot res://dev/kit_sheet.tscn
@@ -199,6 +202,15 @@ part-clips: import ## Gate P: the room of new parts solved by script, and stills
 		NAME=parts_$${v}_on SCENE_ARGS="--view=$$v --solved" SECONDS_ARG=6 tools/capture.sh shot res://levels/parts_room.tscn || exit 1; \
 	done
 
+plain-clips: import ## The two new rooms of 0.3.0 in plain blocks: a still of each, its solution clip, and stills from the clip
+	@NAME=parcel SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/parcel.tscn
+	@NAME=parcel_demo SCENE_ARGS="--demo" SECONDS_ARG=56 tools/capture.sh clip res://levels/parcel.tscn
+	@NAME=working_late SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/working_late.tscn
+	@NAME=working_late_demo SCENE_ARGS="--demo" SECONDS_ARG=68 tools/capture.sh clip res://levels/working_late.tscn
+	@for t in $(PARCEL_STILLS); do ffmpeg -y -loglevel error -ss $$t -i build/clips/parcel_demo.mp4 -frames:v 1 build/shots/plain_parcel_$$t.png || exit 1; done
+	@for t in $(LATE_STILLS); do ffmpeg -y -loglevel error -ss $$t -i build/clips/working_late_demo.mp4 -frames:v 1 build/shots/plain_late_$$t.png || exit 1; done
+	@echo "[plain-clips] build/clips/parcel_demo.mp4, working_late_demo.mp4 and build/shots/plain_*.png"
+
 stage-clips: shift-clips ## The second stages of the three shifts: the end of each solution clip, stills from it, and the dish with its gears hung wrongly and rightly
 	@ffmpeg -y -loglevel error -ss 35 -i build/clips/server_room_demo.mp4 -t 27 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac build/clips/stage2_server.mp4
 	@ffmpeg -y -loglevel error -ss 13 -i build/clips/airlock_demo.mp4 -t 28 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac build/clips/stage2_airlock.mp4
@@ -214,8 +226,8 @@ stage-clips: shift-clips ## The second stages of the three shifts: the end of ea
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2 (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement)
-	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(word $(SHIFT),$(SHIFTS)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)))
+run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2, or a plain room of 0.3.0: SHIFT=parcel, SHIFT=working_late (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement)
+	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(if $(filter 1 2 3,$(SHIFT)),$(word $(SHIFT),$(SHIFTS)),$(SHIFT)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)))
 
 outside: import ## Walk about on the street outside Clever Clogs AI (WINDOW=1 for a window)
 	@$(GODOT) --path game res://levels/outside.tscn $(if $(WINDOW),-- --windowed)

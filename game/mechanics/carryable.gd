@@ -31,6 +31,12 @@ func restrain(_hero: Hero, velocity: Vector3) -> Vector3:
 	return velocity
 
 
+## True if it can be moved to `place` with nobody carrying it, which a belt
+## asks before it takes the thing along: a thing on a lead cannot.
+func can_lie_at(_place: Vector3) -> bool:
+	return true
+
+
 func can_interact(hero: Hero) -> bool:
 	return enabled and hero.carrying == null
 

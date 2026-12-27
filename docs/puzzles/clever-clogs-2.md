@@ -1,7 +1,8 @@
 # A second shift at Clever Clogs AI: two ideas
 
 Workplace: Clever Clogs AI. Status: Adam chose **N2-A, Sign for a parcel**, on 2026-12-27. N2-B was
-not chosen and is kept here for the record. Next: a plain room to play.
+not chosen and is kept here for the record. Built as a plain room on 2026-12-27
+(`make run SHIFT=parcel`), waiting for Adam to play it; see "As built" below.
 
 Its place in the week: a workplace's second shift combines what the first one taught. By now
 the player knows the crate as a step and as a weight, the fuse, the breaker, the pedal, and the
@@ -60,6 +61,32 @@ step off), then carry the plug through the door (it stops a few steps inside).
 | Parcel or plug stopped in the hatch | The belt runs both ways and never puts a thing down out of its own reach |
 | Parcel stuck in a corner | It can be pulled. Each room also has a button: the one in goods-in returns it to its start, the one in the cold room to the belt's end |
 | Temp in goods-in with the parcel in the cold room (by running out as the door shuts) | The button in goods-in returns the parcel to its start |
+
+### As built (plain room, 2026-12-27)
+
+`game/levels/parcel.tscn`, with `parcel.gd` (its `SOLUTION`) and `game/tests/test_parcel.gd`.
+`make run SHIFT=parcel` plays it; `make plain-clips` records it. Blocks, the parts' own models
+and a glass wall; no new art and no new sounds.
+
+What differs from the page above, each for a reason found while building:
+
+- **The plug goes on the belt ahead of the parcel,** not behind it. The parcel stands on the
+  belt's very end to be on the scale, so there is no belt behind it. Either order works: the
+  belt now queues what it carries, so nothing is run into the thing ahead of it.
+- **The cable stops the temp before the door,** not a few steps inside. A cable lying through
+  the doorway would be under the door when it shuts. A low barrier in goods-in makes the way
+  round to the door longer, and the reel stands beside the hatch.
+- **The job sheet has a fifth line,** "Get the parcel into the cold room", so that the hints
+  follow where the player has got to.
+- **The wall between the rooms is glass,** so the socket, the handles and the fuse can be seen
+  from goods-in.
+- **The fuse is on a cabinet in the corner,** as in the first shift, and far enough back that
+  it cannot be had with a jump from the floor.
+- **The loading plate is by the way out,** and the parcel is pulled onto it: after its job as a
+  step it stands against the wall.
+- **The parcel's two buttons** are as designed. A crate called to a place where another one
+  stands now sends that one back to its own start first, and a crate that has fallen out of a
+  room comes back: found in the next room, where there are two.
 
 ### What it needs
 

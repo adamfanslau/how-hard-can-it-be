@@ -8,6 +8,8 @@ const GRAVITY: float = 22.0
 const LIP: float = 0.03
 ## The size the crate model is drawn at.
 const MODEL_SIZE: Vector3 = Vector3(0.8, 0.6, 0.8)
+## Below this it has fallen out of the room.
+const FALLEN: float = -5.0
 ## How far a crate is dragged between two puffs of dust, in metres.
 const DUST_EVERY: float = 0.35
 
@@ -44,6 +46,9 @@ func _physics_process(delta: float) -> void:
 		_scrape.playing = _pushed > 0.0
 	velocity = Vector3(0.0, 0.0 if is_on_floor() else velocity.y - GRAVITY * delta, 0.0)
 	move_and_slide()
+	# Nothing is ever lost: a crate that has fallen out of the room comes back.
+	if global_position.y < FALLEN:
+		reset()
 
 
 ## Moves the crate by `motion`, as far as it can go. `carried` is for what
@@ -76,8 +81,39 @@ func gap_from(from: Vector3, direction: Vector3, radius: float) -> float:
 
 ## Back to where it started.
 func reset() -> void:
+	send(_start)
+
+
+## Puts the crate somewhere else: a button that calls it to a place of its
+## own. Another crate that stands there goes back to where it started first,
+## to make room: two in one place would squeeze one of them out of the room.
+func send(place: Vector3) -> void:
+	var waited: bool = false
+	for node: Node in get_tree().get_nodes_in_group(&"heavy"):
+		if node != self and node.has_method(&"make_room"):
+			if node.call(&"make_room", place, size):
+				waited = true
+	if waited:
+		# The other one is out of the way only once the physics has caught up.
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+	global_position = place
+	velocity = Vector3.ZERO
+
+
+## Goes back to where it started if it stands where a crate of `other_size`
+## is about to be put at `place`, unless that is the very place it started.
+## True if it went.
+func make_room(place: Vector3, other_size: Vector3) -> bool:
+	var apart: Vector3 = (global_position - place).abs()
+	var reach: Vector3 = (size + other_size) / 2.0
+	if apart.x >= reach.x or apart.y >= reach.y or apart.z >= reach.z:
+		return false
+	if _start.distance_to(place) <= 0.05:
+		return false
 	global_position = _start
 	velocity = Vector3.ZERO
+	return true
 
 
 ## True if someone standing at `from` is pressed against the crate's side and

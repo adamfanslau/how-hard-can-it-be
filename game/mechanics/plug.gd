@@ -20,6 +20,10 @@ func restrain(hero: Hero, velocity: Vector3) -> Vector3:
 	return cable.restrain(hero, velocity)
 
 
+func can_lie_at(place: Vector3) -> bool:
+	return cable.reaches(place)
+
+
 ## True while the cable brings power to the plug.
 func is_live() -> bool:
 	return cable.is_on()

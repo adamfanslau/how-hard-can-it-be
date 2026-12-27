@@ -20,7 +20,8 @@ made with Suno, a pause menu with settings, and a hint when you are stuck. The d
 [docs/gdd.md](docs/gdd.md). Next: a signed Mac build, then more and longer shifts, with four new
 things to puzzle with (a conveyor, valves, a cable and gears). On the main branch each of the
 three shifts already has a second stage that uses one of them, in plain blocks until it has been
-played; two new shifts are designed ([the plan](docs/workflow.md#the-next-iteration)).
+played, and two new shifts exist as plain rooms to try
+([the plan](docs/workflow.md#the-next-iteration)).
 
 ## Play it
 

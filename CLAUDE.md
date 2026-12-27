@@ -84,6 +84,7 @@ Run from the repo root.
 | `make gym` | Runs `levels/gym.tscn`, a plain room with a crate, a fuse and a lever for trying movement and handling (`MOVES=a` for the hand-keyed movement) |
 | `make parts` | Runs `levels/parts_room.tscn`, a plain room with the four new parts of Gate P, each with something small to do (R starts it again) |
 | `make part-clips` | Gate P: that room solved by script, and stills of each part before and after |
+| `make plain-clips` | The two new rooms of 0.3.0 in plain blocks (`levels/parcel.tscn`, `levels/working_late.tscn`): a still of each, its solution clip, and stills from the clip. `make run SHIFT=parcel` or `SHIFT=working_late` plays one: neither is in `Shift.ORDER` yet |
 | `make stage-clips` | The second stages of the three shifts: the end of each solution clip, stills from it, and the dish with its gears hung wrongly and rightly (`dev/dish_gears.gd`) |
 | `make effect-shots` | Gate L, step 3: shift 1 solved by script, and stills of its effects |
 | `make handling-clips` | Gate H: the gym's scripted run of the handling, stills from it, and pose sheets of its clips |
@@ -292,11 +293,13 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   `Powered` part that takes time to switch (a `Door` waits for a clear doorway) reports its real
   state with `is_on()` and what its inputs ask for with `is_powered()`.
 - **The parts of Gate P** (approved 2026-12-27; the cable, the valves and the gears are in the
-  second stages of the three shifts, the conveyor in no shift yet; `levels/parts_room.tscn`
-  shows them and `game/tests/test_parts.gd` checks them):
+  second stages of the three shifts, the conveyor in the plain room `levels/parcel.tscn`;
+  `levels/parts_room.tscn` shows them and `game/tests/test_parts.gd` checks them):
   - `Conveyor`, a `Powered`: while on, it carries crates, loose carryables and the hero along
     its own x (`Hero.ride`). A wire to its child `Reverse` turns it round. It never moves a
-    thing out of its own reach, so turned round it always fetches the thing back.
+    thing out of its own reach, so turned round it always fetches the thing back. What it
+    carries queues: a thing is never run into the one ahead of it. It asks a loose thing
+    first (`Carryable.can_lie_at`), so a plug is not carried past the end of its cable.
   - `Valve`, a `Powered` whose inputs are pipes (with none it is on the mains). Open, it is on;
     a `diverter` shut sends the same out of its child `Branch`, a `Port`. `Pipe` is a `Wire`
     drawn as a pipe, with bands that run from source to target while it carries.
@@ -313,6 +316,16 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   `stand_spread` sets the places its pegs are used from further apart than the pegs;
   `Machine.tip(degrees)` tips a model's `head` about `Machine.HUB` (the dish's bowl); `Fan`
   and `Balance` (on while its two sides agree) are plain blocks until their art is made.
+  What the two plain rooms added: `GlassWall` is a see-through wall along its own z with
+  openings cut from the floor up (a doorway, a hatch too low for the temp). `Presence` is
+  on while the temp is in its room or something heavy is on its mat, shows a line on a wall
+  screen and dims the floor of a room that is off; a level feeds what should die with the
+  room from it (`Cable.live_from`, a hidden wire to a machine). `Crate.send(place)` puts a
+  crate somewhere; a crate standing there goes back to its own start first, and a crate
+  that falls out of a room comes back. Keep a button that calls a crate further from the
+  place it calls it to than the temp can reach plus the crate's width, so that it never
+  lands on the temp. A job that should be ticked by something that is no part (the parcel
+  being in the cold room) watches a bare `Powered` node that the level's script feeds.
   A part of a part that the hero uses is a `Handle` (the valve's wheel), and a second way out
   for a wire or pipe is a `Port` or a `Powered` child, made in `_init` so that a wire that is
   ready first can find it.

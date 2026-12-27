@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://missions/mission.gd" id="1_mission"]
+[ext_resource type="Script" path="res://missions/objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="plug"]
+script = ExtResource("2_objective")
+id = &"plug"
+text = "Plug the rack in"
+source = NodePath("Plugged")
+hints = PackedStringArray("The reel is in the office. Its cable reaches the rack, through the doorway.")
+
+[sub_resource type="Resource" id="cooling"]
+script = ExtResource("2_objective")
+id = &"cooling"
+text = "Keep the cooling pedal down"
+source = NodePath("CoolingPedal")
+hints = PackedStringArray("The pedal needs something heavy left on it. You know this one.")
+
+[sub_resource type="Resource" id="breaker"]
+script = ExtResource("2_objective")
+id = &"breaker"
+text = "Pull the rack's handle"
+source = NodePath("Breaker")
+hints = PackedStringArray("The handle is beside the rack.")
+
+[sub_resource type="Resource" id="running"]
+script = ExtResource("2_objective")
+id = &"running"
+text = "Get the rack running"
+source = NodePath("Rack")
+hints = PackedStringArray("Klomp switches a room off when nobody is in it. The rack's power comes from the office.", "Klomp only wants to see somebody at a desk. It is not fussy about who.", "Or what. Cardboard Gary is by the coat stand, and he pushes like a crate.")
+
+[sub_resource type="Resource" id="leave"]
+script = ExtResource("2_objective")
+id = &"leave"
+text = "Leave through the door"
+source = NodePath("Exit")
+hints = PackedStringArray("The rack stops when you walk out of its room. Somebody has to stay with it.", "You are the somebody in the office now: the way out is there. Gary is free.")
+
+[resource]
+script = ExtResource("1_mission")
+number = 3
+workplace = "Clever Clogs AI"
+title = "Working late"
+briefing = "Your job today is to \"restart the rack after hours\". Klomp saves energy: it switches a room off when nobody is in it."
+note = "It's easy. Klomp only wants to see somebody at a desk."
+note_from = "Gary"
+objectives = Array[ExtResource("2_objective")]([SubResource("plug"), SubResource("cooling"), SubResource("breaker"), SubResource("running"), SubResource("leave")])

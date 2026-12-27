@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/working_late.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://mechanics/greybox_room.tscn" id="2_room"]
+[ext_resource type="PackedScene" path="res://mechanics/greybox_block.tscn" id="3_block"]
+[ext_resource type="PackedScene" path="res://mechanics/machine.tscn" id="4_machine"]
+[ext_resource type="PackedScene" path="res://mechanics/crate.tscn" id="5_crate"]
+[ext_resource type="PackedScene" path="res://mechanics/pressure_plate.tscn" id="6_plate"]
+[ext_resource type="PackedScene" path="res://mechanics/lever.tscn" id="7_lever"]
+[ext_resource type="PackedScene" path="res://mechanics/push_button.tscn" id="8_button"]
+[ext_resource type="PackedScene" path="res://mechanics/door.tscn" id="9_door"]
+[ext_resource type="PackedScene" path="res://mechanics/exit_zone.tscn" id="10_exit"]
+[ext_resource type="PackedScene" path="res://mechanics/wire.tscn" id="11_wire"]
+[ext_resource type="PackedScene" path="res://actors/hero.tscn" id="12_hero"]
+[ext_resource type="Script" path="res://actors/follow_camera.gd" id="13_camera"]
+[ext_resource type="Script" path="res://missions/mission_tracker.gd" id="14_tracker"]
+[ext_resource type="Resource" path="res://levels/working_late_mission.tres" id="15_mission"]
+[ext_resource type="Script" path="res://ui/hud.gd" id="16_hud"]
+[ext_resource type="PackedScene" path="res://mechanics/cable.tscn" id="17_cable"]
+[ext_resource type="PackedScene" path="res://mechanics/plug_socket.tscn" id="18_outlet"]
+[ext_resource type="Script" path="res://mechanics/powered.gd" id="19_powered"]
+[ext_resource type="PackedScene" path="res://mechanics/glass_wall.tscn" id="20_glass"]
+[ext_resource type="PackedScene" path="res://mechanics/presence.tscn" id="21_presence"]
+
+[node name="WorkingLate" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8192, 0.4699, -0.329, 0, 0.5736, 0.8192, 0.5736, -0.6711, 0.4699, 0, 5, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="Room" parent="." instance=ExtResource("2_room")]
+size = Vector3(13, 3, 7)
+doorway = 2
+doorway_at = 2.6
+
+[node name="ExitFloor" parent="." instance=ExtResource("3_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, -0.1, 2.6)
+size = Vector3(2.4, 0.2, 2.4)
+colour = Color(0.737, 0.776, 0.839, 1)
+
+[node name="Wall" parent="." instance=ExtResource("20_glass")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+openings = PackedVector3Array(0.8, 2.2, 2)
+
+[node name="Rack" parent="." instance=ExtResource("4_machine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -3.1)
+model = &"rack"
+
+[node name="Breaker" parent="." instance=ExtResource("7_lever")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.95, 0, -3.39)
+prompt = "Pull the rack's handle"
+
+[node name="RackSocket" parent="." instance=ExtResource("18_outlet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -3.4)
+
+[node name="CoolingPedal" parent="." instance=ExtResource("6_plate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -1)
+
+[node name="Crate" parent="." instance=ExtResource("5_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 0, -1)
+
+[node name="CornerDesk" parent="." instance=ExtResource("3_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.375, 0.55)
+size = Vector3(1.6, 0.75, 0.8)
+colour = Color(0.87, 0.72, 0.53, 1)
+
+[node name="CornerMat" parent="." instance=ExtResource("6_plate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 1.5)
+
+[node name="CornerEye" parent="." instance=ExtResource("21_presence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -3.48)
+room_at = Vector2(-4, 0)
+room_size = Vector2(5, 7)
+mat = NodePath("../CornerMat")
+room_name = "the server corner"
+greeting = "Evening, Gary! Minding the rack?"
+
+[node name="CrateButton" parent="." instance=ExtResource("8_button")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 3)
+prompt = "Call the crate back"
+
+[node name="OfficeEye" parent="." instance=ExtResource("21_presence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -3.48)
+room_at = Vector2(4, 0)
+room_size = Vector2(11, 7)
+mat = NodePath("../OfficeMat")
+room_name = "the office"
+greeting = "Evening, Gary! Working late?"
+
+[node name="Cable" parent="." instance=ExtResource("17_cable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -3.2)
+length = 10.0
+live_from = NodePath("../OfficeEye")
+
+[node name="OfficeDesk" parent="." instance=ExtResource("3_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.375, 0.55)
+size = Vector3(1.6, 0.75, 0.8)
+colour = Color(0.87, 0.72, 0.53, 1)
+
+[node name="OfficeMat" parent="." instance=ExtResource("6_plate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.5)
+
+[node name="CoatStand" parent="." instance=ExtResource("3_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, 0.85, -3.1)
+size = Vector3(0.25, 1.7, 0.25)
+colour = Color(0.337, 0.38, 0.494, 1)
+
+[node name="Gary" parent="." instance=ExtResource("5_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -2.2)
+
+[node name="GaryButton" parent="." instance=ExtResource("8_button")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -3)
+prompt = "Call Gary back"
+
+[node name="ExitDoor" parent="." instance=ExtResource("9_door")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.6, 0, 2.6)
+
+[node name="Exit" parent="." instance=ExtResource("10_exit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 2.6)
+
+[node name="Plugged" type="Node3D" parent="."]
+script = ExtResource("19_powered")
+
+[node name="WireSocket" parent="." instance=ExtResource("11_wire")]
+source = NodePath("../RackSocket")
+target = NodePath("../Rack")
+route = PackedVector3Array(-2.4, 0, -2.75)
+to_offset = Vector3(1.2, 0, 0.35)
+
+[node name="WireBreaker" parent="." instance=ExtResource("11_wire")]
+source = NodePath("../Breaker")
+target = NodePath("../Rack")
+route = PackedVector3Array(-5.95, 0, -2.7)
+to_offset = Vector3(-1.2, 0, 0.4)
+
+[node name="WireCooling" parent="." instance=ExtResource("11_wire")]
+source = NodePath("../CoolingPedal")
+target = NodePath("../Rack")
+to_offset = Vector3(0, 0, 0.4)
+
+[node name="WireEye" parent="." instance=ExtResource("11_wire")]
+visible = false
+source = NodePath("../CornerEye")
+target = NodePath("../Rack")
+
+[node name="WireExit" parent="." instance=ExtResource("11_wire")]
+source = NodePath("../Rack")
+target = NodePath("../ExitDoor")
+route = PackedVector3Array(-3.6, 0, -2.3, -1.9, 0, -2.3, -1.9, 0, 2.05, 5.6, 0, 2.05, 5.6, 0, 2.6)
+from_offset = Vector3(0.6, 0, 0.4)
+
+[node name="Hero" parent="." instance=ExtResource("12_hero")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 2.7)
+
+[node name="FollowCamera" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("13_camera")
+target = NodePath("../Hero")
+distance = 8.0
+pitch_degrees = -36.0
+
+[node name="Tracker" type="Node" parent="."]
+script = ExtResource("14_tracker")
+mission = ExtResource("15_mission")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("16_hud")

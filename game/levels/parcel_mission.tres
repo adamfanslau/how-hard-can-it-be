@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://missions/mission.gd" id="1_mission"]
+[ext_resource type="Script" path="res://missions/objective.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="across"]
+script = ExtResource("2_objective")
+id = &"across"
+text = "Get the parcel into the cold room"
+source = NodePath("Arrived")
+hints = PackedStringArray("The parcel goes in by the belt. You go in by the door. The door is open while the scale has something heavy on it.", "The belt's handles are in the cold room. So leave the parcel on the scale, on the end of the belt, and walk round.", "Then start the belt. The parcel follows you in.")
+
+[sub_resource type="Resource" id="plug"]
+script = ExtResource("2_objective")
+id = &"plug"
+text = "Plug the card rig in"
+source = NodePath("RigSocket")
+hints = PackedStringArray("The reel is in goods-in, the socket is behind the glass, and the cable will not go round by the door.", "The parcel is not the only thing that fits through the hatch.", "Put the plug on the belt. To go back for it, turn the belt round: the parcel on the scale opens the door again.")
+
+[sub_resource type="Resource" id="fuse"]
+script = ExtResource("2_objective")
+id = &"fuse"
+text = "Put the fuse in the card rig"
+source = NodePath("FuseBox")
+hints = PackedStringArray("The fuse is on top of the cabinet. Yes, again.", "Forty kilos of graphics cards make a good step.")
+
+[sub_resource type="Resource" id="plate"]
+script = ExtResource("2_objective")
+id = &"plate"
+text = "Put the parcel on the loading plate"
+source = NodePath("LoadPlate")
+hints = PackedStringArray("The loading plate is the pedal by the way out.", "A parcel against a wall can be pulled: take hold of it and walk backwards.")
+
+[sub_resource type="Resource" id="leave"]
+script = ExtResource("2_objective")
+id = &"leave"
+text = "Leave through the door"
+source = NodePath("Exit")
+hints = PackedStringArray("The door is open. That means go home.")
+
+[resource]
+script = ExtResource("1_mission")
+number = 2
+workplace = "Clever Clogs AI"
+title = "Goods-in"
+briefing = "Your job today is to \"sign for a parcel\". The parcel is forty kilos of graphics cards, and it goes in the cold room."
+note = "It's easy, just pop it on the belt."
+note_from = "Gary"
+objectives = Array[ExtResource("2_objective")]([SubResource("across"), SubResource("plug"), SubResource("fuse"), SubResource("plate"), SubResource("leave")])

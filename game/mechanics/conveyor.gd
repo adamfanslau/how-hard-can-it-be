@@ -12,6 +12,10 @@ const WIDTH: float = 1.0
 ## How far past each end the belt still carries a thing, so that it clears
 ## the plate there.
 const OVERRUN: float = 0.22
+## Half the length of a small thing on the belt (a fuse, a plug), and the
+## room left between two things that ride one behind the other.
+const SMALL: float = 0.15
+const GAP: float = 0.08
 ## Where the control post stands, and where its two wires end.
 const POST: Vector3 = Vector3(0.0, 0.0, -0.85)
 const RUN_AT: Vector3 = Vector3(-0.25, 0.0, -0.85)
@@ -98,6 +102,8 @@ func _physics_process(delta: float) -> void:
 		var hero: Hero = node as Hero
 		if hero and hero.gripping():
 			held = hero.gripping()
+	# What rides the belt, each with half its length along it.
+	var riders: Array[Array] = []
 	for node: Node in get_tree().get_nodes_in_group(&"heavy"):
 		var body: Node3D = node as Node3D
 		if body == null or not carries(body.global_position):
@@ -105,7 +111,7 @@ func _physics_process(delta: float) -> void:
 		if body is Crate:
 			# A crate the temp has hold of stays where it is held.
 			if body != held:
-				(body as Crate).push(_step(body.global_position, delta), true)
+				riders.append([body, (body as Crate).size.x / 2.0])
 		elif body is Hero:
 			var hero: Hero = body as Hero
 			if hero.is_on_floor() and not hero.gripping() and not hero.is_climbing():
@@ -113,15 +119,35 @@ func _physics_process(delta: float) -> void:
 	for node: Node in get_tree().get_nodes_in_group(&"interactable"):
 		var item: Carryable = node as Carryable
 		if item and item.loose and carries(item.global_position):
-			item.global_position += _step(item.global_position, delta)
+			riders.append([item, SMALL])
+	# The one furthest along goes first, and the others queue behind it: a
+	# thing is never carried into the one ahead, so a plug is not lost under
+	# a crate at the belt's end.
+	riders.sort_custom(func(a: Array, b: Array) -> bool: return _along(a[0]) > _along(b[0]))
+	var front: float = INF
+	for rider: Array in riders:
+		var thing: Node3D = rider[0]
+		var half: float = rider[1]
+		var motion: Vector3 = _step(thing.global_position, delta, front - half - GAP)
+		if thing is Crate:
+			(thing as Crate).push(motion, true)
+		elif (thing as Carryable).can_lie_at(thing.global_position + motion):
+			thing.global_position += motion
+		front = _along(thing) - half
+
+
+## How far along the belt a thing is, the way the belt runs now, from its middle.
+func _along(thing: Node3D) -> float:
+	return (thing.global_position - global_position).dot(heading())
 
 
 ## How far the belt takes a thing at `place` in one step: never out of its
-## own reach, so that turned round it can always fetch the thing back.
-func _step(place: Vector3, delta: float) -> Vector3:
+## own reach, so that turned round it can always fetch the thing back, and
+## never past `most`, where the thing ahead of it begins.
+func _step(place: Vector3, delta: float, most: float = INF) -> Vector3:
 	var way: Vector3 = heading()
 	var along: float = (place - global_position).dot(way)
-	var left: float = length / 2.0 + OVERRUN - 0.01 - along
+	var left: float = minf(length / 2.0 + OVERRUN - 0.01, most) - along
 	return way * clampf(SPEED * delta, 0.0, maxf(left, 0.0))
 
 

@@ -23,6 +23,8 @@ func _initialize() -> void:
 		await create_timer(0.5).timeout
 		elapsed += 0.5
 		var crate: Node3D = level.get_node_or_null("Crate")
+		if crate == null:
+			crate = level.get_node_or_null("Parcel")
 		var lift: Node = level.get_node_or_null("Lift")
 		if lift:
 			print(
