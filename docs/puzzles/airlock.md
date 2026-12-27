@@ -132,10 +132,12 @@ past at step 3 and save the trip.
 | Diverter either way | It only decides which fan runs |
 | In the airlock, needing the mains valve | Over the bench, as before |
 
-### As built, and what is still to make
+### As built
 
-`Fan` and `Balance` (the panel: on while its two sides agree) are new parts, plain blocks for
-now. The second note comes when the pedal is down and the inner door shut. The first four
+`Fan` and `Balance` (the panel: on while its two sides agree) are new parts. The second note comes when the pedal is down and the inner door shut. The first four
 steps did not change; `game/tests/test_airlock.gd` checks that one fan runs whichever way the
-diverter points, and that the outer door wants the pressure too. Still to make: models for the
-fans, their gauges and the panel, and sounds.
+diverter points, and that the outer door wants the pressure too. Their art was made on
+2026-12-27 and waits for Adam's review: a fan has its blades in a cowl, a lamp, and a dial
+whose hand swings over as it speeds up; the panel has a lamp and a name for each side (LAB,
+LOCK) and an equals sign that is struck through while they differ. A fan whirrs while it
+runs and the panel chimes when its sides come to agree.

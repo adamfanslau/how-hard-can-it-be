@@ -148,11 +148,14 @@ The gears can be hung before the dish runs. They turn only once it does.
 | A gear put down anywhere, on either level | It can be picked up; the stairs always work |
 | Dish pointing down | It follows its wheel. Nothing stays where it was left |
 
-### As built, and what is still to make
+### As built
 
 The dish's bowl is its own piece of the model, `head`, which `Machine.tip` turns about the top
 of the mast: straight up while the gearbox is right, down while it runs backwards.
 `game/tests/test_dish.gd` tries every way of hanging the three gears: only the large one on
 the low peg, without both medium ones above it, opens the door. The first five steps did not
-change, apart from where the lift's fuse box stands. Still to make: a box for the gears, the
-table and its mug, a gear board drawn at this width, and a clip for the temp hanging a gear.
+change, apart from where the lift's fuse box stands. Art made on 2026-12-27, waiting for
+Adam's review: Pat's table by the rail with a card on it, the mug that stands on the large
+gear and is left on the table when the gear is taken (`dish.gd`), the box the two medium
+gears were tipped out of (against the deck, with a collider), and a gear board drawn at
+2.1 m (`gear_board_21`). Still to make: a clip for the temp hanging a gear.

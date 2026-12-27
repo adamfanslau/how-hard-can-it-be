@@ -60,14 +60,43 @@ const SOLUTION: Array[Array] = [
 ## at the sky, and down at the car park.
 const UP: float = -38.0
 const DOWN: float = 80.0
+## Where Pat's mug stands on the large gear, and how far it drops to the table
+## when the gear is taken: the gear's thickness.
+const MUG_ON_GEAR: Vector3 = Vector3(0.12, 0.07, 0.08)
+const MUG_DROP: float = 0.07
+
+var _mug: Node3D
+var _big_gear: Gear
+var _mug_down: bool = false
 
 
 func _ready() -> void:
 	super()
 	$CrateButton.pressed.connect($Crate.reset)
+	_big_gear = $GearBig
+	_mug = Kit.model("mug")
+	_mug.position = _big_gear.position + MUG_ON_GEAR
+	add_child(_mug)
 	# The dish follows its wheel, and stays where it is while that stands still.
 	$GearBoard.state_changed.connect(_on_gears_changed)
 	$GearBoard.backwards.connect($Dish.tip.bind(DOWN))
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	# Pat's tea stands on the large gear. It is left on the table when the gear goes.
+	# (Hung on a peg, the gear is the board's child, and no longer the level's.)
+	if not _mug_down and (_big_gear.holder != null or _big_gear.get_parent() != self):
+		_mug_down = true
+		var drop: Tween = create_tween()
+		drop.tween_property(_mug, "position:y", _mug.position.y - MUG_DROP, 0.12).set_ease(
+			Tween.EASE_IN
+		)
+		drop.tween_property(_mug, "rotation:z", 0.16, 0.05)
+		drop.tween_property(_mug, "rotation:z", -0.08, 0.07)
+		drop.tween_property(_mug, "rotation:z", 0.0, 0.06)
+		if Sfx.settled():
+			Sfx.play(&"put_down")
 
 
 func _on_gears_changed(right: bool) -> void:

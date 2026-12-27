@@ -127,10 +127,10 @@ the rack starts, and the second note is never needed.
 | Plug in the socket while the rack is off | Nothing happens until the rack runs; the plug comes out again |
 | Crate standing on the cable | The cable lies under a crate |
 
-### As built, and what is still to make
+### As built
 
 The cable is 7 m and starts in two laps round the water cooler (`Cable.lay`). Taken straight
 to the door it stops more than a metre and a half short; `game/tests/test_server_room.gd`
 checks that, the start, and that the second note waits for the rack. The first six steps did
-not change. Still to make: the water cooler's model, and whatever the plain room shows is
-missing.
+not change. The water cooler is drawn in the room's model (`props.water_cooler`, 2026-12-27);
+the level keeps a block of its size that is not shown.

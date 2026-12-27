@@ -812,3 +812,125 @@ def van(name, origin, colour="hazard_yellow", lettering="THE AGENCY"):
                                   segments=12))
     return core.join(parts, name)
 
+
+def water_cooler(name, origin):
+    """An office water cooler, 0.3 m square and 1.3 m tall: a white stand
+    with two taps and a blue bottle upside down on top."""
+    parts = [
+        box("stand", "unit_white", _at(origin, dz=0.46), (0.3, 0.3, 0.88), 0.03),
+        box("plinth", "vent_dark", _at(origin, dz=0.03), (0.28, 0.28, 0.06), 0.008),
+        box("recess", "vent_dark", _at(origin, dy=-0.146, dz=0.62), (0.22, 0.012, 0.2), 0.006),
+        box("tray", "grey_light", _at(origin, dy=-0.17, dz=0.51), (0.2, 0.06, 0.02), 0.006),
+        box("collar", "grey_light", _at(origin, dz=0.915), (0.22, 0.22, 0.03), 0.01),
+        core.lathe("bottle", "pipe_blue|gloss",
+                   [(0.0, 0.0), (0.0, 0.05), (0.05, 0.055), (0.1, 0.12), (0.34, 0.125), (0.37, 0.1), (0.37, 0.0)],
+                   segments=18, transform=core.Matrix.Translation(_at(origin, dz=0.93))),
+        core.ring("rib", "shirt_sky", _at(origin, dz=1.14), 0.127, 0.127, 0.008, plane="XY", segments=20),
+    ]
+    for side, colour in ((-1, "pipe_blue"), (1, "valve_red")):
+        parts.append(box("tap", colour, _at(origin, dx=side * 0.05, dy=-0.165, dz=0.68), (0.035, 0.04, 0.05), 0.008))
+    # A stack of paper cups on the side.
+    parts.append(cylinder("cups", "badge_white", _at(origin, dx=0.165, dy=-0.06, dz=0.52), 0.03, 0.2, segments=10,
+                          bevel=0.006))
+    return core.join(parts, name, crisp=True)
+
+
+def side_table(name, centre, size, card=""):
+    """A small square table. `centre` is the middle of the whole block and
+    `size` its width, depth and height; the top is flat. `card` is lettering
+    for a folded card standing at its back corner, one line for each word."""
+    w, d, h = size
+    top = centre[2] + h / 2
+    parts = [box("top", "wood_light|wood", (centre[0], centre[1], top - 0.025), (w, d, 0.05), 0.012)]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            parts.append(box("leg", "badge_white", (centre[0] + sx * (w / 2 - 0.06), centre[1] + sy * (d / 2 - 0.06),
+                                                    centre[2] - 0.025), (0.05, 0.05, h - 0.05), 0.008))
+    parts.append(box("shelf", "wood_light|wood", (centre[0], centre[1], centre[2] - h * 0.2), (w - 0.1, d - 0.1, 0.03), 0.008))
+    if card:
+        at = (centre[0] + w / 2 - 0.2, centre[1] + d / 2 - 0.07, top)
+        parts.append(box("card", "sticky_yellow", (at[0], at[1], at[2] + 0.085), (0.34, 0.02, 0.17), 0.004))
+        lines = card.split()
+        for i, line in enumerate(lines):
+            z = at[2] + 0.085 + 0.055 * ((len(lines) - 1) / 2 - i)
+            parts.append(core.text("word", "screen_dark", line, (at[0], at[1] - 0.012, z), 0.05, depth=0.008))
+    return core.join(parts, name, crisp=True)
+
+
+def parts_box(name, origin, label="GEARS", label_turn=0.0):
+    """An open cardboard box lying on its side, as if tipped out, 0.5 m wide.
+    Its open end faces -Y. The lettering on top is read from the open end, or
+    from `label_turn` degrees round from it."""
+    w, d, h = 0.5, 0.42, 0.36
+    parts = [
+        box("bottom", "cardboard|cardboard", _at(origin, dz=0.012), (w, d, 0.024), 0.006),
+        box("top", "cardboard|cardboard", _at(origin, dz=h - 0.012), (w, d, 0.024), 0.006),
+        box("back", "cardboard|cardboard", _at(origin, dy=d / 2 - 0.012, dz=h / 2), (w, 0.024, h), 0.006),
+        box("flap", "cardboard_tape", _at(origin, dy=-d / 2 - 0.1, dz=0.008), (w - 0.04, 0.2, 0.012), 0.004),
+        box("tape", "cardboard_tape", _at(origin, dz=h + 0.001), (0.07, d, 0.004), 0.001),
+    ]
+    for sx in (-1, 1):
+        parts.append(box("side", "cardboard|cardboard", _at(origin, dx=sx * (w / 2 - 0.012), dz=h / 2), (0.024, d, h), 0.006))
+    # The lettering lies on the top, to be read from the front.
+    word = core.text("label", "screen_dark", label, (0, 0, 0), 0.1, depth=0.008)
+    word.data.transform(core.Matrix.Translation(_at(origin, dz=h + 0.004))
+                        @ core.Matrix.Rotation(math.radians(label_turn), 4, "Z")
+                        @ core.Matrix.Rotation(-math.pi / 2, 4, "X"))
+    parts.append(word)
+    return core.join(parts, name, crisp=True)
+
+
+def coat_stand(name, origin):
+    """A coat stand, 1.7 m tall, with a coat and a hat left on it."""
+    parts = [
+        cylinder("foot", "vent_dark", origin, 0.2, 0.04, segments=16, bevel=0.012),
+        cylinder("pole", "wood_light|wood", origin, 0.025, 1.7, segments=10),
+        ellipsoid("knob", "wood_light|wood", _at(origin, dz=1.7), (0.045, 0.045, 0.045), segments=10, rings=6),
+    ]
+    for i in range(4):
+        a = math.pi / 4 + i * math.pi / 2
+        parts.append(capsule(f"hook_{i}", "wood_light|wood", _at(origin, dz=1.5),
+                             _at(origin, dx=0.14 * math.cos(a), dy=0.14 * math.sin(a), dz=1.6), 0.014, segments=6))
+    # The coat hangs on the side towards the room, the hat on the hook behind.
+    parts.append(box("coat", "jeans_dark|fabric", _at(origin, dx=-0.09, dy=-0.1, dz=1.12), (0.28, 0.12, 0.8), 0.05))
+    parts.append(box("collar", "jeans_blue|fabric", _at(origin, dx=-0.09, dy=-0.1, dz=1.52), (0.2, 0.13, 0.08), 0.03))
+    parts.append(cylinder("hat_brim", "hair_brown|fabric", _at(origin, dx=0.11, dy=0.11, dz=1.6), 0.13, 0.016,
+                          segments=14))
+    parts.append(cylinder("hat", "hair_brown|fabric", _at(origin, dx=0.11, dy=0.11, dz=1.6), 0.08, 0.09, segments=14,
+                          bevel=0.02))
+    return core.join(parts, name, crisp=True)
+
+
+def shutter(name, origin, width=2.4, height=2.3):
+    """A roller shutter in a wall, shut: where deliveries come in. `origin`
+    is the middle of its foot, against the wall."""
+    parts = [
+        box("frame", "vent_dark", _at(origin, dy=-0.02, dz=height / 2), (width + 0.2, 0.04, height + 0.1), 0.01),
+        box("housing", "grey_mid", _at(origin, dy=-0.09, dz=height + 0.1), (width + 0.24, 0.18, 0.24), 0.03),
+        box("foot", "hazard_yellow", _at(origin, dy=-0.05, dz=0.05), (width, 0.05, 0.1), 0.01),
+    ]
+    slats = int(height / 0.14)
+    for i in range(slats):
+        parts.append(box("slat", "grey_light|brushed", _at(origin, dy=-0.045, dz=0.17 + i * (height - 0.14) / slats),
+                         (width, 0.04, (height - 0.14) / slats - 0.015), 0.012))
+    parts.append(box("handle", "vent_dark", _at(origin, dy=-0.075, dz=0.32), (0.3, 0.03, 0.04), 0.01))
+    return core.join(parts, name, crisp=True)
+
+
+def floor_bay(name, centre, size, label="", colour="hazard_yellow"):
+    """A bay painted on the floor: a rectangle of line, with a word inside
+    it, read from the front. Nothing to trip over."""
+    (x, y), (w, d) = centre, size
+    line = 0.07
+    parts = [
+        box("near", colour, (x, y - d / 2, 0.004), (w + line, line, 0.006), 0.001),
+        box("far", colour, (x, y + d / 2, 0.004), (w + line, line, 0.006), 0.001),
+        box("left", colour, (x - w / 2, y, 0.004), (line, d, 0.006), 0.001),
+        box("right", colour, (x + w / 2, y, 0.004), (line, d, 0.006), 0.001),
+    ]
+    if label:
+        word = core.text("label", colour, label, (0, 0, 0), 0.16, depth=0.006)
+        word.data.transform(core.Matrix.Translation((x, y - d / 2 - 0.2, 0.004)) @ core.Matrix.Rotation(-math.pi / 2, 4, "X"))
+        parts.append(word)
+    return core.join(parts, name)
+

@@ -14,6 +14,8 @@ const FALLEN: float = -5.0
 const DUST_EVERY: float = 0.35
 
 @export var size: Vector3 = Vector3(0.8, 0.6, 0.8)
+## The model it is shown as: one of those drawn at a crate's size (`crate`, `parcel`, `standee`).
+@export var model: String = "crate"
 
 ## Where the hero takes hold of it.
 var grip: CrateGrip
@@ -29,9 +31,9 @@ var _dragged: float = 0.0
 func _ready() -> void:
 	add_to_group(&"heavy")
 	var middle: Vector3 = Vector3(0.0, size.y / 2.0, 0.0)
-	var model: Node3D = Kit.model("crate")
-	model.scale = size / MODEL_SIZE
-	add_child(model)
+	var drawn: Node3D = Kit.model(model)
+	drawn.scale = size / MODEL_SIZE
+	add_child(drawn)
 	add_child(Greybox.collider(size, middle))
 	_start = global_position
 	grip = CrateGrip.new()

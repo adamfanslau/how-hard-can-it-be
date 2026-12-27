@@ -47,6 +47,10 @@ for tag, x, height in (("low", 2.8, 0.6), ("high", 3.8, 1.2)):
 props.railing("prop_rail", (4.45, -0.24, DECK), (5.42, -0.24, DECK))
 solid("rail", (4.95, -0.24, DECK + 0.5), (1.1, 0.1, 1.0))
 
+# Pat's table by the rail, where the large gear is a coaster (the second stage). The level
+# has a block of the same size.
+props.side_table("prop_table", (5.1, 0.4, DECK + 0.25), (0.7, 0.7, 0.5), card="PAT'S HANDS OFF")
+
 # ---- west wall: mission control
 props.console("prop_west_console", (-5.08, -0.2, 0), length=2.6)
 solid("console", (-5.08, -0.2, 0.6), (0.8, 2.6, 1.2))
@@ -65,6 +69,10 @@ props.vending_machine("prop_north_vending", (-4.95, 3.08, 0))
 solid("vending", (-4.95, 3.08, 0.95), (0.95, 0.8, 1.9))
 put(props.poster("prop_north_clutter_poster", (0, 0, 0), ["T MINUS", "WHENEVER"], "night_blue", width=0.9, height=0.56,
                  size=0.13), (0.5, NORTH, 3.3))
+
+# The box the gearbox's wheels were tipped out of, against the deck, its open end towards them.
+put(props.parts_box("prop_gear_box", (0, 0, 0), label_turn=90), (1.2, 1.3, 0), -78)
+solid("gear_box", (1.2, 1.3, 0.18), (0.5, 0.56, 0.36))
 
 # ---- east wall and the way out
 put(props.exit_sign("prop_east_exit_sign", (0, 0, 0)), (EAST, room.door_y, 2.55), -90)

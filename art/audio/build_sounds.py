@@ -445,6 +445,30 @@ def belt(starting: bool) -> np.ndarray:
     return mix(body, (0.0 if starting else length - 0.04, 0.6 * clack))
 
 
+def fan_run() -> np.ndarray:
+    """A fan blowing: air, beaten by the blades, over a low note. It loops."""
+    length = 1.0
+    t = seconds(length)
+    air = hiss(length, 250, 2600) * (1 + 0.3 * np.sin(2 * np.pi * 14 * t))
+    drone = np.sin(2 * np.pi * G4 / 4 * t) + 0.4 * np.sin(2 * np.pi * G4 / 2 * t)
+    return air + 0.35 * drone
+
+
+def panel_ok() -> np.ndarray:
+    """Two things agree: the same note twice, then the one above, like a level finding its mark."""
+    return mix((0.0, note(G5, 0.12, "sine", 0.08)), (0.11, note(G5, 0.12, "sine", 0.08)),
+               (0.24, note(C6, 0.4, "hollow", 0.25)))
+
+
+def presence(arriving: bool) -> np.ndarray:
+    """An assistant notices somebody, or decides nobody is there: two soft
+    notes going up, or coming down and trailing off."""
+    first, second = (C5, G5) if arriving else (G5, C5)
+    last = 0.34 if arriving else 0.5
+    return mix((0.0, note(first, 0.16, "sine", 0.1)), (0.13, note(second, last, "sine", last * 0.7)),
+               (0.13, 0.25 * note(second * 2, last, "sine", last * 0.5)))
+
+
 # name: (the sound, loudest level in dB below full scale, loops, when it is heard)
 SOUNDS: dict[str, tuple] = {
     "step_1": (lambda: step(1.0), -16, False, "A footstep"),
@@ -490,6 +514,10 @@ SOUNDS: dict[str, tuple] = {
     "belt_run": (belt_run, -20, True, "A conveyor is running"),
     "belt_start": (lambda: belt(True), -11, False, "A conveyor starts, or turns round"),
     "belt_stop": (lambda: belt(False), -12, False, "A conveyor stops"),
+    "fan_run": (fan_run, -22, True, "A fan is blowing"),
+    "panel_ok": (panel_ok, -12, False, "The pressure panel's two sides agree"),
+    "presence_on": (lambda: presence(True), -13, False, "The assistant sees somebody in a room"),
+    "presence_off": (lambda: presence(False), -13, False, "The assistant switches a room off"),
 }
 
 

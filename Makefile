@@ -16,7 +16,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: plain-clips help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts puzzle-plans ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots part-clips board run outside gym parts trace test lint format export-mac export-win release-mac check-builds clean
+.PHONY: art-shots help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts puzzle-plans ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots part-clips board run outside gym parts trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -72,6 +72,10 @@ move-clips: import ## Every animation clip on both heroes, and a scripted run ro
 shift-clips: import ## A screenshot of every shift, and a clip of its scripted solution
 	@NAME=server_room SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/server_room.tscn
 	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=64 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=parcel SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/parcel.tscn
+	@NAME=parcel_demo SCENE_ARGS="--demo" SECONDS_ARG=56 tools/capture.sh clip res://levels/parcel.tscn
+	@NAME=working_late SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/working_late.tscn
+	@NAME=working_late_demo SCENE_ARGS="--demo" SECONDS_ARG=68 tools/capture.sh clip res://levels/working_late.tscn
 	@NAME=airlock SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/airlock.tscn
 	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=46 tools/capture.sh clip res://levels/airlock.tscn
 	@NAME=dish SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/dish.tscn
@@ -98,13 +102,13 @@ ui-shots: import ## The screens as they are in the game: title, job sheet, play,
 	@NAME=ui_pause SECONDS_ARG=1.8 SCENE_ARGS="--no-card --paused" tools/capture.sh shot res://levels/server_room.tscn
 	@NAME=ui_hint SECONDS_ARG=1.6 SCENE_ARGS="--no-card --hint" tools/capture.sh shot res://levels/server_room.tscn
 
-# The rooms that have their art: stills and flights are made of these.
-SHIFTS := server_room airlock dish
 # The shifts in the order they are played.
 WEEK := server_room parcel working_late airlock dish
-# Seconds into each plain room's solution clip at which a still is taken for the board.
-PARCEL_STILLS := 9 14 22 27 33 43
-LATE_STILLS := 12 20 33 45 55 63
+# The rooms that have their art, which is all of them: stills and flights are made of these.
+SHIFTS := $(WEEK)
+# A level photographed from a camera of its own (game/dev/close_up.gd).
+CLOSE_UP := $(GODOT) --path game --windowed --resolution 1280x720 -s res://dev/close_up.gd --
+CLOSE_ARGS := --no-card --no-hud --mute
 
 env-shots: import ## Gate 4: the parts kit sheet, and stills, a camera flight and the solution clip of every room and the street
 	@NAME=env_kit SIZE_ARG=2560x1440 SECONDS_ARG=3.0 tools/capture.sh shot res://dev/kit_sheet.tscn
@@ -204,14 +208,29 @@ part-clips: import ## Gate P: the room of new parts solved by script, and stills
 		NAME=parts_$${v}_on SCENE_ARGS="--view=$$v --solved" SECONDS_ARG=6 tools/capture.sh shot res://levels/parts_room.tscn || exit 1; \
 	done
 
-plain-clips: import ## The two new rooms of 0.3.0 in plain blocks: a still of each, its solution clip, and stills from the clip
-	@NAME=parcel SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/parcel.tscn
+art-shots: import ## The art of 0.3.0: close-ups of the second stages' new pieces, and for the two new rooms stills, a camera flight and the solution clip
+	@mkdir -p build/shots
+	@$(CLOSE_UP) res://levels/server_room.tscn $(CURDIR)/build/shots/art_cooler.png $(CLOSE_ARGS) --eye=1.2,1.9,1.6 --at=1.7,0.6,-1.4 2>&1 | grep "\[shot\]"
+	@$(CLOSE_UP) res://levels/airlock.tscn $(CURDIR)/build/shots/art_fan.png $(CLOSE_ARGS) --eye=-1.7,1.3,1.1 --at=-0.05,0.45,0.1 2>&1 | grep "\[shot\]"
+	@$(CLOSE_UP) res://levels/airlock.tscn $(CURDIR)/build/shots/art_panel.png $(CLOSE_ARGS) --eye=3.3,1.5,0.5 --at=4.93,1.1,-0.3 --fov=40 2>&1 | grep "\[shot\]"
+	@$(CLOSE_UP) res://levels/dish.tscn $(CURDIR)/build/shots/art_table.png $(CLOSE_ARGS) --eye=4.6,3.1,1.0 --at=5.1,2.35,-0.4 --fov=40 2>&1 | grep "\[shot\]"
+	@$(CLOSE_UP) res://levels/dish.tscn $(CURDIR)/build/shots/art_gears.png $(CLOSE_ARGS) --eye=-0.9,2.5,2.0 --at=-0.9,0.6,-2.6 2>&1 | grep "\[shot\]"
+	@$(CLOSE_UP) res://levels/parcel.tscn $(CURDIR)/build/shots/art_rig.png $(CLOSE_ARGS) --eye=2.4,1.9,0.3 --at=4.4,1.0,-3.1 2>&1 | grep "\[shot\]"
+	@$(CLOSE_UP) res://levels/parcel.tscn $(CURDIR)/build/shots/art_parcel.png $(CLOSE_ARGS) --eye=-3.2,1.6,0.9 --at=-4.9,0.5,-1.3 2>&1 | grep "\[shot\]"
+	@$(CLOSE_UP) res://levels/working_late.tscn $(CURDIR)/build/shots/art_gary.png $(CLOSE_ARGS) --eye=3.4,1.7,-0.2 --at=5.4,1.0,-2.5 2>&1 | grep "\[shot\]"
+	@$(CLOSE_UP) res://levels/working_late.tscn $(CURDIR)/build/shots/art_eye.png $(CLOSE_ARGS) --eye=0.9,2.0,0.4 --at=0.7,2.3,-3.4 --fov=40 2>&1 | grep "\[shot\]"
+	@$(CLOSE_UP) res://levels/working_late.tscn $(CURDIR)/build/shots/art_lights_off.png $(CLOSE_ARGS) --demo --after=13 --eye=-3.0,7.6,9.6 --at=0.2,0.2,0.4 2>&1 | grep "\[shot\]"
+	@for r in parcel working_late; do \
+		NAME=env_$${r}_play SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/$$r.tscn || exit 1; \
+		for t in 0 9 13 17 21 25; do \
+			NAME=env_$${r}_$$t SECONDS_ARG=1.0 SCENE_ARGS="--no-hud --room=res://levels/$$r.tscn --at=$$t" tools/capture.sh shot res://dev/tour.tscn || exit 1; \
+		done; \
+		NAME=env_$${r}_tour SECONDS_ARG=28 SCENE_ARGS="--no-hud --room=res://levels/$$r.tscn" tools/capture.sh clip res://dev/tour.tscn || exit 1; \
+	done
 	@NAME=parcel_demo SCENE_ARGS="--demo" SECONDS_ARG=56 tools/capture.sh clip res://levels/parcel.tscn
-	@NAME=working_late SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/working_late.tscn
 	@NAME=working_late_demo SCENE_ARGS="--demo" SECONDS_ARG=68 tools/capture.sh clip res://levels/working_late.tscn
-	@for t in $(PARCEL_STILLS); do ffmpeg -y -loglevel error -ss $$t -i build/clips/parcel_demo.mp4 -frames:v 1 build/shots/plain_parcel_$$t.png || exit 1; done
-	@for t in $(LATE_STILLS); do ffmpeg -y -loglevel error -ss $$t -i build/clips/working_late_demo.mp4 -frames:v 1 build/shots/plain_late_$$t.png || exit 1; done
-	@echo "[plain-clips] build/clips/parcel_demo.mp4, working_late_demo.mp4 and build/shots/plain_*.png"
+	@ffmpeg -y -loglevel error -ss 27 -i build/clips/parcel_demo.mp4 -frames:v 1 build/shots/art_parcel_played.png
+	@ffmpeg -y -loglevel error -ss 45 -i build/clips/working_late_demo.mp4 -frames:v 1 build/shots/art_late_played.png
 
 stage-clips: shift-clips ## The second stages of the three shifts: the end of each solution clip, stills from it, and the dish with its gears hung wrongly and rightly
 	@ffmpeg -y -loglevel error -ss 35 -i build/clips/server_room_demo.mp4 -t 27 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac build/clips/stage2_server.mp4

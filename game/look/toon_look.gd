@@ -36,7 +36,9 @@ const SURFACES: Dictionary[String, Array] = {
 }
 const TILE: String = "res://assets/textures/surface_%s.png"
 ## The puzzle parts that stand on the floor, and so get shade under them.
-const GROUNDED_PARTS: Array[String] = ["rack", "crate", "lever", "button", "fuse_box"]
+const GROUNDED_PARTS: Array[String] = [
+	"rack", "crate", "lever", "button", "fuse_box", "rig", "parcel", "standee", "fan"
+]
 
 ## How rough each kind of surface is in the bold look: the lower, the more it
 ## mirrors. A kind that is not here keeps its model's own roughness.

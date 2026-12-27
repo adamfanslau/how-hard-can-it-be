@@ -3,11 +3,11 @@ extends Node3D
 ## A panel that compares two things, each on or off (two fans): it is on
 ## while they agree. A lamp for each side shows what that side is doing, and
 ## the sign between them is a green "=" or a red one struck through. It
-## hangs on a wall; its front is +z. A plain board for now.
+## hangs on a wall; its front is +z. The names under its lamps are drawn in
+## its model (art/blender/lib/parts.py).
 
 signal state_changed(on: bool)
 
-const BOARD: Color = Color("fffdf5")
 const HIGH: Color = Color("4da3e8")
 const LOW: Color = Color("5b6478")
 const HEIGHT: float = 1.1
@@ -24,20 +24,15 @@ var _on: bool = false
 
 func _ready() -> void:
 	add_child(Kit.blocker(Vector3(0.9, 0.5, 0.1), Vector3(0.0, HEIGHT, 0.0)))
-	add_child(Greybox.box(Vector3(0.9, 0.5, 0.06), BOARD, Vector3(0.0, HEIGHT, 0.0)))
-	_sign = Greybox.material(Lever.OFF_COLOUR)
-	for row: float in [0.06, -0.06]:
-		add_child(
-			Greybox.box(Vector3(0.2, 0.05, 0.03), BOARD, Vector3(0.0, HEIGHT + row, 0.04), _sign)
-		)
-	_stroke = Greybox.box(Vector3(0.05, 0.34, 0.03), BOARD, Vector3(0.0, HEIGHT, 0.05), _sign)
-	_stroke.rotation.z = -0.5
-	add_child(_stroke)
+	var model: Node3D = Kit.model("balance")
+	add_child(model)
+	_sign = Kit.lamp(model, "sign", Lever.OFF_COLOUR)
+	# The stroke is part of the sign: one colour for both.
+	_stroke = Kit.piece(model, "stroke")
+	for surface: int in _stroke.mesh.get_surface_count():
+		_stroke.set_surface_override_material(surface, _sign)
 	for index: int in 2:
-		var lamp: StandardMaterial3D = Greybox.material(LOW)
-		_lamps.append(lamp)
-		var across: float = -0.3 if index == 0 else 0.3
-		add_child(Greybox.box(Vector3(0.16, 0.3, 0.04), LOW, Vector3(across, HEIGHT, 0.04), lamp))
+		_lamps.append(Kit.lamp(model, "lamp_left" if index == 0 else "lamp_right", LOW))
 		var side: Node = get_node(left if index == 0 else right)
 		side.connect(&"state_changed", _on_side_changed)
 		_sides.append(side)
@@ -61,4 +56,6 @@ func _update() -> void:
 	_stroke.visible = not agree
 	if agree != _on:
 		_on = agree
+		if _on and Sfx.settled():
+			Sfx.play(&"panel_ok")
 		state_changed.emit(_on)

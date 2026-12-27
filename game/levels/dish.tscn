@@ -163,6 +163,7 @@ size = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 2.05, -0.4)
 size = Vector3(0.7, 0.5, 0.7)
 colour = Color(0.737, 0.776, 0.839, 1)
+shown = false
 
 [node name="GearBig" parent="." instance=ExtResource("22_gear")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 2.3, -0.4)

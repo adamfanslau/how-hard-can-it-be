@@ -46,6 +46,10 @@ solid("clutter_boxes", (-3.98, 2.02, 0.31), (0.92, 0.62, 0.62))
 # The storage platform the fuse is left on. The level has a block of the same size.
 props.storage_unit("prop_platform", (-2.6, 1.9, 0.6), (1.6, 1.4, 1.2))
 
+# The water cooler the extension reel's cable is wound round (the second stage). The level has
+# a block of the same size.
+props.water_cooler("prop_water_cooler", (1.7, 1.4, 0))
+
 # ---- west wall: the office corner
 put(props.window("prop_west_window_1", (0, 0, 0)), (WEST, -1.8, 1.8), 90)
 put(props.window("prop_west_window_2", (0, 0, 0)), (WEST, 1.0, 1.8), 90)

@@ -1,12 +1,9 @@
 extends Shift
 ## Shift 3: working late (N3-A). The design is
-## docs/puzzles/clever-clogs-3.md. A plain room until its art is made: the
-## server corner on the left, the office with the way out on the right, and
-## an assistant that switches a room off when nobody is in it. Somebody is
-## the temp, or anything heavy on the room's desk mat.
-
-const CARDBOARD: Color = Color("c9a06a")
-const PRINT: Color = Color("f2705c")
+## docs/puzzles/clever-clogs-3.md. The server corner is on the left, the
+## office with the way out on the right, and an assistant switches a room
+## off when nobody is in it. Somebody is the temp, or anything heavy on the
+## room's desk mat: cardboard Gary is a crate shown as a cut-out.
 
 ## The solution from the design page, as Autopilot steps. The test plays it.
 const SOLUTION: Array[Array] = [
@@ -66,10 +63,6 @@ const SOLUTION: Array[Array] = [
 
 
 func _ready() -> void:
-	# Cardboard Gary: a crate with a cut-out standing on it.
-	$Gary.add_child(Greybox.box(Vector3(0.56, 0.95, 0.05), CARDBOARD, Vector3(0.0, 1.075, 0.0)))
-	$Gary.add_child(Greybox.box(Vector3(0.44, 0.42, 0.05), CARDBOARD, Vector3(0.0, 1.76, 0.0)))
-	$Gary.add_child(Greybox.box(Vector3(0.3, 0.1, 0.06), PRINT, Vector3(0.0, 1.7, 0.0)))
 	$Plugged.add_input(self)
 	super()
 	$CrateButton.pressed.connect($Crate.reset)

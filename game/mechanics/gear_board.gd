@@ -59,8 +59,14 @@ var _shake: float = 0.0
 
 func _ready() -> void:
 	add_child(Kit.blocker(Vector3(width + 0.1, 1.9, 0.2), Vector3(0.0, 0.95, 0.0)))
-	var panel: Node3D = Kit.model("gear_board")
-	panel.scale.x = width / MODEL_WIDTH
+	# A board drawn at this width if there is one, or the usual one squeezed.
+	var drawn: String = "gear_board_%d" % roundi(width * 10.0)
+	var panel: Node3D
+	if ResourceLoader.exists(Kit.MODELS % drawn):
+		panel = Kit.model(drawn)
+	else:
+		panel = Kit.model("gear_board")
+		panel.scale.x = width / MODEL_WIDTH
 	add_child(panel)
 	_drive = _fixed("gear_drive", drive_at, drive_size)
 	_goal = _fixed("gear_goal", goal_at, goal_size)

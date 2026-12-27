@@ -85,6 +85,12 @@
    "name": "New rooms",
    "status": "approved",
    "note": "the two new shifts at Clever Clogs AI are approved as plain rooms (NR-1, NR-2) and are shifts 2 and 3 of the week; art and sounds to follow"
+  },
+  {
+   "id": "R",
+   "name": "Art of 0.3.0",
+   "status": "proposed",
+   "note": "art for the second stages and the two new rooms, and four sounds (AR-1 to AR-4), for review"
   }
  ],
  "frame": {
@@ -1124,6 +1130,34 @@
        "name": "gears_jam",
        "heard": "Gears jam, or a gear will not fit",
        "like": "Four knocks and a dull stop.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "fan_run",
+       "heard": "A fan is blowing",
+       "like": "Air beaten by blades over a low note.",
+       "wired": true,
+       "loops": true
+      },
+      {
+       "name": "panel_ok",
+       "heard": "The pressure panel's two sides agree",
+       "like": "The same note twice, then the one above.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "presence_on",
+       "heard": "The assistant sees somebody in a room",
+       "like": "Two soft notes going up.",
+       "wired": true,
+       "loops": false
+      },
+      {
+       "name": "presence_off",
+       "heard": "The assistant switches a room off",
+       "like": "Two soft notes coming down and trailing off.",
        "wired": true,
        "loops": false
       }
@@ -2483,9 +2517,6 @@
     "status": "approved",
     "title": "Sign for a parcel",
     "note": "Goods-in on the left, the cold room behind glass on the right. The belt runs through a hatch too low for the temp, and its two handles are in the cold room. The door between the rooms is open while the parcel stands on the scale, which is the belt's near end. So the belt is loaded first: the parcel, and the plug, which rides through the hatch trailing its cable the short way. Then the temp walks round and starts the belt. In the cold room the parcel is the step up to the fuse and the weight on the loading plate. Four things differ from the page you approved, each for a reason found while building: the plug goes on the belt ahead of the parcel, because the parcel stands on the belt's very end; the cable stops you before the door instead of a few steps inside, so that the door can never shut on a cable (a low barrier makes the way round longer); the job sheet has a first line for getting the parcel across, so that the hints follow where you are; and the wall is glass, so that you can see what you are trying to reach.",
-    "clip": "parcel_demo",
-    "clip_poster": "plain_parcel_22.png",
-    "clip_note": "56 seconds, and it gives the answer away: the whole room solved by script.",
     "shots": [
      {
       "file": "parcel.png",
@@ -2514,9 +2545,6 @@
     "status": "approved",
     "title": "Working late",
     "note": "The server corner on the left, the office with the way out on the right, glass between them and an open doorway. Klomp has a screen in each room and switches a room off when nobody is in it: the floor goes dark, the screen says so, and what the room feeds goes dead. The office feeds the reel; the corner feeds the rack. Somebody is the temp, or anything heavy on the room's desk mat. By the book the rack only coughs, because the office is dark while you stand at the handle. Cardboard Gary on the office mat runs it. Then the way out is in the office, so Gary has to mind the rack instead: both mats and the doorway are on one line, and he is pushed straight through. Left open by the page and decided here: the five lines of the job sheet; Klomp's screens hang over the reel and over the rack; the rack has a fourth light for its own room; a dark room is a dark floor, not yet a change of light. One thing to know: nothing forces the first discovery. A player who sees the ending at once can push Gary straight to the rack's mat.",
-    "clip": "working_late_demo",
-    "clip_poster": "plain_late_45.png",
-    "clip_note": "68 seconds, and it gives the answer away: the whole room solved by script.",
     "shots": [
      {
       "file": "plain_late_12.png",
@@ -2556,6 +2584,164 @@
   ],
   "reply": "NR-1 ok, NR-2 ok",
   "next": "their art and sounds, then the rota and saved progress.",
-  "approved_note": "Approved on 2026-12-27: both rooms as built (NR-1, NR-2). They are shifts 2 and 3 of the week. Two questions were left unanswered and keep their state: Working late does not force its first step, and the assistant is still called Klomp."
+  "approved_note": "Approved on 2026-12-27: both rooms as built (NR-1, NR-2). They are shifts 2 and 3 of the week. Two questions were left unanswered and keep their state: Working late does not force its first step, and the assistant is still called Klomp. The clips of the plain rooms are gone from here: the same solutions are shown with the art, in the section above."
+ },
+ "artgate": {
+  "kicker": "Art for what you approved today: for review",
+  "heading": "The second stages and the two new rooms have their art",
+  "note": "Everything you approved as plain blocks now has its models, and there are four new sounds. How the puzzles play has not changed: the same scripted solutions pass the same tests, and the furniture stands clear of the routes they take. I looked at every still and clip here before putting it up.",
+  "run_note": "To see it in the game. Shifts 2 and 3 are the new rooms; 1, 4 and 5 have the second-stage pieces:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=2\ncd ~/dev/how-hard-can-it-be && make run SHIFT=3\ncd ~/dev/how-hard-can-it-be && make run SHIFT=4",
+  "try": [
+   "Shift 3: walk between the office and the server corner and watch the room behind you go dark, all of it now and not only the floor. Listen for the two notes up and the two notes down.",
+   "Shift 2: push the parcel about and climb on it. It is still a crate in everything but looks.",
+   "Shift 4: watch a fan's dial swing over as it speeds up, and the panel by the outer door strike its equals sign through.",
+   "Shift 5: take the large gear from Pat's table and see what happens to the tea.",
+   "The Looks row of the pause menu shows all of it in the simple look."
+  ],
+  "items": [
+   {
+    "id": "AR-1",
+    "status": "proposed",
+    "title": "The second stages' new pieces",
+    "note": "Server room: the water cooler the cable is wound round. Airlock: the two fans, each with blades in a cowl, a lamp and a dial whose hand swings from left to right as the fan speeds up, and the pressure panel, with a lamp and a name for each side and an equals sign that is struck through and red while the two differ. Dish: Pat's table by the rail with a HANDS OFF card, a mug of tea standing on the large gear (it drops to the table when the gear is taken), the box the two medium gears were tipped out of, and the gear board drawn at its real width instead of the wide one squeezed.",
+    "shots": [
+     {
+      "file": "art_cooler.png",
+      "caption": "Server room: the water cooler, with the reel's cable in two laps round its foot.",
+      "alt": "A white office water cooler with a blue bottle on top stands in front of the server racks; an orange cable is wound twice round its base and ends in a plug on the floor."
+     },
+     {
+      "file": "art_fan.png",
+      "caption": "Airlock: the lab's fan, running. Lamp lit, the dial's hand over to the right.",
+      "alt": "A squat white unit on the floor with a four-bladed fan in a dark round cowl on its front, a lit blue lamp and a round dial on top; a striped pipe arrives at its side."
+     },
+     {
+      "file": "art_panel.png",
+      "caption": "Airlock: the pressure panel beside the outer door. LAB is blowing, LOCK is not, so the sign is struck through.",
+      "alt": "A white wall panel with two tall lamps named LAB and LOCK. The left lamp is lit blue, the right one dark, and between them an orange equals sign has a stroke through it."
+     },
+     {
+      "file": "art_table.png",
+      "caption": "Dish: Pat's table on the deck. The large gear is the coaster.",
+      "alt": "A small wooden table behind a yellow rail, with a large teal gear lying on it and a red mug of tea standing on the gear."
+     },
+     {
+      "file": "art_gears.png",
+      "caption": "Dish: the gear board at its own width, the two medium gears, and the box they came out of, against the deck.",
+      "alt": "A dark gear board in a light frame on the back wall with two red gears on it, one ringed by a yellow arrow. Two more red gears lie on the floor, and an open cardboard box marked GEARS lies on its side by the deck."
+     }
+    ]
+   },
+   {
+    "id": "AR-2",
+    "status": "proposed",
+    "title": "Shift 2: goods-in and the cold room",
+    "note": "One room in two halves, as you played it. Goods-in has a roller shutter the parcel came in by, a bay painted on the floor where it waits, shelves, and a yellow rail where the grey barrier was. The cold room has a floor of its own colour so the two halves read as two rooms, the fuse cabinet you climb, and pipes. The parcel is now a taped cardboard box with a label and a FRAGILE sticker; it behaves exactly as the crate did. The card rig is two rows of graphics cards in an open frame, with the same status lights and roof fan as the rack. The glass wall, belt, scale, handles and doors are the parts as they were.",
+    "clip": "env_parcel_tour",
+    "clip_poster": "env_parcel_0.png",
+    "clip_note": "28 seconds: a flight round the room. Nothing is solved in it.",
+    "shots": [
+     {
+      "file": "env_parcel_play.png",
+      "caption": "The start, as the game shows it.",
+      "alt": "A room seen from above and behind the temp: a parcel on a yellow painted bay, a roller shutter and a window on the teal left wall, shelves, a cable reel, an orange scale at the start of a striped belt, a yellow rail, and a teal door in a glass wall. The job sheet reads Goods-in with five jobs."
+     },
+     {
+      "file": "env_parcel_9.png",
+      "caption": "Goods-in: the shutter, the parcel on its bay, the shelves.",
+      "alt": "A grey roller shutter in a teal wall with a plant beside it; a taped cardboard parcel stands in a yellow rectangle painted on the floor, in front of metal shelves with boxes and binders."
+     },
+     {
+      "file": "art_parcel.png",
+      "caption": "The parcel. A crate in everything but looks.",
+      "alt": "A cardboard box taped both ways, with an address label, two this-way-up arrows and a red FRAGILE sticker, standing inside a yellow bay marked PARCELS."
+     },
+     {
+      "file": "env_parcel_17.png",
+      "caption": "The cold room: the belt's two handles, the socket, the fuse box and the card rig.",
+      "alt": "A pale blue floor and a wall signed COLD ROOM. Two handles with yellow knobs, a wall socket, an open fuse box and a frame full of red and teal graphics cards stand along it."
+     },
+     {
+      "file": "art_rig.png",
+      "caption": "The card rig and the fuse cabinet.",
+      "alt": "An open metal frame holding two rows of six graphics cards with a yellow cable looped along each row, a dark status panel on top lettered CARD RIG, and blue and red pipes rising behind. Beside it a lilac cabinet marked FUSES with a fuse standing on it."
+     },
+     {
+      "file": "env_parcel_25.png",
+      "caption": "The way out, and the loading plate.",
+      "alt": "A teal exit door under a green EXIT sign, a fire extinguisher, a dark poster reading KEEP THE DOOR SHUT, and an orange plate with two footprints on the blue floor."
+     }
+    ],
+    "spoiler": "parcel_demo",
+    "spoiler_poster": "art_parcel_played.png",
+    "spoiler_note": "56 seconds, the whole room solved by script. It gives the answer away."
+   },
+   {
+    "id": "AR-3",
+    "status": "proposed",
+    "title": "Shift 3: the late office",
+    "note": "The office is carpeted and the server corner keeps the bare floor. Each has a desk with a monitor, and the mat in front of it. Cardboard Gary is a printed cut-out on a box, waving: glasses, tie, a badge. His coat and hat are on the stand behind him. The assistant has a wide screen high on the wall with a camera beside it, whose lens is green while it sees somebody and red while it does not. A room that is switched off is now shaded all over, walls and furniture too, where the plain room darkened only its floor. Daylight still falls in at the windows of a room that is off.",
+    "clip": "env_working_late_tour",
+    "clip_poster": "env_working_late_0.png",
+    "clip_note": "28 seconds: a flight round the room. Nothing is solved in it.",
+    "shots": [
+     {
+      "file": "env_working_late_play.png",
+      "caption": "The start, as the game shows it.",
+      "alt": "The office from above and behind the temp: a mint carpet, a desk with a monitor and a lamp, an orange mat with two footprints, a cable reel, and at the back a cardboard cut-out of a man waving, on a box. The job sheet reads Working late."
+     },
+     {
+      "file": "art_lights_off.png",
+      "caption": "The temp is in the server corner, so the office is off: shaded all over, its screen navy.",
+      "alt": "The whole room from above. The left part, where the temp stands by the racks, is bright and its wall screen is lit teal. The right part, the office, lies under a dark shade and its screen is navy."
+     },
+     {
+      "file": "art_gary.png",
+      "caption": "Cardboard Gary.",
+      "alt": "A flat cardboard cut-out of a man with brown hair, round glasses and a smile, in a blue shirt and red tie with a badge, one arm raised in a wave. It stands on a taped cardboard box."
+     },
+     {
+      "file": "art_eye.png",
+      "caption": "The assistant's screen and its camera.",
+      "alt": "A wide wall screen lit bright teal with the words Somebody in the office. Lights on! A small white camera with a green lens is fixed to its right side."
+     },
+     {
+      "file": "env_working_late_13.png",
+      "caption": "The server corner while nobody is in it.",
+      "alt": "Three dark server racks under a navy wall screen that reads Nobody in the server corner. Lights off! The camera's lens beside it is red. A handle, a wall socket and a crate stand nearby."
+     },
+     {
+      "file": "env_working_late_21.png",
+      "caption": "Gary by the whiteboard, under the company's name.",
+      "alt": "The cardboard cut-out waves from its box in front of a whiteboard with a network drawn on it; the wall above is lettered CLEVER CLOGS AI and a window is on the right."
+     }
+    ],
+    "spoiler": "working_late_demo",
+    "spoiler_poster": "art_late_played.png",
+    "spoiler_note": "68 seconds, the whole room solved by script. It gives the answer away."
+   },
+   {
+    "id": "AR-4",
+    "status": "proposed",
+    "title": "Four new sounds",
+    "note": "A fan whirrs while it runs (a loop, quieter than the conveyor). The pressure panel chimes when its two sides come to agree: the same note twice, then the one above. The assistant plays two soft notes going up when a room comes on and two coming down when it goes off; when you walk from one room to the other you hear the up first and the down a moment after. They are the last four in the list of sound effects further down this page, where each can be played. I cannot hear: I checked their levels and pitches by measurement, and you are the first to listen."
+   }
+  ],
+  "caveats": [
+   "I checked this as stills, flights and the two solution clips, and by the tests (147 of 147), not by playing. Whether the rooms are easier or harder to read with furniture in them is yours to say.",
+   "Nobody has heard the four new sounds. Their levels were set by measurement beside the others.",
+   "A switched-off room is shaded by a dark box that the camera looks into from above. If you manage to get the camera inside it, the shade will vanish for as long as it is there. I could not make that happen with the camera's keys, but I have not played.",
+   "Not shown here in the simple look. The models carry no surface tiles there and the shade works the same; I looked at neither room in it.",
+   "Still plain: the glass wall (panes and a frame made in code, as approved). The temp has no clip for hanging a gear.",
+   "The frame rate of the two new rooms is not measured yet. Each model is about the size of the server room's."
+  ],
+  "questions": [
+   "Does each of the four stay? Anything that reads wrongly, or that you would rather see bolder?",
+   "Cardboard Gary is my drawing of a member of staff you have never seen. Is that him?",
+   "The assistant's lens is green or red and the off-sound is two notes down. Enough to notice, or should the switch-off be louder?"
+  ],
+  "reply": "AR-1 ok, AR-2 ok, AR-3 ok, AR-4 ok",
+  "next": "the rota and saved progress (a mock-up with two layouts first), then the credits screen."
  }
 }

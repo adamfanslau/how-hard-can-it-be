@@ -3,7 +3,7 @@
 Workplace: Clever Clogs AI. Status: Adam chose **N3-A, Working late**, on 2026-12-27. N3-B was not
 chosen and is kept here for the record. Built as a plain room on 2026-12-27 and
 approved by Adam the same day (NR-2): it is shift 3 of the week (`make run SHIFT=3`). See "As built"
-below. Next: its art and sounds.
+below. Its art and sounds were made on 2026-12-27 and wait for Adam's review.
 
 Its place in the week: a workplace's third shift twists what the first two taught. The twist at
 Clever Clogs AI is the office assistant from the design document: over-helpful, cheerful, and
@@ -70,8 +70,12 @@ handle. Nothing. Then run between the rooms and watch each one go dark behind th
 ### As built (plain room, 2026-12-27)
 
 `game/levels/working_late.tscn`, with `working_late.gd` (its `SOLUTION`) and
-`game/tests/test_working_late.gd`. `make run SHIFT=working_late` plays it; `make plain-clips`
-records it. The new part is `Presence` (`game/mechanics/presence.gd`): on while the temp is in
+`game/tests/test_working_late.gd`. `make run SHIFT=3` plays it; `make art-shots` records it.
+Its art (2026-12-27, for review): the room is `art/blender/env/late_office.py`, a carpeted
+office and a bare server corner, each with a desk; cardboard Gary is a crate shown as a
+printed cut-out on a box (`standee`); the assistant's screen and camera are the model `eye`;
+and a room that is switched off is shaded all over, not only its floor. The assistant has
+two sounds, for a room coming on and going off. The new part is `Presence` (`game/mechanics/presence.gd`): on while the temp is in
 its room or something heavy is on its mat, with a screen for Klomp's line and a shade over the
 floor of a room that is off.
 

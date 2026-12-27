@@ -98,6 +98,7 @@ route = PackedVector3Array(1.5, 0, 0.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.65, -1.4)
 size = Vector3(0.3, 1.3, 0.3)
 colour = Color(0.663, 0.831, 0.961, 1)
+shown = false
 
 [node name="Cable" parent="." instance=ExtResource("20_cable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.02, 0, -3.22)

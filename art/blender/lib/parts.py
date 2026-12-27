@@ -21,6 +21,15 @@ fixed names; the game finds them by name, so do not rename them:
     gear_small, gear_medium, gear_large: one object each, lying flat, tooth 0 towards +X
     gear_board body                       peg      one object
     gear_drive body, lamp                 gear_goal body, arrow (clockwise, seen from the front), lamp
+    gear_board_21: the board at 2.1 m wide, for where the usual 3.2 m does not fit
+    fan       body, spin (the blades, about the axle that points to the front), needle (its
+              dial's hand, drawn straight up), lamp
+    balance   body, lamp_left, lamp_right, sign (the two bars of an equals sign),
+              stroke (the bar that strikes it through)
+    mug: one object
+    rig       body, light_0 .. light_3, spin (the roof fan), as the rack
+    parcel, standee: one object each, the size of a crate (the game shows them as crates)
+    eye       body, screen (the game writes on it and changes its colour), pupil (the lens beside it)
 
 The sizes are the default sizes of the parts in the game. Change both together.
 """
@@ -525,11 +534,238 @@ def gear_goal():
     core.join(pieces, "arrow")
 
 
+# Where the fan's blades and its dial's hand turn: `Fan.HUB` and `Fan.DIAL` in the game.
+FAN_HUB = (0.0, -0.27, 0.36)
+FAN_DIAL = (0.11, -0.1, 0.8)
+
+
+def fan():
+    """A fan on the end of a pipe: a squat white unit, 0.5 wide, 0.4 deep and
+    0.66 tall, with its blades in a round cowl on the front and a dial and a
+    lamp on top."""
+    hx, hy, hz = FAN_HUB
+    dx, dy, dz = FAN_DIAL
+    body = [
+        box("case", "unit_white", (0, 0, 0.35), (0.5, 0.4, 0.62), 0.04),
+        box("plinth", "vent_dark", (0, 0, 0.03), (0.46, 0.36, 0.06), 0.01),
+        cylinder("cowl", "vent_dark", (hx, -0.19, hz), 0.225, 0.06, axis="-Y", segments=28, bevel=0.012),
+        cylinder("well", "screen_dark", (hx, -0.245, hz), 0.195, 0.008, axis="-Y", segments=28),
+        core.ring("guard", METAL, (hx, hy - 0.03, hz), 0.215, 0.215, 0.014, plane="XZ", segments=32),
+        box("stripe", "pipe_blue", (0, -0.202, 0.635), (0.44, 0.012, 0.03), 0.004),
+        # The dial's housing, on a short neck.
+        box("neck", "vent_dark", (dx, -0.03, 0.69), (0.07, 0.06, 0.08), 0.01),
+        cylinder("dial_rim", "screen_dark", (dx, 0.0, dz), 0.115, 0.085, axis="-Y", segments=24, bevel=0.012),
+        cylinder("dial_face", "badge_white", (dx, -0.082, dz), 0.095, 0.008, axis="-Y", segments=24),
+        cylinder("lamp_ring", "vent_dark", (-0.13, 0, 0.655), 0.075, 0.025, segments=18, bevel=0.006),
+    ]
+    for i, colour in enumerate(("vent_dark", "vent_dark", "pipe_blue", "pipe_blue", "pipe_blue")):
+        a = math.radians(-70 + 35 * i)
+        body.append(ellipsoid(f"mark_{i}", colour, (dx + 0.07 * math.sin(a), -0.092, dz + 0.07 * math.cos(a)),
+                              (0.014, 0.004, 0.014), segments=8, rings=5))
+    for side in (-1, 1):
+        body.append(box("slot", "vent_dark", (side * 0.252, 0.02, 0.36), (0.012, 0.22, 0.03), 0.004))
+        body.append(box("slot", "vent_dark", (side * 0.252, 0.02, 0.44), (0.012, 0.22, 0.03), 0.004))
+    core.join(body, "body", crisp=True)
+    core.join([
+        box("blade_x", METAL, (hx, hy, hz), (0.36, 0.02, 0.085), 0.008),
+        box("blade_z", METAL, (hx, hy, hz), (0.085, 0.02, 0.36), 0.008),
+        cylinder("hub", "hazard_yellow", (hx, hy + 0.012, hz), 0.055, 0.05, axis="-Y", segments=16, bevel=0.012),
+    ], "spin")
+    core.join([
+        capsule("hand", "valve_red", (dx, dy, dz - 0.012), (dx, dy, dz + 0.074), 0.011, segments=6),
+        ellipsoid("pin", "screen_dark", (dx, dy - 0.004, dz), (0.02, 0.01, 0.02), segments=10, rings=6),
+    ], "needle")
+    core.join([ellipsoid("lamp", "led_off", (-0.13, 0, 0.685), (0.058, 0.058, 0.045), segments=16, rings=8)], "lamp")
+
+
+def balance(labels=("LAB", "LOCK"), height=1.1):
+    """A wall panel that compares two things: a lamp for each, with its name
+    under it, and an equals sign between them that can be struck through. The
+    middle of the board is `height` up; it is 0.9 wide and 0.5 tall."""
+    body = [
+        box("rim", "vent_dark", (0, 0.012, height), (0.98, 0.05, 0.58), 0.03),
+        box("board", "badge_white", (0, -0.012, height), (0.9, 0.05, 0.5), 0.02),
+    ]
+    for side, label in zip((-1, 1), labels):
+        body.append(box("well", "screen_dark", (side * 0.3, -0.036, height + 0.045), (0.2, 0.012, 0.3), 0.012))
+        body.append(core.text("name", "screen_dark", label, (side * 0.3, -0.04, height - 0.18), 0.075, depth=0.012))
+    for corner in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        body.append(cylinder("screw", METAL, (corner[0] * 0.415, -0.036, height + corner[1] * 0.215), 0.014, 0.008,
+                             axis="-Y", segments=8))
+    core.join(body, "body", crisp=True)
+    for side, tag in ((-1, "left"), (1, "right")):
+        core.join([box("lamp", "led_off", (side * 0.3, -0.046, height + 0.045), (0.15, 0.03, 0.25), 0.014)],
+                  f"lamp_{tag}")
+    core.join([box("bar", "led_off", (0, -0.046, height + 0.045 + dz), (0.2, 0.03, 0.05), 0.012)
+               for dz in (0.06, -0.06)], "sign")
+    stroke = box("stroke", "led_off", (0, 0, 0), (0.05, 0.03, 0.34), 0.012)
+    stroke.data.transform(core.Matrix.Translation((0, -0.056, height + 0.045)) @ core.Matrix.Rotation(0.5, 4, "Y"))
+    core.join([stroke], "stroke")
+
+
+def mug():
+    """A mug of tea, 11 cm tall, its handle towards +X."""
+    core.join([
+        core.lathe("cup", "tee_coral|gloss", [(0.0, 0.0), (0.0, 0.04), (0.006, 0.046), (0.11, 0.05), (0.11, 0.042),
+                                              (0.012, 0.038), (0.012, 0.0)], segments=16),
+        cylinder("tea", "belt_brown", (0, 0, 0.09), 0.04, 0.006, segments=16),
+        core.ring("handle", "tee_coral|gloss", (0.062, 0, 0.056), 0.026, 0.03, 0.009, plane="XZ", segments=14),
+    ], "mug")
+
+
+def rig(size=(2.4, 2.0, 0.8), lights=4):
+    """The machine of shift 2: an open frame with two rows of graphics cards,
+    a power supply, a status panel on top and the rack's roof fan. One light
+    per input; the game hides the ones it does not need."""
+    w, h, d = size
+    front = -d / 2
+    top = 1.42
+    frame = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            frame.append(box("post", METAL, (sx * (w / 2 - 0.04), sy * (d / 2 - 0.04), top / 2), (0.07, 0.07, top), 0.012))
+    for z in (0.06, 0.72, top - 0.03):
+        frame.append(box("deck", "rack_dark|metal+brushed", (0, 0, z), (w - 0.04, d - 0.06, 0.05), 0.012))
+    for row, z in enumerate((0.27, 0.93)):
+        for i in range(6):
+            x = -w / 2 + 0.26 + i * (w - 0.52) / 5
+            shroud = ("tee_teal", "tee_coral")[(i + row) % 2]
+            frame.append(box("card", "screen_dark", (x, front + 0.2, z + 0.02), (0.32, 0.16, 0.32), 0.02))
+            frame.append(box("shroud", shroud, (x, front + 0.115, z + 0.02), (0.3, 0.02, 0.3), 0.012))
+            frame.append(box("bracket", METAL, (x - 0.165, front + 0.2, z + 0.02), (0.012, 0.18, 0.34), 0.004))
+            for dz in (-0.07, 0.07):
+                frame.append(cylinder("fan", "rack_dark", (x, front + 0.106, z + 0.02 + dz), 0.062, 0.012, axis="-Y",
+                                      segments=14))
+                frame.append(cylinder("boss", METAL, (x, front + 0.096, z + 0.02 + dz), 0.022, 0.008, axis="-Y",
+                                      segments=10))
+            frame.append(ellipsoid("led", "led_off", (x + 0.12, front + 0.1, z + 0.15), (0.014, 0.008, 0.014),
+                                   segments=8, rings=6))
+    # The loom: one fat cable drooping along each row of cards.
+    for z in (0.5, 1.16):
+        points = [(-w / 2 + 0.2 + i * (w - 0.4) / 12, front + 0.24, z + 0.04 * math.cos(i * math.pi)) for i in range(13)]
+        frame += core.polyline("loom", "hazard_yellow", points, 0.018, segments=6)
+    # The status panel stands on the frame, in the same place as the rack's.
+    panel_x = -w * 0.34 + 0.3 * (lights - 1) / 2
+    frame.append(box("panel_back", "rack_dark|metal+brushed", (0, 0.05, 1.63), (w - 0.04, d * 0.6, 0.42), 0.025))
+    frame.append(box("panel", "screen_dark", (panel_x, front - 0.035, 1.61), (0.3 * lights + 0.12, 0.05, 0.32), 0.02))
+    frame.append(box("panel_rim", METAL, (panel_x, front - 0.02, 1.61), (0.3 * lights + 0.18, 0.04, 0.38), 0.02))
+    frame.append(box("panel_arm", METAL, (panel_x, front + 0.12, 1.61), (0.3 * lights, 0.28, 0.1), 0.02))
+    frame.append(core.text("name", "badge_white", "CARD RIG", (w * 0.31, -0.19, 1.63), 0.12, depth=0.02))
+    roof = h - 0.16
+    frame.append(cylinder("fan_well", "vent_dark", (0, 0.05, roof - 0.01), 0.31, 0.05, segments=24, bevel=0.012))
+    core.join(frame, "body", crisp=True)
+    for i in range(lights):
+        core.join([box("light", "led_off", (-w * 0.34 + 0.3 * i, front - 0.068, 1.61), (0.17, 0.05, 0.17), 0.012)],
+                  f"light_{i}")
+    # The roof fan stands on the model's own vertical axis, so the game can turn it.
+    core.join([
+        box("blade_x", METAL, (0, 0, roof + 0.075), (0.54, 0.1, 0.022), 0.008),
+        box("blade_y", METAL, (0, 0, roof + 0.075), (0.1, 0.54, 0.022), 0.008),
+        cylinder("hub", "hazard_yellow", (0, 0, roof + 0.04), 0.075, 0.07, segments=16, bevel=0.015),
+    ], "spin")
+
+
+def parcel(size=(0.8, 0.6, 0.8)):
+    """A cardboard parcel the size of a crate: taped both ways, with an
+    address label and a red sticker on the front and on the top."""
+    w, h, d = size
+    parts = [
+        box("body", "cardboard|cardboard", (0, 0, h / 2), (w, d, h), 0.02),
+        box("tape_x", "cardboard_tape", (0, 0, h / 2), (w + 0.006, 0.09, h + 0.006), 0.01),
+        box("tape_y", "cardboard_tape", (0, 0, h / 2), (0.09, d + 0.006, h + 0.006), 0.01),
+        box("label", "badge_white", (-0.2, -d / 2 - 0.003, h * 0.6), (0.24, 0.006, 0.17), 0.002),
+        box("sticker", "valve_red", (0.2, -d / 2 - 0.003, h * 0.34), (0.3, 0.006, 0.12), 0.002),
+        core.text("word", "badge_white", "FRAGILE", (0.2, -d / 2 - 0.007, h * 0.34), 0.06, depth=0.006),
+        box("top_label", "badge_white", (0.2, -0.2, h + 0.002), (0.24, 0.17, 0.006), 0.002),
+    ]
+    for i in range(3):
+        parts.append(box("line", "screen_dark", (-0.2, -d / 2 - 0.007, h * 0.6 + 0.045 - 0.04 * i),
+                         (0.18 - 0.04 * i, 0.004, 0.012), 0.001))
+        parts.append(box("line", "screen_dark", (0.2, -0.2 + 0.045 - 0.04 * i, h + 0.006),
+                         (0.18 - 0.04 * i, 0.012, 0.004), 0.001))
+    # Two arrows on the front: this way up.
+    for x in (-0.3, -0.1):
+        parts.append(box("shaft", "screen_dark", (x, -d / 2 - 0.004, h * 0.22), (0.03, 0.006, 0.12), 0.002))
+        parts += core.polyline("head", "screen_dark", [(x - 0.045, -d / 2 - 0.004, h * 0.26),
+                                                      (x, -d / 2 - 0.004, h * 0.36),
+                                                      (x + 0.045, -d / 2 - 0.004, h * 0.26)], 0.012, segments=6)
+    core.join(parts, "parcel", crisp=True)
+
+
+def standee(size=(0.8, 0.6, 0.8)):
+    """Cardboard Gary: a life-size cut-out of a member of staff, printed on
+    cardboard and standing on a box the size of a crate. He waves."""
+    w, h, d = size
+    chest = h + 0.52
+    upright = core.Matrix.Rotation(math.pi / 2, 4, "X")
+    outline = [(-0.3, -0.52), (0.3, -0.52), (0.3, 0.0), (0.34, 0.26), (0.13, 0.36)]
+    outline += [(0.26 * math.cos(math.radians(a)), 0.6 + 0.26 * math.sin(math.radians(a))) for a in range(-60, 241, 20)]
+    outline += [(-0.13, 0.36), (-0.34, 0.26), (-0.3, 0.0)]
+    parts = [
+        box("base", "cardboard|cardboard", (0, 0, h / 2), (w, d, h), 0.02),
+        box("tape", "cardboard_tape", (0, 0, h / 2), (0.09, d + 0.006, h + 0.006), 0.01),
+        core.prism("board", "cardboard|cardboard", outline, 0.04, bevel=0.004,
+                   transform=core.Matrix.Translation((0, 0.02, chest)) @ upright),
+        box("strut", "cardboard|cardboard", (0, 0.16, h + 0.3), (0.2, 0.26, 0.03), 0.006),
+        # What is printed on it.
+        box("shirt", "shirt_sky", (0, -0.022, chest - 0.1), (0.52, 0.006, 0.66), 0.004),
+        box("collar", "badge_white", (0, -0.025, chest + 0.24), (0.3, 0.006, 0.08), 0.004),
+        box("tie", "valve_red", (0, -0.027, chest + 0.02), (0.08, 0.006, 0.4), 0.004),
+        ellipsoid("face", "skin_light", (0, -0.022, chest + 0.6), (0.215, 0.008, 0.215), segments=20, rings=8),
+        ellipsoid("hair", "hair_brown", (0, -0.026, chest + 0.76), (0.2, 0.008, 0.075), segments=16, rings=6),
+        ellipsoid("eye_l", "eye_dark", (-0.085, -0.03, chest + 0.63), (0.022, 0.006, 0.028), segments=8, rings=6),
+        ellipsoid("eye_r", "eye_dark", (0.085, -0.03, chest + 0.63), (0.022, 0.006, 0.028), segments=8, rings=6),
+        core.ring("glass_l", "frame_black", (-0.085, -0.03, chest + 0.63), 0.065, 0.06, 0.008, plane="XZ", segments=16),
+        core.ring("glass_r", "frame_black", (0.085, -0.03, chest + 0.63), 0.065, 0.06, 0.008, plane="XZ", segments=16),
+        box("bridge", "frame_black", (0, -0.03, chest + 0.64), (0.05, 0.008, 0.014), 0.003),
+        box("badge", "badge_white", (0.15, -0.027, chest - 0.02), (0.1, 0.006, 0.13), 0.004),
+    ]
+    smile = [(0.11 * math.sin(math.radians(a)), -0.03, chest + 0.56 - 0.07 * math.cos(math.radians(a)))
+             for a in range(-60, 61, 20)]
+    parts += core.polyline("smile", "mouth", smile, 0.009, segments=6)
+    # The arm that waves: its own piece of board, with a hand at the end.
+    arm = box("arm", "cardboard|cardboard", (0, 0, 0.2), (0.14, 0.04, 0.5), 0.02)
+    sleeve = box("sleeve", "shirt_sky", (0, -0.022, 0.15), (0.12, 0.006, 0.36), 0.004)
+    hand = ellipsoid("hand", "skin_light", (0, -0.022, 0.42), (0.075, 0.008, 0.09), segments=12, rings=6)
+    for piece in (arm, sleeve, hand):
+        piece.data.transform(core.Matrix.Translation((0.3, 0.0, chest + 0.2)) @ core.Matrix.Rotation(0.6, 4, "Y"))
+    parts += [arm, sleeve, hand]
+    core.join(parts, "standee", crisp=True)
+
+
+# How high the middle of the assistant's screen is, and its width and height: `Presence` in the game.
+EYE_AT = 2.45
+EYE_SIZE = (1.9, 0.8)
+
+
+def eye():
+    """The office assistant's eye on a room: a wide screen high on the wall
+    and, beside it, a camera with one lens. The game writes on the
+    screen. Its back is against the wall at y = 0."""
+    w, h = EYE_SIZE
+    # The camera is beside the screen, not under it: a tall machine may stand below.
+    lens_at = (w / 2 + 0.26, -0.2, EYE_AT)
+    core.join([
+        box("rim", "screen_dark", (0, -0.035, EYE_AT), (w + 0.1, 0.07, h + 0.1), 0.03),
+        box("bracket", "vent_dark", (w / 2 + 0.1, -0.03, EYE_AT), (0.16, 0.06, 0.1), 0.01),
+        box("pod", "unit_white", (lens_at[0], -0.1, EYE_AT), (0.26, 0.2, 0.26), 0.06),
+        cylinder("lens_ring", "screen_dark", (lens_at[0], -0.19, EYE_AT), 0.085, 0.03, axis="-Y", segments=18,
+                 bevel=0.008),
+        box("grille", "vent_dark", (lens_at[0], -0.201, EYE_AT - 0.105), (0.1, 0.006, 0.02), 0.002),
+    ], "body", crisp=True)
+    core.join([box("screen", "screen_dark", (0, -0.07, EYE_AT), (w - 0.04, 0.02, h - 0.04), 0.008)], "screen")
+    core.join([ellipsoid("pupil", "led_off", (lens_at[0], lens_at[1] - 0.012, lens_at[2]), (0.055, 0.022, 0.055),
+                         segments=14, rings=8)], "pupil")
+
+
 BUILDERS = {"fuse": fuse, "fuse_box": fuse_box, "lever": lever, "button": button, "pedal": pedal,
             "crate": crate, "door": door, "lift": lift, "rack": rack, "dish": dish, "exit_mat": exit_mat,
             "belt_mid": belt_mid, "belt_end": belt_end, "belt_post": belt_post, "valve": valve,
             "plug": plug, "outlet": outlet, "reel": reel, "gear_board": gear_board, "peg": peg,
             "gear_drive": gear_drive, "gear_goal": gear_goal,
+            "gear_board_21": lambda: gear_board(size=(2.1, 1.5)),
+            "fan": fan, "balance": balance, "mug": mug,
+            "rig": rig, "parcel": parcel, "standee": standee, "eye": eye,
             **{name: (lambda name=name: gear(name)) for name in GEARS}}
 
 

@@ -3,7 +3,7 @@
 Workplace: Clever Clogs AI. Status: Adam chose **N2-A, Sign for a parcel**, on 2026-12-27. N2-B was
 not chosen and is kept here for the record. Built as a plain room on 2026-12-27 and
 approved by Adam the same day (NR-1): it is shift 2 of the week (`make run SHIFT=2`). See "As built"
-below. Next: its art and sounds.
+below. Its art was made on 2026-12-27 and waits for Adam's review.
 
 Its place in the week: a workplace's second shift combines what the first one taught. By now
 the player knows the crate as a step and as a weight, the fuse, the breaker, the pedal, and the
@@ -66,8 +66,14 @@ step off), then carry the plug through the door (it stops a few steps inside).
 ### As built (plain room, 2026-12-27)
 
 `game/levels/parcel.tscn`, with `parcel.gd` (its `SOLUTION`) and `game/tests/test_parcel.gd`.
-`make run SHIFT=parcel` plays it; `make plain-clips` records it. Blocks, the parts' own models
-and a glass wall; no new art and no new sounds.
+`make run SHIFT=2` plays it; `make art-shots` records it. It was approved as blocks, the
+parts' own models and a glass wall.
+
+Its art (2026-12-27, for review): the room is `art/blender/env/goods_in.py`, goods-in with a
+roller shutter, a bay painted on the floor for the parcel and a rail for the barrier, and
+the cold room with a floor of its own colour and the fuse cabinet. The parcel is a crate
+shown as a taped cardboard box (`Crate.model`), and the card rig is a machine model, `rig`:
+two rows of graphics cards in an open frame.
 
 What differs from the page above, each for a reason found while building:
 
