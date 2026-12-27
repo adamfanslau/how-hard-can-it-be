@@ -1,8 +1,7 @@
 # A third shift at Clever Clogs AI: two ideas
 
-Workplace: Clever Clogs AI. Status: proposed on 2026-12-27, two ideas for Adam to choose between
-(N3-A, N3-B). Nothing is built. The one that is chosen gets its own full page here, then a plain
-room to play.
+Workplace: Clever Clogs AI. Status: Adam chose **N3-A, Working late**, on 2026-12-27. N3-B was not
+chosen and is kept here for the record. Next: a plain room to play.
 
 Its place in the week: a workplace's third shift twists what the first two taught. The twist at
 Clever Clogs AI is the office assistant from the design document: over-helpful, cheerful, and

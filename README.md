@@ -18,8 +18,9 @@ taken hold of and pulled, a jump that falls short of a low ledge ends in pulling
 do is answered by small effects. There are sound effects, made by script like the models, music
 made with Suno, a pause menu with settings, and a hint when you are stuck. The design is in
 [docs/gdd.md](docs/gdd.md). Next: a signed Mac build, then more and longer shifts, with four new
-things to puzzle with (a conveyor, valves, a cable and gears), which are built; the puzzles for
-them are being designed ([the plan](docs/workflow.md#the-next-iteration)).
+things to puzzle with (a conveyor, valves, a cable and gears). On the main branch each of the
+three shifts already has a second stage that uses one of them, in plain blocks until it has been
+played; two new shifts are designed ([the plan](docs/workflow.md#the-next-iteration)).
 
 ## Play it
 

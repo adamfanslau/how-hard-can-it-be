@@ -77,14 +77,17 @@ make the goal unreachable.
 `game/tests/test_server_room.gd` plays the solution above with scripted input and checks that the
 shift completes.
 
-## Second stage: the door is on a cable (PZ-1, proposed 2026-12-27, not built)
+## Second stage: the door is on a cable (PZ-1, approved 2026-12-27)
+
+Built the same day as a plain addition for Adam to play: the water cooler is a block, and
+there are no new sounds. Art follows when it plays well.
 
 New part: the plug and its cable. This is where the game teaches it.
 
 When the rack starts, the door stays shut, and a second sticky note lands on the job sheet:
 
-> PS: the door runs off the rack now. Long story. I wound its cable round the water cooler so
-> nobody trips. Twice, to be safe. G.
+> PS: the door runs off the rack now. I wound its cable round the water cooler so nobody
+> trips. Twice, to be safe. G.
 
 ### What is added to the room
 
@@ -124,8 +127,10 @@ the rack starts, and the second note is never needed.
 | Plug in the socket while the rack is off | Nothing happens until the rack runs; the plug comes out again |
 | Crate standing on the cable | The cable lies under a crate |
 
-### What has to be made
+### As built, and what is still to make
 
-A water cooler (model and collider), a cable that starts already laid round something, the
-second note on the job sheet, three hints, and the room's wire from rack to door replaced by
-the cable. The six steps of the first stage and their test do not change.
+The cable is 7 m and starts in two laps round the water cooler (`Cable.lay`). Taken straight
+to the door it stops more than a metre and a half short; `game/tests/test_server_room.gd`
+checks that, the start, and that the second note waits for the rack. The first six steps did
+not change. Still to make: the water cooler's model, and whatever the plain room shows is
+missing.

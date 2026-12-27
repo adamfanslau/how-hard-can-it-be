@@ -40,7 +40,9 @@ workplaces to tech workplaces).
   new parts one at a time, the second combines what is known, and the third twists it.
 - A longer shift comes in two stages. When the first jobs are ticked, a second sticky note lands on
   the job sheet ("PS…") with what the first one left out. Nothing is locked before it arrives
-  (proposed 2026-12-27 with the puzzle designs, not yet decided).
+  (decided 2026-12-27 with the puzzle designs).
+- The week's order: the three shifts at Clever Clogs AI, then the airlock, then the dish
+  (decided 2026-12-27).
 - A shift starts with a short briefing: the agency's job sheet and whatever note the absent staff
   left behind. The note is where the jokes and the first hint live.
 - A shift ends when the door opens or the machine runs.

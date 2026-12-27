@@ -31,11 +31,37 @@ const SOLUTION: Array[Array] = [
 	["goto", Vector2(2.5, -1.7)],
 	["goto", Vector2(3.15, -1.7), true],
 	["goto", Vector2(3.15, -0.25), false, false],
+	# The rack runs, and the door stays shut: it is on the rack's cable now.
+	["wait", 3.2],
+	# Take the plug, and carry it twice round the water cooler, against the
+	# way the cable was wound.
+	["goto", Vector2(2.6, -0.9)],
+	["goto", Vector2(2.55, -1.1), true],
+	["use"],
+	["goto", Vector2(2.5, -2.2)],
+	["goto", Vector2(0.9, -2.2)],
+	["goto", Vector2(0.9, -0.6)],
+	["goto", Vector2(2.5, -0.6)],
+	["goto", Vector2(2.5, -2.2)],
+	["goto", Vector2(0.9, -2.2)],
+	["goto", Vector2(0.9, -0.6)],
+	["goto", Vector2(2.3, -0.5)],
+	# Round the crate to the socket by the door, and plug it in.
+	["goto", Vector2(2.3, 1.4)],
+	["goto", Vector2(3.0, 2.55)],
+	["use"],
 	# Out of the door.
-	["goto", Vector2(4.05, -0.25)],
 	["goto", Vector2(4.05, 2.0)],
 	["goto", Vector2(5.9, 2.0)],
 	["wait", 3.0],
+]
+## What a player tries first, for the test of the dead end: the plug straight
+## to the door, with the cable still round the water cooler.
+const STRAIGHT_THERE: Array[Array] = [
+	["goto", Vector2(2.55, -1.1)],
+	["use"],
+	["goto", Vector2(2.3, 1.4)],
+	["goto", Vector2(3.0, 2.55)],
 ]
 
 

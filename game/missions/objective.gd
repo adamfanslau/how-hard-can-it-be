@@ -11,3 +11,6 @@ extends Resource
 ## What the member of staff adds to their note when the player has been stuck
 ## on this for a while: one line at a time, each giving away a little more.
 @export var hints: PackedStringArray = []
+## A job of the shift's second stage: it is not on the checklist until the
+## second note arrives, though it can be done before.
+@export var late: bool = false

@@ -72,8 +72,13 @@
   {
    "id": "Z",
    "name": "Puzzle designs",
+   "status": "approved"
+  },
+  {
+   "id": "T",
+   "name": "Second stages",
    "status": "review",
-   "note": "on paper: a second stage for each shift (PZ-1 to PZ-3) and two ideas for each new shift (N2, N3) are waiting for you"
+   "note": "the three second stages are built, in plain blocks, and waiting for you to play them (ST-1 to ST-3)"
   }
  ],
  "frame": {
@@ -2234,8 +2239,123 @@
   "next": "the puzzle designs on paper: a second stage for each of the three shifts using one of these parts, and two new shifts at Clever Clogs AI, each with two ideas to choose from. Nothing is built into a shift before you have seen those.",
   "approved_note": "Approved on 2026-12-27: all four parts as they are (P-1 to P-4)."
  },
+ "stagegate": {
+  "kicker": "Second stages, in plain blocks: waiting for you to play",
+  "heading": "Each of the three shifts has a second thing to work out",
+  "note": "The three designs you approved are built into their shifts. Each shift plays as before until its last job is done. Then the door stays shut, a second sticky note lands on the job sheet, and a new line appears on the list. They are plain on purpose: a blue block for the water cooler, white boxes for the fans, a grey block for Pat's table, no new sounds. Art and sounds follow only for what plays well. Each clip starts just before the second stage.",
+  "run_note": "All three are playable. In a terminal, one at a time:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1\ncd ~/dev/how-hard-can-it-be && make run SHIFT=2\ncd ~/dev/how-hard-can-it-be && make run SHIFT=3",
+  "try": [
+   "Play each shift to its old end first. The second note comes by itself.",
+   "Server room: take the plug straight to the door and feel the cable stop you. Then walk round the water cooler the wrong way.",
+   "Airlock: turn the wheel Brenda means, and watch the two lamps on the panel by the outer door.",
+   "Dish: hang the two gears from the floor first and look up at the dish. Then add the big one.",
+   "Wait a while without doing anything: the hints for the new job come as a PS on the first note.",
+   "R starts a shift again."
+  ],
+  "items": [
+   {
+    "id": "ST-1",
+    "status": "proposed",
+    "title": "The server room: unwind the door's cable",
+    "note": "When the rack starts, the door stays shut: it now runs off a reel beside the rack, and its cable lies twice round the water cooler (the blue block). Taken straight to the door the plug stops more than a metre and a half short. Walked twice round the cooler the other way, the cable comes free and reaches the socket by the door. The cable is live only while the rack runs. It can be unwound and plugged in before that; then the door opens the moment the rack starts.",
+    "clip": "stage2_server",
+    "clip_poster": "stage2_server_unwind.png",
+    "clip_note": "27 seconds: the rack starts, the note lands, the temp unwinds the cable and plugs the door in.",
+    "shots": [
+     {
+      "file": "stage2_server_shut.png",
+      "caption": "The rack runs and the door is still shut. The red cable lies in two laps round the blue block.",
+      "alt": "The server room with its rack lit green; a red cable runs from a reel beside the rack and lies in two square laps on the floor round a tall blue block, with its plug beside it."
+     },
+     {
+      "file": "stage2_server_unwind.png",
+      "caption": "The second note, the new line on the list, and the temp walking the plug round.",
+      "alt": "The job sheet now lists five jobs, the fourth being Plug the door in; a second yellow sticky note signed G. sits under the first; the temp carries the plug round the blue block."
+     }
+    ]
+   },
+   {
+    "id": "ST-2",
+    "status": "proposed",
+    "title": "The airlock: the pressure",
+    "note": "With the crate on the pedal and the inner door shut, the outer door wants one more thing: the same pressure on both sides. A panel by the door has a lamp for each side. The wheel in the airlock only swaps which fan runs. The answer is back over the bench: shut the mains valve under the WASH HANDS poster, so that neither fan runs. Pipes show which way the air goes. To fit the room's furniture the mains valve stands further east than on the plan, and the lab's fan is against the partition.",
+    "clip": "stage2_airlock",
+    "clip_poster": "stage2_airlock_wheel.png",
+    "clip_note": "28 seconds: the note, the wheel that does not help, back over the bench to the mains, and out.",
+    "shots": [
+     {
+      "file": "stage2_airlock_shut.png",
+      "caption": "In the airlock, the door shut. The pipe to this side's fan is dry.",
+      "alt": "The temp stands in the airlock before a shut teal door; a grey pipe runs along the floor to a white box with a cross on it; the job sheet has a second sticky note signed B."
+     },
+     {
+      "file": "stage2_airlock_wheel.png",
+      "caption": "The wheel turned: now the air comes to this side, and the lab's fan has stopped.",
+      "alt": "The temp at a blue valve by the partition; the pipes on the airlock side now show moving pale bands, and the crate sits on a green pedal."
+     },
+     {
+      "file": "stage2_airlock_mains.png",
+      "caption": "The mains valve in the lab, shut. Both jobs are ticked.",
+      "alt": "The temp beside a valve with a red wheel on the lab's back wall, under a red WASH HANDS AGAIN poster; the first two jobs on the list are ticked."
+     }
+    ]
+   },
+   {
+    "id": "ST-3",
+    "status": "proposed",
+    "title": "The dish: point it at the sky",
+    "note": "The dish runs and the door stays shut: it has to point up. The gearbox is on the ground floor, under the big screen: the motor's wheel on the left, the dish's on the right, three pegs between. The two gears on the floor fit the high pegs neatly and turn the dish backwards: it nods down. Add the big one from Pat's table upstairs and all three lock. The big one alone, on the low peg, is right. Three things differ from the plan, each for a reason found in the room: the gearbox is on the back wall and not on the side of the deck, where it would have been edge-on to you; the motor's and the dish's wheels are medium ones; and the big gear goes low, the two others high. The lift's fuse box moved a step to the left to make room.",
+    "clip": "stage2_dish",
+    "clip_poster": "stage2_dish_board.png",
+    "clip_note": "27 seconds: the dish starts, the note lands, the temp fetches the big gear from upstairs and hangs it. The clip goes straight to the answer.",
+    "shots": [
+     {
+      "file": "stage2_dish_board.png",
+      "caption": "The gearbox with the big gear on the low peg, between the motor's wheel and the dish's.",
+      "alt": "A dark board on the back wall with a red gear at each side and a large teal gear low between them; a yellow arrow curves over the right-hand gear; two more red gears lie on the floor."
+     },
+     {
+      "file": "stage2_dish_rest.png",
+      "caption": "The dish running, before any gear is hung.",
+      "alt": "The dish on its mast above a white cabinet, its bowl tilted as before; the gearbox on the wall below holds only its two own gears."
+     },
+     {
+      "file": "stage2_dish_down.png",
+      "caption": "Two gears on the high pegs: the dish nods down.",
+      "alt": "Four red gears in an arch on the board; above, the dish's bowl has tipped over to face down and sideways."
+     },
+     {
+      "file": "stage2_dish_jam.png",
+      "caption": "All three: nothing turns.",
+      "alt": "The board with four red gears and the large teal one all touching; the dish still faces down."
+     },
+     {
+      "file": "stage2_dish_up.png",
+      "caption": "The big one alone: the dish points straight up and the door is open.",
+      "alt": "The board with the teal gear between the two red ones; the dish's bowl lies flat on top of its mast, facing the sky, and the door on the right stands open."
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "I checked these as tests, clips and stills, not by playing: whether each one is fun, fair and the right length is yours to say. The scripted runs take 50 to 60 seconds; I do not know how long a person takes.",
+   "There are no new sounds and no new art. The valves, the cable and the gears keep the sounds they had in the parts room, which I still cannot hear.",
+   "The server room's cable is drawn through the reel's side at the start, and its laps are square. Art would give the cooler a round foot.",
+   "The dish's three pegs are close together. Which one is used depends on where the temp stands, and the yellow line shows it. Tell me if choosing is fiddly.",
+   "A gear lying on the floor near a peg can be picked up when you meant the peg, or the other way round. Say if it happens.",
+   "The dish's second note is long for a sticky note. I shortened it once.",
+   "Not looked at: the simple look, a gamepad, and the hints' wording on screen (they are tested as text)."
+  ],
+  "questions": [
+   "Does each second stage stay? For each: is the thing to work out clear enough, and is it too easy or too hard?",
+   "The dish: is the gearbox right on the back wall, or do you want it on the deck's side as drawn, with the camera turned for it?"
+  ],
+  "reply": "ST-1 ok, ST-2 ok, ST-3 ok",
+  "next": "plain rooms for the two new shifts at Clever Clogs AI (N2-A, N3-A), then art and sounds for the second stages you accept."
+ },
  "puzzlegate": {
-  "kicker": "Puzzle designs, on paper: waiting for you",
+  "kicker": "Puzzle designs, on paper: decided",
   "heading": "What the four new parts are for",
   "note": "Nothing here is built. These are the designs for release 0.3.0, one page each, for you to accept, change or turn down before I make a single room. Each of the three shifts you know gets a second stage that teaches one new part. The two new shifts at Clever Clogs AI each come as two ideas, with the one I would pick marked. Each picture is a floor plan with the things to work out numbered; the white circles are what a player is likely to try first.",
   "run_note": "Nothing to run yet. The full pages, with every solution step and the softlock checks, are in the repository:",
@@ -2248,7 +2368,7 @@
   "items": [
    {
     "id": "PZ-1",
-    "status": "proposed",
+    "status": "approved",
     "title": "The server room: the door is on a cable",
     "note": "Second stage of shift 1, and where the cable is taught. When the rack starts the door stays shut: it runs off the rack's cable now, and Gary has wound that twice round the water cooler. The thing to work out: the cable lies where it was carried, so to get more of it you carry the plug back the way it came. Walking round the wrong way winds a third turn on, which shows the rule. One new piece of furniture, the water cooler.",
     "image": "concepts/plan_server.png",
@@ -2258,7 +2378,7 @@
    },
    {
     "id": "PZ-2",
-    "status": "proposed",
+    "status": "approved",
     "title": "The airlock: the pressure",
     "note": "Second stage of the airlock shift, and where valves are taught. The outer door also wants the pressure the same on both sides. One supply and a diverter: only one fan can ever run, so both sides can never be high. They can both be low: shut the mains. The wheel Brenda's note points at only swaps the fans round; the mains valve is on the lab side, one more trip over the bench. This is the one with a catch in the wording, and the hints say so plainly by the second one.",
     "image": "concepts/plan_airlock.png",
@@ -2268,9 +2388,9 @@
    },
    {
     "id": "PZ-3",
-    "status": "proposed",
+    "status": "approved",
     "title": "The dish: point it at the sky",
-    "note": "Second stage of the dish shift, and where gears are taught. The dish starts, pointing at the car park. The gearbox on the side of the deck has three pegs. The two medium gears from the box fit neatly and turn the dish backwards. Adding the big one, which Pat has been using as a coaster upstairs, jams all three. The answer is the big one alone: every wheel turns its neighbour the other way. The dish gets a head that tips up or down, so right and wrong can be seen from anywhere in the room.",
+    "note": "Second stage of the dish shift, and where gears are taught. The dish starts, pointing at the car park. The gearbox on the side of the deck has three pegs. The two medium gears from the box fit neatly and turn the dish backwards. Adding the big one, which Pat has been using as a coaster upstairs, jams all three. The answer is the big one alone: every wheel turns its neighbour the other way. The dish gets a head that tips up or down, so right and wrong can be seen from anywhere in the room. As built, the gearbox went to the north wall, where it faces the camera, and the big gear goes on the low peg: see the second stages above.",
     "image": "concepts/plan_dish.png",
     "alt": "Three drawings of a gear board. Two medium gears between motor and dish turn the dish the wrong way. With the large gear added, all are jammed. The large gear alone turns it the right way.",
     "width": 1280,
@@ -2278,7 +2398,7 @@
    },
    {
     "id": "N2-A",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "New shift 2, idea A: Sign for a parcel",
     "note": "Teaches the conveyor. A parcel of graphics cards has to go into the cold room. It holds the door open while it sits on the scale at the belt's end, and the belt's handles are on the far side. Two things to work out: the doorstop can follow you through the wall, and the plug can ride the belt too, so that its cable takes the short way through the hatch. Then the parcel does its old jobs, step and weight. My pick: it is the only place in this release where the conveyor would be taught.",
@@ -2289,7 +2409,7 @@
    },
    {
     "id": "N2-B",
-    "status": "proposed",
+    "status": "declined",
     "title": "New shift 2, idea B: Three cables, four sockets",
     "note": "Cables only. Three reels with a short, a medium and a long cable, and four sockets. Two things to work out: unplug the coffee machine, which the note forbids, and which cable goes where: the obvious first move leaves the short one with nowhere to go. Nothing new to build in code. It can be solved by trying everything, and if it is chosen the conveyor is not in this release.",
     "image": "concepts/plan_n2b.png",
@@ -2299,7 +2419,7 @@
    },
    {
     "id": "N3-A",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "New shift 3, idea A: Working late",
     "note": "The twist: the office assistant switches a room off when nobody is in it. Each room has a desk mat that counts as somebody. Two things to work out: the assistant cannot tell a cardboard cut-out of Gary from Gary, and at the end you are the somebody in the office, so Gary belongs in the other room. My pick: the rule is new, the two steps are of different kinds, and it is the best joke. Its risk is that the rule must be readable at a glance; the plain room is where that is found out.",
@@ -2310,7 +2430,7 @@
    },
    {
     "id": "N3-B",
-    "status": "proposed",
+    "status": "declined",
     "title": "New shift 3, idea B: Have you tried turning it off?",
     "note": "The assistant has locked the door so that you can focus, and one of the two mains cables is plugged into it. Two things to work out: unplug the assistant, which frees the cable and unlocks a door that now has no power, and then feed the door from the rack's own reel, as in shift 1. Short and safe, nothing new in code. Close to N2-B if both are chosen.",
     "image": "concepts/plan_n3b.png",
@@ -2333,6 +2453,7 @@
    "The second stage as a second sticky note, and the order of the week (three shifts at Clever Clogs AI first): I would do both. Say if you would not."
   ],
   "reply": "PZ-1 ok, PZ-2 ok, PZ-3 ok, N2-A, N3-A",
-  "next": "a plain room of each for you to play, the second stages first, since their rooms exist. Art, sounds and hints follow only when a room plays well."
+  "next": "a plain room of each for you to play, the second stages first, since their rooms exist. Art, sounds and hints follow only when a room plays well.",
+  "approved_note": "Approved on 2026-12-27: the three second stages (PZ-1 to PZ-3), and for the new shifts N2-A, Sign for a parcel, and N3-A, Working late. N2-B and N3-B were not chosen. With them: a second stage arrives as a second sticky note, and the week runs the three shifts at Clever Clogs AI, then the airlock, then the dish."
  }
 }

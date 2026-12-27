@@ -27,6 +27,10 @@ const TWANG_EVERY: float = 0.9
 @export var live_from: NodePath
 ## Where the plug lies when the shift starts, measured from the reel.
 @export var plug_at: Vector3 = Vector3(0.0, 0.0, 0.9)
+## Where the cable already bends when the shift starts, in order from the
+## reel and measured from it: a cable somebody wound round something. Each
+## place must be in sight of the one before, and the plug of the last.
+@export var lay: PackedVector3Array = PackedVector3Array()
 
 var plug: Plug
 
@@ -73,6 +77,8 @@ func _ready() -> void:
 	_ball.rings = 4
 	_ball.material = _skin
 	_was_at = to_global(plug_at)
+	for place: Vector3 in lay:
+		_bends.append(to_global(place))
 	if not live_from.is_empty():
 		_source = get_node(live_from)
 		_source.connect(&"state_changed", _on_source_changed)

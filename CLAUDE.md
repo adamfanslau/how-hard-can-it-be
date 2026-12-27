@@ -84,9 +84,10 @@ Run from the repo root.
 | `make gym` | Runs `levels/gym.tscn`, a plain room with a crate, a fuse and a lever for trying movement and handling (`MOVES=a` for the hand-keyed movement) |
 | `make parts` | Runs `levels/parts_room.tscn`, a plain room with the four new parts of Gate P, each with something small to do (R starts it again) |
 | `make part-clips` | Gate P: that room solved by script, and stills of each part before and after |
+| `make stage-clips` | The second stages of the three shifts: the end of each solution clip, stills from it, and the dish with its gears hung wrongly and rightly (`dev/dish_gears.gd`) |
 | `make effect-shots` | Gate L, step 3: shift 1 solved by script, and stills of its effects |
 | `make handling-clips` | Gate H: the gym's scripted run of the handling, stills from it, and pose sheets of its clips |
-| `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails |
+| `make trace SCENE=res://levels/server_room.tscn` | Plays a level's scripted solution headless and prints where the hero and crate are twice a second. For finding out why a solution fails. A tool script like it (`-s`) names none of the game's classes and loads what it needs when it runs: it is compiled before the autoloads exist, so a class it named would fail at the first `Sfx`, and the run would hang |
 | `make test` | GUT tests, headless. Fails if a test file does not load: GUT would only leave it out |
 | `make lint` | `gdlint` and `gdformat --check` (`make format` rewrites) |
 | `make export-mac` / `make export-win` | Builds `HowHardCanItBe-<version>.dmg` and `.exe` into `build/export/`. The `.dmg` is unsigned: for trying out, never for a release |
@@ -290,7 +291,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   A wire with `inverted` set carries its signal while its source is off (an interlock). A
   `Powered` part that takes time to switch (a `Door` waits for a clear doorway) reports its real
   state with `is_on()` and what its inputs ask for with `is_powered()`.
-- **The parts of Gate P** (approved 2026-12-27, in no shift yet; `levels/parts_room.tscn`
+- **The parts of Gate P** (approved 2026-12-27; the cable, the valves and the gears are in the
+  second stages of the three shifts, the conveyor in no shift yet; `levels/parts_room.tscn`
   shows them and `game/tests/test_parts.gd` checks them):
   - `Conveyor`, a `Powered`: while on, it carries crates, loose carryables and the hero along
     its own x (`Hero.ride`). A wire to its child `Reverse` turns it round. It never moves a
@@ -306,6 +308,11 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
     `Carryable`s, hang on its `GearPeg`s. Gears that touch turn each other the opposite way;
     the board is on while the last gear turns the way `goal_clockwise` says. A peg stands on
     the floor in front of the board, so two pegs must not be one above the other.
+  What the second stages added: `Cable.lay` is the bends a cable starts with (the server
+  room's is wound round the water cooler); `GearBoard.width` draws the board narrower, and
+  `stand_spread` sets the places its pegs are used from further apart than the pegs;
+  `Machine.tip(degrees)` tips a model's `head` about `Machine.HUB` (the dish's bowl); `Fan`
+  and `Balance` (on while its two sides agree) are plain blocks until their art is made.
   A part of a part that the hero uses is a `Handle` (the valve's wheel), and a second way out
   for a wire or pipe is a `Port` or a `Powered` child, made in `_init` so that a wire that is
   ready first can find it.
@@ -324,6 +331,12 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   off for `Hud.HINT_AFTER` seconds of play, the HUD adds the next one to the staff note as a PS
   (then a PPS), for the first job not done. `Mission.hint_order` changes which job comes first
   where the checklist's order would mislead (the dish).
+- **A shift may have a second stage** (decided 2026-12-27). `Mission.second_when` names the node
+  whose switching on brings a second sticky note (`second_note`, `second_from`), and an
+  `Objective` marked `late` is left off the job sheet, and out of the hints, until then.
+  `MissionTracker` emits `second_stage` once; the `Hud` shows the note and the new lines.
+  Nothing is locked before the note comes: a late job done early is simply ticked when it
+  appears.
 - **The 2D look is in one place:** `game/ui/ui_kit.gd` (`UiKit`), the UI-B "Sticker" direction
   chosen at Gate 3: white panels with the navy line and a hard shadow, yellow for what can be
   pressed, staff notes as yellow sticky notes in handwriting. A screen is built in code from

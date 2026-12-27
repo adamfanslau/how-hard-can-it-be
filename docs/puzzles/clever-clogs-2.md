@@ -1,8 +1,7 @@
 # A second shift at Clever Clogs AI: two ideas
 
-Workplace: Clever Clogs AI. Status: proposed on 2026-12-27, two ideas for Adam to choose between
-(N2-A, N2-B). Nothing is built. The one that is chosen gets its own full page here, then a plain
-room to play.
+Workplace: Clever Clogs AI. Status: Adam chose **N2-A, Sign for a parcel**, on 2026-12-27. N2-B was
+not chosen and is kept here for the record. Next: a plain room to play.
 
 Its place in the week: a workplace's second shift combines what the first one taught. By now
 the player knows the crate as a step and as a weight, the fuse, the breaker, the pedal, and the

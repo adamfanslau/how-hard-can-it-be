@@ -71,11 +71,11 @@ move-clips: import ## Every animation clip on both heroes, and a scripted run ro
 
 shift-clips: import ## A screenshot of every shift, and a clip of its scripted solution
 	@NAME=server_room SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/server_room.tscn
-	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=64 tools/capture.sh clip res://levels/server_room.tscn
 	@NAME=airlock SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/airlock.tscn
-	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=28 tools/capture.sh clip res://levels/airlock.tscn
+	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=46 tools/capture.sh clip res://levels/airlock.tscn
 	@NAME=dish SECONDS_ARG=1.0 SCENE_ARGS="--no-card" tools/capture.sh shot res://levels/dish.tscn
-	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=42 tools/capture.sh clip res://levels/dish.tscn
+	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=62 tools/capture.sh clip res://levels/dish.tscn
 
 ui-concepts: import ## The UI directions of Gate 3, each over a game screenshot and as a sheet of parts
 	@NAME=ui_base SECONDS_ARG=16 SCENE_ARGS="--demo --no-hud" tools/capture.sh shot res://levels/server_room.tscn
@@ -91,7 +91,7 @@ puzzle-plans: ## The puzzle designs of 0.3.0 as floor plans, for choosing before
 ui-shots: import ## The screens as they are in the game: title, job sheet, play, end of shift, pause menu, a hint
 	@NAME=ui_title SECONDS_ARG=2.2 tools/capture.sh shot res://ui/title.tscn
 	@NAME=ui_card SECONDS_ARG=1.2 tools/capture.sh shot res://levels/server_room.tscn
-	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=64 tools/capture.sh clip res://levels/server_room.tscn
 	@ffmpeg -y -loglevel error -ss 19.2 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/ui_play.png
 	@ffmpeg -y -loglevel error -ss 39.5 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/ui_done.png
 	@echo "[shot] frames of the demo -> build/shots/ui_play.png, ui_done.png"
@@ -116,14 +116,14 @@ env-shots: import ## Gate 4: the parts kit sheet, and stills, a camera flight an
 		NAME=env_outside_$$t SECONDS_ARG=1.0 SCENE_ARGS="--room=res://levels/outside.tscn --at=$$t" tools/capture.sh shot res://dev/tour.tscn || exit 1; \
 	done
 	@NAME=env_outside_tour SECONDS_ARG=28 SCENE_ARGS="--room=res://levels/outside.tscn" tools/capture.sh clip res://dev/tour.tscn
-	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
-	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=28 tools/capture.sh clip res://levels/airlock.tscn
-	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=42 tools/capture.sh clip res://levels/dish.tscn
+	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=64 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=airlock_demo SCENE_ARGS="--demo" SECONDS_ARG=46 tools/capture.sh clip res://levels/airlock.tscn
+	@NAME=dish_demo SCENE_ARGS="--demo" SECONDS_ARG=62 tools/capture.sh clip res://levels/dish.tscn
 
 slice-clips: import ## Gate 5: the title, the arrival and the server room's start-up as clips, and stills from them
 	@NAME=title SECONDS_ARG=10 tools/capture.sh clip res://ui/title.tscn
 	@NAME=arrival SECONDS_ARG=13 tools/capture.sh clip res://levels/arrival.tscn
-	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=64 tools/capture.sh clip res://levels/server_room.tscn
 	@ffmpeg -y -loglevel error -ss 1.6 -i build/clips/arrival.mp4 -frames:v 1 build/shots/slice_arrival_van.png
 	@ffmpeg -y -loglevel error -ss 3.8 -i build/clips/arrival.mp4 -frames:v 1 build/shots/slice_arrival_left.png
 	@ffmpeg -y -loglevel error -ss 8.9 -i build/clips/arrival.mp4 -frames:v 1 build/shots/slice_arrival_sign.png
@@ -171,7 +171,7 @@ move-variants: import ## Gate A: the gym run with the hand-keyed and the lively 
 		&& magick row_Push.png row_Push_b.png row_Carry.png row_Carry_b.png row_CarryIdle_b.png -append ../moves_sheet_3.png
 	@ffmpeg -y -loglevel error -ss 6 -i build/clips/moves_today.mp4 -frames:v 1 build/shots/moves_today.png
 	@ffmpeg -y -loglevel error -ss 6 -i build/clips/moves_lively.mp4 -frames:v 1 build/shots/moves_lively.png
-	@NAME=bold_demo SCENE_ARGS="--demo --no-card" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=bold_demo SCENE_ARGS="--demo --no-card" SECONDS_ARG=58 tools/capture.sh clip res://levels/server_room.tscn
 
 handling-clips: import ## Gate H: the gym run that shows taking hold of a crate, the mark on what would be used and pulling up, with stills from it
 	@NAME=handling SCENE_ARGS="--demo-handling" SECONDS_ARG=27 tools/capture.sh clip res://levels/gym.tscn
@@ -186,11 +186,11 @@ handling-clips: import ## Gate H: the gym run that shows taking hold of a crate,
 		&& magick row_Hold_b.png row_Pull_b.png row_Climb.png -append ../moves_sheet_4.png
 
 effect-shots: import ## Gate L, step 3: shift 1 solved by script, and stills of its effects (sparks, ring, steam, ticks, the end)
-	@NAME=bold_demo SCENE_ARGS="--demo --no-card" SECONDS_ARG=45 tools/capture.sh clip res://levels/server_room.tscn
+	@NAME=bold_demo SCENE_ARGS="--demo --no-card" SECONDS_ARG=58 tools/capture.sh clip res://levels/server_room.tscn
 	@ffmpeg -y -loglevel error -ss 16.5 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_fuse.png
 	@ffmpeg -y -loglevel error -ss 35.1 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_start.png
 	@ffmpeg -y -loglevel error -ss 35.4 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_steam.png
-	@ffmpeg -y -loglevel error -ss 38.0 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_done.png
+	@ffmpeg -y -loglevel error -ss 50.3 -i build/clips/bold_demo.mp4 -frames:v 1 build/shots/fx_done.png
 
 part-clips: import ## Gate P: the room of new parts solved by script, and stills of each part before and after
 	@NAME=parts_demo SCENE_ARGS="--demo" SECONDS_ARG=58 tools/capture.sh clip res://levels/parts_room.tscn
@@ -198,6 +198,18 @@ part-clips: import ## Gate P: the room of new parts solved by script, and stills
 		NAME=parts_$${v}_off SCENE_ARGS="--view=$$v" SECONDS_ARG=1.5 tools/capture.sh shot res://levels/parts_room.tscn || exit 1; \
 		NAME=parts_$${v}_on SCENE_ARGS="--view=$$v --solved" SECONDS_ARG=6 tools/capture.sh shot res://levels/parts_room.tscn || exit 1; \
 	done
+
+stage-clips: shift-clips ## The second stages of the three shifts: the end of each solution clip, stills from it, and the dish with its gears hung wrongly and rightly
+	@ffmpeg -y -loglevel error -ss 35 -i build/clips/server_room_demo.mp4 -t 27 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac build/clips/stage2_server.mp4
+	@ffmpeg -y -loglevel error -ss 13 -i build/clips/airlock_demo.mp4 -t 28 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac build/clips/stage2_airlock.mp4
+	@ffmpeg -y -loglevel error -ss 30 -i build/clips/dish_demo.mp4 -t 27 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac build/clips/stage2_dish.mp4
+	@ffmpeg -y -loglevel error -ss 39 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/stage2_server_shut.png
+	@ffmpeg -y -loglevel error -ss 45 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/stage2_server_unwind.png
+	@ffmpeg -y -loglevel error -ss 21 -i build/clips/airlock_demo.mp4 -frames:v 1 build/shots/stage2_airlock_shut.png
+	@ffmpeg -y -loglevel error -ss 25.5 -i build/clips/airlock_demo.mp4 -frames:v 1 build/shots/stage2_airlock_wheel.png
+	@ffmpeg -y -loglevel error -ss 31 -i build/clips/airlock_demo.mp4 -frames:v 1 build/shots/stage2_airlock_mains.png
+	@ffmpeg -y -loglevel error -ss 46.5 -i build/clips/dish_demo.mp4 -frames:v 1 build/shots/stage2_dish_board.png
+	@$(GODOT) --path game --windowed --resolution 1280x720 -s res://dev/dish_gears.gd -- $(CURDIR)/build/shots/stage2_dish --no-card --no-hud --mute 2>&1 | grep "\[shot\]"
 
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py

@@ -23,7 +23,14 @@ const SPEED: float = 1.5
 ## much less than touching is still not in each other's way, in metres.
 const SLACK: float = 0.025
 const WRONG_COLOUR: Color = Color("f7c948")
+## How wide the model's panel is.
+const MODEL_WIDTH: float = 3.2
 
+## How wide the panel is, in metres. The model is drawn narrower or wider.
+@export var width: float = 3.2
+## Pegs close together are hard to choose between: the places on the floor
+## from which they are used are this many times further apart than the pegs.
+@export var stand_spread: float = 1.0
 @export var drive_at: Vector2 = Vector2(-0.9, 0.9)
 @export var drive_size: Gear.Size = Gear.Size.MEDIUM
 @export var goal_at: Vector2 = Vector2(0.9, 0.9)
@@ -51,8 +58,10 @@ var _shake: float = 0.0
 
 
 func _ready() -> void:
-	add_child(Kit.blocker(Vector3(3.3, 1.9, 0.2), Vector3(0.0, 0.95, 0.0)))
-	add_child(Kit.model("gear_board"))
+	add_child(Kit.blocker(Vector3(width + 0.1, 1.9, 0.2), Vector3(0.0, 0.95, 0.0)))
+	var panel: Node3D = Kit.model("gear_board")
+	panel.scale.x = width / MODEL_WIDTH
+	add_child(panel)
 	_drive = _fixed("gear_drive", drive_at, drive_size)
 	_goal = _fixed("gear_goal", goal_at, goal_size)
 	_drive_lamp = Kit.lamp(_drive.get_parent().get_parent(), "lamp", Lever.OFF_COLOUR)
@@ -66,7 +75,8 @@ func _ready() -> void:
 		peg.name = "Peg%d" % index
 		peg.at = pegs[index]
 		peg.board = self
-		peg.position = Vector3(pegs[index].x, 0.0, STAND_OFF)
+		peg.stand = pegs[index].x * (stand_spread - 1.0)
+		peg.position = Vector3(pegs[index].x * stand_spread, 0.0, STAND_OFF)
 		add_child(peg)
 		_pegs.append(peg)
 	_run = Sfx.loop(&"gears_turn", self)

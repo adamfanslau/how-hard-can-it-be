@@ -117,15 +117,17 @@ func test_crate_button_brings_the_crate_back_from_a_corner() -> void:
 	)
 
 
-func test_door_opens_only_while_the_rack_runs() -> void:
+func test_the_doors_cable_is_live_only_while_the_rack_runs() -> void:
 	var rack: Machine = _level.get_node("Rack")
 	var door: Door = _level.get_node("ExitDoor")
+	var cable: Cable = _level.get_node("Cable")
 	for wire: String in ["WireFuse", "WireBreaker", "WireCooling"]:
-		assert_false(door.is_on(), "the door is shut before %s is on" % wire)
+		assert_false(cable.is_on(), "the cable is dead before %s is on" % wire)
 		rack.set_input(_level.get_node(wire), true)
 	assert_true(rack.is_on(), "three inputs start the rack")
 	await wait_physics_frames(2)
-	assert_true(door.is_on(), "a running rack opens the door")
+	assert_true(cable.is_on(), "a running rack makes the door's cable live")
+	assert_false(door.is_on(), "and the door waits to be plugged in")
 	rack.set_input(_level.get_node("WireCooling"), false)
 	await wait_physics_frames(4)
-	assert_false(door.is_on(), "losing the cooling shuts it again")
+	assert_false(cable.is_on(), "losing the cooling kills the cable again")

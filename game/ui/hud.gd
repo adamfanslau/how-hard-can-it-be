@@ -11,12 +11,20 @@ extends CanvasLayer
 const EDGE: int = 22
 ## How long without ticking anything off before a hint is given, in seconds.
 const HINT_AFTER: float = 90.0
+## How long after the first stage is done the second note lands: once the
+## machine has had its moment.
+const SECOND_AFTER: float = 2.4
 const CONFETTI: Array[Color] = [UiKit.CORAL, UiKit.TEAL, UiKit.LILAC, UiKit.WHITE, UiKit.MINT]
 
 var _hero: Hero
 var _mission: Mission
 var _tracker: MissionTracker
 var _note: PanelContainer
+## The second stage's note, once it has arrived, and where the notes go.
+var _second_note: PanelContainer
+var _side: VBoxContainer
+var _card_note: Control
+var _lines: Array[Control] = []
 ## How long since anything was ticked off, counted only while the player can play.
 var _stuck: float = 0.0
 ## The objective the note's PS is about, or -1, and how many of its hints are out.
@@ -49,6 +57,7 @@ func bind(
 	add_child(_keys)
 
 	var side: VBoxContainer = UiKit.column(18)
+	_side = side
 	side.add_child(_checklist())
 	if _mission.note != "":
 		_note = UiKit.sticky(_mission.note, _mission.note_from, 190.0, 22)
@@ -64,6 +73,7 @@ func bind(
 
 	tracker.objective_changed.connect(_on_objective_changed)
 	tracker.completed.connect(_on_completed)
+	tracker.second_stage.connect(_on_second_stage)
 	if with_card:
 		open_card()
 
@@ -104,6 +114,17 @@ func is_ticked(index: int) -> bool:
 	return _boxes[index].done
 
 
+## True if that line of the checklist is on screen: a job of the second
+## stage is not until its note arrives.
+func is_listed(index: int) -> bool:
+	return _lines[index].visible
+
+
+## What the second note says, or "" while there is none.
+func second_note_text() -> String:
+	return _mission.second_note if _second_note else ""
+
+
 ## The PS on the note, or "" when there is none.
 func hint_text() -> String:
 	if _note == null or _hinted < 0:
@@ -117,7 +138,7 @@ func hint_text() -> String:
 func give_hint() -> bool:
 	if _note == null:
 		return false
-	var index: int = _mission.to_hint(_tracker.done())
+	var index: int = _mission.to_hint(_tracker.done(), _tracker.is_second())
 	if index < 0:
 		return false
 	if index != _hinted:
@@ -126,14 +147,23 @@ func give_hint() -> bool:
 	if _hints_given >= _mission.objectives[index].hints.size():
 		return false
 	_hints_given += 1
-	UiKit.set_ps(_note, hint_text())
+	UiKit.set_ps(_note_for(index), hint_text())
 	Sfx.play(&"card_in")
 	_hero.bubble(&"idea")
-	_note.pivot_offset = _note.size / 2.0
-	var pop: Tween = _note.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	pop.tween_property(_note, "scale", Vector2(1.12, 1.12), 0.12)
-	pop.tween_property(_note, "scale", Vector2.ONE, 0.3)
+	_pop(_note_for(index))
 	return true
+
+
+## The note a job's PS goes on: the second one for a job of the second stage.
+func _note_for(index: int) -> PanelContainer:
+	return _second_note if _mission.objectives[index].late and _second_note else _note
+
+
+func _pop(note: PanelContainer) -> void:
+	note.pivot_offset = note.size / 2.0
+	var pop: Tween = note.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	pop.tween_property(note, "scale", Vector2(1.12, 1.12), 0.12)
+	pop.tween_property(note, "scale", Vector2.ONE, 0.3)
 
 
 func _process(delta: float) -> void:
@@ -185,8 +215,35 @@ func _on_objective_changed(index: int, done: bool) -> void:
 			# That is done: the PS about it goes.
 			_hinted = -1
 			_hints_given = 0
-			UiKit.set_ps(_note, "")
+			UiKit.set_ps(_note_for(index), "")
 	_boxes[index].done = done
+
+
+## The first stage is done. After a moment the jobs of the second are added
+## to the checklist and, unless they are done already, its note arrives.
+func _on_second_stage() -> void:
+	if Sfx.settled():
+		await get_tree().create_timer(SECOND_AFTER).timeout
+	var left: bool = false
+	for index: int in _lines.size():
+		if _mission.objectives[index].late:
+			_lines[index].show()
+			left = left or not _tracker.is_done(index)
+	if not left or _mission.second_note == "" or _tracker.is_complete():
+		return
+	_second_note = UiKit.sticky(_mission.second_note, _mission.second_from, 190.0, 22)
+	_side.add_child(UiKit.tilted(_second_note, 2.5))
+	if _card_note:
+		for old: Node in _card_note.get_children():
+			old.queue_free()
+		var on_card: PanelContainer = UiKit.sticky(
+			_mission.second_note, _mission.second_from, 240.0
+		)
+		_card_note.add_child(UiKit.tilted(on_card, 2.0))
+	_stuck = 0.0
+	Sfx.play(&"card_in")
+	_hero.bubble(&"dots", 1.2)
+	_pop.call_deferred(_second_note)
 
 
 func _on_completed() -> void:
@@ -228,6 +285,8 @@ func _checklist() -> Control:
 		words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		words.custom_minimum_size = Vector2(244.0, 0.0)
 		line.add_child(words)
+		line.visible = not objective.late or _tracker.is_second()
+		_lines.append(line)
 		tasks.add_child(line)
 	var body: VBoxContainer = UiKit.column(0)
 	body.add_child(UiKit.head(names, UiKit.TEAL))
@@ -351,7 +410,12 @@ func _job_card() -> Control:
 	words.custom_minimum_size = Vector2(540.0, 0.0)
 	var foot: HBoxContainer = UiKit.row(20)
 	if _mission.note != "":
-		foot.add_child(UiKit.tilted(UiKit.sticky(_mission.note, _mission.note_from, 240.0), -2.5))
+		# In a holder of its own: the second note takes its place when it comes.
+		_card_note = HBoxContainer.new()
+		_card_note.add_child(
+			UiKit.tilted(UiKit.sticky(_mission.note, _mission.note_from, 240.0), -2.5)
+		)
+		foot.add_child(_card_note)
 	var gap: Control = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(gap)

@@ -24,6 +24,14 @@ text = "Keep the cooling pedal down"
 source = NodePath("CoolingPedal")
 hints = PackedStringArray("The pedal needs something heavy left on it. Not you. You have to leave.")
 
+[sub_resource type="Resource" id="door"]
+script = ExtResource("2_objective")
+id = &"door"
+text = "Plug the door in"
+source = NodePath("DoorSocket")
+hints = PackedStringArray("The plug is on the floor by the water cooler. Its socket is by the door.", "A cable lies where it was carried. Carry the plug back round the water cooler, the other way.", "Twice round. Then it reaches.")
+late = true
+
 [sub_resource type="Resource" id="leave"]
 script = ExtResource("2_objective")
 id = &"leave"
@@ -39,4 +47,7 @@ title = "The server room"
 briefing = "Your job today is to \"keep an eye on the servers\". The servers are off."
 note = "It's easy, just turn it back on."
 note_from = "Gary"
-objectives = Array[ExtResource("2_objective")]([SubResource("fuse"), SubResource("breaker"), SubResource("cooling"), SubResource("leave")])
+second_note = "PS: the door runs off the rack now. I wound its cable round the water cooler so nobody trips. Twice, to be safe."
+second_from = "G."
+second_when = NodePath("Rack")
+objectives = Array[ExtResource("2_objective")]([SubResource("fuse"), SubResource("breaker"), SubResource("cooling"), SubResource("door"), SubResource("leave")])

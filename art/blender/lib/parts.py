@@ -10,7 +10,8 @@ fixed names; the game finds them by name, so do not rename them:
     door      frame, panel, lamp          lift     body, edge
     rack      body, light_0 .. light_3    fuse, crate, exit_mat: one object
     rack      body, light_0 .. light_3, spin (the roof fan; turns while the machine runs)
-    dish      body, light_0 .. light_3, spin (turns while the machine runs)
+    dish      body, light_0 .. light_3, spin (the mast; turns while the machine runs),
+              head (the bowl, which the game tips about the top of the mast)
 
     belt_mid  frame (one metre of rails)  belt_end  frame (the plate at an end)
     belt_post body, lamp, arrow (turns to point the way the belt runs)
@@ -204,8 +205,9 @@ def rack(size=(2.4, 2.0, 0.8), lights=4):
 
 def dish(size=(2.4, 2.0, 0.8), lights=4):
     """The machine of shift 3: a control cabinet with a status panel and, on a
-    mast high above it, the dish. The dish and its mast are one piece, `spin`,
-    standing on the model's own vertical axis so the game can turn it."""
+    mast high above it, the dish. The mast is `spin`, standing on the model's
+    own vertical axis so the game can turn it, and the bowl is `head`, which
+    the game tips about the top of the mast (3.3 m up: `Machine.HUB`)."""
     w, _, d = size
     front = -d / 2
     tall = 1.0
@@ -227,16 +229,16 @@ def dish(size=(2.4, 2.0, 0.8), lights=4):
                   f"light_{i}")
 
     hub = 3.3
-    turning = [
+    mast = [
         cylinder("mast", "grey_light", (0, 0, tall + 0.1), 0.075, hub - tall - 0.1, segments=14),
         ellipsoid("joint", "vent_dark", (0, 0, hub), (0.17, 0.17, 0.17), segments=14, rings=10),
     ]
     tilt = core.place((0, 0, hub), rotation=(math.radians(38), 0, 0))
-    turning.append(core.lathe("bowl", "badge_white", [(0.06, 0.0), (0.08, 0.25), (0.14, 0.5), (0.25, 0.75), (0.4, 0.95),
+    bowl = [core.lathe("bowl", "badge_white", [(0.06, 0.0), (0.08, 0.25), (0.14, 0.5), (0.25, 0.75), (0.4, 0.95),
                                                       (0.43, 0.95), (0.29, 0.75), (0.18, 0.5), (0.12, 0.25),
-                                                      (0.1, 0.0)], segments=28, transform=tilt))
-    turning.append(core.lathe("rim", "tee_coral", [(0.39, 0.93), (0.39, 0.99), (0.45, 0.99), (0.45, 0.93)], segments=28,
-                              transform=tilt))
+                                                      (0.1, 0.0)], segments=28, transform=tilt),
+            core.lathe("rim", "tee_coral", [(0.39, 0.93), (0.39, 0.99), (0.45, 0.99), (0.45, 0.93)], segments=28,
+                       transform=tilt)]
     focus = (0.0, 0.0, 0.95)
     struts = []
     for i in range(3):
@@ -246,7 +248,8 @@ def dish(size=(2.4, 2.0, 0.8), lights=4):
     struts.append(cylinder("horn", "tee_coral", (0, 0, 0.86), 0.07, 0.16, segments=12, bevel=0.02))
     for obj in struts:
         obj.data.transform(tilt)
-    core.join(turning + struts, "spin")
+    core.join(mast, "spin")
+    core.join(bowl + struts, "head")
 
 
 def exit_mat(size=(1.6, 2.0)):

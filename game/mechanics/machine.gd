@@ -21,6 +21,10 @@ const SPIN_UP: float = 1.2
 const LIGHT_UP: Array[float] = [0.25, 0.55, 0.85]
 ## How long the starting-up sound runs before the steady hum takes over, in seconds.
 const START_SECONDS: float = 2.2
+## Where a model's `head` is hinged, measured from the machine's foot, and
+## how long it takes to tip, in seconds.
+const HUB: Vector3 = Vector3(0.0, 3.3, 0.0)
+const TIP_SECONDS: float = 1.4
 ## The colour of the sparks a machine throws when it starts.
 const START_SPARKS: Color = Color(0.7, 1.0, 0.85)
 
@@ -32,6 +36,9 @@ const START_SPARKS: Color = Color(0.7, 1.0, 0.85)
 var _art: Node3D
 ## The piece of the model that turns while the machine runs, if it has one.
 var _spinner: Node3D
+## The hinge of the model's `head`, if it has one: it turns with the spinner.
+var _hinge: Node3D
+var _tipping: Tween
 
 var _lights: Array[StandardMaterial3D] = []
 ## The model's small lights that flicker while it runs, in the richer look.
@@ -52,6 +59,9 @@ func _ready() -> void:
 		_art = Kit.model(model)
 		add_child(_art)
 		_spinner = Kit.piece(_art, "spin")
+		if _spinner and Kit.piece(_art, "head"):
+			_hinge = Kit.pivot(_art, ["head"], HUB)
+			_hinge.reparent(_spinner)
 		_activity = RoomLife.activity(_art)
 		_spill = RoomLife.spill(_art, size)
 		_hide_spare_lights.call_deferred()
@@ -121,6 +131,22 @@ func sputter() -> void:
 	Sfx.play(&"fizz")
 	Fx.steam(self, Vector3(0.0, size.y + 0.1, 0.0))
 	sputtered.emit()
+
+
+## Tips the model's head: so many degrees forward and down from where the
+## model has it, or back and up for less than nothing.
+func tip(degrees: float) -> void:
+	if _hinge == null:
+		return
+	if _tipping:
+		_tipping.kill()
+	_tipping = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_tipping.tween_property(_hinge, "rotation:x", deg_to_rad(degrees), TIP_SECONDS)
+
+
+## How far the head is tipped now, in degrees.
+func tipped() -> float:
+	return rad_to_deg(_hinge.rotation.x) if _hinge else 0.0
 
 
 ## The part a wire carries the signal of, or the source itself.

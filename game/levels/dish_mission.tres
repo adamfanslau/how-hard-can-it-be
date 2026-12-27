@@ -24,6 +24,14 @@ text = "Keep the brake pedal down"
 source = NodePath("BrakePedal")
 hints = PackedStringArray("The brake pedal upstairs wants the crate. The crate can't do stairs. The lift can.", "The lift only runs while the fuse is in its box downstairs. Crate first, fuse after.")
 
+[sub_resource type="Resource" id="sky"]
+script = ExtResource("2_objective")
+id = &"sky"
+text = "Point the dish at the sky"
+source = NodePath("GearBoard")
+hints = PackedStringArray("Every wheel turns the one it touches the other way. Count them.", "Two wheels between the motor and the dish turn it backwards. One would not.", "Take the two off. The big one reaches from the motor to the dish by itself, on the low peg.")
+late = true
+
 [sub_resource type="Resource" id="leave"]
 script = ExtResource("2_objective")
 id = &"leave"
@@ -39,5 +47,8 @@ title = "The dish"
 briefing = "Your job today is to \"point the dish at the sky\". The dish is upstairs. The goods lift runs off a fuse. There is one fuse."
 note = "It's easy. The fuse does both."
 note_from = "Pat"
-hint_order = Array[StringName]([&"brake", &"fuse", &"start", &"leave"])
-objectives = Array[ExtResource("2_objective")]([SubResource("fuse"), SubResource("start"), SubResource("brake"), SubResource("leave")])
+second_note = "PS: it has to point UP. The gearbox is downstairs, two of its wheels on the floor by it. The big one is my coaster."
+second_from = "P."
+second_when = NodePath("Dish")
+hint_order = Array[StringName]([&"brake", &"fuse", &"start", &"sky", &"leave"])
+objectives = Array[ExtResource("2_objective")]([SubResource("fuse"), SubResource("start"), SubResource("brake"), SubResource("sky"), SubResource("leave")])

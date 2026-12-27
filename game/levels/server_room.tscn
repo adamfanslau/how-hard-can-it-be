@@ -20,6 +20,8 @@
 [ext_resource type="Script" path="res://ui/hud.gd" id="18_hud"]
 
 [ext_resource type="PackedScene" path="res://assets/models/env/server_room.glb" id="19_art"]
+[ext_resource type="PackedScene" path="res://mechanics/cable.tscn" id="20_cable"]
+[ext_resource type="PackedScene" path="res://mechanics/plug_socket.tscn" id="21_outlet"]
 
 [node name="ServerRoom" type="Node3D"]
 script = ExtResource("1_script")
@@ -92,10 +94,25 @@ source = NodePath("../CoolingPedal")
 target = NodePath("../Rack")
 route = PackedVector3Array(1.5, 0, 0.4)
 
+[node name="WaterCooler" parent="." instance=ExtResource("3_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.65, -1.4)
+size = Vector3(0.3, 1.3, 0.3)
+colour = Color(0.663, 0.831, 0.961, 1)
+
+[node name="Cable" parent="." instance=ExtResource("20_cable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.02, 0, -3.22)
+length = 7.0
+live_from = NodePath("../Rack")
+plug_at = Vector3(-0.82, 0, 2.17)
+lay = PackedVector3Array(-1.07, 0, 2.07, -1.57, 0, 2.07, -1.57, 0, 1.57, -1.07, 0, 1.57, -1.01, 0, 2.13, -1.63, 0, 2.13, -1.63, 0, 1.51, -1.01, 0, 1.51)
+
+[node name="DoorSocket" parent="." instance=ExtResource("21_outlet")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3, 0, 3.3)
+
 [node name="WireDoor" parent="." instance=ExtResource("13_wire")]
-source = NodePath("../Rack")
+source = NodePath("../DoorSocket")
 target = NodePath("../ExitDoor")
-route = PackedVector3Array(1.1, 0, -2.2, 0.4, 0, -2.2, 0.4, 0, 2.0)
+route = PackedVector3Array(3, 0, 2.75, 4.6, 0, 2.75)
 
 [node name="Hero" parent="." instance=ExtResource("14_hero")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 2.55)

@@ -20,6 +20,8 @@
 [ext_resource type="Script" path="res://ui/hud.gd" id="18_hud"]
 [ext_resource type="PackedScene" path="res://mechanics/lift.tscn" id="19_lift"]
 [ext_resource type="PackedScene" path="res://assets/models/env/dish.glb" id="20_art"]
+[ext_resource type="PackedScene" path="res://mechanics/gear_board.tscn" id="21_board"]
+[ext_resource type="PackedScene" path="res://mechanics/gear.tscn" id="22_gear"]
 
 [node name="Dish" type="Node3D"]
 script = ExtResource("1_script")
@@ -65,11 +67,11 @@ shown = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -2.5)
 
 [node name="LiftFuseBox" parent="." instance=ExtResource("5_socket")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -3.38)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -3.38)
 holds = NodePath("../Fuse")
 
 [node name="Fuse" parent="." instance=ExtResource("6_carryable")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -3)
 
 [node name="LiftHandle" parent="." instance=ExtResource("9_lever")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -3.39)
@@ -105,7 +107,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 0, 2)
 [node name="WireLiftFuse" parent="." instance=ExtResource("13_wire")]
 source = NodePath("../LiftFuseBox")
 target = NodePath("../Lift")
-route = PackedVector3Array(-3.2, 0, -3)
+from_offset = Vector3(0, 0, -0.06)
+route = PackedVector3Array(-0.75, 0, -3.44, -0.75, 0, -3)
 to_offset = Vector3(-1, 0, -0.5)
 
 [node name="WireLiftHandle" parent="." instance=ExtResource("13_wire")]
@@ -137,6 +140,47 @@ source = NodePath("../Dish")
 target = NodePath("../ExitDoor")
 from_offset = Vector3(0.4, 0, 0.4)
 route = PackedVector3Array(4.7, 1.8, 0.34, 4.7, 0, 0.34, 4.7, 0, 2)
+
+[node name="GearBoard" parent="." instance=ExtResource("21_board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -3.4)
+width = 2.1
+stand_spread = 1.6
+drive_at = Vector2(-0.55, 1.05)
+drive_size = 1
+goal_at = Vector2(0.55, 1.05)
+goal_size = 1
+pegs = PackedVector2Array(-0.25, 1.45, 0.25, 1.45, 0, 0.81)
+
+[node name="GearA" parent="." instance=ExtResource("22_gear")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -1.4)
+size = 1
+
+[node name="GearB" parent="." instance=ExtResource("22_gear")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, -1.4)
+size = 1
+
+[node name="Coaster" parent="." instance=ExtResource("3_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 2.05, -0.4)
+size = Vector3(0.7, 0.5, 0.7)
+colour = Color(0.737, 0.776, 0.839, 1)
+
+[node name="GearBig" parent="." instance=ExtResource("22_gear")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 2.3, -0.4)
+size = 2
+
+[node name="WireMotor" parent="." instance=ExtResource("13_wire")]
+source = NodePath("../Dish")
+target = NodePath("../GearBoard")
+from_offset = Vector3(-1.2, 0.25, -0.38)
+route = PackedVector3Array(-3.15, 2.05, -3.48)
+to_offset = Vector3(-0.55, 1.9, 0)
+
+[node name="WireGears" parent="." instance=ExtResource("13_wire")]
+source = NodePath("../GearBoard")
+target = NodePath("../ExitDoor")
+from_offset = Vector3(0.55, 0, 0.12)
+route = PackedVector3Array(-2.05, 0, 2.5, 5, 0, 2.5)
+to_offset = Vector3(0, 0, 0.5)
 
 [node name="Hero" parent="." instance=ExtResource("14_hero")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 2.2)

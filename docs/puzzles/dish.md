@@ -87,27 +87,38 @@ Nothing is used up or locked by being used.
 `game/tests/test_dish.gd` plays the solution with scripted input, and checks that the lift carries
 the hero and the crate and stops when its fuse is taken.
 
-## Second stage: point it at the sky (PZ-3, proposed 2026-12-27, not built)
+## Second stage: point it at the sky (PZ-3, approved 2026-12-27)
+
+Built the same day as a plain addition for Adam to play. Three things changed from the
+paper design, each for a reason found in the room:
+
+- The gearbox is on the ground floor's north wall, under the big screen, and not on the side
+  of the deck: there it would have been edge-on to the camera. The lift's fuse box moved
+  0.85 m west to make room.
+- The motor's wheel and the dish's wheel are medium ones, not small: with small ones the
+  large gear ran into the motor's housing.
+- The two medium gears go on the two high pegs and the large one on the low peg, for the
+  same reason.
 
 New part: gears. This is where the game teaches them.
 
 The dish starts, and the door stays shut. The dish is pointing at the car park. A second
 sticky note lands on the job sheet:
 
-> PS: it has to point UP. The gearbox is under the deck. Two of the wheels are in the box. I
-> have been using the big one as a coaster. P.
+> PS: it has to point UP. The gearbox is downstairs, two of its wheels on the floor by it.
+> The big one is my coaster. P.
 
 ### What is added to the room
 
 | Part | Where | What it does |
 |---|---|---|
-| Gear board | Ground floor, on the side of the deck | The motor's wheel on the left, the dish's wheel on the right, three pegs between. The motor turns while the dish runs |
-| Two medium gears | In a box on the floor by the board | Carried one at a time |
-| The large gear | Upstairs, on the dish's cabinet | The same |
+| Gear board | Ground floor, north wall | The motor's wheel on the left, the dish's wheel on the right, three pegs between. The motor turns while the dish runs |
+| Two medium gears | On the floor near the board (a box for them comes with the art) | Carried one at a time |
+| The large gear | Upstairs, on a small table by the rail | The same |
 | The dish's head | On its mast | Tips up to the sky while its wheel turns the right way, down to the car park while it turns the other way, and stays where it is while the wheels stand still. Up is the door's second input |
 
-The two lower pegs take the medium gears and join the motor to the dish through both. The
-upper peg takes the large gear, which reaches from the motor's wheel to the dish's by itself.
+The two high pegs take the medium gears and join the motor to the dish through both. The
+low peg takes the large gear, which reaches from the motor's wheel to the dish's by itself.
 
 ### The "aha"
 
@@ -123,7 +134,7 @@ the last thing anyone tries.
 ### Solution, after step 5 (the dish runs, and the door is still shut)
 
 6. Take the large gear from the dish's cabinet and jump down with it.
-7. Hang it on the upper peg, with the two lower pegs empty. The dish tips up and the door opens.
+7. Hang it on the low peg, with the two high pegs empty. The dish tips up and the door opens.
 8. Walk out.
 
 The gears can be hung before the dish runs. They turn only once it does.
@@ -137,8 +148,11 @@ The gears can be hung before the dish runs. They turn only once it does.
 | A gear put down anywhere, on either level | It can be picked up; the stairs always work |
 | Dish pointing down | It follows its wheel. Nothing stays where it was left |
 
-### What has to be made
+### As built, and what is still to make
 
-The dish's head that tips (model and the machine's script), a box for the gears, the second
-note, three hints, and the exact places of the pegs, checked by a test that tries every way of
-hanging the three gears. The first five steps and their test do not change.
+The dish's bowl is its own piece of the model, `head`, which `Machine.tip` turns about the top
+of the mast: straight up while the gearbox is right, down while it runs backwards.
+`game/tests/test_dish.gd` tries every way of hanging the three gears: only the large one on
+the low peg, without both medium ones above it, opens the door. The first five steps did not
+change, apart from where the lift's fuse box stands. Still to make: a box for the gears, the
+table and its mug, a gear board drawn at this width, and a clip for the temp hanging a gear.

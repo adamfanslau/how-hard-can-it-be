@@ -81,7 +81,10 @@ Nothing is used up or locked by being used.
 `game/tests/test_airlock.gd` plays the solution with scripted input, and checks the interlock and
 the shortcut that must not work (standing on the pedal, then running for the door).
 
-## Second stage: the pressure (PZ-2, proposed 2026-12-27, not built)
+## Second stage: the pressure (PZ-2, approved 2026-12-27)
+
+Built the same day as a plain addition for Adam to play: the fans and the panel are blocks,
+and there are no new sounds. Art follows when it plays well.
 
 New part: the valve and its pipes. This is where the game teaches them.
 
@@ -95,10 +98,10 @@ second sticky note lands on the job sheet:
 
 | Part | Where | What it does |
 |---|---|---|
-| Mains valve | Lab wall | Open at the start. Lets air into the pipes |
-| Diverter | Airlock, by the partition | Sends the air straight on, to the lab's fan, or out of its side, to the airlock's fan. It has no shut position |
-| Two fans | One in each half | A fan runs while air reaches it. A gauge beside it shows high or low |
-| Pressure panel | Beside the outer door | Two needles and a sign between them: not equal in red, equal in green. Equal is the outer door's third input |
+| Mains valve | Lab, on the north wall under the WASH HANDS poster | Open at the start. Lets air into the pipes |
+| Diverter | Airlock, against the partition | Sends the air out of its side, straight through the partition to the lab's fan, or on, to the airlock's fan. It has no shut position |
+| Two fans | The lab's against the partition, the airlock's under the PRESSURE gauge | A fan runs while air reaches it, and a lamp on it is lit. A gauge of its own comes with the art |
+| Pressure panel | Beside the outer door | A lamp for each side and a sign between them: not equal in red, equal in green. Equal is the outer door's third input |
 
 Pipes run along the floor from the mains valve through the partition to the diverter, and from
 there to each fan. Bands move along a pipe while it carries air, so the way it goes can be read.
@@ -129,8 +132,10 @@ past at step 3 and save the trip.
 | Diverter either way | It only decides which fan runs |
 | In the airlock, needing the mains valve | Over the bench, as before |
 
-### What has to be made
+### As built, and what is still to make
 
-Two fans with gauges and the pressure panel (models, and one small part that is on while its
-two inputs agree), air-coloured pipes, the second note, three hints. The first four steps and
-their test do not change.
+`Fan` and `Balance` (the panel: on while its two sides agree) are new parts, plain blocks for
+now. The second note comes when the pedal is down and the inner door shut. The first four
+steps did not change; `game/tests/test_airlock.gd` checks that one fan runs whichever way the
+diverter points, and that the outer door wants the pressure too. Still to make: models for the
+fans, their gauges and the panel, and sounds.

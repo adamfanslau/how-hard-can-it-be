@@ -10,6 +10,14 @@ text = "Get the outer door open"
 source = NodePath("ExitDoor")
 hints = PackedStringArray("The pedal in the airlock wants something heavy left on it. The crate fits through the inner door.", "The outer door sulks while the inner one is open. Shut it behind the crate and climb in over the bench.")
 
+[sub_resource type="Resource" id="pressure"]
+script = ExtResource("2_objective")
+id = &"pressure"
+text = "Make the pressure the same on both sides"
+source = NodePath("Balance")
+hints = PackedStringArray("The wheel in the airlock only swaps the two fans round.", "Nobody said the fans have to be on. Both off is the same too.", "The mains valve is on the lab wall. Shut it.")
+late = true
+
 [sub_resource type="Resource" id="leave"]
 script = ExtResource("2_objective")
 id = &"leave"
@@ -25,4 +33,8 @@ title = "The airlock"
 briefing = "You only came in to empty the bins. Now you are on the wrong side of the airlock, and it has one rule: its two doors are never open at the same time."
 note = "It's easy, just walk through."
 note_from = "Brenda"
-objectives = Array[ExtResource("2_objective")]([SubResource("outer"), SubResource("leave")])
+second_note = "PS: the outer door also wants the pressure the same on both sides. It's easy, there's a wheel."
+second_from = "B."
+second_when = NodePath("Ready")
+hint_order = Array[StringName]([&"pressure", &"outer", &"leave"])
+objectives = Array[ExtResource("2_objective")]([SubResource("outer"), SubResource("pressure"), SubResource("leave")])

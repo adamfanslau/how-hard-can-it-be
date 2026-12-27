@@ -8,6 +8,9 @@ extends Interactable
 var at: Vector2
 var board: GearBoard
 var gear: Gear
+## How far to the side of the peg this node stands, in metres: a board may
+## spread its pegs' places on the floor.
+var stand: float = 0.0
 
 var _slot: Node3D
 
@@ -15,7 +18,7 @@ var _slot: Node3D
 func _ready() -> void:
 	reach = 0.95
 	var pin: Node3D = Kit.model("peg")
-	pin.position = Vector3(0.0, at.y, -GearBoard.STAND_OFF + GearBoard.FACE)
+	pin.position = Vector3(-stand, at.y, -GearBoard.STAND_OFF + GearBoard.FACE)
 	add_child(pin)
 	# A gear lies flat in the hands; on the peg it faces the room.
 	_slot = Node3D.new()
@@ -41,7 +44,7 @@ func prompt_for(hero: Hero) -> String:
 
 
 func interact(hero: Hero) -> void:
-	hero.look_towards(global_position + Vector3(0.0, 0.0, -1.0))
+	hero.look_towards(global_position + Vector3(-stand, 0.0, -1.0))
 	if gear:
 		var taken: Gear = gear
 		gear = null

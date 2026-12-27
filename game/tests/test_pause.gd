@@ -147,11 +147,16 @@ func test_every_job_on_every_shift_has_a_hint() -> void:
 func test_the_dish_is_hinted_crate_first() -> void:
 	var level: Node = (load(Shift.ORDER[2]) as PackedScene).instantiate()
 	var mission: Mission = level.get_node("Tracker").mission
-	var none_done: Array[bool] = [false, false, false, false]
+	var none_done: Array[bool] = [false, false, false, false, false]
 	assert_eq(mission.objectives[mission.to_hint(none_done)].id, &"brake")
-	var crate_up: Array[bool] = [false, false, true, false]
+	var crate_up: Array[bool] = [false, false, true, false, false]
 	assert_eq(mission.objectives[mission.to_hint(crate_up)].id, &"fuse")
-	var all_done: Array[bool] = [true, true, true, true]
+	# The dish runs, the door is still shut: before the second note comes the
+	# hint is for the way out, and after it for the gears.
+	var running: Array[bool] = [true, true, true, false, false]
+	assert_eq(mission.objectives[mission.to_hint(running, false)].id, &"leave")
+	assert_eq(mission.objectives[mission.to_hint(running, true)].id, &"sky")
+	var all_done: Array[bool] = [true, true, true, true, true]
 	assert_eq(mission.to_hint(all_done), -1, "nothing left to hint at")
 	level.free()
 
