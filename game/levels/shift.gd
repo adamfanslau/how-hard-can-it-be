@@ -1,9 +1,10 @@
 class_name Shift
 extends Node3D
 ## What every shift (a mission level) does: sets up the look, the HUD and the
-## mission, restarts on R, and moves on to the next shift when this one is
-## done. A level's own script extends this, wires its parts together and holds
-## its SOLUTION: the Autopilot steps that solve it, which its test plays.
+## mission, restarts on R, writes the shift into `Progress` when its last job
+## is ticked, and goes back to the rota when the player clocks off. A level's
+## own script extends this, wires its parts together and holds its SOLUTION:
+## the Autopilot steps that solve it, which its test plays.
 ##
 ## A shift scene needs these nodes: WorldEnvironment, Sun, Hero, Tracker, Hud.
 ## `-- --demo` plays the solution instead of reading the keyboard,
@@ -15,7 +16,10 @@ extends Node3D
 ## again with R goes straight to work.
 
 ## The shifts in the order they are played: three at Clever Clogs AI, then
-## Placebo Works, then Upwards Space Agency. Keys 1 to 5 jump straight to one.
+## Placebo Works, then Upwards Space Agency. The rota (`Rota`) shows them, and
+## `Progress` keeps which are finished. Run from the editor, as `make run`
+## does, keys 1 to 5 jump straight to one; a build has no such keys, because
+## there the shifts open one at a time.
 const ORDER: Array[String] = [
 	"res://levels/server_room.tscn",
 	"res://levels/parcel.tscn",
@@ -33,7 +37,8 @@ const START_FLASH: float = 1.4
 ## How long after a machine fails to start the temp shrugs: the handle's own
 ## animation has to finish first.
 const SHRUG_AFTER: float = 0.75
-const TITLE: String = "res://ui/title.tscn"
+## Where a shift is left for: the week's rota.
+const ROTA: String = "res://ui/rota.tscn"
 
 var _done: bool = false
 var _menu: PauseMenu
@@ -53,7 +58,7 @@ func _ready() -> void:
 	if args.has("--no-hud") or args.has("--no-card"):
 		with_card = false
 	Session.briefed = scene_file_path
-	$Hud.bind(_hero, $Tracker, _next() != "", with_card)
+	$Hud.bind(_hero, $Tracker, with_card)
 	$Tracker.completed.connect(_on_completed)
 	for machine: Node in find_children("*", "Machine", true, false):
 		(machine as Machine).state_changed.connect(_on_machine_changed)
@@ -89,9 +94,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"swap_hero"):
 		Session.build = "woman" if _hero.build == "man" else "man"
 		_hero.set_build(Session.build)
-	elif event.is_action_pressed(&"next_shift") and _done and _next() != "":
-		get_tree().change_scene_to_file(_next())
-	elif event is InputEventKey and event.pressed and not event.echo:
+	elif event.is_action_pressed(&"next_shift") and _done:
+		get_tree().change_scene_to_file(ROTA)
+	elif OS.has_feature("editor") and event is InputEventKey and event.pressed and not event.echo:
 		var number: int = (event as InputEventKey).physical_keycode - KEY_1
 		if number >= 0 and number < ORDER.size():
 			get_tree().change_scene_to_file(ORDER[number])
@@ -106,17 +111,10 @@ func _on_menu_chosen(what: StringName) -> void:
 		&"start_again", &"looks":
 			# A change of looks shows when the room is loaded again.
 			get_tree().reload_current_scene()
-		&"title":
-			Session.briefed = ""
-			get_tree().change_scene_to_file(TITLE)
+		&"rota":
+			get_tree().change_scene_to_file(ROTA)
 		&"quit":
 			get_tree().quit()
-
-
-## The scene that follows this one, or "" after the last.
-func _next() -> String:
-	var index: int = ORDER.find(scene_file_path)
-	return ORDER[index + 1] if index >= 0 and index + 1 < ORDER.size() else ""
 
 
 ## The moment the level is for: the machine runs. The camera draws back to
@@ -145,6 +143,7 @@ func _on_machine_sputtered() -> void:
 
 func _on_completed() -> void:
 	_done = true
+	Progress.finish(scene_file_path)
 	await get_tree().create_timer(0.4).timeout
 	_hero.emote(&"Celebrate", &"Happy")
 	Fx.sparks(_hero, Vector3(0.0, 1.5, 0.0), Color.WHITE, 16, 1.3)

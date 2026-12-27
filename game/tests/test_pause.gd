@@ -84,9 +84,9 @@ func test_the_rows_that_end_the_shift_are_reported() -> void:
 	menu.step(-2)
 	assert_eq(menu.picked(), &"quit", "going up from the top comes round to the bottom")
 	menu.step(-1)
-	assert_eq(menu.picked(), &"title")
+	assert_eq(menu.picked(), &"rota")
 	menu.press()
-	assert_signal_emitted_with_parameters(menu, "chosen", [&"title"])
+	assert_signal_emitted_with_parameters(menu, "chosen", [&"rota"])
 	assert_false(get_tree().paused)
 
 
@@ -196,7 +196,8 @@ func test_the_street_is_behind_the_title() -> void:
 	assert_not_null(title.find_child("shell_road", true, false), "the street is there")
 	var van: Node3D = title.find_child("prop_van", true, false)
 	assert_false(van.visible, "the van has not come yet")
-	assert_true(title._camera.current, "and the camera looks at it")
+	var street: StreetBackdrop = title.find_children("*", "StreetBackdrop", false, false)[0]
+	assert_true(street.camera.current, "and the camera looks at it")
 
 
 func test_escape_is_the_pause_key() -> void:

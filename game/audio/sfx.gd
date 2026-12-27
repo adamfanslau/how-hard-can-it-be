@@ -101,6 +101,8 @@ func _ready() -> void:
 	if not silent_run() and not OS.has_feature("movie"):
 		settings_path = SETTINGS
 		load_levels()
+	# Progress through the week is kept on the same terms as the settings.
+	Progress.begin(OS.get_cmdline_user_args(), settings_path != "")
 
 
 ## Counts how long the scene on screen has been there. It is counted here and

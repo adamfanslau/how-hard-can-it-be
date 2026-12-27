@@ -75,12 +75,14 @@ Run from the repo root.
 | `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
 | `make rota-concepts` | Renders the two layouts of the rota screen (`art/concepts/ui/rota.html`) to PNG in `build/concepts/ui/`, over fresh stills of the five rooms and the street |
+| `make rota-photos` | Takes the pictures of the rooms that the rota's cards show, into `game/assets/photos/`. Run it when a room's art changes |
+| `make rota-shots` | Screenshots of the rota in the game with none, two, three and all five shifts done, and a clip of a stamp coming down (`dev/rota_demo.tscn`) |
 | `make puzzle-plans` | Renders the puzzle designs of 0.3.0 as floor plans (`art/concepts/puzzles/plans.html`) to PNG in `build/concepts/puzzles/` |
-| `make ui-shots` | Screenshots of the real screens: title, job sheet, play, end of shift, pause menu, a hint |
+| `make ui-shots` | Screenshots of the real screens: title, credits, licences, job sheet, play, end of shift, pause menu, a hint |
 | `make slice-clips` | Gate 5: a clip of the title screen, of the arrival and of shift 1's scripted solution, and stills taken from them |
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make env-shots` | The parts kit sheet (`dev/kit_sheet.tscn`), and for every room and the street: stills, a camera flight (`dev/tour.tscn`) and the solution clip |
-| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift by its place in the week (1 to 5), `SHIFT=dish` by its scene's name, `TIDY=1` leaves out the rooms' clutter, `LOOK=p` shows the simple look (`a`, `b`, `c` the steps between), `PLUS=1` adds the bold look's costly extras, `MOVES=a` shows the hand-keyed movement |
+| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift by its place in the week (1 to 5), `SHIFT=dish` by its scene's name, `DONE=2` shows the rota as it is after two shifts and saves nothing, `TIDY=1` leaves out the rooms' clutter, `LOOK=p` shows the simple look (`a`, `b`, `c` the steps between), `PLUS=1` adds the bold look's costly extras, `MOVES=a` shows the hand-keyed movement |
 | `make outside` | Runs `levels/outside.tscn`, the street outside Clever Clogs AI, to walk about on |
 | `make gym` | Runs `levels/gym.tscn`, a plain room with a crate, a fuse and a lever for trying movement and handling (`MOVES=a` for the hand-keyed movement) |
 | `make parts` | Runs `levels/parts_room.tscn`, a plain room with the four new parts of Gate P, each with something small to do (R starts it again) |
@@ -106,10 +108,10 @@ game/        Godot project
   levels/    one scene per mission, plus test rooms
   mechanics/ reusable puzzle parts (button, lever, door, valve, fuse box …), one scene each
   missions/  mission and objective resources, and the tracker that watches them
-  ui/        UiKit (the 2D look), HUD, title screen
+  ui/        UiKit (the 2D look), HUD, title screen, rota, saved progress, credits
   audio/     Sfx and Music, the two autoloads that play sound
   dev/       capture and debug scripts, left out of exported builds
-  assets/    models/ sprites/ fonts/ textures/ audio/   (models, sprites and textures are build outputs, see below)
+  assets/    models/ sprites/ fonts/ textures/ photos/ audio/   (models, sprites, textures and photos are build outputs, see below)
   tests/     GUT tests, left out of exported builds
 art/
   blender/   Python generators: lib/ shared helpers, characters/, props/, env/
@@ -256,8 +258,8 @@ build/       gitignored: renders, shots, clips, exports, assembled board
 - **Third-party assets:** CC0 only, with one exception Adam agreed to on 2026-12-13: fonts under
   the SIL Open Font Licence. A font goes in `game/assets/fonts/` with its licence file beside it as
   `<name>-OFL.txt` (a test checks this), and exports include those files. Anything else: keep the
-  kit's licence file beside it in `art/third_party/`. Either way, add a line to `CREDITS.md` in
-  the same commit. Nothing with unclear terms goes in a public repo.
+  kit's licence file beside it in `art/third_party/`. Either way, add a line to `CREDITS.md`
+  and to the credits screen (`Credits.FONTS`, `Credits.BORROWED`) in the same commit. Nothing with unclear terms goes in a public repo.
 
 ## Review gates
 
@@ -340,9 +342,34 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   `MissionTracker`). Read it at that moment, never pass a value captured in `_ready`: a part that
   settles into its start state later (a fuse box that starts filled) would be overwritten.
 - **A shift is a level whose script extends `Shift`** (`game/levels/shift.gd`), which sets up the
-  look, HUD and mission, and handles restart and moving on. The order of play is `Shift.ORDER`
+  look, HUD and mission, and handles restart and clocking off. The order of play is `Shift.ORDER`
   (decided 2026-12-27: the three shifts at Clever Clogs AI, then the airlock, then the dish), and
-  a mission's `number` is its place in it; `WEEK` in the Makefile is the same list.
+  a mission's `number` is its place in it; `WEEK` in the Makefile is the same list. A shift's
+  mission is the file `<level>_mission.tres` beside its scene, which is where the rota finds it.
+  Keys 1 to 5 jump to a shift only when the game is run from the editor (`make run`): a build
+  has no such keys.
+- **The rota** (`game/ui/rota.gd`, `Rota`; layout RO-B, chosen 2026-12-27) is the screen between
+  the title and a shift: a `RotaCard` for each day of the week, Monday to Friday. A finished
+  shift is stamped and can be done again, the first unfinished one is today's, and the rest are
+  shut until the one before is done. The title's Clock in leads to it; a finished shift's Clock
+  off and the pause menu's Back to the rota lead back; Escape there goes to the title. Monday
+  goes by way of the arrival until it has been finished once. A card's picture is
+  `game/assets/photos/<level>.jpg`, taken by `make rota-photos`; its day is `RotaCard.DAYS`; the
+  agency's note is `Rota.NOTES`, one for each number of shifts done. A new shift needs all
+  three, and a test says so. The street behind it and behind the title is `StreetBackdrop`.
+- **Progress through the week is `Progress`** (`game/ui/progress.gd`, static): which shifts are
+  finished, by their scenes' names, written to `user://progress.cfg` the moment a shift's last
+  job is ticked (`Shift` calls `Progress.finish`). It is kept on the same terms as the
+  settings, and not at all in a run played by script (`-- --demo`): a test, a screenshot or a
+  recording neither reads nor writes the file (`Progress.path` is empty). `-- --done=2` shows
+  the week after its first two shifts and keeps nothing. The file is read by hand, not by
+  `ConfigFile`, so that a damaged one is a fresh week and not an error in the log.
+- **The credits** (`game/ui/credits.gd`, `Credits`) are reached from the title screen with C.
+  The first page names who and what the game is made of; the second is every licence in full:
+  the engine's, those of the work inside the engine (asked of the engine itself, so they follow
+  its version) and the fonts'. `Credits.FONTS` and `Credits.BORROWED` are keyed by the font
+  files' names and by the folders in `art/third_party/`, and a test compares them: a new font
+  or kit needs its line there, as it needs one in `CREDITS.md`.
 - Mission objectives are data (`Resource` files), not code in the level script: a `Mission` holds
   `Objective`s, each naming a level node to watch. `MissionTracker` reports progress and `Hud`
   shows it. The mission also holds what the job sheet says: shift number, workplace, briefing and
@@ -397,7 +424,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   kept in `user://settings.cfg`. A test, a screenshot or a recording neither reads nor writes
   that file (`Sfx.settings_path` is empty), so clips are always at the mixed levels.
 - **What carries over between scenes** is in `Session` (static variables): the hero that was
-  picked, and which shift has already shown its job sheet.
+  picked, and which shift has already shown its job sheet (the rota forgets it, so a shift
+  entered from there opens with its sheet).
 - **The hero reacts with a bubble:** `Hero.bubble(kind)`, or an emote whose expression has one in
   `Hero.BUBBLES`. While a card is on screen the HUD sets `Hero.input_locked`.
 - **Every shift has a `SOLUTION`**: a constant list of `Autopilot` steps (`goto`, `use`, `wait` …)

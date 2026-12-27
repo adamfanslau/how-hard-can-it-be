@@ -1,5 +1,8 @@
 # Credits
 
+The game shows a shorter form of this page on its credits screen (C on the title screen), with
+the licences of the engine, of the work inside it and of the fonts in full on a second page.
+
 ## Engine and tools
 
 - [Godot Engine](https://godotengine.org/), MIT licence.
@@ -28,7 +31,7 @@ and is not part of the game.
 
 ## Third-party art (CC0)
 
-Used by the richer look and the livelier movement that are in review at Gates L and A. Each keeps its licence file beside it in
+Used by the bold look and the lively movement. Each keeps its licence file beside it in
 `art/third_party/`.
 
 | What | From | Licence | Where it ends up |
@@ -48,7 +51,7 @@ only, with credit to Suno. They are here because this game is free and non-comme
 or reuse this project, do not sell, monetise or relicense the music: replace it. The game runs
 without the files.
 
-The game credits them on its title screen: "Music made with Suno".
+The game credits them on its title screen, "Music made with Suno", and on its credits screen.
 
 ## Other third-party assets
 

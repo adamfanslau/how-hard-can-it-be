@@ -17,6 +17,7 @@ const KEYS: Dictionary = {
 	&"reset": [KEY_R],
 	&"briefing": [KEY_B],
 	&"next_shift": [KEY_N],
+	&"credits": [KEY_C],
 	&"fullscreen": [KEY_Z, KEY_F11],
 	&"pause": [KEY_ESCAPE, KEY_P],
 	&"quit": [KEY_ESCAPE],
@@ -40,6 +41,7 @@ const BUTTONS: Dictionary = {
 	&"reset": JOY_BUTTON_BACK,
 	&"briefing": JOY_BUTTON_LEFT_SHOULDER,
 	&"next_shift": JOY_BUTTON_RIGHT_SHOULDER,
+	&"credits": JOY_BUTTON_Y,
 	&"pause": JOY_BUTTON_START,
 	&"quit": JOY_BUTTON_BACK,
 }

@@ -89,14 +89,14 @@
   {
    "id": "R",
    "name": "Art of 0.3.0",
-   "status": "proposed",
-   "note": "art for the second stages and the two new rooms, and four sounds (AR-1 to AR-4), for review"
+   "status": "approved",
+   "note": "the art of the second stages and the two new rooms, and four sounds, are approved as made (AR-1 to AR-4)"
   },
   {
    "id": "O",
-   "name": "Rota",
-   "status": "proposed",
-   "note": "two layouts of the rota screen (RO-A a list, RO-B five cards), for choosing"
+   "name": "Rota and credits",
+   "status": "review",
+   "note": "layout B (RO-B) built in the game with saved progress, and a credits screen, for review (RG-1, RG-2, CR-1)"
   }
  ],
  "frame": {
@@ -2592,8 +2592,111 @@
   "next": "their art and sounds, then the rota and saved progress.",
   "approved_note": "Approved on 2026-12-27: both rooms as built (NR-1, NR-2). They are shifts 2 and 3 of the week. Two questions were left unanswered and keep their state: Working late does not force its first step, and the assistant is still called Klomp. The clips of the plain rooms are gone from here: the same solutions are shown with the art, in the section above."
  },
+ "rotabuilt": {
+  "kicker": "The rota and the credits, in the game: for review",
+  "heading": "The week has a rota, the game remembers what you have finished, and there are credits",
+  "note": "Layout B is built as you chose it: five cards, Monday to Friday, opening one at a time. Clock in on the title screen now leads here, a finished shift ends here, and what you have finished is kept between runs. Three things changed around it, which follow from the rota but which you did not see in the mock-up; they are the second item. The credits screen, which the plan lists among the things a release for strangers needs, is the third.",
+  "run_note": "To see it. The first line is the game as a player gets it and keeps your real progress; the others show the rota part of the way through the week and keep nothing:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run\ncd ~/dev/how-hard-can-it-be && make run DONE=2\ncd ~/dev/how-hard-can-it-be && make run DONE=5",
+  "try": [
+   "On the rota: A and D (or the arrows) choose a card, F or Enter clocks in, Escape goes back to the title. The mouse works too: one click chooses, a second clocks in.",
+   "Choose a day that is still shut and press F: its padlock shakes and nothing else happens.",
+   "Finish a shift and press N, Clock off: you come back to the rota, the stamp comes down on that day and the next one is today's.",
+   "Quit the game after finishing a shift and start it again with make run: the stamp is still there.",
+   "To start the week again, delete progress.cfg in ~/Library/Application Support/Godot/app_userdata/How Hard Can It Be/. Your settings are in another file beside it and stay.",
+   "On the title screen press C for the credits; F there turns to the licences, W and S scroll them, Escape goes back."
+  ],
+  "items": [
+   {
+    "id": "RG-1",
+    "status": "proposed",
+    "title": "The rota screen",
+    "note": "A card for each day with a picture of its room. A finished shift carries the green stamp, sits a little crooked and says Done; chosen, it offers Do it again. Today's card is bigger and has the Clock in button. A day still to come is grey under a padlock and says which day it waits for. The yellow ring is the card you are on. The bar underneath fills as the week goes, and the agency's sticky note has a line for each state of the week, six in all. The street behind it is the title screen's. Monday goes by way of the van's arrival the first time, and straight to the room after that.",
+    "clip": "rota_demo",
+    "clip_poster": "ui_rota_2.png",
+    "clip_note": "11 seconds, played by script: Tuesday has just been finished and gets its stamp, then the choice goes along the week; Thursday and Friday shake their padlocks when pressed.",
+    "shots": [
+     {
+      "file": "ui_rota_0.png",
+      "caption": "A fresh week: only Monday is open.",
+      "alt": "The rota over a pale street: a larger first card ringed in yellow, Mon, Today, The server room, with a Clock in button, and four grey cards with padlocks that say After Monday to After Thursday. An empty bar and 0 of 5 shifts done. A sticky note reads Welcome to the week. Monday first. How hard can it be?"
+     },
+     {
+      "file": "ui_rota_2.png",
+      "caption": "Two shifts done: Wednesday is today.",
+      "alt": "The same screen with the first two cards tilted and stamped with green ticks, the third card larger and ringed in yellow with Clock in, and two grey padlocked cards. The bar is two fifths green. The note reads Two down. Try not to break anything on Wednesday."
+     },
+     {
+      "file": "ui_rota_5.png",
+      "caption": "The whole week done. Every shift can be done again.",
+      "alt": "All five cards tilted and stamped, the last one ringed in yellow and offering Do it again, a full green bar, 5 of 5 shifts done, and a note that reads That's the week. We've had worse. We'll be in touch."
+     },
+     {
+      "file": "ui_rota_after.png",
+      "caption": "Taken at the end of a scripted walk from the title through the rota, the arrival and shift 1 and back: Monday stamped, Tuesday today.",
+      "alt": "The rota with the first card stamped and the second card, Tue, Today, Goods-in, larger and ringed in yellow; 1 of 5 shifts done."
+     }
+    ]
+   },
+   {
+    "id": "RG-2",
+    "status": "proposed",
+    "title": "Saved progress, and three changes that came with the rota",
+    "note": "Progress is written to a small file the moment a shift's last job is ticked, and read when the game starts. A missing or damaged file is a fresh week. A shift you finish with make run SHIFT=3 counts too, even out of turn. Runs played by script, tests, screenshots and recordings neither read nor write the file. The three changes: at the end of a shift N is now Clock off and goes back to the rota, where it used to be Next shift; the pause menu's Back to the title is now Back to the rota; and keys 1 to 5, which jumped straight to a shift, now work only under make run and not in a built game, because there the shifts open one at a time.",
+    "shots": [
+     {
+      "file": "ui_clock_off.png",
+      "caption": "The end of a shift: N is Clock off.",
+      "alt": "The server room with every job ticked and a tilted yellow sign that says Shift complete! How hard was that?; under it a pill with the key N, Clock off, and the key R, Do it again."
+     }
+    ]
+   },
+   {
+    "id": "CR-1",
+    "status": "proposed",
+    "title": "The credits screen",
+    "note": "Reached with C from the title screen, which has a Credits pill beside Full screen and Quit. The first page says who made what: the code and art by Claude and directed and reviewed by a human, the music made with Suno, the three fonts, the three borrowed CC0 kits, Godot and Blender, and the licences of the code and the artwork. The second page is every licence in full, to scroll: Godot's own, then the work inside Godot as the engine itself lists it, then the fonts'. Godot's licence asks for its notice to travel with the game, and until now the builds carried none.",
+    "shots": [
+     {
+      "file": "ui_credits.png",
+      "caption": "The credits.",
+      "alt": "A white sheet with a teal head that says Credits over the pale street. Two columns: Made by, Music, Built with and Yours to take apart on the left; Lettering and Borrowed, with thanks on the right. Under it a pill with the keys F, Licences, and Esc, Back."
+     },
+     {
+      "file": "ui_licences.png",
+      "caption": "The licences, which scroll: about 2,300 lines, nearly all from the engine.",
+      "alt": "The same sheet headed Licences, showing This game is made with Godot Engine, which is used under this licence, and the MIT licence text, with a scroll bar at the right. The pill under it has W and S, Scroll, F, Credits, and Esc, Back."
+     },
+     {
+      "file": "ui_title_credits.png",
+      "caption": "The title screen, with Credits in the corner.",
+      "alt": "The title screen: the logo and a sticky note on the left, the two temps to pick from on the right, and along the bottom three pills, Full screen, Credits and Quit, with Music made with Suno and the version at the far right."
+     }
+    ]
+   }
+  ],
+  "caveats": [
+   "Checked by script: a walk from the title through the rota, the arrival and shift 1 and back, pressing the keys, with every scene change checked; and 166 of 166 tests, 19 of them new, for the rota and for progress, including damaged files.",
+   "Not checked: I have not played it by hand, used the mouse on the cards, or held a gamepad. I did not quit and restart the game to see the file read back; a test does the same thing with a file of its own.",
+   "The stamp comes down with the tick sound the job sheet already uses. There are no new sounds. A shut day makes no sound when pressed.",
+   "There is no way in the game to start the week again; a finished week leaves every shift open to do again.",
+   "The cards' pictures are stills taken from above each room, 616 by 420 pixels, about 160 KB for the five. make rota-photos takes them again when a room changes.",
+   "With nine shifts the row of five will not do as it is: that is for the release after this one.",
+   "The credits say a human directed and reviewed the game and give no name and no address of the repository. Say if you want either there.",
+   "The credits show the version in the project file, which is still 0.2.0 until a release is made.",
+   "Seen on screen as stills only. The licences page is long; I scrolled it in a test, not by hand."
+  ],
+  "questions": [
+   "RG-1: is the rota right as built?",
+   "RG-2: are Clock off, Back to the rota, and the number keys only under make run all right?",
+   "CR-1: are the credits right, and should your name or the repository's address be on them?",
+   "The agency's six notes are mine. Say if any should change."
+  ],
+  "reply": "RG-1 ok, RG-2 ok, CR-1 ok",
+  "next": "the checks before 0.3.0 that need you: the Windows build on a real PC and a first-time player. Then the release, when you ask for it."
+ },
  "artgate": {
-  "kicker": "Art for what you approved today: for review",
+  "kicker": "Art of the second stages and the two new rooms: approved",
   "heading": "The second stages and the two new rooms have their art",
   "note": "Everything you approved as plain blocks now has its models, and there are four new sounds. How the puzzles play has not changed: the same scripted solutions pass the same tests, and the furniture stands clear of the routes they take. I looked at every still and clip here before putting it up.",
   "run_note": "To see it in the game. Shifts 2 and 3 are the new rooms; 1, 4 and 5 have the second-stage pieces:",
@@ -2608,7 +2711,7 @@
   "items": [
    {
     "id": "AR-1",
-    "status": "proposed",
+    "status": "approved",
     "title": "The second stages' new pieces",
     "note": "Server room: the water cooler the cable is wound round. Airlock: the two fans, each with blades in a cowl, a lamp and a dial whose hand swings from left to right as the fan speeds up, and the pressure panel, with a lamp and a name for each side and an equals sign that is struck through and red while the two differ. Dish: Pat's table by the rail with a HANDS OFF card, a mug of tea standing on the large gear (it drops to the table when the gear is taken), the box the two medium gears were tipped out of, and the gear board drawn at its real width instead of the wide one squeezed.",
     "shots": [
@@ -2641,7 +2744,7 @@
    },
    {
     "id": "AR-2",
-    "status": "proposed",
+    "status": "approved",
     "title": "Shift 2: goods-in and the cold room",
     "note": "One room in two halves, as you played it. Goods-in has a roller shutter the parcel came in by, a bay painted on the floor where it waits, shelves, and a yellow rail where the grey barrier was. The cold room has a floor of its own colour so the two halves read as two rooms, the fuse cabinet you climb, and pipes. The parcel is now a taped cardboard box with a label and a FRAGILE sticker; it behaves exactly as the crate did. The card rig is two rows of graphics cards in an open frame, with the same status lights and roof fan as the rack. The glass wall, belt, scale, handles and doors are the parts as they were.",
     "clip": "env_parcel_tour",
@@ -2685,7 +2788,7 @@
    },
    {
     "id": "AR-3",
-    "status": "proposed",
+    "status": "approved",
     "title": "Shift 3: the late office",
     "note": "The office is carpeted and the server corner keeps the bare floor. Each has a desk with a monitor, and the mat in front of it. Cardboard Gary is a printed cut-out on a box, waving: glasses, tie, a badge. His coat and hat are on the stand behind him. The assistant has a wide screen high on the wall with a camera beside it, whose lens is green while it sees somebody and red while it does not. A room that is switched off is now shaded all over, walls and furniture too, where the plain room darkened only its floor. Daylight still falls in at the windows of a room that is off.",
     "clip": "env_working_late_tour",
@@ -2729,7 +2832,7 @@
    },
    {
     "id": "AR-4",
-    "status": "proposed",
+    "status": "approved",
     "title": "Four new sounds",
     "note": "A fan whirrs while it runs (a loop, quieter than the conveyor). The pressure panel chimes when its two sides come to agree: the same note twice, then the one above. The assistant plays two soft notes going up when a room comes on and two coming down when it goes off; when you walk from one room to the other you hear the up first and the down a moment after. They are the last four in the list of sound effects further down this page, where each can be played. I cannot hear: I checked their levels and pitches by measurement, and you are the first to listen."
    }
@@ -2748,10 +2851,11 @@
    "The assistant's lens is green or red and the off-sound is two notes down. Enough to notice, or should the switch-off be louder?"
   ],
   "reply": "AR-1 ok, AR-2 ok, AR-3 ok, AR-4 ok",
-  "next": "the rota and saved progress (a mock-up with two layouts first), then the credits screen."
+  "next": "the rota and saved progress (a mock-up with two layouts first), then the credits screen.",
+  "approved_note": "Approved on 2026-12-27: the second stages' pieces (AR-1), goods-in and the cold room (AR-2), the late office (AR-3) and the four sounds (AR-4), all as made."
  },
  "rotagate": {
-  "kicker": "The rota, on paper: for you to choose",
+  "kicker": "The rota, on paper: decided",
   "heading": "The screen between the title and a shift, in two layouts",
   "note": "Nothing here is built. With five shifts and saved progress the game needs a place that shows the week: which shifts are done, which one is next, and a way to do a finished one again. These are two layouts of the same thing in the game's own 2D look, each shown with two shifts done and the third next. In both, a finished shift can be played again, the next one is open, and the ones after it open one at a time. Progress would be kept between sessions in a small file beside the settings.",
   "run_note": "Nothing to run yet. The mock-up is a page in the repository, which make rota-concepts turns into these pictures:",
@@ -2763,7 +2867,7 @@
   "items": [
    {
     "id": "RO-A",
-    "status": "proposed",
+    "status": "declined",
     "title": "Layout A: the list",
     "note": "The agency's rota as a sheet with a row for each day: the shift's name, the workplace, and on the right a tick, a Clock in button or a padlock. Up and down choose. Beside it, the agency's sticky note and the temp you picked. Calm and quick to read; it would also hold nine shifts without changing, which is where the plan ends up. It shows nothing of the rooms themselves.",
     "image": "concepts/rota_a.png",
@@ -2773,7 +2877,7 @@
    },
    {
     "id": "RO-B",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "Layout B: five cards",
     "note": "A card for each day with a picture of its room. Finished ones carry a green tick stamp and sit a little crooked, today's is bigger and ringed in yellow with its Clock in button, and the ones to come are grey under a padlock. Left and right choose. A bar underneath fills as the week goes. My pick: the pictures make each shift a place you remember, the week reads at a glance, and it is the more playful of the two. Its cost: five cards fill the width, so nine shifts would need the row to slide, or a row for each workplace.",
@@ -2795,6 +2899,7 @@
    "Should the shifts open one at a time, as shown, or should all five be open from the start?"
   ],
   "reply": "RO-B, weekdays, one at a time",
-  "next": "the rota built in the game with saved progress, then the credits screen."
+  "next": "the rota built in the game with saved progress, then the credits screen.",
+  "approved_note": "Chosen on 2026-12-27: layout B, five cards (RO-B), with the shifts named after weekdays and opening one at a time. RO-A was not chosen. The screen is being built in the game from this picture."
  }
 }

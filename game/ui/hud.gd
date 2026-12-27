@@ -44,12 +44,9 @@ var _banner: Control
 var _confetti: CPUParticles2D
 
 
-## Call once from the level, after its nodes are ready. `has_next` says
-## whether another shift follows this one; `with_card` whether the shift
-## starts with its job sheet on screen.
-func bind(
-	hero: Hero, tracker: MissionTracker, has_next: bool = false, with_card: bool = true
-) -> void:
+## Call once from the level, after its nodes are ready. `with_card` says
+## whether the shift starts with its job sheet on screen.
+func bind(hero: Hero, tracker: MissionTracker, with_card: bool = true) -> void:
 	_hero = hero
 	_tracker = tracker
 	_mission = tracker.mission
@@ -66,7 +63,7 @@ func bind(
 	_place(_held_chip(), Control.SIZE_SHRINK_END, Control.SIZE_SHRINK_BEGIN)
 	_place(_hints(), Control.SIZE_SHRINK_BEGIN, Control.SIZE_SHRINK_END)
 	_place(_prompt_pill(), Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, 0, 18)
-	_banner = _end_banner(has_next)
+	_banner = _end_banner()
 	_place(_banner, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_BEGIN, 70)
 	_card = _job_card()
 	add_child(_card)
@@ -326,7 +323,7 @@ func _prompt_pill() -> Control:
 	return _prompt
 
 
-func _end_banner(has_next: bool) -> Control:
+func _end_banner() -> Control:
 	var headline: Label = UiKit.label("Shift complete!", 46, UiKit.display(700))
 	headline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var sub: Label = UiKit.label("How hard was that?", 17)
@@ -340,11 +337,8 @@ func _end_banner(has_next: bool) -> Control:
 	burst.content_margin_bottom = 16.0
 
 	var after: HBoxContainer = UiKit.row(8)
-	if has_next:
-		after.add_child(_keys.cap(&"next_shift", 28.0))
-		after.add_child(UiKit.label("Next shift", 15))
-	else:
-		after.add_child(UiKit.label("  That was the last shift for now.", 15))
+	after.add_child(_keys.cap(&"next_shift", 28.0))
+	after.add_child(UiKit.label("Clock off", 15))
 	var gap: Control = Control.new()
 	gap.custom_minimum_size = Vector2(10.0, 0.0)
 	after.add_child(gap)

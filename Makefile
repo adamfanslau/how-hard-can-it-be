@@ -16,7 +16,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: art-shots rota-concepts help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts puzzle-plans ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots part-clips board run outside gym parts trace test lint format export-mac export-win release-mac check-builds clean
+.PHONY: art-shots rota-concepts rota-photos rota-shots help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts puzzle-plans ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots part-clips board run outside gym parts trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -96,13 +96,31 @@ rota-concepts: import ## The rota screen of 0.3.0 as two layouts, over stills of
 	done
 	@for l in a b; do tools/render_page.sh "art/concepts/ui/rota.html?l=$$l" build/concepts/ui/rota_$$l.png || exit 1; done
 
+rota-photos: import ## The pictures of the rooms on the rota's cards, into game/assets/photos/: run it when a room's art changes
+	@mkdir -p game/assets/photos
+	@for r in $(WEEK); do \
+		NAME=rota_$$r SECONDS_ARG=1.0 SCENE_ARGS="--no-hud --room=res://levels/$$r.tscn --at=0" tools/capture.sh shot res://dev/tour.tscn || exit 1; \
+		magick build/shots/rota_$$r.png -gravity center -crop 1056x720+0+0 +repage -resize 616x420 -quality 86 -strip game/assets/photos/$$r.jpg || exit 1; \
+	done
+	@$(MAKE) --no-print-directory import
+	@echo "[photos] $(words $(WEEK)) rooms -> game/assets/photos/"
+
+rota-shots: import ## The rota as it is in the game, with none, two, three and all five shifts done, and a clip of a stamp coming down
+	@for n in 0 2 3 5; do \
+		NAME=ui_rota_$$n SECONDS_ARG=1.6 SCENE_ARGS="--done=$$n" tools/capture.sh shot res://ui/rota.tscn || exit 1; \
+	done
+	@NAME=rota_demo SECONDS_ARG=11 tools/capture.sh clip res://dev/rota_demo.tscn
+
 puzzle-plans: ## The puzzle designs of 0.3.0 as floor plans, for choosing before anything is built
 	@for p in server airlock dish n2a n2b n3a n3b; do \
 		tools/render_page.sh "art/concepts/puzzles/plans.html?p=$$p" build/concepts/puzzles/plan_$$p.png || exit 1; \
 	done
 
-ui-shots: import ## The screens as they are in the game: title, job sheet, play, end of shift, pause menu, a hint
+ui-shots: import ## The screens as they are in the game: title, credits, licences, job sheet, play, end of shift, pause menu, a hint
 	@NAME=ui_title SECONDS_ARG=2.2 tools/capture.sh shot res://ui/title.tscn
+	@cp build/shots/ui_title.png build/shots/ui_title_credits.png
+	@NAME=ui_credits SECONDS_ARG=1.6 tools/capture.sh shot res://ui/credits.tscn
+	@NAME=ui_licences SECONDS_ARG=2.0 SCENE_ARGS="--licences" tools/capture.sh shot res://ui/credits.tscn
 	@NAME=ui_card SECONDS_ARG=1.2 tools/capture.sh shot res://levels/server_room.tscn
 	@NAME=server_room_demo SCENE_ARGS="--demo" SECONDS_ARG=64 tools/capture.sh clip res://levels/server_room.tscn
 	@ffmpeg -y -loglevel error -ss 19.2 -i build/clips/server_room_demo.mp4 -frames:v 1 build/shots/ui_play.png
@@ -256,8 +274,8 @@ stage-clips: shift-clips ## The second stages of the three shifts: the end of ea
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-run: import ## Run the game in full screen from the title, or a shift by its place in the week or its name: make run SHIFT=2, make run SHIFT=dish (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement)
-	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(if $(filter 1 2 3 4 5,$(SHIFT)),$(word $(SHIFT),$(WEEK)),$(SHIFT)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)))
+run: import ## Run the game in full screen from the title, or a shift by its place in the week or its name: make run SHIFT=2, make run SHIFT=dish (WINDOW=1 for a window, DONE=2 for the rota as it is after two shifts, with nothing saved, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement)
+	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(if $(filter 1 2 3 4 5,$(SHIFT)),$(word $(SHIFT),$(WEEK)),$(SHIFT)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES)$(DONE),-- $(if $(WINDOW),--windowed) $(if $(DONE),--done=$(DONE)) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)))
 
 outside: import ## Walk about on the street outside Clever Clogs AI (WINDOW=1 for a window)
 	@$(GODOT) --path game res://levels/outside.tscn $(if $(WINDOW),-- --windowed)

@@ -19,8 +19,9 @@ do is answered by small effects. There are sound effects, made by script like th
 made with Suno, a pause menu with settings, and a hint when you are stuck. The design is in
 [docs/gdd.md](docs/gdd.md). Next: a signed Mac build, then more and longer shifts, with four new
 things to puzzle with (a conveyor, valves, a cable and gears). On the main branch each of the
-three shifts already has a second stage that uses one of them, and there are two new shifts, so
-the week has five. Their art and sounds are made and being reviewed
+three shifts already has a second stage that uses one of them, there are two new shifts, so the
+week has five, a rota between the title and a shift shows the week and remembers which shifts
+you have finished, and there is a credits screen
 ([the plan](docs/workflow.md#the-next-iteration)).
 
 ## Play it
@@ -40,7 +41,9 @@ The builds are not signed, so both systems warn the first time:
   The Windows build stays unsigned for now; each release's notes carry the file's SHA-256
   checksum, which `certutil -hashfile <file> SHA256` prints for the file you downloaded.
 
-Move with WASD or the arrow keys, jump with Space, use things with F. Escape pauses. F beside a
+Move with WASD or the arrow keys, jump with Space, use things with F. Escape pauses. On the rota,
+left and right choose a shift and F clocks in; the shifts open one at a time, and a finished one
+can be done again. F beside a
 crate takes hold of it: forward pushes, back pulls, and F again lets go. Whatever F would use is
 lined in yellow.
 

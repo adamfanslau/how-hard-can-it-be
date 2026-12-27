@@ -18,6 +18,7 @@ func test_room_starts_locked_and_unsolved() -> void:
 
 
 func test_solution_completes_the_shift() -> void:
+	Progress.pretend(0)
 	assert_true(await play_solution(), "the scripted run reached its last step")
 	assert_true((part("FuseBox") as Socket).is_on(), "the fuse is in")
 	assert_true((part("Breaker") as Lever).is_on(), "the breaker is on")
@@ -28,6 +29,9 @@ func test_solution_completes_the_shift() -> void:
 	assert_true((part("ExitDoor") as Door).is_on(), "the door is open")
 	assert_true((part("Tracker") as MissionTracker).is_complete(), "the shift is complete")
 	assert_ne((part("Hud") as Hud).second_note_text(), "", "the second note came")
+	assert_true(Progress.is_done(Shift.ORDER[0]), "and the shift is written into the week")
+	assert_eq(Progress.today(), 1, "which makes the second shift today's")
+	Progress.pretend(0)
 
 
 func test_the_cable_starts_twice_round_the_water_cooler() -> void:

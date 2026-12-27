@@ -20,11 +20,11 @@ const ROWS: Array[Dictionary] = [
 	{"id": &"looks", "words": "Looks", "icon": "settings"},
 	{"id": &"camera_speed", "words": "Camera speed", "icon": "settings"},
 	{"id": &"camera_keys", "words": "Camera keys", "icon": "settings"},
-	{"id": &"title", "words": "Back to the title", "icon": "exit"},
+	{"id": &"rota", "words": "Back to the rota", "icon": "exit"},
 	{"id": &"quit", "words": "Quit", "icon": "power"},
 ]
 ## The rows that close the menu.
-const ENDS: Array[StringName] = [&"carry_on", &"start_again", &"looks", &"title", &"quit"]
+const ENDS: Array[StringName] = [&"carry_on", &"start_again", &"looks", &"rota", &"quit"]
 ## Pressing the Looks row switches between the bold look and the simple one
 ## and starts the shift again, because a room is dressed for its look when it
 ## is loaded.

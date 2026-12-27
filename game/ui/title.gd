@@ -1,48 +1,42 @@
 class_name Title
 extends Control
 ## The first screen: the logo and the choice between the two temps, with the
-## street outside the first workplace behind them. The pick is kept in
-## `Session.build`, where every shift reads it.
+## street outside the first workplace behind them (`StreetBackdrop`). The pick
+## is kept in `Session.build`, where every shift reads it. Clock in leads to
+## the rota.
 ##
 ## `-- --shift=2` on the command line goes straight on to that shift. It is
 ## for checking a finished build, which cannot be told which scene to open.
 
 ## The player asked to leave the game.
 signal quit_asked
+## The player clocked in: the rota is next.
+signal started
+## The player asked who made all this.
+signal credits_asked
 
 const BUILDS: Array[String] = ["man", "woman"]
 const NAMES: Dictionary = {"man": "Him", "woman": "Her"}
 ## The heroes are drawn at twice the size they are shown, to stay sharp.
 const PHOTO: Vector2i = Vector2i(400, 520)
-## Where "Clock in" leads: the arrival in the street, which goes on to the first shift.
-const ARRIVAL: String = "res://levels/arrival.tscn"
+## Where "Clock in" leads: the rota, which shows the week and goes on to a shift.
+const ROTA: String = "res://ui/rota.tscn"
+const CREDITS: String = "res://ui/credits.tscn"
 ## The music is used on terms that ask for this credit: see CREDITS.md.
 const MUSIC_CREDIT: String = "Music made with Suno"
-const STREET: PackedScene = preload("res://assets/models/env/street.glb")
-## The camera behind the menu drifts along the street between these two, to
-## and fro, looking at the same spot.
-const CAMERA_FROM: Vector3 = Vector3(-4.0, 3.4, 18.5)
-const CAMERA_TO: Vector3 = Vector3(4.0, 3.4, 18.5)
-const AIM: Vector3 = Vector3(0.0, 1.7, 0.0)
 ## A pale wash over the street, so that the menu stands clear of it.
 const WASH: Color = Color(0.83, 0.92, 0.97, 0.3)
-const DRIFT_SECONDS: float = 26.0
-## How wide the model's road is, a little short so that copies overlap.
-const ROAD_WIDTH: float = 6.9
 
 var _cards: Dictionary = {}
 var _heroes: Dictionary = {}
 var _keys: KeyCaps
-var _camera: Camera3D
-## How far along its drift the camera is, from 0 to 1.
-var _drift: float = 0.0
 
 
 func _ready() -> void:
 	Controls.ensure()
 	_keys = KeyCaps.new()
 	add_child(_keys)
-	_backdrop()
+	add_child(StreetBackdrop.new())
 	var wash: ColorRect = ColorRect.new()
 	wash.color = WASH
 	wash.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -115,8 +109,20 @@ func _ready() -> void:
 			if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
 				quit_game()
 	)
+	var credit_keys: HBoxContainer = UiKit.row(8)
+	credit_keys.add_child(_keys.cap(&"credits", 24.0))
+	credit_keys.add_child(UiKit.label("Credits", 13))
+	var who: PanelContainer = UiKit.pill(credit_keys)
+	who.mouse_filter = Control.MOUSE_FILTER_STOP
+	who.gui_input.connect(
+		func(event: InputEvent) -> void:
+			var click: InputEventMouseButton = event as InputEventMouseButton
+			if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+				show_credits()
+	)
 	var foot: HBoxContainer = UiKit.row(14)
 	foot.add_child(corner)
+	foot.add_child(who)
 	foot.add_child(way_out)
 	foot.add_child(foot_gap)
 	var credit: PanelContainer = UiKit.pill(
@@ -132,45 +138,6 @@ func _ready() -> void:
 	var asked: String = shift_asked(OS.get_cmdline_user_args())
 	if asked != "":
 		get_tree().change_scene_to_file.call_deferred(asked)
-
-
-func _process(_delta: float) -> void:
-	_camera.look_at_from_position(CAMERA_FROM.lerp(CAMERA_TO, _drift), AIM)
-
-
-## The street, seen from across the road, before the van has come.
-func _backdrop() -> void:
-	var world: Node3D = Node3D.new()
-	add_child(world)
-	var environment: WorldEnvironment = WorldEnvironment.new()
-	environment.environment = ToonLook.environment()
-	world.add_child(environment)
-	var sun: DirectionalLight3D = DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-55.0, -35.0, 0.0)
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 50.0
-	ToonLook.light(sun)
-	world.add_child(sun)
-	var street: Node3D = STREET.instantiate()
-	world.add_child(street)
-	ToonLook.apply(street, ToonLook.OUTLINE_PROP)
-	var van: Node3D = street.find_child("prop_van", true, false)
-	if van:
-		van.hide()
-	# The camera stands in the road and sees past its near edge: more road.
-	var road: Node3D = street.find_child("shell_road", true, false)
-	for lane: int in [1, 2] if road else []:
-		var more: Node3D = road.duplicate()
-		more.position.z += ROAD_WIDTH * lane
-		road.get_parent().add_child(more)
-	_camera = Camera3D.new()
-	_camera.fov = 36.0
-	world.add_child(_camera)
-	_camera.make_current()
-	var drift: Tween = create_tween().set_loops()
-	drift.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	drift.tween_property(self, "_drift", 1.0, DRIFT_SECONDS)
-	drift.tween_property(self, "_drift", 0.0, DRIFT_SECONDS)
 
 
 ## The shift that `--shift=N` among `args` asks for, as its scene, or "".
@@ -204,10 +171,21 @@ func choose(build: String) -> void:
 	_wave(_heroes[build])
 
 
-## Goes on to the arrival, and so the first shift, with the hero that is picked.
+## Goes on to the rota with the hero that is picked.
 func start() -> void:
 	Sfx.play(&"ui_select")
-	get_tree().change_scene_to_file(ARRIVAL)
+	started.emit()
+	# Only when this is the scene being played, not a part of something else (a test).
+	if get_tree().current_scene == self:
+		get_tree().change_scene_to_file(ROTA)
+
+
+## Goes to the credits.
+func show_credits() -> void:
+	Sfx.play(&"ui_select")
+	credits_asked.emit()
+	if get_tree().current_scene == self:
+		get_tree().change_scene_to_file(CREDITS)
 
 
 ## Leaves the game.
@@ -221,6 +199,8 @@ func quit_game() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"quit"):
 		quit_game()
+	elif event.is_action_pressed(&"credits"):
+		show_credits()
 	elif event.is_action_pressed(&"move_left"):
 		choose(BUILDS[0])
 	elif event.is_action_pressed(&"move_right"):

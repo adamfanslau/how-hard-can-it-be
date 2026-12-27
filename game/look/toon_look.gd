@@ -279,11 +279,13 @@ static func _bold_environment(result: Environment) -> void:
 	RenderingServer.directional_soft_shadow_filter_set_quality(
 		RenderingServer.SHADOW_QUALITY_SOFT_HIGH
 	)
-	result.ssao_enabled = true
+	# The Mobile renderer has neither of these two, and says so in the log
+	# each time it is asked: they are switched on only where they exist.
+	result.ssao_enabled = _plus()
 	result.ssao_radius = 0.7
 	result.ssao_intensity = 2.4
 	result.ssao_power = 1.6
-	result.ssr_enabled = true
+	result.ssr_enabled = _plus()
 	result.ssr_max_steps = 32
 	result.glow_enabled = true
 	result.glow_intensity = 0.9
