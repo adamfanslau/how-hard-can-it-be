@@ -74,6 +74,7 @@ Run from the repo root.
 | `make sprites` | Redraws every 2D sprite (icons, bubbles, particles, logo, app icon) into `game/assets/sprites/`, and a sheet of them into `build/concepts/ui/` |
 | `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
+| `make rota-concepts` | Renders the two layouts of the rota screen (`art/concepts/ui/rota.html`) to PNG in `build/concepts/ui/`, over fresh stills of the five rooms and the street |
 | `make puzzle-plans` | Renders the puzzle designs of 0.3.0 as floor plans (`art/concepts/puzzles/plans.html`) to PNG in `build/concepts/puzzles/` |
 | `make ui-shots` | Screenshots of the real screens: title, job sheet, play, end of shift, pause menu, a hint |
 | `make slice-clips` | Gate 5: a clip of the title screen, of the arrival and of shift 1's scripted solution, and stills taken from them |

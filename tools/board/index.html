@@ -262,6 +262,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     <ol class="gates" id="gates" aria-label="Review gates"></ol>
     <nav class="subnav" aria-label="On this page">
       <a href="#artgate">For review: the new art</a>
+      <a href="#rotagate">To choose: the rota</a>
       <a href="#plaingate">Decided: two new rooms</a>
       <a href="#stagegate">Decided: the second stages</a>
       <a href="#puzzlegate">Decided: the puzzle designs</a>
@@ -971,6 +972,7 @@ figcaption code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-s
     return section;
   }
   document.getElementById("waiting").appendChild(stepSection("artgate", manifest.artgate));
+  document.getElementById("waiting").appendChild(stepSection("rotagate", manifest.rotagate));
   document.getElementById("waiting").appendChild(stepSection("plaingate", manifest.plaingate));
   document.getElementById("waiting").appendChild(stepSection("stagegate", manifest.stagegate));
   document.getElementById("waiting").appendChild(stepSection("puzzlegate", manifest.puzzlegate));

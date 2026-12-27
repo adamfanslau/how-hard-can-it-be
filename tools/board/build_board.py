@@ -102,6 +102,10 @@ def main() -> None:
     for item in manifest["puzzlegate"]["items"]:
         name = Path(item["image"]).name
         shutil.copy(need(BUILD / "concepts" / "puzzles" / name, "make puzzle-plans"), OUT / "concepts")
+    # The rota of 0.3.0, as two layouts.
+    for item in manifest["rotagate"]["items"]:
+        name = Path(item["image"]).name
+        shutil.copy(need(BUILD / "concepts" / "ui" / name, "make rota-concepts"), OUT / "concepts")
     sprites = ROOT / "game" / "assets" / "sprites"
     pictures = [(sprites / "logo.svg", "logo.png", "900")]
     pictures += [(sprites / "app_icons" / f"{option['key']}.svg", f"app_icon_{option['key']}.png", "256")

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The rota: two layouts. How Hard Can It Be?</title>
+<!-- The screen between the title and a shift (release 0.3.0): the week's shifts, the
+     finished ones ticked and replayable, the next one open, the rest not yet. Two
+     layouts in the game's 2D look (UI-B, "Sticker"): ?l=a is a list, ?l=b is cards.
+     `make rota-concepts` renders both to build/concepts/ui/. The pictures are build
+     outputs (stills of the rooms and the street), and the fonts are the game's own. -->
+<style>
+@font-face { font-family: "Fredoka"; src: url("../../../game/assets/fonts/fredoka.ttf"); font-weight: 300 700; }
+@font-face { font-family: "Figtree"; src: url("../../../game/assets/fonts/figtree.ttf"); font-weight: 300 900; }
+@font-face { font-family: "Caveat"; src: url("../../../game/assets/fonts/caveat.ttf"); font-weight: 400 700; }
+:root { --navy: #1B2440; --teal: #1F9A8E; --mint: #7FD1C4; --coral: #F2705C; --lilac: #B7ACEB;
+  --yellow: #F7C948; --sky: #A9D4F5; --green: #3FB96B; --sticky: #FFE36E; --ink: #26304F; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; }
+body { font-family: "Figtree", sans-serif; font-weight: 600; color: var(--navy);
+  background: url("../../../build/shots/bold_outside_play.png") center / cover; }
+body::before { content: ""; position: absolute; inset: 0; background: rgba(205, 237, 230, .78); }
+.view { position: absolute; inset: 0; display: none; }
+.view.show { display: block; }
+h1 { font: 700 44px "Fredoka", sans-serif; line-height: 1; }
+.kicker { font: 700 13px "Figtree", sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.panel { background: #fff; border: 4px solid var(--navy); border-radius: 18px; box-shadow: 5px 6px 0 var(--navy); }
+.cap { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 8px;
+  background: var(--yellow); border: 3px solid var(--navy); border-radius: 9px; box-shadow: 0 3px 0 var(--navy);
+  font: 700 14px "Fredoka", sans-serif; }
+.keys { position: absolute; left: 40px; bottom: 28px; display: flex; gap: 18px; align-items: center; padding: 10px 16px;
+  font-size: 15px; border-radius: 26px; }
+.keys span { display: flex; gap: 8px; align-items: center; }
+.note { position: absolute; background: var(--sticky); color: var(--ink); padding: 18px 20px 14px; width: 250px;
+  font: 700 25px/1.12 "Caveat", cursive; box-shadow: 4px 6px 0 rgba(27, 36, 64, .28); transform: rotate(-3deg); }
+.note small { display: block; text-align: right; font-size: 20px; margin-top: 6px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid var(--navy); margin-right: 7px; }
+.cc { background: var(--teal); } .pw { background: var(--lilac); } .us { background: var(--sky); }
+.tick { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px;
+  background: var(--green); border: 3px solid var(--navy); }
+.tick svg, .lock svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.lock svg { stroke: var(--navy); stroke-width: 3; }
+.go { display: inline-flex; gap: 8px; align-items: center; background: var(--yellow); border: 3px solid var(--navy);
+  border-radius: 14px; box-shadow: 0 4px 0 var(--navy); padding: 7px 14px; font: 700 18px "Fredoka", sans-serif; }
+
+/* ------------------------------------------------------------ A: the list */
+.A .sheet { position: absolute; left: 40px; top: 36px; width: 790px; overflow: hidden; }
+.A .head { background: var(--teal); color: #fff; padding: 18px 26px 16px; border-bottom: 4px solid var(--navy); }
+.A .head h1 { margin-top: 4px; }
+.A .row { display: grid; grid-template-columns: 86px 1fr 190px; align-items: center; gap: 18px; padding: 13px 26px;
+  border-bottom: 3px solid rgba(27, 36, 64, .12); }
+.A .row:last-child { border-bottom: 0; }
+.A .day { font: 700 22px "Fredoka", sans-serif; }
+.A .day small { display: block; font: 700 11px "Figtree", sans-serif; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.A .what b { display: block; font: 600 25px "Fredoka", sans-serif; line-height: 1.1; }
+.A .what span { font-size: 15px; opacity: .85; }
+.A .state { display: flex; gap: 10px; align-items: center; justify-content: flex-end; font-size: 15px; }
+.A .row.next { background: #FFF4C7; box-shadow: inset 8px 0 0 var(--yellow); }
+.A .row.shut { opacity: .5; }
+.A .note { right: 96px; top: 96px; }
+.A .you { position: absolute; right: 70px; top: 330px; width: 300px; padding: 16px; display: flex; gap: 16px; align-items: center; }
+.A .you img { width: 96px; height: 96px; border-radius: 14px; border: 3px solid var(--navy); object-fit: cover; background: var(--mint); }
+.A .you b { display: block; font: 600 24px "Fredoka", sans-serif; }
+.A .you span { font-size: 15px; }
+
+/* ----------------------------------------------------------- B: the cards */
+.B .top { position: absolute; left: 46px; top: 34px; }
+.B .top h1 { font-size: 52px; margin-top: 4px; }
+.B .cards { position: absolute; left: 40px; right: 40px; top: 170px; display: flex; gap: 16px; align-items: flex-start; }
+.B .card { flex: 1; overflow: hidden; position: relative; }
+.B .card .pic { height: 150px; background-size: cover; background-position: center; border-bottom: 4px solid var(--navy); }
+.B .card .day { position: absolute; left: 12px; top: 12px; background: #fff; border: 3px solid var(--navy); border-radius: 10px;
+  padding: 2px 10px; font: 700 15px "Fredoka", sans-serif; letter-spacing: .06em; }
+.B .card .body { padding: 12px 14px 14px; }
+.B .card b { display: block; font: 600 23px "Fredoka", sans-serif; line-height: 1.1; margin-bottom: 6px; }
+.B .card .where { font-size: 14px; display: flex; align-items: center; }
+.B .card .state { margin-top: 12px; display: flex; gap: 8px; align-items: center; font-size: 14px; min-height: 38px; }
+.B .card.done { transform: rotate(-1.2deg); } .B .card.done + .card.done { transform: rotate(1deg); }
+.B .card.done .stamp { position: absolute; right: 10px; top: 104px; width: 62px; height: 62px; border-radius: 50%;
+  background: var(--green); border: 4px solid var(--navy); display: flex; align-items: center; justify-content: center;
+  transform: rotate(-10deg); box-shadow: 3px 4px 0 var(--navy); }
+.B .card.done .stamp svg { width: 36px; height: 36px; fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.B .card.next { flex: 1.22; margin-top: -26px; border-color: var(--navy); box-shadow: 0 0 0 6px var(--yellow), 9px 11px 0 var(--navy); }
+.B .card.next .pic { height: 178px; }
+.B .card.next b { font-size: 28px; }
+.B .card.shut .pic { filter: grayscale(1) brightness(1.15) contrast(.7); opacity: .55; }
+.B .card.shut .body { opacity: .55; }
+.B .card.shut .padlock { position: absolute; left: 50%; top: 44px; margin-left: -31px; width: 62px; height: 62px; border-radius: 50%;
+  background: #fff; border: 4px solid var(--navy); display: flex; align-items: center; justify-content: center; }
+.B .card.shut .padlock svg { width: 32px; height: 32px; fill: none; stroke: var(--navy); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.B .note { right: 60px; top: 26px; width: 300px; transform: rotate(2.5deg); }
+.B .bar { position: absolute; left: 60px; right: 60px; top: 548px; height: 14px; border-radius: 7px; background: #fff; border: 3px solid var(--navy); }
+.B .bar i { display: block; height: 100%; width: 40%; background: var(--green); border-right: 3px solid var(--navy); border-radius: 5px 0 0 5px; }
+.B .count { position: absolute; right: 60px; top: 572px; font-size: 15px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M5 13l5 5L20 6"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<div class="view A" id="a">
+  <div class="panel sheet">
+    <div class="head"><p class="kicker">The Agency &middot; your week</p><h1>This week's rota</h1></div>
+    <div class="row"><div class="day">Mon<small>Shift 1</small></div>
+      <div class="what"><b>The server room</b><span><i class="dot cc"></i>Clever Clogs AI</span></div>
+      <div class="state">Done <span class="tick"><svg><use href="#tick"/></svg></span></div></div>
+    <div class="row"><div class="day">Tue<small>Shift 2</small></div>
+      <div class="what"><b>Goods-in</b><span><i class="dot cc"></i>Clever Clogs AI</span></div>
+      <div class="state">Done <span class="tick"><svg><use href="#tick"/></svg></span></div></div>
+    <div class="row next"><div class="day">Wed<small>Shift 3</small></div>
+      <div class="what"><b>Working late</b><span><i class="dot cc"></i>Clever Clogs AI</span></div>
+      <div class="state"><span class="go"><span class="cap">Enter</span>Clock in</span></div></div>
+    <div class="row shut"><div class="day">Thu<small>Shift 4</small></div>
+      <div class="what"><b>The airlock</b><span><i class="dot pw"></i>Placebo Works</span></div>
+      <div class="state">After Wednesday <span class="lock"><svg><use href="#lock"/></svg></span></div></div>
+    <div class="row shut"><div class="day">Fri<small>Shift 5</small></div>
+      <div class="what"><b>The dish</b><span><i class="dot us"></i>Upwards Space Agency</span></div>
+      <div class="state">After Thursday <span class="lock"><svg><use href="#lock"/></svg></span></div></div>
+  </div>
+  <div class="note">Two down. Try not to break anything on Wednesday.<small>&ndash; The Agency</small></div>
+  <div class="panel you"><img src="../../../build/shots/faces/man_Happy.png" alt="">
+    <div><b>The temp</b><span>2 of 5 shifts done</span></div></div>
+  <div class="panel keys"><span><i class="cap">&uarr;</i><i class="cap">&darr;</i> Choose a shift</span>
+    <span><i class="cap">Enter</i> Clock in, or do one again</span><span><i class="cap">Esc</i> Back</span></div>
+</div>
+
+<div class="view B" id="b">
+  <div class="top"><p class="kicker">The Agency &middot; your week</p><h1>This week's rota</h1></div>
+  <div class="note">Two down. Try not to break anything on Wednesday.<small>&ndash; The Agency</small></div>
+  <div class="cards">
+    <div class="panel card done"><div class="pic" style="background-image:url(../../../build/shots/rota_server_room.png)"></div>
+      <span class="day">MON</span><span class="stamp"><svg><use href="#tick"/></svg></span>
+      <div class="body"><b>The server room</b><div class="where"><i class="dot cc"></i>Clever Clogs AI</div>
+        <div class="state">Done. Do it again?</div></div></div>
+    <div class="panel card done"><div class="pic" style="background-image:url(../../../build/shots/rota_parcel.png)"></div>
+      <span class="day">TUE</span><span class="stamp"><svg><use href="#tick"/></svg></span>
+      <div class="body"><b>Goods-in</b><div class="where"><i class="dot cc"></i>Clever Clogs AI</div>
+        <div class="state">Done. Do it again?</div></div></div>
+    <div class="panel card next"><div class="pic" style="background-image:url(../../../build/shots/rota_working_late.png)"></div>
+      <span class="day">WED &middot; TODAY</span>
+      <div class="body"><b>Working late</b><div class="where"><i class="dot cc"></i>Clever Clogs AI</div>
+        <div class="state"><span class="go"><span class="cap">Enter</span>Clock in</span></div></div></div>
+    <div class="panel card shut"><div class="pic" style="background-image:url(../../../build/shots/rota_airlock.png)"></div>
+      <span class="day">THU</span><span class="padlock"><svg><use href="#lock"/></svg></span>
+      <div class="body"><b>The airlock</b><div class="where"><i class="dot pw"></i>Placebo Works</div>
+        <div class="state">After Wednesday</div></div></div>
+    <div class="panel card shut"><div class="pic" style="background-image:url(../../../build/shots/rota_dish.png)"></div>
+      <span class="day">FRI</span><span class="padlock"><svg><use href="#lock"/></svg></span>
+      <div class="body"><b>The dish</b><div class="where"><i class="dot us"></i>Upwards Space Agency</div>
+        <div class="state">After Thursday</div></div></div>
+  </div>
+  <div class="bar"><i></i></div>
+  <div class="count">2 of 5 shifts done</div>
+  <div class="panel keys"><span><i class="cap">&larr;</i><i class="cap">&rarr;</i> Choose a shift</span>
+    <span><i class="cap">Enter</i> Clock in, or do one again</span><span><i class="cap">Esc</i> Back</span></div>
+</div>
+<script>
+  var layout = new URLSearchParams(location.search).get("l") || "a";
+  document.getElementById(layout).classList.add("show");
+</script>
+</body>
+</html>

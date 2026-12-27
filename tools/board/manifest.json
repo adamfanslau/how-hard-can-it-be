@@ -91,6 +91,12 @@
    "name": "Art of 0.3.0",
    "status": "proposed",
    "note": "art for the second stages and the two new rooms, and four sounds (AR-1 to AR-4), for review"
+  },
+  {
+   "id": "O",
+   "name": "Rota",
+   "status": "proposed",
+   "note": "two layouts of the rota screen (RO-A a list, RO-B five cards), for choosing"
   }
  ],
  "frame": {
@@ -2734,7 +2740,7 @@
    "A switched-off room is shaded by a dark box that the camera looks into from above. If you manage to get the camera inside it, the shade will vanish for as long as it is there. I could not make that happen with the camera's keys, but I have not played.",
    "Not shown here in the simple look. The models carry no surface tiles there and the shade works the same; I looked at neither room in it.",
    "Still plain: the glass wall (panes and a frame made in code, as approved). The temp has no clip for hanging a gear.",
-   "The frame rate of the two new rooms is not measured yet. Each model is about the size of the server room's."
+   "Frame rate, measured in a window with the screen's limit off: 190 frames a second in goods-in and 178 in the late office, against 168 in the server room. Not measured in full screen."
   ],
   "questions": [
    "Does each of the four stay? Anything that reads wrongly, or that you would rather see bolder?",
@@ -2743,5 +2749,52 @@
   ],
   "reply": "AR-1 ok, AR-2 ok, AR-3 ok, AR-4 ok",
   "next": "the rota and saved progress (a mock-up with two layouts first), then the credits screen."
+ },
+ "rotagate": {
+  "kicker": "The rota, on paper: for you to choose",
+  "heading": "The screen between the title and a shift, in two layouts",
+  "note": "Nothing here is built. With five shifts and saved progress the game needs a place that shows the week: which shifts are done, which one is next, and a way to do a finished one again. These are two layouts of the same thing in the game's own 2D look, each shown with two shifts done and the third next. In both, a finished shift can be played again, the next one is open, and the ones after it open one at a time. Progress would be kept between sessions in a small file beside the settings.",
+  "run_note": "Nothing to run yet. The mock-up is a page in the repository, which make rota-concepts turns into these pictures:",
+  "run": "art/concepts/ui/rota.html",
+  "try": [
+   "Look at each as if you had just pressed Clock in on the title screen. Which one tells you faster where you are in the week?",
+   "The shifts are named after weekdays here, Monday to Friday. That is new, and it is only a label: say if you would rather have plain numbers."
+  ],
+  "items": [
+   {
+    "id": "RO-A",
+    "status": "proposed",
+    "title": "Layout A: the list",
+    "note": "The agency's rota as a sheet with a row for each day: the shift's name, the workplace, and on the right a tick, a Clock in button or a padlock. Up and down choose. Beside it, the agency's sticky note and the temp you picked. Calm and quick to read; it would also hold nine shifts without changing, which is where the plan ends up. It shows nothing of the rooms themselves.",
+    "image": "concepts/rota_a.png",
+    "width": 1280,
+    "height": 720,
+    "alt": "A white sheet headed This week's rota with five rows, Monday to Friday. The server room and Goods-in are marked Done with green ticks. Working late is highlighted in yellow with a Clock in button. The airlock and The dish are greyed out with padlocks, labelled After Wednesday and After Thursday. To the right a yellow sticky note from the agency and a card with the temp's portrait, 2 of 5 shifts done."
+   },
+   {
+    "id": "RO-B",
+    "status": "proposed",
+    "recommended": true,
+    "title": "Layout B: five cards",
+    "note": "A card for each day with a picture of its room. Finished ones carry a green tick stamp and sit a little crooked, today's is bigger and ringed in yellow with its Clock in button, and the ones to come are grey under a padlock. Left and right choose. A bar underneath fills as the week goes. My pick: the pictures make each shift a place you remember, the week reads at a glance, and it is the more playful of the two. Its cost: five cards fill the width, so nine shifts would need the row to slide, or a row for each workplace.",
+    "image": "concepts/rota_b.png",
+    "width": 1280,
+    "height": 720,
+    "alt": "Five cards in a row, Monday to Friday, each with a small picture of a room seen from above. Monday's and Tuesday's cards have a round green tick stamp and read Done. Do it again? Wednesday's is larger, ringed in yellow, marked Today, with a Clock in button. Thursday's and Friday's are grey with a padlock. A progress bar below is two fifths green, and a sticky note from the agency is at the top right."
+   }
+  ],
+  "caveats": [
+   "These are pictures made in a web page, not the game. The real screen would be built from the same pieces as the job sheet and the pause menu, so small things will differ.",
+   "The pictures of the rooms in layout B are stills I took for this; the real ones would be made the same way when a room's art changes.",
+   "The agency's note is one line I wrote for this state of the week. If you like it, each state gets its own.",
+   "Not decided here: whether a finished shift shows how long it took. Saved progress as planned records only which shifts are done."
+  ],
+  "questions": [
+   "RO-A or RO-B?",
+   "Weekday names for the shifts, or plain numbers?",
+   "Should the shifts open one at a time, as shown, or should all five be open from the start?"
+  ],
+  "reply": "RO-B, weekdays, one at a time",
+  "next": "the rota built in the game with saved progress, then the credits screen."
  }
 }
