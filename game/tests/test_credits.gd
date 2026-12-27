@@ -100,5 +100,8 @@ func test_the_title_leads_to_the_credits() -> void:
 	title._unhandled_input(press)
 	assert_signal_emitted(title, "credits_asked")
 	assert_true(ResourceLoader.exists(Title.CREDITS))
+	assert_eq(Title.screen_asked(["--mute", "--screen=credits"]), Title.CREDITS)
+	assert_eq(Title.screen_asked(["--screen=rota"]), Title.ROTA, "a build can be opened on either")
+	assert_eq(Title.screen_asked(["--screen=nowhere"]), "")
 	assert_eq(Controls.glyph(&"credits"), "C")
 	assert_eq(Controls.glyph(&"credits", true), "Y")

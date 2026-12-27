@@ -2673,6 +2673,24 @@
       "alt": "The title screen: the logo and a sticky note on the left, the two temps to pick from on the right, and along the bottom three pills, Full screen, Credits and Quit, with Music made with Suno and the version at the far right."
      }
     ]
+   },
+   {
+    "id": "RS-1",
+    "status": "proposed",
+    "title": "Before 0.3.0: what I measured, and what needs you",
+    "note": "The plan asks for four checks before the release. Two are done. Size: built today, the Mac download is 85.0 MB and the Windows one 126.7 MB, each 6 MB more than 0.1.0 (79.0 and 120.6) and 5 MB more than 0.2.0. Frame rate: at full screen on this Mac, with the limit off, the server room runs at 114 frames a second, working late at 120, goods-in at 133, the airlock at 154 and the dish at 157, so the busiest room has about twice what a 60-hertz screen needs. The other two checks are yours: the Windows build on a real PC, and someone who has never seen the game playing it while you watch. Nothing here needs a decision; it is on the board so the numbers are in one place.",
+    "shots": [
+     {
+      "file": "build_now_rota.png",
+      "caption": "The rota in a Mac build made today, started on that screen by the build check.",
+      "alt": "The rota as before, two shifts stamped and Wednesday today, recorded from the exported app."
+     },
+     {
+      "file": "build_now_licences.png",
+      "caption": "The licences in the same build.",
+      "alt": "The licences page showing Godot's licence, recorded from the exported app."
+     }
+    ]
    }
   ],
   "caveats": [
@@ -2684,7 +2702,9 @@
    "With nine shifts the row of five will not do as it is: that is for the release after this one.",
    "The credits say a human directed and reviewed the game and give no name and no address of the repository. Say if you want either there.",
    "The credits show the version in the project file, which is still 0.2.0 until a release is made.",
-   "Seen on screen as stills only. The licences page is long; I scrolled it in a test, not by hand."
+   "Seen on screen as stills only. The licences page is long; I scrolled it in a test, not by hand.",
+   "The frame rates are from one Mac with an M3 Pro, ten seconds a room, standing still at the start of each shift. Two screens were connected and I could not tell which one the game used. A slower computer was not tried.",
+   "The builds I measured were made in a scratch folder and are not kept. The version number is still 0.2.0; it changes when you ask for the release."
   ],
   "questions": [
    "RG-1: is the rota right as built?",

@@ -29,6 +29,7 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | Rota | closed 2026-12-27 ("RO-B, weekdays, one at a time"): of the two layouts in the mock-up (`art/concepts/ui/rota.html`, `make rota-concepts`), **RO-B**, five cards with a picture of each room, was chosen over **RO-A**, a list. The shifts are named after weekdays, and open one at a time |
 | Rota in the game | open: built 2026-12-27, for Adam's review. **RG-1** the rota screen (`game/ui/rota.gd`, `make run`, `make run DONE=2`), **RG-2** saved progress (`user://progress.cfg`) and what changed with it: Clock off at the end of a shift, Back to the rota in the pause menu, and keys 1 to 5 only under `make run`. `make rota-shots` records it |
 | Credits | open: built 2026-12-27, for Adam's review. **CR-1** the credits screen, reached with C from the title (`game/ui/credits.gd`): who made what, the music, fonts and borrowed kits on one page, every licence in full on a second |
+| Before 0.3.0 | open. Measured 2026-12-27: the downloads are 85.0 MB (Mac) and 126.7 MB (Windows), 6 MB more than 0.1.0 each; at full screen on the development Mac the busiest room, the server room, runs at 114 frames a second with the limit off, and the other four at 120 to 157. Still to do, both Adam's: the Windows build on a real PC, and a first-time player. `make check-builds` now also opens the build on the rota and on the licences |
 
 The review board is a private page; its address is kept in the local file `.board.json`.
 

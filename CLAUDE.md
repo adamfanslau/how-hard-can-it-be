@@ -96,7 +96,7 @@ Run from the repo root.
 | `make lint` | `gdlint` and `gdformat --check` (`make format` rewrites) |
 | `make export-mac` / `make export-win` | Builds `HowHardCanItBe-<version>.dmg` and `.exe` into `build/export/`. The `.dmg` is unsigned: for trying out, never for a release |
 | `make release-mac` | The Mac build for a release (`tools/sign_mac.sh`): signed with the Developer ID in the keychain, notarised by Apple, ticket stapled. Takes minutes and needs the internet |
-| `make check-builds` | Checks both builds' contents, icon and version, and launches the Mac app: at its title screen, then playing shift 1 by script (a window opens twice). `SIGNED=1` fails unless the Mac build is the notarised one |
+| `make check-builds` | Checks both builds' contents, icon and version, and launches the Mac app: at its title screen, on the rota, on the licences, then playing shift 1 by script (a window opens four times). `SIGNED=1` fails unless the Mac build is the notarised one |
 
 ## Layout
 
@@ -461,7 +461,8 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   named after it, both carry it, and the title screen shows it. Their icon is
   `app_icon_1024.png`, made from the SVG by `make sprites`.
 - **A build cannot be told which scene to open.** `-- --shift=2` after the app's name starts it in
-  that shift (the title screen reads it), and `-- --demo --windowed --mute` work as they do with
+  that shift, and `-- --screen=rota` or `--screen=credits` on that screen (the title screen reads
+  them), and `-- --demo --windowed --mute` work as they do with
   the editor. `tools/check_build.sh` uses them, with `--write-movie`, to see a build run.
 - A recorded clip keeps the game's sound.
 - **A frame rate measured with `--print-fps` is for the whole screen,** not for the size given

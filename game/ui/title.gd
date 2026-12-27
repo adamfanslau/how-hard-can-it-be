@@ -5,8 +5,9 @@ extends Control
 ## is kept in `Session.build`, where every shift reads it. Clock in leads to
 ## the rota.
 ##
-## `-- --shift=2` on the command line goes straight on to that shift. It is
-## for checking a finished build, which cannot be told which scene to open.
+## `-- --shift=2` on the command line goes straight on to that shift, and
+## `-- --screen=rota` or `--screen=credits` to that screen. They are for
+## checking a finished build, which cannot be told which scene to open.
 
 ## The player asked to leave the game.
 signal quit_asked
@@ -136,6 +137,8 @@ func _ready() -> void:
 	add_child(frame)
 	choose(Session.build)
 	var asked: String = shift_asked(OS.get_cmdline_user_args())
+	if asked == "":
+		asked = screen_asked(OS.get_cmdline_user_args())
 	if asked != "":
 		get_tree().change_scene_to_file.call_deferred(asked)
 
@@ -147,6 +150,16 @@ static func shift_asked(args: PackedStringArray) -> String:
 			var number: int = arg.trim_prefix("--shift=").to_int()
 			if number >= 1 and number <= Shift.ORDER.size():
 				return Shift.ORDER[number - 1]
+	return ""
+
+
+## The screen that `--screen=rota` or `--screen=credits` among `args` asks
+## for, as its scene, or "".
+static func screen_asked(args: PackedStringArray) -> String:
+	if args.has("--screen=rota"):
+		return ROTA
+	if args.has("--screen=credits"):
+		return CREDITS
 	return ""
 
 
