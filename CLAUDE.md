@@ -348,7 +348,7 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   mission is the file `<level>_mission.tres` beside its scene, which is where the rota finds it.
   Keys 1 to 5 jump to a shift only when the game is run from the editor (`make run`): a build
   has no such keys.
-- **The rota** (`game/ui/rota.gd`, `Rota`; layout RO-B, chosen 2026-12-27) is the screen between
+- **The rota** (`game/ui/rota.gd`, `Rota`; layout RO-B, chosen and approved as built 2026-12-27) is the screen between
   the title and a shift: a `RotaCard` for each day of the week, Monday to Friday. A finished
   shift is stamped and can be done again, the first unfinished one is today's, and the rest are
   shut until the one before is done. The title's Clock in leads to it; a finished shift's Clock

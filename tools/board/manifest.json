@@ -95,8 +95,14 @@
   {
    "id": "O",
    "name": "Rota and credits",
+   "status": "approved",
+   "note": "the rota (RO-B) with saved progress and the credits screen are approved as built (RG-1, RG-2, CR-1)"
+  },
+  {
+   "id": "W",
+   "name": "Before 0.3.0",
    "status": "review",
-   "note": "layout B (RO-B) built in the game with saved progress, and a credits screen, for review (RG-1, RG-2, CR-1)"
+   "note": "Size and frame rate measured; waiting for you: the Windows build on a real PC, and a first-time player"
   }
  ],
  "frame": {
@@ -2593,7 +2599,7 @@
   "approved_note": "Approved on 2026-12-27: both rooms as built (NR-1, NR-2). They are shifts 2 and 3 of the week. Two questions were left unanswered and keep their state: Working late does not force its first step, and the assistant is still called Klomp. The clips of the plain rooms are gone from here: the same solutions are shown with the art, in the section above."
  },
  "rotabuilt": {
-  "kicker": "The rota and the credits, in the game: for review",
+  "kicker": "The rota and the credits, in the game: approved",
   "heading": "The week has a rota, the game remembers what you have finished, and there are credits",
   "note": "Layout B is built as you chose it: five cards, Monday to Friday, opening one at a time. Clock in on the title screen now leads here, a finished shift ends here, and what you have finished is kept between runs. Three things changed around it, which follow from the rota but which you did not see in the mock-up; they are the second item. The credits screen, which the plan lists among the things a release for strangers needs, is the third.",
   "run_note": "To see it. The first line is the game as a player gets it and keeps your real progress; the others show the rota part of the way through the week and keep nothing:",
@@ -2609,7 +2615,7 @@
   "items": [
    {
     "id": "RG-1",
-    "status": "proposed",
+    "status": "approved",
     "title": "The rota screen",
     "note": "A card for each day with a picture of its room. A finished shift carries the green stamp, sits a little crooked and says Done; chosen, it offers Do it again. Today's card is bigger and has the Clock in button. A day still to come is grey under a padlock and says which day it waits for. The yellow ring is the card you are on. The bar underneath fills as the week goes, and the agency's sticky note has a line for each state of the week, six in all. The street behind it is the title screen's. Monday goes by way of the van's arrival the first time, and straight to the room after that.",
     "clip": "rota_demo",
@@ -2640,7 +2646,7 @@
    },
    {
     "id": "RG-2",
-    "status": "proposed",
+    "status": "approved",
     "title": "Saved progress, and three changes that came with the rota",
     "note": "Progress is written to a small file the moment a shift's last job is ticked, and read when the game starts. A missing or damaged file is a fresh week. A shift you finish with make run SHIFT=3 counts too, even out of turn. Runs played by script, tests, screenshots and recordings neither read nor write the file. The three changes: at the end of a shift N is now Clock off and goes back to the rota, where it used to be Next shift; the pause menu's Back to the title is now Back to the rota; and keys 1 to 5, which jumped straight to a shift, now work only under make run and not in a built game, because there the shifts open one at a time.",
     "shots": [
@@ -2653,7 +2659,7 @@
    },
    {
     "id": "CR-1",
-    "status": "proposed",
+    "status": "approved",
     "title": "The credits screen",
     "note": "Reached with C from the title screen, which has a Credits pill beside Full screen and Quit. The first page says who made what: the code and art by Claude and directed and reviewed by a human, the music made with Suno, the three fonts, the three borrowed CC0 kits, Godot and Blender, and the licences of the code and the artwork. The second page is every licence in full, to scroll: Godot's own, then the work inside Godot as the engine itself lists it, then the fonts'. Godot's licence asks for its notice to travel with the game, and until now the builds carried none.",
     "shots": [
@@ -2676,9 +2682,9 @@
    },
    {
     "id": "RS-1",
-    "status": "proposed",
-    "title": "Before 0.3.0: what I measured, and what needs you",
-    "note": "The plan asks for four checks before the release. Two are done. Size: built today, the Mac download is 85.0 MB and the Windows one 126.7 MB, each 6 MB more than 0.1.0 (79.0 and 120.6) and 5 MB more than 0.2.0. Frame rate: at full screen on this Mac, with the limit off, the server room runs at 114 frames a second, working late at 120, goods-in at 133, the airlock at 154 and the dish at 157, so the busiest room has about twice what a 60-hertz screen needs. The other two checks are yours: the Windows build on a real PC, and someone who has never seen the game playing it while you watch. Nothing here needs a decision; it is on the board so the numbers are in one place.",
+    "status": "review",
+    "title": "Before 0.3.0: what is measured, and the two checks that are yours",
+    "note": "The plan asks for four checks before the release. Two are done. Size: built today, the Mac download is 85.0 MB and the Windows one 126.7 MB, each 6 MB more than 0.1.0 (79.0 and 120.6) and 5 MB more than 0.2.0. Frame rate: at full screen on this Mac, with the limit off, the server room runs at 114 frames a second, working late at 120, goods-in at 133, the airlock at 154 and the dish at 157, so the busiest room has about twice what a 60-hertz screen needs. The other two checks are yours: the Windows build on a real PC, and someone who has never seen the game playing it while you watch. Nothing here needs a decision; it is on the board so the numbers are in one place. For both there is a trial build of today's code in build/trial/ in the repository's folder: HowHardCanItBe-trial-2026-12-27.exe for the PC and the .dmg beside it. They are unsigned, say v0.2.0 on the title screen because the version changes only at the release, and are not for handing out.",
     "shots": [
      {
       "file": "build_now_rota.png",
@@ -2713,7 +2719,8 @@
    "The agency's six notes are mine. Say if any should change."
   ],
   "reply": "RG-1 ok, RG-2 ok, CR-1 ok",
-  "next": "the checks before 0.3.0 that need you: the Windows build on a real PC and a first-time player. Then the release, when you ask for it."
+  "next": "the checks before 0.3.0 that need you: the Windows build on a real PC and a first-time player. Then the release, when you ask for it.",
+  "approved_note": "Approved on 2026-12-27: the rota (RG-1), saved progress with Clock off, Back to the rota and the number keys only under make run (RG-2), and the credits (CR-1), all as built. The credits stay without a name or the repository's address, and the agency's notes stay as written. Still open, and yours: the Windows build on a real PC and a first-time player (RS-1). The release goes out when you ask for it."
  },
  "artgate": {
   "kicker": "Art of the second stages and the two new rooms: approved",
