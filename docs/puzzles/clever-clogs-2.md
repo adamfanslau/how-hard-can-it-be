@@ -1,8 +1,9 @@
 # A second shift at Clever Clogs AI: two ideas
 
 Workplace: Clever Clogs AI. Status: Adam chose **N2-A, Sign for a parcel**, on 2026-12-27. N2-B was
-not chosen and is kept here for the record. Built as a plain room on 2026-12-27
-(`make run SHIFT=parcel`), waiting for Adam to play it; see "As built" below.
+not chosen and is kept here for the record. Built as a plain room on 2026-12-27 and
+approved by Adam the same day (NR-1): it is shift 2 of the week (`make run SHIFT=2`). See "As built"
+below. Next: its art and sounds.
 
 Its place in the week: a workplace's second shift combines what the first one taught. By now
 the player knows the crate as a step and as a weight, the fuse, the breaker, the pedal, and the

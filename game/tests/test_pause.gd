@@ -145,7 +145,7 @@ func test_every_job_on_every_shift_has_a_hint() -> void:
 
 
 func test_the_dish_is_hinted_crate_first() -> void:
-	var level: Node = (load(Shift.ORDER[2]) as PackedScene).instantiate()
+	var level: Node = (load("res://levels/dish.tscn") as PackedScene).instantiate()
 	var mission: Mission = level.get_node("Tracker").mission
 	var none_done: Array[bool] = [false, false, false, false, false]
 	assert_eq(mission.objectives[mission.to_hint(none_done)].id, &"brake")

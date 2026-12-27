@@ -98,8 +98,10 @@ ui-shots: import ## The screens as they are in the game: title, job sheet, play,
 	@NAME=ui_pause SECONDS_ARG=1.8 SCENE_ARGS="--no-card --paused" tools/capture.sh shot res://levels/server_room.tscn
 	@NAME=ui_hint SECONDS_ARG=1.6 SCENE_ARGS="--no-card --hint" tools/capture.sh shot res://levels/server_room.tscn
 
-# The shifts in the order they are played.
+# The rooms that have their art: stills and flights are made of these.
 SHIFTS := server_room airlock dish
+# The shifts in the order they are played.
+WEEK := server_room parcel working_late airlock dish
 # Seconds into each plain room's solution clip at which a still is taken for the board.
 PARCEL_STILLS := 9 14 22 27 33 43
 LATE_STILLS := 12 20 33 45 55 63
@@ -226,8 +228,8 @@ stage-clips: shift-clips ## The second stages of the three shifts: the end of ea
 board: ## Assemble the review board into build/board/
 	@python3 tools/board/build_board.py
 
-run: import ## Run the game in full screen from the title, or a shift: make run SHIFT=2, or a plain room of 0.3.0: SHIFT=parcel, SHIFT=working_late (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement)
-	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(if $(filter 1 2 3,$(SHIFT)),$(word $(SHIFT),$(SHIFTS)),$(SHIFT)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)))
+run: import ## Run the game in full screen from the title, or a shift by its place in the week or its name: make run SHIFT=2, make run SHIFT=dish (WINDOW=1 for a window, TIDY=1 for rooms without clutter, LOOK=p for the simple look, PLUS=1 for the bold look's extras, MOVES=a for the hand-keyed movement)
+	@$(GODOT) --path game $(if $(PLUS),$(PLUS_FLAGS)) $(if $(SHIFT),res://levels/$(if $(filter 1 2 3 4 5,$(SHIFT)),$(word $(SHIFT),$(WEEK)),$(SHIFT)).tscn) $(if $(WINDOW)$(TIDY)$(LOOK)$(MOVES),-- $(if $(WINDOW),--windowed) $(if $(TIDY),--tidy) $(if $(LOOK),--look=$(LOOK)) $(if $(MOVES),--moves=$(MOVES)))
 
 outside: import ## Walk about on the street outside Clever Clogs AI (WINDOW=1 for a window)
 	@$(GODOT) --path game res://levels/outside.tscn $(if $(WINDOW),-- --windowed)

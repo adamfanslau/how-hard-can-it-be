@@ -4,7 +4,7 @@ extends "res://tests/shift_test.gd"
 ## scripted solution.
 
 const HERO_SCENE: PackedScene = preload("res://actors/hero.tscn")
-const SHIFTS: Array[String] = ["server_room", "airlock", "dish"]
+const SHIFTS: Array[String] = ["server_room", "parcel", "working_late", "airlock", "dish"]
 
 var _input: Dictionary
 var _temp: Hero

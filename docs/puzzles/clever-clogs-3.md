@@ -1,8 +1,9 @@
 # A third shift at Clever Clogs AI: two ideas
 
 Workplace: Clever Clogs AI. Status: Adam chose **N3-A, Working late**, on 2026-12-27. N3-B was not
-chosen and is kept here for the record. Built as a plain room on 2026-12-27
-(`make run SHIFT=working_late`), waiting for Adam to play it; see "As built" below.
+chosen and is kept here for the record. Built as a plain room on 2026-12-27 and
+approved by Adam the same day (NR-2): it is shift 3 of the week (`make run SHIFT=3`). See "As built"
+below. Next: its art and sounds.
 
 Its place in the week: a workplace's third shift twists what the first two taught. The twist at
 Clever Clogs AI is the office assistant from the design document: over-helpful, cheerful, and
@@ -90,7 +91,8 @@ What differs from the page above, or was left open by it:
 - **Cardboard Gary** is a crate with a board standing on it. The desks are blocks.
 - **The first discovery can be skipped.** Nothing forces Gary onto the office mat first: a
   player who sees the ending at once can push him straight to the server corner's mat. The
-  design has this too. Whether the room should force the first step is a question for Adam.
+  design has this too. Adam was asked whether the room should force the first step and
+  approved the room without answering, so it stays as it is.
 - No sounds for Klomp yet.
 
 ### What it needs

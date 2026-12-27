@@ -14,9 +14,12 @@ extends Node3D
 ## The first time a shift is entered it opens with its job sheet; starting it
 ## again with R goes straight to work.
 
-## The shifts in the order they are played. Keys 1, 2, 3 jump straight to one.
+## The shifts in the order they are played: three at Clever Clogs AI, then
+## Placebo Works, then Upwards Space Agency. Keys 1 to 5 jump straight to one.
 const ORDER: Array[String] = [
 	"res://levels/server_room.tscn",
+	"res://levels/parcel.tscn",
+	"res://levels/working_late.tscn",
 	"res://levels/airlock.tscn",
 	"res://levels/dish.tscn",
 ]

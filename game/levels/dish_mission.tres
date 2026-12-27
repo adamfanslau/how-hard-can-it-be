@@ -41,7 +41,7 @@ hints = PackedStringArray("The door downstairs is open now. Off you go.")
 
 [resource]
 script = ExtResource("1_mission")
-number = 3
+number = 5
 workplace = "Upwards Space Agency"
 title = "The dish"
 briefing = "Your job today is to \"point the dish at the sky\". The dish is upstairs. The goods lift runs off a fuse. There is one fuse."

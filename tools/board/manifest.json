@@ -77,14 +77,14 @@
   {
    "id": "T",
    "name": "Second stages",
-   "status": "review",
-   "note": "the three second stages are built, in plain blocks, and waiting for you to play them (ST-1 to ST-3)"
+   "status": "approved",
+   "note": "the three second stages are approved as built, in plain blocks (ST-1 to ST-3); art and sounds to follow"
   },
   {
    "id": "N",
    "name": "New rooms",
-   "status": "review",
-   "note": "the two new shifts at Clever Clogs AI are built as plain rooms and waiting for you to play them (NR-1, NR-2)"
+   "status": "approved",
+   "note": "the two new shifts at Clever Clogs AI are approved as plain rooms (NR-1, NR-2) and are shifts 2 and 3 of the week; art and sounds to follow"
   }
  ],
  "frame": {
@@ -503,7 +503,7 @@
   "note": "All three shifts have their rooms, every puzzle part is a model, and there is a street outside. Each room is built from one kit, with its own accent colour: teal for the AI startup, lilac for the pharma lab, blue for the space agency.",
   "run": "cd ~/dev/how-hard-can-it-be && make run",
   "try": [
-   "Keys 2 and 3 jump straight to the airlock and the dish, or run make run SHIFT=2.",
+   "Keys 4 and 5 now jump straight to the airlock and the dish, or run make run SHIFT=4.",
    "In the airlock the partition now has glass above waist height, except at the two benches. That is the one change that touches play: you can no longer walk along the top of the wall.",
    "Finish shift 3 and look up: the dish turns while it runs.",
    "The street has no puzzle in it. To walk about on it: make outside"
@@ -1848,8 +1848,8 @@
   "kicker": "Gate L, step 2: the bold look everywhere",
   "heading": "The other rooms, the street, the title and the parts",
   "note": "You approved the bold look on the server room. Here it is on everything else that exists. The airlock and the dish room have no windows, so there is no sun in them: a warm lamp overhead, and the biggest screens and lit things colour what is near them. Out of doors the sun is the light. The game now runs this way, with the new movement.",
-  "run_note": "To play, run this with 1, 2 or 3. In the pause menu, Looks switches to the simple look and back:",
-  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=2",
+  "run_note": "To play, run this with 1, 4 or 5 (the server room, the airlock, the dish). In the pause menu, Looks switches to the simple look and back:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=4",
   "try": [
    "Play each shift to its end: every machine now lights its room when it starts.",
    "Open the pause menu (Esc) and press Looks: the shift starts again in the simple look, which is the game as it was. Press it again to come back.",
@@ -2246,11 +2246,11 @@
   "approved_note": "Approved on 2026-12-27: all four parts as they are (P-1 to P-4)."
  },
  "stagegate": {
-  "kicker": "Second stages, in plain blocks: waiting for you to play",
+  "kicker": "Second stages, in plain blocks: approved",
   "heading": "Each of the three shifts has a second thing to work out",
   "note": "The three designs you approved are built into their shifts. Each shift plays as before until its last job is done. Then the door stays shut, a second sticky note lands on the job sheet, and a new line appears on the list. They are plain on purpose: a blue block for the water cooler, white boxes for the fans, a grey block for Pat's table, no new sounds. Art and sounds follow only for what plays well. Each clip starts just before the second stage.",
-  "run_note": "All three are playable. In a terminal, one at a time:",
-  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1\ncd ~/dev/how-hard-can-it-be && make run SHIFT=2\ncd ~/dev/how-hard-can-it-be && make run SHIFT=3",
+  "run_note": "All three are playable. The airlock and the dish are now shifts 4 and 5 of the week:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=1\ncd ~/dev/how-hard-can-it-be && make run SHIFT=4\ncd ~/dev/how-hard-can-it-be && make run SHIFT=5",
   "try": [
    "Play each shift to its old end first. The second note comes by itself.",
    "Server room: take the plug straight to the door and feel the cable stop you. Then walk round the water cooler the wrong way.",
@@ -2262,7 +2262,7 @@
   "items": [
    {
     "id": "ST-1",
-    "status": "proposed",
+    "status": "approved",
     "title": "The server room: unwind the door's cable",
     "note": "When the rack starts, the door stays shut: it now runs off a reel beside the rack, and its cable lies twice round the water cooler (the blue block). Taken straight to the door the plug stops more than a metre and a half short. Walked twice round the cooler the other way, the cable comes free and reaches the socket by the door. The cable is live only while the rack runs. It can be unwound and plugged in before that; then the door opens the moment the rack starts.",
     "clip": "stage2_server",
@@ -2283,7 +2283,7 @@
    },
    {
     "id": "ST-2",
-    "status": "proposed",
+    "status": "approved",
     "title": "The airlock: the pressure",
     "note": "With the crate on the pedal and the inner door shut, the outer door wants one more thing: the same pressure on both sides. A panel by the door has a lamp for each side. The wheel in the airlock only swaps which fan runs. The answer is back over the bench: shut the mains valve under the WASH HANDS poster, so that neither fan runs. Pipes show which way the air goes. To fit the room's furniture the mains valve stands further east than on the plan, and the lab's fan is against the partition.",
     "clip": "stage2_airlock",
@@ -2309,7 +2309,7 @@
    },
    {
     "id": "ST-3",
-    "status": "proposed",
+    "status": "approved",
     "title": "The dish: point it at the sky",
     "note": "The dish runs and the door stays shut: it has to point up. The gearbox is on the ground floor, under the big screen: the motor's wheel on the left, the dish's on the right, three pegs between. The two gears on the floor fit the high pegs neatly and turn the dish backwards: it nods down. Add the big one from Pat's table upstairs and all three lock. The big one alone, on the low peg, is right. Three things differ from the plan, each for a reason found in the room: the gearbox is on the back wall and not on the side of the deck, where it would have been edge-on to you; the motor's and the dish's wheels are medium ones; and the big gear goes low, the two others high. The lift's fuse box moved a step to the left to make room.",
     "clip": "stage2_dish",
@@ -2358,7 +2358,8 @@
    "The dish: is the gearbox right on the back wall, or do you want it on the deck's side as drawn, with the camera turned for it?"
   ],
   "reply": "ST-1 ok, ST-2 ok, ST-3 ok",
-  "next": "art and sounds for the second stages you accept. The plain rooms for the two new shifts are built: see above."
+  "next": "their art and sounds.",
+  "approved_note": "Approved on 2026-12-27: all three second stages as built (ST-1 to ST-3). The dish's gearbox stays on the back wall."
  },
  "puzzlegate": {
   "kicker": "Puzzle designs, on paper: decided",
@@ -2463,11 +2464,11 @@
   "approved_note": "Approved on 2026-12-27: the three second stages (PZ-1 to PZ-3), and for the new shifts N2-A, Sign for a parcel, and N3-A, Working late. N2-B and N3-B were not chosen. With them: a second stage arrives as a second sticky note, and the week runs the three shifts at Clever Clogs AI, then the airlock, then the dish."
  },
  "plaingate": {
-  "kicker": "Two new rooms, in plain blocks: waiting for you to play",
+  "kicker": "Two new rooms, in plain blocks: approved",
   "heading": "The second and third shift at Clever Clogs AI can be played",
   "note": "Both designs you chose are built as rooms you can play from job sheet to way out. They are plain on purpose: blocks, a glass wall, the parts' own models, no new art and no new sounds. Nothing else is built on them until you have played them. Each has a clip of its scripted solution, which gives the answer away: play first if you want to meet the puzzle cold.",
-  "run_note": "Both are playable. In a terminal, one at a time:",
-  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=parcel\ncd ~/dev/how-hard-can-it-be && make run SHIFT=working_late",
+  "run_note": "Both are playable, as shifts 2 and 3 of the week:",
+  "run": "cd ~/dev/how-hard-can-it-be && make run SHIFT=2\ncd ~/dev/how-hard-can-it-be && make run SHIFT=3",
   "try": [
    "Sign for a parcel: stand on the scale and run for the door. Then carry the plug towards the door and feel the cable stop you.",
    "Sign for a parcel: once you are in the cold room with the door shut behind you, find your way back out.",
@@ -2479,7 +2480,7 @@
   "items": [
    {
     "id": "NR-1",
-    "status": "proposed",
+    "status": "approved",
     "title": "Sign for a parcel",
     "note": "Goods-in on the left, the cold room behind glass on the right. The belt runs through a hatch too low for the temp, and its two handles are in the cold room. The door between the rooms is open while the parcel stands on the scale, which is the belt's near end. So the belt is loaded first: the parcel, and the plug, which rides through the hatch trailing its cable the short way. Then the temp walks round and starts the belt. In the cold room the parcel is the step up to the fuse and the weight on the loading plate. Four things differ from the page you approved, each for a reason found while building: the plug goes on the belt ahead of the parcel, because the parcel stands on the belt's very end; the cable stops you before the door instead of a few steps inside, so that the door can never shut on a cable (a low barrier makes the way round longer); the job sheet has a first line for getting the parcel across, so that the hints follow where you are; and the wall is glass, so that you can see what you are trying to reach.",
     "clip": "parcel_demo",
@@ -2510,7 +2511,7 @@
    },
    {
     "id": "NR-2",
-    "status": "proposed",
+    "status": "approved",
     "title": "Working late",
     "note": "The server corner on the left, the office with the way out on the right, glass between them and an open doorway. Klomp has a screen in each room and switches a room off when nobody is in it: the floor goes dark, the screen says so, and what the room feeds goes dead. The office feeds the reel; the corner feeds the rack. Somebody is the temp, or anything heavy on the room's desk mat. By the book the rack only coughs, because the office is dark while you stand at the handle. Cardboard Gary on the office mat runs it. Then the way out is in the office, so Gary has to mind the rack instead: both mats and the doorway are on one line, and he is pushed straight through. Left open by the page and decided here: the five lines of the job sheet; Klomp's screens hang over the reel and over the rack; the rack has a fourth light for its own room; a dark room is a dark floor, not yet a change of light. One thing to know: nothing forces the first discovery. A player who sees the ending at once can push Gary straight to the rack's mat.",
     "clip": "working_late_demo",
@@ -2544,7 +2545,6 @@
    "I checked these as tests, clips and stills, not by playing: whether each one is fun, fair and the right length is yours to say. The scripted runs take 50 and 62 seconds; I do not know how long a person takes.",
    "No new art and no new sounds. Klomp is silent, and its screens are often out of the picture while you work at the far end of a room, so the dark floor is the main sign. Say if that is not enough.",
    "A dark room is a shade laid over the floor. The light itself does not change until the art is made.",
-   "The job sheets say Shift 2 and Shift 3, as in the week you decided, but the rooms are not in the week yet: they start only from the terminal, and the end card says it was the last shift.",
    "Cardboard Gary is a crate with a board on it, and the temp can climb onto him.",
    "Pushing the parcel along a running belt is allowed and looks odd. The scripted run stops the belt first.",
    "Not looked at: the simple look, a gamepad, and the hints' wording on screen (they are tested as text)."
@@ -2555,6 +2555,7 @@
    "Klomp is still my working name for the assistant. Keep it, or do you have a better one?"
   ],
   "reply": "NR-1 ok, NR-2 ok",
-  "next": "art and sounds for the second stages and the rooms you accept, then the week's five shifts in order, the rota and saved progress."
+  "next": "their art and sounds, then the rota and saved progress.",
+  "approved_note": "Approved on 2026-12-27: both rooms as built (NR-1, NR-2). They are shifts 2 and 3 of the week. Two questions were left unanswered and keep their state: Working late does not force its first step, and the assistant is still called Klomp."
  }
 }

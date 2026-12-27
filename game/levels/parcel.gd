@@ -1,9 +1,9 @@
 extends Shift
-## A second shift at Clever Clogs AI: sign for a parcel (N2-A). The design is
-## docs/puzzles/clever-clogs-2.md. A plain room, to be played before any art
-## is made for it: goods-in on the left, the cold room behind glass on the
-## right, a belt through a hatch too low for the temp, and a door that is
-## open while the parcel is on the scale.
+## Shift 2: sign for a parcel (N2-A). The design is
+## docs/puzzles/clever-clogs-2.md. A plain room until its art is made:
+## goods-in on the left, the cold room behind glass on the right, a belt
+## through a hatch too low for the temp, and a door that is open while the
+## parcel is on the scale.
 
 ## Where the glass wall between the two rooms stands.
 const WALL_X: float = -1.0

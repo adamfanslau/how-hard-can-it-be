@@ -27,7 +27,7 @@ hints = PackedStringArray("Out is the door that is open.")
 
 [resource]
 script = ExtResource("1_mission")
-number = 2
+number = 4
 workplace = "Placebo Works"
 title = "The airlock"
 briefing = "You only came in to empty the bins. Now you are on the wrong side of the airlock, and it has one rule: its two doors are never open at the same time."

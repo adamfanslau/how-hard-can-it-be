@@ -79,12 +79,12 @@ Run from the repo root.
 | `make slice-clips` | Gate 5: a clip of the title screen, of the arrival and of shift 1's scripted solution, and stills taken from them |
 | `make board` | Assembles the review board into `build/board/` for publishing |
 | `make env-shots` | The parts kit sheet (`dev/kit_sheet.tscn`), and for every room and the street: stills, a camera flight (`dev/tour.tscn`) and the solution clip |
-| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift, `TIDY=1` leaves out the rooms' clutter, `LOOK=p` shows the simple look (`a`, `b`, `c` the steps between), `PLUS=1` adds the bold look's costly extras, `MOVES=a` shows the hand-keyed movement |
+| `make run` | Runs the game from the title screen, in full screen (Z for a window); `make run SHIFT=2` goes straight into a shift by its place in the week (1 to 5), `SHIFT=dish` by its scene's name, `TIDY=1` leaves out the rooms' clutter, `LOOK=p` shows the simple look (`a`, `b`, `c` the steps between), `PLUS=1` adds the bold look's costly extras, `MOVES=a` shows the hand-keyed movement |
 | `make outside` | Runs `levels/outside.tscn`, the street outside Clever Clogs AI, to walk about on |
 | `make gym` | Runs `levels/gym.tscn`, a plain room with a crate, a fuse and a lever for trying movement and handling (`MOVES=a` for the hand-keyed movement) |
 | `make parts` | Runs `levels/parts_room.tscn`, a plain room with the four new parts of Gate P, each with something small to do (R starts it again) |
 | `make part-clips` | Gate P: that room solved by script, and stills of each part before and after |
-| `make plain-clips` | The two new rooms of 0.3.0 in plain blocks (`levels/parcel.tscn`, `levels/working_late.tscn`): a still of each, its solution clip, and stills from the clip. `make run SHIFT=parcel` or `SHIFT=working_late` plays one: neither is in `Shift.ORDER` yet |
+| `make plain-clips` | The two new rooms of 0.3.0 in plain blocks (`levels/parcel.tscn`, `levels/working_late.tscn`): a still of each, its solution clip, and stills from the clip. They are shifts 2 and 3 of the week |
 | `make stage-clips` | The second stages of the three shifts: the end of each solution clip, stills from it, and the dish with its gears hung wrongly and rightly (`dev/dish_gears.gd`) |
 | `make effect-shots` | Gate L, step 3: shift 1 solved by script, and stills of its effects |
 | `make handling-clips` | Gate H: the gym's scripted run of the handling, stills from it, and pose sheets of its clips |
@@ -336,7 +336,9 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   `MissionTracker`). Read it at that moment, never pass a value captured in `_ready`: a part that
   settles into its start state later (a fuse box that starts filled) would be overwritten.
 - **A shift is a level whose script extends `Shift`** (`game/levels/shift.gd`), which sets up the
-  look, HUD and mission, and handles restart and moving on. The order of play is `Shift.ORDER`.
+  look, HUD and mission, and handles restart and moving on. The order of play is `Shift.ORDER`
+  (decided 2026-12-27: the three shifts at Clever Clogs AI, then the airlock, then the dish), and
+  a mission's `number` is its place in it; `WEEK` in the Makefile is the same list.
 - Mission objectives are data (`Resource` files), not code in the level script: a `Mission` holds
   `Objective`s, each naming a level node to watch. `MissionTracker` reports progress and `Hud`
   shows it. The mission also holds what the job sheet says: shift number, workplace, briefing and

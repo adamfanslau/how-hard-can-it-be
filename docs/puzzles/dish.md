@@ -1,4 +1,4 @@
-# Shift 3: the dish
+# Shift 5: the dish
 
 Workplace: Upwards Space Agency. Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-04); the room's art approved at Gate 4 on 2026-12-13 (E-04). A second stage, with gears, was proposed on 2026-12-27 (PZ-3) and is not built: see the end.
 Kind: machine start and escape combined.

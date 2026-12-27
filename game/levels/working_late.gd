@@ -1,9 +1,9 @@
 extends Shift
-## A third shift at Clever Clogs AI: working late (N3-A). The design is
-## docs/puzzles/clever-clogs-3.md. A plain room, to be played before any art
-## is made for it: the server corner on the left, the office with the way out
-## on the right, and an assistant that switches a room off when nobody is in
-## it. Somebody is the temp, or anything heavy on the room's desk mat.
+## Shift 3: working late (N3-A). The design is
+## docs/puzzles/clever-clogs-3.md. A plain room until its art is made: the
+## server corner on the left, the office with the way out on the right, and
+## an assistant that switches a room off when nobody is in it. Somebody is
+## the temp, or anything heavy on the room's desk mat.
 
 const CARDBOARD: Color = Color("c9a06a")
 const PRINT: Color = Color("f2705c")
