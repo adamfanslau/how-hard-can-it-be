@@ -16,7 +16,7 @@ NAMES      := $(patsubst art/blender/%.py,%,$(GENERATORS))
 
 export GODOT BLENDER
 
-.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots part-clips board run outside gym parts trace test lint format export-mac export-win release-mac check-builds clean
+.PHONY: help setup asset assets model-font renders sprites textures sounds import shot clip look-shots move-clips shift-clips ui-concepts puzzle-plans ui-shots env-shots slice-clips look-variants look-rooms move-variants handling-clips effect-shots part-clips board run outside gym parts trace test lint format export-mac export-win release-mac check-builds clean
 
 help:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -82,6 +82,11 @@ ui-concepts: import ## The UI directions of Gate 3, each over a game screenshot 
 	@for d in a b c; do for v in game sheet; do \
 		tools/render_page.sh "art/concepts/ui/directions.html?d=$$d&v=$$v" build/concepts/ui/ui_$${d}_$$v.png || exit 1; \
 	done; done
+
+puzzle-plans: ## The puzzle designs of 0.3.0 as floor plans, for choosing before anything is built
+	@for p in server airlock dish n2a n2b n3a n3b; do \
+		tools/render_page.sh "art/concepts/puzzles/plans.html?p=$$p" build/concepts/puzzles/plan_$$p.png || exit 1; \
+	done
 
 ui-shots: import ## The screens as they are in the game: title, job sheet, play, end of shift, pause menu, a hint
 	@NAME=ui_title SECONDS_ARG=2.2 tools/capture.sh shot res://ui/title.tscn

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-27",
  "gates": [
   {
    "id": "0",
@@ -67,8 +67,13 @@
   {
    "id": "P",
    "name": "New parts",
+   "status": "approved"
+  },
+  {
+   "id": "Z",
+   "name": "Puzzle designs",
    "status": "review",
-   "note": "four new parts built in a plain room: P-1 to P-4 are waiting for you"
+   "note": "on paper: a second stage for each shift (PZ-1 to PZ-3) and two ideas for each new shift (N2, N3) are waiting for you"
   }
  ],
  "frame": {
@@ -2119,9 +2124,9 @@
   "approved_note": "Decided on 2026-12-23: L-F1 approved. Gate L is closed."
  },
  "partsgate": {
-  "kicker": "Gate P, new parts: waiting for you",
+  "kicker": "Gate P, new parts",
   "heading": "Four new things to puzzle with",
-  "note": "Release 0.3.0 starts here. The four parts from the plan are built: a conveyor, a valve with pipes, a cable with a plug, and gears on a board. They stand in one plain room, each with something small to do, and all four feed one rack. Nothing is in a shift yet: that waits for your verdict on the parts and then for the puzzle designs. The clip is the room solved by script.",
+  "note": "The four parts of release 0.3.0: a conveyor, a valve with pipes, a cable with a plug, and gears on a board. They stand in one plain room, each with something small to do, and all four feed one rack. None is in a shift yet: the puzzle designs come first. The clip is the room solved by script.",
   "run_note": "The room is playable. In a terminal:",
   "run": "cd ~/dev/how-hard-can-it-be && make parts",
   "try": [
@@ -2134,7 +2139,7 @@
   "items": [
    {
     "id": "P-1",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "The conveyor",
     "note": "A belt set in the floor. While it has power it carries whatever is on it: a crate, a fuse that was put down, the temp. Chevrons on the belt point the way it runs and move with it; an arrow on its post does the same. A second wire turns it round. It is slower than the temp runs and faster than it walks, so the temp can run against it. What makes it a puzzle: it takes a crate where the temp cannot go, here through a low hatch. It cannot lose anything: what reaches the end is set down within the belt's reach, so turning it round always brings it back.",
@@ -2156,7 +2161,7 @@
    },
    {
     "id": "P-2",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "The valve and its pipes",
     "note": "A valve with a red wheel that the temp turns. The arrow on top is its lamp: green and in line with the pipe when open, red and across it when shut, as on a real valve. A pipe is grey while dry; with water in it, light and dark bands run along it from where the water comes from to where it goes, so the direction can be read. The second kind of valve is a diverter: it has no shut position, its arrow is yellow, and it sends the water either straight on or out of its back. What makes it a puzzle: where the water ends up depends on which valves point where, and it can be seen going the wrong way first.",
@@ -2175,7 +2180,7 @@
    },
    {
     "id": "P-3",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "The plug and its cable",
     "note": "A cable on a reel, with a fat plug that is carried like a fuse. The cable lies where the temp took it: it bends round whatever was in the way and straightens when the temp comes back. It has a length, counted round those bends. When it runs out the temp is held back, the cable twangs, and a socket that is too far says so before F is pressed. What makes it a puzzle: the way round a thing matters. Here the cable reaches the socket behind the cabinet and not round the front of it. The plan's other idea, more sockets than cables, needs no more than a second socket in a room.",
@@ -2194,7 +2199,7 @@
    },
    {
     "id": "P-4",
-    "status": "proposed",
+    "status": "approved",
     "recommended": true,
     "title": "The gears",
     "note": "A board on the wall with a motor's gear on the left, a last gear on the right with an arrow round it, and pegs between. Gears come in three sizes and colours and are carried flat, like a tray. Two gears that touch turn each other, each the opposite way, and a small one turns faster than a large one; the teeth really mesh. A gear that would overlap its neighbour does not go on, and the prompt says so. Three gears that all touch jam and rattle. The board is on only while the last gear turns the way its arrow shows: with an even number of gears in the row it turns backwards and its lamp goes yellow. What makes it a puzzle: which size fits where, and how many gears the row needs.",
@@ -2226,6 +2231,108 @@
    "The cable holds the temp back when it runs out. The other way would be for the plug to be pulled out of its hands. I would keep it as it is: nothing to pick up again."
   ],
   "reply": "P-1 ok, P-2 ok, P-3 ok, P-4 ok",
-  "next": "the puzzle designs on paper: a second stage for each of the three shifts using one of these parts, and two new shifts at Clever Clogs AI, each with two ideas to choose from. Nothing is built into a shift before you have seen those."
+  "next": "the puzzle designs on paper: a second stage for each of the three shifts using one of these parts, and two new shifts at Clever Clogs AI, each with two ideas to choose from. Nothing is built into a shift before you have seen those.",
+  "approved_note": "Approved on 2026-12-27: all four parts as they are (P-1 to P-4)."
+ },
+ "puzzlegate": {
+  "kicker": "Puzzle designs, on paper: waiting for you",
+  "heading": "What the four new parts are for",
+  "note": "Nothing here is built. These are the designs for release 0.3.0, one page each, for you to accept, change or turn down before I make a single room. Each of the three shifts you know gets a second stage that teaches one new part. The two new shifts at Clever Clogs AI each come as two ideas, with the one I would pick marked. Each picture is a floor plan with the things to work out numbered; the white circles are what a player is likely to try first.",
+  "run_note": "Nothing to run yet. The full pages, with every solution step and the softlock checks, are in the repository:",
+  "run": "docs/puzzles/server-room.md, airlock.md, dish.md, clever-clogs-2.md, clever-clogs-3.md",
+  "try": [
+   "A shift would take 6 to 10 minutes and have two or three things to work out, as the plan says. That is my estimate from the steps, not something measured.",
+   "The second stage arrives as a second sticky note. The first jobs are ticked, the machine starts or the door is ready, and then: \"PS…\". Nothing is locked before the note: a player who looks ahead can do the second stage first.",
+   "The order of the week would be: the server room, the two new Clever Clogs AI shifts, then the airlock, then the dish. So each part is taught once: the cable in shift 1, the conveyor in shift 2, valves in shift 4, gears in shift 5."
+  ],
+  "items": [
+   {
+    "id": "PZ-1",
+    "status": "proposed",
+    "title": "The server room: the door is on a cable",
+    "note": "Second stage of shift 1, and where the cable is taught. When the rack starts the door stays shut: it runs off the rack's cable now, and Gary has wound that twice round the water cooler. The thing to work out: the cable lies where it was carried, so to get more of it you carry the plug back the way it came. Walking round the wrong way winds a third turn on, which shows the rule. One new piece of furniture, the water cooler.",
+    "image": "concepts/plan_server.png",
+    "alt": "Floor plan of the server room: a cable from a reel beside the rack goes twice round a water cooler; a dotted line shows it falling short of the socket by the door.",
+    "width": 1280,
+    "height": 720
+   },
+   {
+    "id": "PZ-2",
+    "status": "proposed",
+    "title": "The airlock: the pressure",
+    "note": "Second stage of the airlock shift, and where valves are taught. The outer door also wants the pressure the same on both sides. One supply and a diverter: only one fan can ever run, so both sides can never be high. They can both be low: shut the mains. The wheel Brenda's note points at only swaps the fans round; the mains valve is on the lab side, one more trip over the bench. This is the one with a catch in the wording, and the hints say so plainly by the second one.",
+    "image": "concepts/plan_airlock.png",
+    "alt": "Floor plan of the airlock room: a pipe from a mains valve in the lab to a diverter in the airlock, which feeds either the lab's fan or the airlock's fan; a panel by the outer door shows not equal.",
+    "width": 1280,
+    "height": 720
+   },
+   {
+    "id": "PZ-3",
+    "status": "proposed",
+    "title": "The dish: point it at the sky",
+    "note": "Second stage of the dish shift, and where gears are taught. The dish starts, pointing at the car park. The gearbox on the side of the deck has three pegs. The two medium gears from the box fit neatly and turn the dish backwards. Adding the big one, which Pat has been using as a coaster upstairs, jams all three. The answer is the big one alone: every wheel turns its neighbour the other way. The dish gets a head that tips up or down, so right and wrong can be seen from anywhere in the room.",
+    "image": "concepts/plan_dish.png",
+    "alt": "Three drawings of a gear board. Two medium gears between motor and dish turn the dish the wrong way. With the large gear added, all are jammed. The large gear alone turns it the right way.",
+    "width": 1280,
+    "height": 720
+   },
+   {
+    "id": "N2-A",
+    "status": "proposed",
+    "recommended": true,
+    "title": "New shift 2, idea A: Sign for a parcel",
+    "note": "Teaches the conveyor. A parcel of graphics cards has to go into the cold room. It holds the door open while it sits on the scale at the belt's end, and the belt's handles are on the far side. Two things to work out: the doorstop can follow you through the wall, and the plug can ride the belt too, so that its cable takes the short way through the hatch. Then the parcel does its old jobs, step and weight. My pick: it is the only place in this release where the conveyor would be taught.",
+    "image": "concepts/plan_n2a.png",
+    "alt": "Floor plan of two rooms joined by a door and by a belt through a hatch. A parcel is pushed onto a scale under the belt's end; a cable runs from a reel through the hatch to the card rig.",
+    "width": 1280,
+    "height": 720
+   },
+   {
+    "id": "N2-B",
+    "status": "proposed",
+    "title": "New shift 2, idea B: Three cables, four sockets",
+    "note": "Cables only. Three reels with a short, a medium and a long cable, and four sockets. Two things to work out: unplug the coffee machine, which the note forbids, and which cable goes where: the obvious first move leaves the short one with nowhere to go. Nothing new to build in code. It can be solved by trying everything, and if it is chosen the conveyor is not in this release.",
+    "image": "concepts/plan_n2b.png",
+    "alt": "Floor plan of one room with three cable reels and four sockets: two rigs, a chiller and a coffee machine. Dotted lines show which cable reaches which socket.",
+    "width": 1280,
+    "height": 720
+   },
+   {
+    "id": "N3-A",
+    "status": "proposed",
+    "recommended": true,
+    "title": "New shift 3, idea A: Working late",
+    "note": "The twist: the office assistant switches a room off when nobody is in it. Each room has a desk mat that counts as somebody. Two things to work out: the assistant cannot tell a cardboard cut-out of Gary from Gary, and at the end you are the somebody in the office, so Gary belongs in the other room. My pick: the rule is new, the two steps are of different kinds, and it is the best joke. Its risk is that the rule must be readable at a glance; the plain room is where that is found out.",
+    "image": "concepts/plan_n3a.png",
+    "alt": "Floor plan of an office and a server corner joined by a doorway. Each has a desk mat. Dotted arrows show a cardboard cut-out pushed first to the office mat, then to the mat in the server corner.",
+    "width": 1280,
+    "height": 720
+   },
+   {
+    "id": "N3-B",
+    "status": "proposed",
+    "title": "New shift 3, idea B: Have you tried turning it off?",
+    "note": "The assistant has locked the door so that you can focus, and one of the two mains cables is plugged into it. Two things to work out: unplug the assistant, which frees the cable and unlocks a door that now has no power, and then feed the door from the rack's own reel, as in shift 1. Short and safe, nothing new in code. Close to N2-B if both are chosen.",
+    "image": "concepts/plan_n3b.png",
+    "alt": "Floor plan of one room: a mains cable plugged into the assistant's screen, a rack with a reel of its own, a chiller, and a locked door with a socket.",
+    "width": 1280,
+    "height": 720
+   }
+  ],
+  "caveats": [
+   "These are designs, not rooms. Whether a puzzle is fun can only be found by playing it, and you play each one as a plain room before any art is made.",
+   "The times are estimates. The plain rooms are where I measure them, with the scripted solution and with you.",
+   "PZ-3's peg positions are worked out on paper only (the three outcomes do come out with the gears' real sizes). The two lower pegs are a quarter of a metre apart, which may be too close to choose between; the plain room settles it.",
+   "N2-A relies on the belt carrying a plug with its cable. The part does that, but no test covers it yet.",
+   "The assistant's name, Klomp, is a placeholder of mine, like Gary, Brenda and Pat.",
+   "If you choose N2-B and N3-B, release 0.3.0 has no conveyor in it, and its two new shifts are both about cables."
+  ],
+  "questions": [
+   "PZ-1, PZ-2, PZ-3: does each second stage go ahead as drawn?",
+   "N2: idea A or B? N3: idea A or B?",
+   "The second stage as a second sticky note, and the order of the week (three shifts at Clever Clogs AI first): I would do both. Say if you would not."
+  ],
+  "reply": "PZ-1 ok, PZ-2 ok, PZ-3 ok, N2-A, N3-A",
+  "next": "a plain room of each for you to play, the second stages first, since their rooms exist. Art, sounds and hints follow only when a room plays well."
  }
 }

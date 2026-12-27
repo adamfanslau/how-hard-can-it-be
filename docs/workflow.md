@@ -21,7 +21,8 @@ fixed gates. Nothing is built on art or design that has not passed its gate.
 | L The richer look | step 1 closed 2026-12-23: Adam set aside the three lighter variants (L-A, L-B, L-C) as too small a step and approved **L-D, the bold look**, with the two costly Forward+ extras left out. Step 2 closed the same day: the bold look in the airlock, the dish room, the street, the title and on the parts, and the Looks setting (L-R1 to L-R4, "let's go with your recommendations"). The look of Gate 1 is kept as the Simple setting. Step 3, the effects (L-F1), approved the same day ("L-F1 ok"). Gate L is closed |
 | A Animation | closed 2026-12-23: **A-B** approved ("A-B ok, mirror is fine"): clips borrowed from KayKit's CC0 library, taken from a GitHub mirror, and a body that reacts. **A-D** approved the same day: push, carry and standing-with-a-box clips made from the library's walk. Pull, hold and climb clips came with Gate H |
 | H Handling | step 1 closed 2026-12-23 ("let's go with your recommendations"): **H-1** take hold of a crate to push and pull, **H-2** pull up onto a low ledge and **H-3** a mark on what would be used are in the game. **H-4**, a camera that drifts behind, was turned down and removed. Camera speed and swapped camera keys were added to the pause menu the same day. Still to do: a gamepad tried by Adam |
-| P New parts | in review since 2026-12-23: the four parts of the plan are built, each with its model, sounds and tests, and stand in a plain room (`make parts`): **P-1** conveyor, **P-2** valve and pipes, **P-3** plug and cable, **P-4** gears. Waiting for Adam. Nothing goes into a shift before that, and before the puzzle designs are approved |
+| P New parts | closed 2026-12-27 ("P-1 ok, P-2 ok, P-3 ok, P-4 ok"): **P-1** conveyor, **P-2** valve and pipes, **P-3** plug and cable, **P-4** gears, each with its model, sounds and tests, in a plain room (`make parts`). None is in a shift yet |
+| Puzzle designs | in review since 2026-12-27, on paper only (`make puzzle-plans` draws them): a second stage for each shift, teaching one new part: the server room and the cable (**PZ-1**), the airlock and valves (**PZ-2**), the dish and gears (**PZ-3**); and two ideas for each of the two new shifts at Clever Clogs AI, [the second](puzzles/clever-clogs-2.md) (**N2-A** the conveyor, **N2-B** cables) and [the third](puzzles/clever-clogs-3.md) (**N3-A** a room that switches off, **N3-B** unplugging the assistant). Waiting for Adam. Nothing is built before that |
 
 The review board is a private page; its address is kept in the local file `.board.json`.
 
@@ -160,7 +161,8 @@ After the vertical slice, each mission follows the same loop:
 - Teach one mechanic alone, then combine it, then twist it.
 - A machine must read clearly: what connects to what, and what state each part is in.
 - Every level can be reset and can never be softlocked.
-- A mission runs 3 to 8 minutes.
+- A mission runs 6 to 10 minutes and has two or three things to work out (3 to 8 minutes until 0.3.0).
+- A workplace's first shift teaches, its second combines, its third twists.
 - Failure is slapstick (a puff of steam, a shrug, try again), never harm.
 - An optional hint appears after a period of no progress.
 

@@ -33,7 +33,14 @@ workplaces to tech workplaces).
 
 ## Structure
 
-- One mission is one shift at one workplace, 3 to 8 minutes long.
+- One mission is one shift at one workplace. From release 0.3.0 a shift takes 6 to 10 minutes and has
+  two or three things to work out, not one (decided with the plan of 2026-12-23; the first three
+  shifts were built for 3 to 8 minutes and one idea each).
+- The game is nine shifts in the end, three per workplace. A workplace's first shift teaches its
+  new parts one at a time, the second combines what is known, and the third twists it.
+- A longer shift comes in two stages. When the first jobs are ticked, a second sticky note lands on
+  the job sheet ("PS…") with what the first one left out. Nothing is locked before it arrives
+  (proposed 2026-12-27 with the puzzle designs, not yet decided).
 - A shift starts with a short briefing: the agency's job sheet and whatever note the absent staff
   left behind. The note is where the jokes and the first hint live.
 - A shift ends when the door opens or the machine runs.
@@ -76,7 +83,8 @@ Sample puzzles (not yet designed in detail):
   Balance three fans and one leaky vent, then get the pill-coating drum turning with the belt on the
   right pulleys.
 
-The rules every puzzle follows are in [workflow.md](workflow.md#puzzle-rules).
+The rules every puzzle follows are in [workflow.md](workflow.md#puzzle-rules). The designs, one page
+each, are in [puzzles/](puzzles/).
 
 ## Tone
 

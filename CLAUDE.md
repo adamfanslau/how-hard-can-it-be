@@ -35,7 +35,8 @@ The design document is [docs/gdd.md](docs/gdd.md). In short:
   gauges, things to carry and plug in.
 - **Level format:** one mission per compact 3D location. Rooms are cutaways (near walls hidden or
   fading), third-person hero, follow camera the player can swing.
-- **Missions** run 3 to 8 minutes. Teach one mechanic alone, then combine, then twist.
+- **Missions** run 6 to 10 minutes from release 0.3.0, with two or three things to work out (the
+  first three were built for 3 to 8). Teach one mechanic alone, then combine, then twist.
 
 ## Stack
 
@@ -73,6 +74,7 @@ Run from the repo root.
 | `make sprites` | Redraws every 2D sprite (icons, bubbles, particles, logo, app icon) into `game/assets/sprites/`, and a sheet of them into `build/concepts/ui/` |
 | `make shift-clips` | A screenshot of every shift and a clip of its scripted solution |
 | `make ui-concepts` | Renders the UI direction mock-ups in `art/concepts/ui/` to PNG in `build/concepts/ui/`, over a fresh screenshot of the game without its HUD |
+| `make puzzle-plans` | Renders the puzzle designs of 0.3.0 as floor plans (`art/concepts/puzzles/plans.html`) to PNG in `build/concepts/puzzles/` |
 | `make ui-shots` | Screenshots of the real screens: title, job sheet, play, end of shift, pause menu, a hint |
 | `make slice-clips` | Gate 5: a clip of the title screen, of the arrival and of shift 1's scripted solution, and stills taken from them |
 | `make board` | Assembles the review board into `build/board/` for publishing |
@@ -288,7 +290,7 @@ The full workflow is in [docs/workflow.md](docs/workflow.md). The rules that bin
   A wire with `inverted` set carries its signal while its source is off (an interlock). A
   `Powered` part that takes time to switch (a `Door` waits for a clear doorway) reports its real
   state with `is_on()` and what its inputs ask for with `is_powered()`.
-- **The parts of Gate P** (in review since 2026-12-23, in no shift yet; `levels/parts_room.tscn`
+- **The parts of Gate P** (approved 2026-12-27, in no shift yet; `levels/parts_room.tscn`
   shows them and `game/tests/test_parts.gd` checks them):
   - `Conveyor`, a `Powered`: while on, it carries crates, loose carryables and the hero along
     its own x (`Hero.ride`). A wire to its child `Reverse` turns it round. It never moves a

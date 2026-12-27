@@ -1,6 +1,6 @@
 # Shift 1: the server room
 
-Workplace: Clever Clogs AI (AI startup). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-02); the room's art approved at Gate 4 on 2026-12-13 (E-02).
+Workplace: Clever Clogs AI (AI startup). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-02); the room's art approved at Gate 4 on 2026-12-13 (E-02). A second stage, with the cable, was proposed on 2026-12-27 (PZ-1) and is not built: see the end.
 Kind: machine start.
 
 ## Briefing
@@ -76,3 +76,56 @@ make the goal unreachable.
 
 `game/tests/test_server_room.gd` plays the solution above with scripted input and checks that the
 shift completes.
+
+## Second stage: the door is on a cable (PZ-1, proposed 2026-12-27, not built)
+
+New part: the plug and its cable. This is where the game teaches it.
+
+When the rack starts, the door stays shut, and a second sticky note lands on the job sheet:
+
+> PS: the door runs off the rack now. Long story. I wound its cable round the water cooler so
+> nobody trips. Twice, to be safe. G.
+
+### What is added to the room
+
+| Part | Where | What it does |
+|---|---|---|
+| Reel | Beside the rack | Its cable is live while the rack runs |
+| Water cooler | Free-standing, between the rack and the door | Solid. The cable goes twice round it; the plug lies on the floor beside it |
+| Door socket | Beside the exit door | On while the live cable's plug is in it. It, and no longer the rack, opens the door |
+
+The cable is long enough to reach the socket only when it is not round the water cooler at all.
+The water cooler is the one new piece of furniture. It stands clear of the crate's way.
+
+### The "aha"
+
+The cable lies where it was carried. To get more of it, carry the plug back the way it came:
+twice round the water cooler, the other way.
+
+What the player is likely to try first: pick up the plug and walk to the door. The cable goes
+taut a metre and a half short, twangs, and holds the temp back. Walking round the water cooler
+the wrong way winds a third turn on and stops even sooner, which shows the rule.
+
+### Solution, after the first six steps (the temp no longer walks out at step 6)
+
+7. Pick up the plug. Walk twice round the water cooler, unwinding the cable.
+8. Carry the plug to the socket by the door and put it in. The door opens.
+9. Walk out.
+
+The cable can be unwound and plugged in before the rack runs. The door then opens the moment
+the rack starts, and the second note is never needed.
+
+### Softlock check
+
+| State the player can reach | Way back |
+|---|---|
+| Cable wound further round the water cooler | Walk back round the other way. The cable only holds the temp back; it never traps |
+| Plug put down anywhere | It can be picked up again |
+| Plug in the socket while the rack is off | Nothing happens until the rack runs; the plug comes out again |
+| Crate standing on the cable | The cable lies under a crate |
+
+### What has to be made
+
+A water cooler (model and collider), a cable that starts already laid round something, the
+second note on the job sheet, three hints, and the room's wire from rack to door replaced by
+the cable. The six steps of the first stage and their test do not change.

@@ -66,7 +66,7 @@ def main() -> None:
     # street. The clips are made smaller: they are a third of the page's weight.
     env = manifest["env"]
     wanted = {"env_kit.png"}
-    for item in env["approved"] + sum((manifest[step]["items"] for step in ("step2", "step3", "step4", "lookgate", "movegate", "lookrooms", "handgate", "lookfx", "partsgate")), []):
+    for item in env["approved"] + sum((manifest[step]["items"] for step in ("step2", "step3", "step4", "lookgate", "movegate", "lookrooms", "handgate", "lookfx", "partsgate", "puzzlegate")), []):
         wanted |= {shot["file"] for shot in item.get("shots", [])}
         wanted |= {item[key] for key in ("clip_poster", "spoiler_poster") if key in item}
         for key in ("clip", "spoiler"):
@@ -98,6 +98,10 @@ def main() -> None:
         for shot in item.get("shots", []):
             shutil.copy(need(BUILD / "shots" / shot["file"], "make ui-shots"), OUT / "shots")
     shutil.copy(need(BUILD / "concepts" / "ui" / "sheet.png", "make sprites"), OUT / "concepts")
+    # The puzzle designs of 0.3.0, as floor plans.
+    for item in manifest["puzzlegate"]["items"]:
+        name = Path(item["image"]).name
+        shutil.copy(need(BUILD / "concepts" / "puzzles" / name, "make puzzle-plans"), OUT / "concepts")
     sprites = ROOT / "game" / "assets" / "sprites"
     pictures = [(sprites / "logo.svg", "logo.png", "900")]
     pictures += [(sprites / "app_icons" / f"{option['key']}.svg", f"app_icon_{option['key']}.png", "256")

@@ -1,6 +1,6 @@
 # Shift 2: the airlock
 
-Workplace: Placebo Works (pharma lab). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-03); the room's art approved at Gate 4 on 2026-12-13 (E-03).
+Workplace: Placebo Works (pharma lab). Status: puzzle approved as a greybox at Gate M on 2026-12-13 (M-03); the room's art approved at Gate 4 on 2026-12-13 (E-03). A second stage, with valves, was proposed on 2026-12-27 (PZ-2) and is not built: see the end.
 Kind: escape.
 
 ## Briefing
@@ -80,3 +80,57 @@ Nothing is used up or locked by being used.
 
 `game/tests/test_airlock.gd` plays the solution with scripted input, and checks the interlock and
 the shortcut that must not work (standing on the pedal, then running for the door).
+
+## Second stage: the pressure (PZ-2, proposed 2026-12-27, not built)
+
+New part: the valve and its pipes. This is where the game teaches them.
+
+With the crate on the pedal and the inner door shut, the outer door still does not open, and a
+second sticky note lands on the job sheet:
+
+> PS: the outer door also wants the pressure the same on both sides. It's easy, there's a
+> wheel. B.
+
+### What is added to the room
+
+| Part | Where | What it does |
+|---|---|---|
+| Mains valve | Lab wall | Open at the start. Lets air into the pipes |
+| Diverter | Airlock, by the partition | Sends the air straight on, to the lab's fan, or out of its side, to the airlock's fan. It has no shut position |
+| Two fans | One in each half | A fan runs while air reaches it. A gauge beside it shows high or low |
+| Pressure panel | Beside the outer door | Two needles and a sign between them: not equal in red, equal in green. Equal is the outer door's third input |
+
+Pipes run along the floor from the mains valve through the partition to the diverter, and from
+there to each fan. Bands move along a pipe while it carries air, so the way it goes can be read.
+
+### The "aha"
+
+One supply and a diverter: only one fan can ever run. The two sides cannot both be high. They
+can both be low: shut the mains.
+
+What the player is likely to try first: the wheel Brenda mentions, the one in the airlock. It
+swaps which fan runs, and the sign stays red. The mains valve is on the lab side, so the answer
+is one more trip over the bench.
+
+### Solution, after step 4 (the temp is in the airlock, and the outer door is still shut)
+
+5. Climb back over the bench into the lab. Shut the mains valve: both fans stop, the sign turns
+   green, and the outer door opens.
+6. Climb over the bench again and walk out.
+
+The valve can be shut at any time. A player who has understood the panel can shut it on the way
+past at step 3 and save the trip.
+
+### Softlock check
+
+| State the player can reach | Way back |
+|---|---|
+| Mains shut, opened again, in any order with the doors | A valve turns both ways, as often as wanted. Nothing else depends on the air |
+| Diverter either way | It only decides which fan runs |
+| In the airlock, needing the mains valve | Over the bench, as before |
+
+### What has to be made
+
+Two fans with gauges and the pressure panel (models, and one small part that is on while its
+two inputs agree), air-coloured pipes, the second note, three hints. The first four steps and
+their test do not change.
