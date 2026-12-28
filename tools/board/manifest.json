@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "gates": [
   {
    "id": "0",
@@ -44,9 +44,9 @@
   },
   {
    "id": "S",
-   "name": "0.1.1, the signed Mac build",
+   "name": "The signed Mac build",
    "status": "review",
-   "note": "Waiting for your certificate"
+   "note": "Waiting for your certificate; it would go out as 0.3.1"
   },
   {
    "id": "L",
@@ -100,9 +100,9 @@
   },
   {
    "id": "W",
-   "name": "Before 0.3.0",
+   "name": "0.3.0",
    "status": "review",
-   "note": "Size and frame rate measured; waiting for you: the Windows build on a real PC, and a first-time player"
+   "note": "Released on 2026-12-28, the Mac build unsigned. Still yours to try: the downloads, the Windows build on a real PC, a first-time player"
   }
  ],
  "frame": {
@@ -2683,8 +2683,8 @@
    {
     "id": "RS-1",
     "status": "review",
-    "title": "Before 0.3.0: what is measured, and the two checks that are yours",
-    "note": "The plan asks for four checks before the release. Two are done. Size: built today, the Mac download is 85.0 MB and the Windows one 126.7 MB, each 6 MB more than 0.1.0 (79.0 and 120.6) and 5 MB more than 0.2.0. Frame rate: at full screen on this Mac, with the limit off, the server room runs at 114 frames a second, working late at 120, goods-in at 133, the airlock at 154 and the dish at 157, so the busiest room has about twice what a 60-hertz screen needs. The other two checks are yours: the Windows build on a real PC, and someone who has never seen the game playing it while you watch. Nothing here needs a decision; it is on the board so the numbers are in one place. For both there is a trial build of today's code in build/trial/ in the repository's folder: HowHardCanItBe-trial-2026-12-27.exe for the PC and the .dmg beside it. They are unsigned, say v0.2.0 on the title screen because the version changes only at the release, and are not for handing out.",
+    "title": "0.3.0 is out; two checks are still yours",
+    "note": "The plan asks for four checks before the release. Two are done. Size: built today, the Mac download is 85.0 MB and the Windows one 126.7 MB, each 6 MB more than 0.1.0 (79.0 and 120.6) and 5 MB more than 0.2.0. Frame rate: at full screen on this Mac, with the limit off, the server room runs at 114 frames a second, working late at 120, goods-in at 133, the airlock at 154 and the dish at 157, so the busiest room has about twice what a 60-hertz screen needs. The other two checks are yours: the Windows build on a real PC, and someone who has never seen the game playing it while you watch. Nothing here needs a decision; it is on the board so the numbers are in one place. Version 0.3.0 was released on 2026-12-28 with both still open: use the downloads from the releases page for them.",
     "shots": [
      {
       "file": "build_now_rota.png",
@@ -2707,10 +2707,8 @@
    "The cards' pictures are stills taken from above each room, 616 by 420 pixels, about 160 KB for the five. make rota-photos takes them again when a room changes.",
    "With nine shifts the row of five will not do as it is: that is for the release after this one.",
    "The credits say a human directed and reviewed the game and give no name and no address of the repository. Say if you want either there.",
-   "The credits show the version in the project file, which is still 0.2.0 until a release is made.",
    "Seen on screen as stills only. The licences page is long; I scrolled it in a test, not by hand.",
-   "The frame rates are from one Mac with an M3 Pro, ten seconds a room, standing still at the start of each shift. Two screens were connected and I could not tell which one the game used. A slower computer was not tried.",
-   "The builds I measured were made in a scratch folder and are not kept. The version number is still 0.2.0; it changes when you ask for the release."
+   "The frame rates are from one Mac with an M3 Pro, ten seconds a room, standing still at the start of each shift. Two screens were connected and I could not tell which one the game used. A slower computer was not tried."
   ],
   "questions": [
    "RG-1: is the rota right as built?",
@@ -2720,7 +2718,7 @@
   ],
   "reply": "RG-1 ok, RG-2 ok, CR-1 ok",
   "next": "the checks before 0.3.0 that need you: the Windows build on a real PC and a first-time player. Then the release, when you ask for it.",
-  "approved_note": "Approved on 2026-12-27: the rota (RG-1), saved progress with Clock off, Back to the rota and the number keys only under make run (RG-2), and the credits (CR-1), all as built. The credits stay without a name or the repository's address, and the agency's notes stay as written. Still open, and yours: the Windows build on a real PC and a first-time player (RS-1). The release goes out when you ask for it."
+  "approved_note": "Approved on 2026-12-27: the rota (RG-1), saved progress with Clock off, Back to the rota and the number keys only under make run (RG-2), and the credits (CR-1), all as built. The credits stay without a name or the repository's address, and the agency's notes stay as written. Still open, and yours: the Windows build on a real PC and a first-time player (RS-1). The release goes out when you ask for it. Released as 0.3.0 on 2026-12-28, at your request."
  },
  "artgate": {
   "kicker": "Art of the second stages and the two new rooms: approved",

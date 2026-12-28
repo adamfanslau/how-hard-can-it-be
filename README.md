@@ -11,18 +11,15 @@ levers. How hard can it be?
 - Short missions in compact, colourful, cartoonish-but-believable locations.
 - No enemies, no violence, no way to get permanently stuck.
 
-**Status:** version 0.2.0 is out. It has a title screen, the temp's arrival by van, and three
-shifts, each in its own room: a server room, a lab airlock and a space agency's dish room. Since
-0.1.0 the rooms have light that behaves like light, the temp moves with more life, a crate can be
-taken hold of and pulled, a jump that falls short of a low ledge ends in pulling up, and what you
-do is answered by small effects. There are sound effects, made by script like the models, music
-made with Suno, a pause menu with settings, and a hint when you are stuck. The design is in
-[docs/gdd.md](docs/gdd.md). Next: a signed Mac build, then more and longer shifts, with four new
-things to puzzle with (a conveyor, valves, a cable and gears). On the main branch each of the
-three shifts already has a second stage that uses one of them, there are two new shifts, so the
-week has five, a rota between the title and a shift shows the week and remembers which shifts
-you have finished, and there is a credits screen
-([the plan](docs/workflow.md#the-next-iteration)).
+**Status:** version 0.3.0 is out. It has a title screen, the temp's arrival by van, and a week of
+five shifts: a server room, a goods-in bay and an office after hours at an AI startup, a lab
+airlock, and a space agency's dish room. A rota shows the week, opens the shifts one at a time
+and remembers which you have finished. Since 0.2.0 each shift is longer, with a second stage
+that arrives as a second note, and there are four new things to puzzle with: a conveyor, valves,
+a cable and gears. There are sound effects, made by script like the models, music made with
+Suno, a pause menu with settings, a hint when you are stuck, and credits. The design is in
+[docs/gdd.md](docs/gdd.md). Next: a signed Mac build, then the other two workplaces get their
+second and third shifts ([the plan](docs/workflow.md#the-next-iteration)).
 
 ## Play it
 
